@@ -1,0 +1,175 @@
+// Layout, header, footer and announcement options.
+
+// Page width. Boost anchors open drawers to the compiled content width, so neither option
+// changes the content width while a drawer is open: boxed only frames the content, full width
+// widens it only when no drawer is shown.
+html[data-lyra-layout="boxed"] {
+    .lyra-header__inner,
+    .lyra-announcement__inner {
+        max-inline-size: var(--lyra-container);
+        margin-inline: auto;
+    }
+
+    #page.drawers .main-inner {
+        margin-block: 1.5rem 2rem;
+        background-color: var(--lyra-surface);
+        border: 1px solid var(--lyra-line);
+        border-radius: var(--lyra-radius-xl);
+        box-shadow: var(--lyra-shadow-1);
+        padding-block: 1.5rem 2rem;
+    }
+}
+
+html[data-lyra-layout="full"] {
+    #page.drawers:not(.show-drawer-left):not(.show-drawer-right) .main-inner {
+        max-inline-size: none;
+    }
+
+    .lyra-sitefooter .lyra-container,
+    .lyra-mega__grid {
+        max-inline-size: none;
+    }
+}
+
+// Header styles.
+.lyra-header--nav-center .lyra-header__nav {
+    justify-content: center;
+}
+
+.lyra-header--nav-end .lyra-header__nav {
+    justify-content: flex-end;
+}
+
+html[data-lyra-headerstyle="glass"] .lyra-header {
+    background-color: rgba(var(--lyra-surface-rgb), .72) !important; // stylelint-disable-line declaration-no-important
+    backdrop-filter: saturate(1.6) blur(20px);
+}
+
+html[data-lyra-headerstyle="brand"] .lyra-header,
+html[data-lyra-headerstyle="dark"] .lyra-header {
+    --bs-navbar-color: rgba(255, 255, 255, .86);
+    --bs-navbar-hover-color: #fff;
+    --bs-navbar-active-color: #fff;
+    --bs-navbar-brand-color: #fff;
+    --bs-navbar-brand-hover-color: #fff;
+    --bs-body-color: #fff;
+    --bs-btn-color: #fff;
+    border-color: transparent;
+    backdrop-filter: none;
+    color: #fff;
+}
+
+html[data-lyra-headerstyle="brand"] .lyra-header {
+    background-color: var(--lyra-primary) !important; // stylelint-disable-line declaration-no-important
+}
+
+html[data-lyra-headerstyle="dark"] .lyra-header {
+    --lyra-header-dark: color-mix(in srgb, var(--lyra-ink) 94%, var(--lyra-primary));
+    background-color: var(--lyra-header-dark) !important; // stylelint-disable-line declaration-no-important
+}
+
+html[data-bs-theme="dark"][data-lyra-headerstyle="dark"] .lyra-header {
+    background-color: var(--lyra-surface) !important; // stylelint-disable-line declaration-no-important
+}
+
+// Footer styles (dark is the default in _footer.scss).
+.lyra-sitefooter--brand {
+    --lyra-footer-bg: var(--lyra-primary);
+    --lyra-footer-ink: #fff;
+    --lyra-footer-muted: rgba(255, 255, 255, .88);
+    --lyra-footer-line: rgba(255, 255, 255, .28);
+}
+
+.lyra-sitefooter--light {
+    --lyra-footer-bg: var(--lyra-surface-2);
+    --lyra-footer-ink: var(--lyra-ink);
+    --lyra-footer-muted: var(--lyra-ink-muted);
+    --lyra-footer-line: var(--lyra-line);
+    border-block-start: 1px solid var(--lyra-line);
+}
+
+.lyra-sitefooter__totop {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+
+    .icon {
+        margin: 0;
+    }
+}
+
+// Announcement bar.
+.lyra-announcement {
+    --lyra-announcement-bg: var(--lyra-primary);
+    --lyra-announcement-ink: var(--lyra-on-primary);
+    background-color: var(--lyra-announcement-bg);
+    color: var(--lyra-announcement-ink);
+    font-size: var(--lyra-step-n1);
+
+    a {
+        color: inherit;
+        font-weight: 700;
+        text-decoration-line: underline;
+    }
+
+    .btn-icon {
+        color: inherit;
+    }
+}
+
+.lyra-announcement--info {
+    --lyra-announcement-bg: var(--lyra-primary-subtle);
+    --lyra-announcement-ink: var(--lyra-ink);
+}
+
+.lyra-announcement--success {
+    --lyra-announcement-bg: var(--bs-success-bg-subtle);
+    --lyra-announcement-ink: var(--bs-success-text-emphasis);
+}
+
+.lyra-announcement--warning {
+    --lyra-announcement-bg: var(--bs-warning-bg-subtle);
+    --lyra-announcement-ink: var(--bs-warning-text-emphasis);
+}
+
+.lyra-announcement__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1rem;
+    margin-inline: auto;
+    padding: #{".625rem clamp(1rem, 2vw, 2rem)"};
+}
+
+.lyra-announcement__icon .icon {
+    margin: 0;
+}
+
+.lyra-announcement__text {
+    flex: 1 1 18rem;
+
+    p {
+        margin: 0;
+    }
+}
+
+// "Continue learning" button in the course header.
+.lyra-coursehero__actions {
+    margin-block-start: 1.25rem;
+}
+
+.lyra-continue {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    text-align: start;
+
+    .icon {
+        margin: 0;
+    }
+}
+
+.lyra-continue__name {
+    font-weight: 500;
+}

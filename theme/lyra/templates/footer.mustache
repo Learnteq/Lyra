@@ -23,7 +23,7 @@
     Example context (json):
     {
         "lyra": {"footer": {
-            "compact": false, "hasabout": true, "about": "<p>Learning that lasts.</p>",
+            "style": "dark", "darkscope": true, "backtotop": true, "compact": false, "hasabout": true, "about": "<p>Learning that lasts.</p>",
             "sitename": "Lyra Academy", "logourl": "",
             "hascolumns": true, "columncount": 3,
             "columns": [{"heading": "Learn", "hasheading": true, "haslinks": true,
@@ -35,7 +35,7 @@
         } }
     }
 }}
-<div class="lyra-sitefooter{{#lyra.footer.compact}} is-compact{{/lyra.footer.compact}} d-print-none" data-region="lyra-footer" data-bs-theme="dark">
+<div class="lyra-sitefooter lyra-sitefooter--{{lyra.footer.style}}{{#lyra.footer.compact}} is-compact{{/lyra.footer.compact}} d-print-none" data-region="lyra-footer" {{#lyra.footer.darkscope}}data-bs-theme="dark"{{/lyra.footer.darkscope}}>
     <div class="lyra-container">
         {{^lyra.footer.compact}}
             <div class="lyra-sitefooter__top lyra-sitefooter__top--{{lyra.footer.columncount}}">
@@ -91,6 +91,9 @@
                     {{> theme_lyra/footer_social }}
                 {{/lyra.footer.hassocial}}
             {{/lyra.footer.compact}}
+            {{#lyra.footer.backtotop}}
+                <a class="lyra-sitefooter__totop" href="#topofscroll">{{#pix}}ui/totop, theme_lyra{{/pix}} {{#str}}backtotop, theme_lyra{{/str}}</a>
+            {{/lyra.footer.backtotop}}
             {{#lyra.footer.langmenu}}
                 <div class="lyra-sitefooter__lang">{{{lyra.footer.langmenu}}}</div>
             {{/lyra.footer.langmenu}}

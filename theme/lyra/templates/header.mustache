@@ -37,8 +37,9 @@
             "hasmegamenu": false, "megamenu": [], "focustoggle": ""}, "compat": {"moodle53": true} }
     }
 }}
-<nav class="navbar fixed-top bg-body navbar-expand lyra-header lyra-header--{{lyra.header.variant}}"
-     aria-label="{{#str}}sitemenubar, admin{{/str}}" data-region="lyra-header" data-sticky="{{lyra.header.sticky}}">
+<nav class="navbar fixed-top bg-body navbar-expand lyra-header lyra-header--{{lyra.header.variant}} lyra-header--nav-{{lyra.header.navalign}}"
+     aria-label="{{#str}}sitemenubar, admin{{/str}}" data-region="lyra-header" data-sticky="{{lyra.header.sticky}}"
+     {{#lyra.header.darkscope}}data-bs-theme="dark"{{/lyra.header.darkscope}}>
     <div class="container-fluid lyra-header__inner">
         <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0 lyra-header__toggler" data-toggler="drawers"
                 data-action="toggle" data-target="theme_boost-drawers-primary">
@@ -49,6 +50,7 @@
         <a href="{{{ config.homeurl }}}" class="navbar-brand d-none d-md-flex align-items-center m-0 p-0 aabtn lyra-header__brand">
             {{# output.should_display_navbar_logo }}
                 <img src="{{output.get_compact_logo_url}}" class="logo" alt="{{sitename}}" height="40">
+                {{#lyra.header.showsitename}}<span class="lyra-header__sitename ms-2" aria-hidden="true">{{{ sitename }}}</span>{{/lyra.header.showsitename}}
             {{/ output.should_display_navbar_logo }}
             {{^ output.should_display_navbar_logo }}
                 <span class="lyra-header__sitename">{{{ sitename }}}</span>
@@ -85,6 +87,7 @@
                 {{{ . }}}
                 <div class="divider border-start h-75 align-self-center mx-1"></div>
             {{/ output.colour_mode_menu }}
+            {{{ lyra.header.a11ypanel }}}
             {{{ lyra.header.focustoggle }}}
             {{{ output.edit_switch }}}
             {{# output.navbar_plugin_output }}

@@ -1,0 +1,133 @@
+// Personal display preferences ("Adjust display" panel). Attributes are set on <html>
+// by the server (no flash) and updated by theme_lyra/a11y.
+
+// Text size: scales the Lyra type scale (body text and headings). The root font size stays
+// untouched because Boost anchors its drawers with rem based formulas.
+html[data-lyra-textsize="l"] {
+    --lyra-text-scale: 1.125;
+}
+
+html[data-lyra-textsize="xl"] {
+    --lyra-text-scale: 1.25;
+}
+
+html[data-lyra-textsize] {
+    #region-main,
+    .drawer,
+    .lyra-sitefooter {
+        font-size: var(--lyra-step-0);
+    }
+}
+
+// WCAG 1.4.12 text spacing values.
+html[data-lyra-spacing="wide"] body {
+    line-height: 1.8;
+    letter-spacing: .06em;
+    word-spacing: .16em;
+
+    p {
+        margin-block-end: 2em;
+    }
+}
+
+html[data-lyra-links="underline"] body a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
+    text-decoration-line: underline !important; // stylelint-disable-line declaration-no-important
+}
+
+html[data-lyra-motion="reduce"] {
+    --lyra-duration-1: 0ms;
+    --lyra-duration-2: 0ms;
+    --lyra-duration-3: 0ms;
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important; // stylelint-disable-line declaration-no-important
+        transition: none !important; // stylelint-disable-line declaration-no-important
+        scroll-behavior: auto !important; // stylelint-disable-line declaration-no-important
+    }
+}
+
+html[data-lyra-font="legible"] {
+    --lyra-font-heading: "Lyra Text", system-ui, sans-serif;
+    --lyra-font-body: "Lyra Text", system-ui, sans-serif;
+    --bs-body-font-family: "Lyra Text", system-ui, sans-serif;
+}
+
+// High contrast: maximum text contrast, visible borders, thick focus rings, underlined links.
+html[data-lyra-contrast="high"] {
+    --lyra-ink: #000;
+    --lyra-ink-muted: #000;
+    --lyra-canvas: #fff;
+    --lyra-surface: #fff;
+    --lyra-surface-2: #fff;
+    --lyra-line: #000;
+    --lyra-line-strong: #000;
+    --lyra-link: #0000c8;
+    --lyra-link-hover: #000;
+    --lyra-focus: #000;
+    --lyra-link-decoration: underline;
+    --bs-body-color: #000;
+    --bs-body-bg: #fff;
+    --bs-secondary-color: #000;
+    --bs-border-color: #000;
+    --bs-link-color: #0000c8;
+    --bs-link-color-rgb: 0, 0, 200;
+
+    :focus-visible {
+        outline-width: 4px !important; // stylelint-disable-line declaration-no-important
+    }
+}
+
+html[data-lyra-contrast="high"][data-bs-theme="dark"] {
+    --lyra-ink: #fff;
+    --lyra-ink-muted: #fff;
+    --lyra-canvas: #000;
+    --lyra-surface: #000;
+    --lyra-surface-2: #000;
+    --lyra-line: #fff;
+    --lyra-line-strong: #fff;
+    --lyra-link: #ffeb3b;
+    --lyra-link-hover: #fff;
+    --lyra-focus: #fff;
+    --bs-body-color: #fff;
+    --bs-body-bg: #000;
+    --bs-secondary-color: #fff;
+    --bs-border-color: #fff;
+    --bs-link-color: #ffeb3b;
+    --bs-link-color-rgb: 255, 235, 59;
+}
+
+// Panel.
+.lyra .lyra-a11y__panel {
+    inline-size: #{"min(22rem, calc(100vw - 2rem))"};
+    padding: 1rem;
+}
+
+.lyra-a11y__title {
+    font-weight: 700;
+    margin-block-end: .75rem;
+}
+
+.lyra-a11y__group {
+    margin-block-end: .75rem;
+}
+
+.lyra-a11y__legend {
+    font-size: var(--lyra-step-n1);
+    font-weight: 600;
+    margin-block-end: .375rem;
+}
+
+.lyra-a11y__segmented {
+    display: flex;
+    gap: .375rem;
+
+    .btn {
+        flex: 1;
+    }
+}
+
+.lyra-a11y__switch {
+    margin-block: .5rem;
+}

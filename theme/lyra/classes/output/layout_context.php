@@ -76,7 +76,14 @@ final class layout_context {
                 'megamenu' => $megamenu,
                 'hasmegamenu' => !empty($megamenu),
                 'focustoggle' => $output instanceof core_renderer ? $output->lyra_focus_toggle() : '',
+                'a11ypanel' => $output instanceof core_renderer ? $output->lyra_a11y_panel() : '',
+                'navalign' => in_array($config->headernavalign ?? 'start', ['start', 'center', 'end'], true)
+                    ? ($config->headernavalign ?? 'start') : 'start',
+                'showsitename' => !empty($config->headersitename),
+                // Brand and dark headers switch Bootstrap components inside them to the dark scheme.
+                'darkscope' => in_array($config->headerstyle ?? 'light', ['brand', 'dark'], true),
             ],
+            'announcement' => $output instanceof core_renderer ? $output->lyra_announcement() : null,
             'footer' => $output instanceof core_renderer ? $output->lyra_footer_context() : null,
             'jsonld' => $output instanceof core_renderer ? $output->lyra_jsonld() : '',
         ];

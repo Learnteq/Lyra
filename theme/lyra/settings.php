@@ -135,6 +135,8 @@ if ($ADMIN->fulltree) {
         '1240'
     ));
     $page->add($checkbox('motion', 1));
+    $page->add($select('layoutwidth', ['boxed' => $str('layout_boxed'), 'full' => $str('layout_full')], 'boxed'));
+    $page->add($select('linkstyle', ['auto' => $str('linkstyle_auto'), 'underline' => $str('linkstyle_underline')], 'auto'));
     $settings->add($page);
 
     // Tab: Header.
@@ -144,7 +146,56 @@ if ($ADMIN->fulltree) {
         'transparent' => $str('header_transparent'),
     ], 'classic'));
     $page->add($select('headersticky', ['fixed' => $str('sticky_fixed'), 'smart' => $str('sticky_smart')], 'fixed'));
+    $page->add($select('headerstyle', [
+        'light' => $str('headerstyle_light'), 'glass' => $str('headerstyle_glass'),
+        'brand' => $str('headerstyle_brand'), 'dark' => $str('headerstyle_dark'),
+    ], 'light'));
+    $page->add($select('headernavalign', [
+        'start' => $str('align_start'), 'center' => $str('align_center'), 'end' => $str('align_end'),
+    ], 'start'));
+    $page->add($checkbox('headersitename', 0));
     $page->add($textarea('megamenu'));
+    $page->add(new admin_setting_heading('theme_lyra/announcementheading', $str('announcement'), $str('announcement_desc')));
+    $page->add(new admin_setting_configtextarea(
+        "$component/announcementtext",
+        $str('announcementtext'),
+        $str('announcementtext_desc'),
+        '',
+        PARAM_RAW,
+        60,
+        3
+    ));
+    $page->add(new admin_setting_configtext(
+        "$component/announcementlinktext",
+        $str('announcementlinktext'),
+        $str('announcementlinktext_desc'),
+        '',
+        PARAM_TEXT
+    ));
+    $page->add(new admin_setting_configtext(
+        "$component/announcementlinkurl",
+        $str('announcementlinkurl'),
+        $str('announcementlinkurl_desc'),
+        '',
+        PARAM_RAW_TRIMMED
+    ));
+    $page->add($select('announcementstyle', [
+        'brand' => $str('announcementstyle_brand'), 'info' => $str('announcementstyle_info'),
+        'success' => $str('announcementstyle_success'), 'warning' => $str('announcementstyle_warning'),
+    ], 'brand'));
+    $page->add($select('announcementaudience', [
+        'all' => $str('audience_all'), 'loggedin' => $str('audience_loggedin'), 'guests' => $str('audience_guests'),
+    ], 'all'));
+    foreach (['announcementstart', 'announcementend'] as $name) {
+        $page->add(new admin_setting_configtext(
+            "$component/$name",
+            $str($name),
+            $str('announcementdate_desc'),
+            '',
+            '/^(\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?)?$/'
+        ));
+    }
+    $page->add($checkbox('announcementdismissible', 1));
     $settings->add($page);
 
     // Tab: Footer.
@@ -163,6 +214,10 @@ if ($ADMIN->fulltree) {
         '',
         PARAM_TEXT
     ));
+    $page->add($select('footerstyle', [
+        'dark' => $str('footerstyle_dark'), 'brand' => $str('footerstyle_brand'), 'light' => $str('footerstyle_light'),
+    ], 'dark'));
+    $page->add($checkbox('footerbacktotop', 1));
     $page->add($checkbox('footerlangmenu', 1));
     $setting = new admin_setting_configstoredfile(
         "$component/footerlogos",
@@ -206,7 +261,13 @@ if ($ADMIN->fulltree) {
     $page->add($checkbox('courseheaderimage', 1));
     $page->add($checkbox('courseheaderprogress', 1));
     $page->add($checkbox('courseheaderteachers', 1));
+    $page->add($checkbox('courseheadercontinue', 1));
     $page->add($checkbox('focusmode', 1));
+    $settings->add($page);
+
+    // Tab: Accessibility.
+    $page = new admin_settingpage('theme_lyra_a11y', $str('tab_a11y'));
+    $page->add($checkbox('a11ypanel', 1));
     $settings->add($page);
 
     // Tabs: Catalogue and Builder are provided by local_lyra.

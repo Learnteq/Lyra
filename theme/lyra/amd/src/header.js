@@ -128,6 +128,21 @@ const initScrollState = (header) => {
 };
 
 /**
+ * Dismissible announcement bar: remember the dismissed message in a cookie.
+ */
+const initAnnouncement = () => {
+    document.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-action="lyra-announcement-dismiss"]');
+        if (!button) {
+            return;
+        }
+        const bar = button.closest('[data-region="lyra-announcement"]');
+        document.cookie = `lyra_announce=${bar.dataset.id}; Max-Age=31536000; Path=/; SameSite=Lax`;
+        bar.remove();
+    });
+};
+
+/**
  * Initialise the header module once per page.
  */
 export const init = () => {
@@ -139,6 +154,7 @@ export const init = () => {
         return;
     }
     initialised = true;
+    initAnnouncement();
     initMegaMenu(header);
     initScrollState(header);
 };

@@ -80,4 +80,16 @@ final class colour_test extends \basic_testcase {
         $this->expectException(\coding_exception::class);
         colour::to_rgb('nope');
     }
+
+    /**
+     * satisfy() finds a variant that meets several targets or reports that none exists.
+     */
+    public function test_satisfy(): void {
+        $link = colour::satisfy('#117dd6', [['#f6f9fc', 4.5], ['#ffffff', 4.5], ['#141b23', 3.0]]);
+        $this->assertNotNull($link);
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($link, '#ffffff'));
+        $this->assertGreaterThanOrEqual(3.0, colour::contrast($link, '#141b23'));
+        // Impossible: 5:1 to white and 5:1 to black at the same time (the maximum for both is about 4.58).
+        $this->assertNull(colour::satisfy('#777777', [['#ffffff', 5.0], ['#000000', 5.0]]));
+    }
 }

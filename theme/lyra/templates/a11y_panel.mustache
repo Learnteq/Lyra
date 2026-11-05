@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/a11y_panel
+
+    "Adjust display" panel: text size, spacing, link underlines, high contrast,
+    reduced motion and a highly legible font. Without JavaScript the stored
+    preferences still apply, because the server renders them.
+
+    Example context (json):
+    {
+        "persist": "preference",
+        "prefs": "{}",
+        "sizes": [{"value": "m", "label": "Standard", "checked": true}],
+        "toggles": [{"name": "contrast", "on": "high", "off": "normal", "label": "High contrast", "checked": false}]
+    }
+}}
+<div class="dropdown lyra-a11y d-flex align-items-center" data-region="lyra-a11y" data-persist="{{persist}}">
+    <button type="button" class="btn btn-icon lyra-a11y__toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+            aria-expanded="false" aria-controls="lyra-a11y-panel" title="{{#str}}a11ypanel, theme_lyra{{/str}}">
+        {{#pix}}ui/a11y, theme_lyra{{/pix}}
+        <span class="visually-hidden">{{#str}}a11ypanel, theme_lyra{{/str}}</span>
+    </button>
+    <div class="dropdown-menu dropdown-menu-end lyra-a11y__panel" id="lyra-a11y-panel">
+        <p class="lyra-a11y__title" id="lyra-a11y-title">{{#str}}a11ypanel, theme_lyra{{/str}}</p>
+        <fieldset class="lyra-a11y__group">
+            <legend class="lyra-a11y__legend">{{#str}}a11y_textsize, theme_lyra{{/str}}</legend>
+            <div class="lyra-a11y__segmented">
+                {{#sizes}}
+                    <input type="radio" class="btn-check" name="lyra-a11y-textsize" id="lyra-a11y-textsize-{{value}}"
+                           value="{{value}}" data-lyra-option="textsize" {{#checked}}checked{{/checked}}>
+                    <label class="btn btn-outline-secondary btn-sm" for="lyra-a11y-textsize-{{value}}">{{label}}</label>
+                {{/sizes}}
+            </div>
+        </fieldset>
+        {{#toggles}}
+            <div class="form-check form-switch lyra-a11y__switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="lyra-a11y-{{name}}"
+                       data-lyra-option="{{name}}" data-on="{{on}}" data-off="{{off}}" {{#checked}}checked{{/checked}}>
+                <label class="form-check-label" for="lyra-a11y-{{name}}">{{label}}</label>
+            </div>
+        {{/toggles}}
+        <button type="button" class="btn btn-link btn-sm px-0" data-action="lyra-a11y-reset">{{#str}}a11y_reset, theme_lyra{{/str}}</button>
+    </div>
+</div>
+{{#js}}
+require(['theme_lyra/a11y'], function(A11y) {
+    A11y.init();
+});
+{{/js}}

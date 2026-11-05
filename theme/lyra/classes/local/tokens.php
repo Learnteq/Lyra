@@ -117,15 +117,32 @@ final class tokens {
                 $primary = colour::ensure_contrast($brand, $onprimary, colour::AA_TEXT);
             }
         }
-        $linkcolour = colour::ensure_contrast($primary, $canvas, colour::AA_TEXT);
+        // Body text: WCAG AAA (7:1) on page background and on surfaces.
+        $ink = colour::satisfy($ink, [[$canvas, colour::AAA_TEXT], [$surface, colour::AAA_TEXT]]) ?? $ink;
+        // Links: AA on both backgrounds and, so that underlines are not needed, 3:1 against body
+        // text (WCAG technique G183). If no variant of the brand colour can do both, links keep
+        // their underline (--lyra-link-decoration).
+        $linkcolour = colour::satisfy($primary, [
+            [$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT], [$ink, colour::LINK_TO_TEXT],
+        ]);
+        // Prefer an underline over a link colour that drifted far from the brand (ratio > 1.8).
+        $linkunderline = $linkcolour === null || colour::contrast($linkcolour, $primary) > 1.8;
+        if ($linkunderline) {
+            $linkcolour = colour::satisfy($primary, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT]]) ?? $ink;
+        }
         $linkhover = colour::mix($linkcolour, $ink, 0.35);
-        $muted = colour::ensure_contrast(colour::mix($ink, $canvas, 0.32), $canvas, colour::AA_TEXT);
+        $muted = colour::satisfy(colour::mix($ink, $canvas, 0.32), [
+            [$canvas, colour::MUTED_TEXT], [$surface, colour::MUTED_TEXT],
+        ]) ?? $ink;
         $line = colour::mix($ink, $canvas, 0.86);
-        $linestrong = colour::ensure_contrast(colour::mix($ink, $canvas, 0.6), $canvas, colour::AA_UI);
-        $accentstrong = colour::ensure_contrast($accent, $canvas, colour::AA_TEXT);
+        $linestrong = colour::satisfy(colour::mix($ink, $canvas, 0.6), [[$canvas, colour::AA_UI], [$surface, colour::AA_UI]])
+            ?? $ink;
+        $accentstrong = colour::satisfy($accent, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT]]) ?? $ink;
         $isdark = colour::luminance($canvas) < 0.2;
         $tintbase = $isdark ? $surface : '#ffffff';
-        $focus = $isdark ? colour::mix($primary, '#ffffff', 0.3) : $linkcolour;
+        $focus = colour::satisfy($isdark ? colour::mix($primary, '#ffffff', 0.3) : $linkcolour, [
+            [$canvas, colour::AA_UI], [$surface, colour::AA_UI],
+        ]) ?? $ink;
 
         return [
             'lyra-brand' => $brand,
@@ -155,6 +172,7 @@ final class tokens {
             'lyra-line' => $line,
             'lyra-line-strong' => $linestrong,
             'lyra-link' => $linkcolour,
+            'lyra-link-decoration' => $linkunderline ? 'underline' : 'none',
             'lyra-link-hover' => $linkhover,
             'lyra-focus' => $focus,
             // Bootstrap and Moodle Design System bridge.
@@ -210,8 +228,9 @@ final class tokens {
             $slope = ($max - $min) / ($maxvw - $minvw);
             $intercept = $min - $slope * $minvw;
             $name = 'lyra-step-' . ($step < 0 ? 'n' . abs($step) : $step);
+            // The text scale factor is set by the "Adjust display" panel (text size).
             $out[$name] = sprintf(
-                'clamp(%srem, %srem + %svw, %srem)',
+                'calc(clamp(%srem, %srem + %svw, %srem) * var(--lyra-text-scale, 1))',
                 self::num($min / 16),
                 self::num($intercept / 16),
                 self::num($slope * 100),
@@ -313,6 +332,7 @@ final class tokens {
      * @return string CSS without the surrounding style element.
      */
     public static function css(?stdClass $config = null, bool $hascustomheading = false, bool $hascustombody = false): string {
+        $config = $config ?? get_config('theme_lyra');
         $tokens = self::resolve($config);
         $fonts = self::font_stacks($tokens, $hascustomheading, $hascustombody);
         $light = array_merge(
@@ -329,7 +349,9 @@ final class tokens {
         return 'html:root{' . self::declarations($light) . '}'
             . 'html:root[data-bs-theme=dark]{color-scheme:dark;' . self::declarations($dark) . '}'
             . '@media (prefers-reduced-motion: reduce){html:root{--lyra-duration-1:0ms;--lyra-duration-2:0ms;'
-            . '--lyra-duration-3:0ms}}';
+            . '--lyra-duration-3:0ms}}'
+            . (($config->linkstyle ?? 'auto') === 'underline'
+                ? 'html:root,html:root[data-bs-theme=dark]{--lyra-link-decoration:underline}' : '');
     }
 
     /**

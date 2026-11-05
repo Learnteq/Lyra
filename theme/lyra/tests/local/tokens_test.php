@@ -79,13 +79,13 @@ final class tokens_test extends \advanced_testcase {
         $this->assertCount(9, $scale);
         $previous = 0.0;
         foreach ($scale as $name => $value) {
-            $pattern = '/^clamp\(([0-9.]+)rem, -?[0-9.]+rem \+ [0-9.]+vw, ([0-9.]+)rem\)$/';
+            $pattern = '/^calc\(clamp\(([0-9.]+)rem, -?[0-9.]+rem \+ [0-9.]+vw, ([0-9.]+)rem\) \* var\(--lyra-text-scale, 1\)\)$/';
             $this->assertMatchesRegularExpression($pattern, $value, $name);
-            preg_match('/, ([0-9.]+)rem\)$/', $value, $m);
+            preg_match('/, ([0-9.]+)rem\) \*/', $value, $m);
             $this->assertGreaterThan($previous, (float) $m[1], $name);
             $previous = (float) $m[1];
         }
-        $this->assertStringEndsWith(', 1rem)', $scale['lyra-step-0']);
+        $this->assertStringEndsWith(', 1rem) * var(--lyra-text-scale, 1))', $scale['lyra-step-0']);
     }
 
     /**

@@ -76,10 +76,17 @@ final class presets_test extends \advanced_testcase {
         );
         $canvas = $roles['lyra-canvas'];
         $surface = $roles['lyra-surface'];
-        $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-ink'], $canvas), 'ink on canvas');
-        $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-ink'], $surface), 'ink on surface');
-        $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-ink-muted'], $canvas), 'muted on canvas');
+        // Body text AAA, muted text above AA, links AA.
+        $this->assertGreaterThanOrEqual(7.0, colour::contrast($roles['lyra-ink'], $canvas), 'ink on canvas');
+        $this->assertGreaterThanOrEqual(7.0, colour::contrast($roles['lyra-ink'], $surface), 'ink on surface');
+        $this->assertGreaterThanOrEqual(5.5, colour::contrast($roles['lyra-ink-muted'], $canvas), 'muted on canvas');
+        $this->assertGreaterThanOrEqual(5.5, colour::contrast($roles['lyra-ink-muted'], $surface), 'muted on surface');
         $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-link'], $canvas), 'link on canvas');
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-link'], $surface), 'link on surface');
+        // Links without underline must stand out from body text by 3:1 (WCAG technique G183).
+        if ($roles['lyra-link-decoration'] === 'none') {
+            $this->assertGreaterThanOrEqual(3.0, colour::contrast($roles['lyra-link'], $roles['lyra-ink']), 'link vs text');
+        }
         $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-accent-strong'], $canvas), 'accent text');
         $this->assertGreaterThanOrEqual(
             4.5,
@@ -87,5 +94,6 @@ final class presets_test extends \advanced_testcase {
             'button label on primary'
         );
         $this->assertGreaterThanOrEqual(3.0, colour::contrast($roles['lyra-line-strong'], $canvas), 'field borders');
+        $this->assertGreaterThanOrEqual(3.0, colour::contrast($roles['lyra-focus'], $canvas), 'focus ring');
     }
 }

@@ -30,7 +30,9 @@
         "progress": 40,
         "hasteachers": true,
         "teachers": [{"name": "Dr. Mira Albers", "role": "Teacher", "picture": "", "url": "#"}],
-        "shortname": "DL101"
+        "shortname": "DL101",
+        "hascontinue": true,
+        "continue": {"name": "Reading charts critically", "url": "#", "started": true}
     }
 }}
 <div class="lyra-coursehero{{#hasimage}} has-image{{/hasimage}}" data-region="lyra-coursehero">
@@ -58,6 +60,15 @@
                 </ul>
             {{/hasteachers}}
         </div>
+        {{#hascontinue}}
+            <div class="lyra-coursehero__actions">
+                <a class="btn btn-primary btn-lg lyra-continue" href="{{continue.url}}">
+                    {{#pix}}ui/continue, theme_lyra{{/pix}}
+                    <span>{{#continue.started}}{{#str}}continuelearning, theme_lyra{{/str}}{{/continue.started}}{{^continue.started}}{{#str}}startlearning, theme_lyra{{/str}}{{/continue.started}}</span>
+                    <span class="lyra-continue__name">{{continue.name}}</span>
+                </a>
+            </div>
+        {{/hascontinue}}
         {{#hasprogress}}
             <div class="lyra-progress" data-region="lyra-courseprogress">
                 <div class="lyra-progress__label">

@@ -1,5 +1,13 @@
 # Changes
 
+## 0.2.0 (2026-11-05)
+- Stricter contrast engine: body text at least 7:1 (WCAG AAA), muted text 5.5:1, links 4.5:1 on page and surface backgrounds, focus rings and field borders 3:1, all in light and dark mode. New solver `colour::satisfy()` finds the closest brand compatible variant.
+- Links without underline by default (underline on hover and keyboard focus). Allowed only when links reach 3:1 against body text (WCAG technique G183); otherwise, or when the link colour would drift too far from the brand, Lyra underlines automatically. Option "Links: always underline".
+- Layout option "Boxed" or "Full width".
+- Header options: style (light, glass, brand, dark), navigation alignment, site name next to logo, announcement bar (scheduled, audience, dismissible, multilang).
+- Footer options: style (dark, brand, light), "Back to top" link.
+- Moodle extensions without core changes: "Adjust display" panel (text size, spacing per WCAG 1.4.12, link underlines, high contrast, reduced motion, highly legible font; stored per user or in a cookie, applied server side), "Continue learning" button in the course header (next incomplete activity via the completion API).
+
 ## 0.1.1 (2026-11-05)
 - Learnteq skin now uses the brand values of learnteq.de: `#117DD6` / `#2BE19E`, text `#141B23`, dark `#0C1022`, and the house font Poppins (self hosted, 4 weights, 38 KB).
 - New font option "Lyra Brand (Poppins)".

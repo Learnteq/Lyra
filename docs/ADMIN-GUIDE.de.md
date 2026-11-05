@@ -92,6 +92,24 @@ Rechtliche Links (eine Zeile pro Link): `Impressum|https://example.org/impressum
 Social Media: `linkedin|https://www.linkedin.com/company/...`.
 Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterstadt.svg`.
 
+## 3a. Neue Optionen ab Version 0.2.0
+
+* **Layout > Seitenbreite**: *Boxed* rahmt den Inhalt als Fläche ein und richtet Header und
+  Ankündigungsleiste an der Inhaltsbreite aus; *Volle Breite* nutzt das ganze Fenster.
+* **Layout > Links**: Standard ist *Automatisch*. Links sind dann nicht unterstrichen, wenn ihre
+  Farbe 4,5:1 zum Hintergrund und 3:1 zum Fließtext erreicht (WCAG-Technik G183). Sonst
+  unterstreicht Lyra automatisch. Bei Hover und Tastaturfokus wird immer unterstrichen.
+* **Header**: Stil (Hell, Glas, Markenfarbe, Dunkel), Ausrichtung der Navigation, Website-Name
+  neben dem Logo und eine **Ankündigungsleiste** mit Zeitraum (`JJJJ-MM-TT HH:MM`), Zielgruppe
+  und Schließen-Button.
+* **Footer**: Stil (Dunkel, Markenfarbe, Hell) und Link "Nach oben".
+* **Kursseiten > Weiter lernen**: Lernende sehen im Kurs-Header einen Button zur nächsten offenen
+  Aktivität (nutzt die Abschlussverfolgung, keine Logauswertung).
+* **Barrierefreiheit > Darstellung anpassen**: Button im Header, mit dem jede Person Textgröße,
+  Zeilen- und Zeichenabstand, Link-Unterstreichung, hohen Kontrast, reduzierte Bewegung und eine
+  besonders gut lesbare Schrift einstellt. Gespeichert pro Person (Gäste: Cookie) und schon beim
+  Laden der Seite angewendet.
+
 ## 4. Dark Mode
 
 Lyra verwendet die Farbmodus-Funktion von Moodle:

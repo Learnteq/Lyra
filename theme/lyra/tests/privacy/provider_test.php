@@ -34,7 +34,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
     public function test_get_metadata(): void {
         $collection = provider::get_metadata(new collection('theme_lyra'));
         $items = $collection->get_collection();
-        $this->assertCount(1, $items);
+        $this->assertCount(2, $items);
         $this->assertSame(provider::FOCUSMODE, reset($items)->get_name());
     }
 

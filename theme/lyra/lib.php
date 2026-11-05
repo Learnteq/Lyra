@@ -135,6 +135,11 @@ function theme_lyra_get_fontawesome_icon_map(): array {
         'theme_lyra:ui/teacher' => 'fa-chalkboard-user',
         'theme_lyra:ui/progress' => 'fa-chart-simple',
         'theme_lyra:ui/wizard' => 'fa-wand-magic-sparkles',
+        'theme_lyra:ui/a11y' => 'fa-universal-access',
+        'theme_lyra:ui/close' => 'fa-xmark',
+        'theme_lyra:ui/totop' => 'fa-arrow-up',
+        'theme_lyra:ui/continue' => 'fa-play',
+        'theme_lyra:ui/announce' => 'fa-bullhorn',
     ];
 }
 
@@ -151,6 +156,13 @@ function theme_lyra_user_preferences(): array {
             'default' => false,
             'permissioncallback' => [core_user::class, 'is_current_user'],
         ],
+        \theme_lyra\local\a11y::PREFERENCE => [
+            'type' => PARAM_RAW,
+            'null' => NULL_ALLOWED,
+            'default' => null,
+            'permissioncallback' => [core_user::class, 'is_current_user'],
+            'cleancallback' => 'theme_lyra_clean_a11y_preference',
+        ],
     ];
 }
 
@@ -163,4 +175,15 @@ function theme_lyra_user_preferences(): array {
  */
 function theme_lyra_reset_caches(): void {
     theme_reset_all_caches();
+}
+
+/**
+ * Clean the display preferences before they are stored.
+ *
+ * @param mixed $value Submitted value.
+ * @param string $preferencename Preference name.
+ * @return string Normalised JSON.
+ */
+function theme_lyra_clean_a11y_preference($value, $preferencename): string {
+    return json_encode(\theme_lyra\local\a11y::normalise($value));
 }

@@ -152,7 +152,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
             }
         }
 
+        $continue = ($config->courseheadercontinue ?? 1) ? $this->next_activity($course) : null;
+
         return [
+            'hascontinue' => $continue !== null,
+            'continue' => $continue,
             'hasimage' => !empty($image) && ($config->courseheaderimage ?? 1),
             'image' => $image ?: '',
             'category' => $category ? $category->get_formatted_name() : '',
@@ -163,6 +167,103 @@ class core_renderer extends \theme_boost\output\core_renderer {
             'teachers' => $teachers,
             'shortname' => format_string($course->shortname, true, ['context' => $context]),
         ];
+    }
+
+    /**
+     * The next activity the current learner has not completed yet.
+     *
+     * Uses the completion API only (no logs), so the result is cheap and respects
+     * availability: activities the user cannot access are skipped.
+     *
+     * @param \stdClass $course Course.
+     * @return array|null ['name' => string, 'url' => string, 'started' => bool] or null.
+     */
+    public function next_activity(\stdClass $course): ?array {
+        global $USER;
+        if (!isloggedin() || isguestuser()) {
+            return null;
+        }
+        $completion = new \completion_info($course);
+        if (!$completion->is_enabled() || !$completion->is_tracked_user($USER->id)) {
+            return null;
+        }
+        $started = false;
+        foreach (get_fast_modinfo($course)->get_cms() as $cm) {
+            if (!$cm->uservisible || !$cm->url || $cm->completion == COMPLETION_TRACKING_NONE || $cm->deletioninprogress) {
+                continue;
+            }
+            $state = $completion->get_data($cm, true)->completionstate;
+            if (in_array($state, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS], true)) {
+                $started = true;
+                continue;
+            }
+            return [
+                'name' => $cm->get_formatted_name(),
+                'url' => $cm->url->out(false),
+                'started' => $started,
+            ];
+        }
+        return null;
+    }
+
+    /**
+     * The site announcement bar, if one is configured and applies to this visitor now.
+     *
+     * @return array|null Template context or null.
+     */
+    public function lyra_announcement(): ?array {
+        $config = get_config('theme_lyra');
+        $text = trim((string) ($config->announcementtext ?? ''));
+        if ($text === '' || in_array($this->page->pagelayout, ['embedded', 'popup', 'print', 'maintenance', 'secure'], true)) {
+            return null;
+        }
+        $audience = $config->announcementaudience ?? 'all';
+        $loggedin = isloggedin() && !isguestuser();
+        if (($audience === 'loggedin' && !$loggedin) || ($audience === 'guests' && $loggedin)) {
+            return null;
+        }
+        $now = time();
+        $start = !empty($config->announcementstart) ? strtotime((string) $config->announcementstart) : false;
+        $end = !empty($config->announcementend) ? strtotime((string) $config->announcementend) : false;
+        if (($start && $now < $start) || ($end && $now > $end)) {
+            return null;
+        }
+        $id = substr(sha1($text . '|' . ($config->announcementstart ?? '')), 0, 12);
+        $dismissible = !empty($config->announcementdismissible ?? 1);
+        // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalGlobalState
+        if ($dismissible && ($_COOKIE['lyra_announce'] ?? '') === $id) {
+            return null;
+        }
+        $context = \context_system::instance();
+        $url = !empty($config->announcementlinkurl) ? \theme_lyra\local\linklist::clean_url($config->announcementlinkurl) : null;
+        $style = in_array($config->announcementstyle ?? 'brand', ['info', 'brand', 'warning', 'success'], true)
+            ? $config->announcementstyle : 'brand';
+        return [
+            'id' => $id,
+            'style' => $style,
+            'text' => format_text($text, FORMAT_HTML, ['context' => $context, 'para' => false]),
+            'hasurl' => $url !== null,
+            'url' => $url,
+            'linktext' => format_string(
+                $config->announcementlinktext ?: get_string('announcementmore', 'theme_lyra'),
+                true,
+                ['context' => $context]
+            ),
+            'dismissible' => $dismissible,
+        ];
+    }
+
+    /**
+     * The "Adjust display" panel for the header.
+     *
+     * @return string HTML or empty string.
+     */
+    public function lyra_a11y_panel(): string {
+        $enabled = get_config('theme_lyra', 'a11ypanel');
+        if (($enabled !== false && !$enabled) || in_array($this->page->pagelayout, ['embedded', 'popup', 'print'], true)) {
+            return '';
+        }
+        return $this->render_from_template('theme_lyra/a11y_panel', \theme_lyra\local\a11y::panel_context());
     }
 
     /**
@@ -279,7 +380,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
         $social = linklist::parse_social($config->footersocial ?? '');
         $legal = linklist::parse_links($config->footerlegal ?? '', $context);
+        $footerstyle = in_array($config->footerstyle ?? 'dark', ['dark', 'brand', 'light'], true) ? $config->footerstyle : 'dark';
         return [
+            'style' => $footerstyle,
+            'darkscope' => $footerstyle !== 'light',
+            'backtotop' => (bool) ($config->footerbacktotop ?? 1),
             'compact' => $layout === 'compact',
             'about' => $about,
             'hasabout' => $about !== '',

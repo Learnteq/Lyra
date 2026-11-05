@@ -22,8 +22,8 @@ use core_privacy\local\request\writer;
 /**
  * Privacy provider for theme_lyra.
  *
- * The theme stores no personal data in own tables. Its only user related data
- * is the focus mode preference, which is exported as a user preference.
+ * The theme stores no personal data in own tables. Its user related data are the
+ * focus mode and display preferences, which are exported as user preferences.
  *
  * @package    theme_lyra
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -43,6 +43,7 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_user_preference(self::FOCUSMODE, 'privacy:metadata:preference:focusmode');
+        $collection->add_user_preference(\theme_lyra\local\a11y::PREFERENCE, 'privacy:metadata:preference:a11y');
         return $collection;
     }
 
@@ -59,6 +60,15 @@ class provider implements
                 self::FOCUSMODE,
                 $value ? get_string('yes') : get_string('no'),
                 get_string('privacy:metadata:preference:focusmode', 'theme_lyra')
+            );
+        }
+        $a11y = get_user_preferences(\theme_lyra\local\a11y::PREFERENCE, null, $userid);
+        if ($a11y !== null) {
+            writer::export_user_preference(
+                'theme_lyra',
+                \theme_lyra\local\a11y::PREFERENCE,
+                $a11y,
+                get_string('privacy:metadata:preference:a11y', 'theme_lyra')
             );
         }
     }

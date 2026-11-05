@@ -47,7 +47,7 @@ Mustache loads partials lazily, so a partial that only exists in 5.3 is never re
 | Hook | Purpose |
 |---|---|
 | `core\hook\output\before_standard_head_html_generation` | Runtime design tokens, font preload, custom CSS |
-| `core\hook\output\before_html_attributes` | `data-lyra-header`, `data-lyra-sticky`, `data-lyra-focus` on `<html>` (no flash of wrong layout) |
+| `core\hook\output\before_html_attributes` | `data-lyra-header`, `data-lyra-sticky`, `data-lyra-focus`, `data-lyra-layout`, `data-lyra-headerstyle` and the display preferences (`data-lyra-textsize` ...) on `<html>` (no flash of wrong layout) |
 | `core\hook\output\before_standard_top_of_body_html_generation` | Setup wizard prompt for administrators |
 
 No legacy `*_before_standard_html_head` or `*_before_footer` callbacks are used.
@@ -66,6 +66,7 @@ for its tokens under `html:root[data-bs-theme=dark]`.
 |---|---|---|
 | RTL stylesheet generation drops the selectors of rules inside `@container` blocks (observed in 5.3+ build 20261030; core's own report builder rule is affected too). | Container queries do not work for right to left languages. | Lyra uses intrinsic layouts (flex wrapping, `auto-fit` grids, media queries) instead of `@container`. To be reported to the Moodle tracker. |
 | Core block_myoverview uses a literal white background for `.whitebutton .btn-secondary` (also in Boost dark mode). | White button in dark mode. | `_moodle.scss` points the core class `whitebutton` to the surface token. |
+| Boost anchors open drawers to the compiled content width (`$course-content-maxwidth`, rem based). | Changing the content width or the root font size at runtime makes drawers overlap the content. | Boxed only frames the content, full width widens it only without open drawers, and the text size option scales the Lyra type scale instead of the root font size. |
 | scssphp's `@extend` resolution emits "Array to string conversion" warnings for `:has()` selectors that contain attribute selectors. | PHP warnings during theme compilation. | Lyra uses the body class `lyra-has-hero` instead of `:has([data-lyra-hero])`. |
 | scssphp evaluates `clamp()`/`min()` arithmetic with mixed units. | Compilation error "Incompatible units". | Values with `clamp()`, `min()` or `max()` are interpolated as strings. |
 

@@ -116,6 +116,15 @@ final class hook_listener {
         if (output\core_renderer::focus_mode_available($PAGE) && get_user_preferences('theme_lyra_focusmode', false)) {
             $hook->add_attribute('data-lyra-focus', '1');
         }
+        $hook->add_attribute('data-lyra-layout', ($config->layoutwidth ?? 'boxed') === 'full' ? 'full' : 'boxed');
+        $headerstyle = $config->headerstyle ?? 'light';
+        $hook->add_attribute('data-lyra-headerstyle', in_array($headerstyle, ['light', 'brand', 'dark', 'glass'], true)
+            ? $headerstyle : 'light');
+        if (($config->a11ypanel ?? 1) || local\a11y::uses_preference()) {
+            foreach (local\a11y::attributes(local\a11y::current()) as $name => $value) {
+                $hook->add_attribute($name, $value);
+            }
+        }
     }
 
     /**

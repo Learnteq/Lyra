@@ -30,6 +30,15 @@ final class colour {
     /** @var float Minimum WCAG 2.2 AA contrast ratio for large text and UI components. */
     public const AA_UI = 3.0;
 
+    /** @var float WCAG 2.2 AAA contrast ratio for normal text (used for body text). */
+    public const AAA_TEXT = 7.0;
+
+    /** @var float Contrast Lyra uses for secondary (muted) text, above the AA minimum. */
+    public const MUTED_TEXT = 5.5;
+
+    /** @var float Minimum contrast between links and surrounding text when links are not underlined (WCAG technique G183). */
+    public const LINK_TO_TEXT = 3.0;
+
     /**
      * Normalise a hex colour to the six digit lower case form.
      *
@@ -169,5 +178,39 @@ final class colour {
             $current = self::mix($colour, $towards, $step * 0.05);
         }
         return $current;
+    }
+
+    /**
+     * Find the variant of a colour closest to the original that meets several contrast targets.
+     *
+     * The colour is mixed towards black and towards white in 2 % steps; the first step that
+     * satisfies every target wins, preferring the direction that needs fewer steps.
+     *
+     * @param string $colour Starting colour.
+     * @param array $targets List of [backgroundcolour, minimumratio].
+     * @return string|null Matching colour, or null when no variant meets all targets.
+     */
+    public static function satisfy(string $colour, array $targets): ?string {
+        $colour = self::normalise($colour) ?? '#000000';
+        $passes = static function (string $candidate) use ($targets): bool {
+            foreach ($targets as [$background, $min]) {
+                if (self::contrast($candidate, $background) < $min) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        if ($passes($colour)) {
+            return $colour;
+        }
+        for ($step = 1; $step <= 50; $step++) {
+            foreach (['#000000', '#ffffff'] as $towards) {
+                $candidate = self::mix($colour, $towards, $step * 0.02);
+                if ($passes($candidate)) {
+                    return $candidate;
+                }
+            }
+        }
+        return null;
     }
 }
