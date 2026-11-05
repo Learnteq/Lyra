@@ -1,0 +1,203 @@
+// Site footer. Dark band in light mode, raised surface in dark mode.
+
+.lyra-sitefooter {
+    --lyra-footer-bg: color-mix(in srgb, var(--lyra-ink) 92%, var(--lyra-primary));
+    --lyra-footer-ink: var(--lyra-canvas);
+    --lyra-footer-muted: color-mix(in srgb, var(--lyra-canvas) 74%, transparent);
+    --lyra-footer-line: color-mix(in srgb, var(--lyra-canvas) 16%, transparent);
+    background-color: var(--lyra-footer-bg);
+    color: var(--lyra-footer-ink);
+    padding-block: #{"clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 1.5rem"};
+    margin-block-start: #{"clamp(2rem, 1rem + 4vw, 4rem)"};
+
+    a {
+        color: var(--lyra-footer-ink);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+
+    :focus-visible {
+        outline-color: var(--lyra-footer-ink);
+    }
+
+    &.is-compact {
+        padding-block: 1.25rem;
+    }
+}
+
+html[data-bs-theme="dark"] .lyra-sitefooter {
+    --lyra-footer-bg: var(--lyra-surface);
+    --lyra-footer-ink: var(--lyra-ink);
+    --lyra-footer-muted: var(--lyra-ink-muted);
+    --lyra-footer-line: var(--lyra-line);
+    border-block-start: 1px solid var(--lyra-line);
+}
+
+.lyra-sitefooter__top {
+    display: grid;
+    gap: 2.5rem 2rem;
+    grid-template-columns: #{"repeat(auto-fit, minmax(12rem, 1fr))"};
+    padding-block-end: 2.5rem;
+}
+
+@media (min-width: 1200px) {
+    .lyra-sitefooter__top {
+        grid-template-columns: #{"minmax(16rem, 1.6fr) repeat(var(--lyra-footer-cols, 3), minmax(0, 1fr))"};
+    }
+
+    .lyra-sitefooter__top--1 {
+
+        --lyra-footer-cols: 1;
+
+    }
+
+    .lyra-sitefooter__top--2 {
+        --lyra-footer-cols: 2;
+    }
+
+    .lyra-sitefooter__top--3 {
+        --lyra-footer-cols: 3;
+    }
+
+    .lyra-sitefooter__top--4 {
+        --lyra-footer-cols: 4;
+    }
+
+}
+
+.lyra-sitefooter__sitename {
+    font-family: var(--lyra-font-heading);
+    font-size: var(--lyra-step-2);
+    font-weight: 650;
+    margin-block-end: 1rem;
+}
+
+.lyra-sitefooter__logo {
+    max-block-size: 48px;
+    inline-size: auto;
+    margin-block-end: 1rem;
+}
+
+.lyra-sitefooter__about {
+    color: var(--lyra-footer-muted);
+    max-inline-size: 36ch;
+
+    p:last-child {
+        margin-block-end: 0;
+    }
+}
+
+.lyra-sitefooter__heading {
+    font-family: var(--lyra-font-body);
+    font-size: var(--lyra-step-n1);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--lyra-footer-muted);
+    margin-block-end: 1rem;
+}
+
+.lyra-sitefooter__links,
+.lyra-sitefooter__legal,
+.lyra-sitefooter__logos,
+.lyra-social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lyra-sitefooter__links {
+    display: grid;
+    gap: .625rem;
+}
+
+.lyra-sitefooter__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+    padding-block: 1.5rem;
+    border-block-start: 1px solid var(--lyra-footer-line);
+
+    img {
+        max-block-size: 40px;
+        inline-size: auto;
+        filter: grayscale(1);
+        opacity: .85;
+    }
+}
+
+.lyra-sitefooter__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--lyra-footer-line);
+    font-size: var(--lyra-step-n1);
+    color: var(--lyra-footer-muted);
+
+    .is-compact & {
+        border-block-start: 0;
+        padding-block-start: 0;
+    }
+}
+
+.lyra-sitefooter__copyright {
+    margin: 0;
+    margin-inline-end: auto;
+}
+
+.lyra-sitefooter__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+}
+
+.lyra-sitefooter__lang .singleselect {
+    margin: 0;
+}
+
+.lyra .lyra-sitefooter .form-select {
+    background-color: transparent;
+    color: var(--lyra-footer-ink);
+    border-color: var(--lyra-footer-line);
+}
+
+.lyra-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-block-start: 1.25rem;
+
+    .lyra-sitefooter__bottom & {
+        margin-block-start: 0;
+    }
+}
+
+.lyra-social__link {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--lyra-radius-pill);
+    border: 1px solid var(--lyra-footer-line);
+    transition: background-color var(--lyra-duration-1) var(--lyra-ease);
+
+    .icon {
+        margin: 0;
+    }
+
+    &:hover {
+        background-color: var(--lyra-footer-line);
+    }
+}
+
+// The Boost help popover footer stays, but sits on the canvas.
+.lyra #page-footer {
+    background-color: transparent !important; // stylelint-disable-line declaration-no-important
+}

@@ -1,0 +1,130 @@
+// Course header (course view page).
+
+.lyra-coursehero {
+    position: relative;
+    margin-block: .5rem 2rem;
+    padding: #{"clamp(1.25rem, .75rem + 2vw, 2.5rem)"};
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-xl);
+    background:
+        radial-gradient(40rem 20rem at 0% 0%, var(--lyra-primary-subtle), transparent 70%),
+        var(--lyra-surface);
+    box-shadow: var(--lyra-shadow-1);
+    overflow: hidden;
+
+    #page-header {
+        margin: 0 !important; // stylelint-disable-line declaration-no-important
+        padding: 0 !important; // stylelint-disable-line declaration-no-important
+    }
+
+    #page-header .page-header-headings h1,
+    #page-header h1 {
+        font-size: var(--lyra-step-5);
+        line-height: 1.08;
+    }
+}
+
+// Intrinsic layout instead of @container: Moodle's RTL stylesheet processing drops
+// rules inside @container blocks (see COMPATIBILITY.md, known core issues).
+.lyra-coursehero__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+}
+
+.lyra-coursehero__body {
+    flex: 3 1 22rem;
+    min-inline-size: 0;
+}
+
+.lyra-coursehero__media {
+    flex: 2 1 15rem;
+    max-inline-size: 28rem;
+}
+
+.lyra-coursehero__media img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--lyra-radius-l);
+    box-shadow: var(--lyra-shadow-2);
+}
+
+.lyra-coursehero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin-block-start: 1rem;
+}
+
+.lyra-coursehero__teachers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lyra-person {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--lyra-ink);
+    text-decoration: none;
+
+    .lyra-avatar,
+    img {
+        inline-size: 36px;
+        block-size: 36px;
+        border-radius: 50%;
+        margin: 0;
+        object-fit: cover;
+    }
+}
+
+.lyra-person__text {
+    display: grid;
+    line-height: 1.25;
+}
+
+.lyra-person__name {
+    font-weight: 650;
+    font-size: var(--lyra-step-n1);
+}
+
+.lyra-person__role {
+    color: var(--lyra-ink-muted);
+    font-size: var(--lyra-step-n2);
+}
+
+.lyra-progress {
+    margin-block-start: 1.25rem;
+    max-inline-size: 28rem;
+}
+
+.lyra-progress__label {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--lyra-step-n1);
+    font-weight: 600;
+    margin-block-end: .375rem;
+}
+
+.lyra-progress__track {
+    display: block;
+    block-size: .5rem;
+    border-radius: var(--lyra-radius-pill);
+    background-color: var(--lyra-surface-3);
+    overflow: hidden;
+}
+
+.lyra-progress__bar {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background-color: var(--lyra-primary);
+}

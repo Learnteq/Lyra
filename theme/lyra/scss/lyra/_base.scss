@@ -1,0 +1,118 @@
+// Base: canvas, typography, focus, selection.
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-size: var(--lyra-step-0);
+    line-height: 1.6;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+.h1 {
+    font-size: var(--lyra-step-4);
+}
+
+h2,
+.h2 {
+    font-size: var(--lyra-step-3);
+}
+
+h3,
+.h3 {
+    font-size: var(--lyra-step-2);
+}
+
+h4,
+.h4 {
+    font-size: var(--lyra-step-1);
+}
+
+h5,
+.h5,
+h6,
+.h6 {
+    font-size: var(--lyra-step-0);
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+    letter-spacing: -.012em;
+    text-wrap: balance; // stylelint-disable-line csstree/validator
+}
+
+p,
+li {
+    text-wrap: pretty; // stylelint-disable-line csstree/validator
+}
+
+small,
+.small {
+    font-size: var(--lyra-step-n1);
+}
+
+a {
+    text-decoration-thickness: from-font;
+    text-underline-offset: .18em;
+    transition: color var(--lyra-duration-1) var(--lyra-ease);
+}
+
+::selection {
+    background-color: var(--lyra-primary-subtle);
+    color: var(--lyra-ink);
+}
+
+// WCAG 2.2 focus appearance: a clearly visible, non colour only outline.
+:focus-visible {
+    outline: 3px solid var(--lyra-focus);
+    outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.aabtn:focus-visible {
+    outline: 3px solid var(--lyra-focus);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+// Core skip links: make them a proper visible pill when focused.
+a.sr-only-focusable:focus,
+a.visually-hidden-focusable:focus {
+    background-color: var(--lyra-surface);
+    color: var(--lyra-link);
+    border-radius: var(--lyra-radius-pill);
+    box-shadow: var(--lyra-shadow-3);
+    padding: .5rem 1rem;
+    z-index: 1100;
+}
+
+hr {
+    border-color: var(--lyra-line);
+    opacity: 1;
+}
+
+img {
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+.lyra-container {
+    inline-size: 100%;
+    max-inline-size: var(--lyra-container);
+    margin-inline: auto;
+    padding-inline: #{"clamp(1rem, .5rem + 2vw, 2rem)"};
+}

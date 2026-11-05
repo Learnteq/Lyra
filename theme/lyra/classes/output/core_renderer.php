@@ -1,0 +1,325 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace theme_lyra\output;
+
+use context_course;
+use core_course_category;
+use core_course_list_element;
+use moodle_page;
+use theme_lyra\local\linklist;
+
+/**
+ * Core renderer for Lyra.
+ *
+ * Only adds behaviour; every method calls the Boost implementation so core
+ * changes keep flowing through.
+ *
+ * @package    theme_lyra
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class core_renderer extends \theme_boost\output\core_renderer {
+    /**
+     * Whether focus mode can be offered on this page.
+     *
+     * @param moodle_page $page Page.
+     * @return bool
+     */
+    public static function focus_mode_available(moodle_page $page): bool {
+        if (!isloggedin() || isguestuser()) {
+            return false;
+        }
+        $enabled = get_config('theme_lyra', 'focusmode');
+        if ($enabled !== false && !$enabled) {
+            return false;
+        }
+        return in_array($page->pagelayout, ['course', 'incourse'], true) && (int) $page->course->id !== SITEID;
+    }
+
+    /**
+     * Add Lyra classes to the body element.
+     *
+     * @param string|array $additionalclasses Extra classes.
+     * @return string Attributes.
+     */
+    public function body_attributes($additionalclasses = []) {
+        if (!is_array($additionalclasses)) {
+            $additionalclasses = explode(' ', (string) $additionalclasses);
+        }
+        $config = get_config('theme_lyra');
+        $additionalclasses[] = 'lyra';
+        $additionalclasses[] = 'lyra-preset-' . clean_param($config->preset ?? 'learnteq', PARAM_ALPHANUMEXT);
+        if ($this->page->pagelayout === 'login') {
+            $design = in_array($config->logindesign ?? '', ['split', 'centered', 'fullbg'], true)
+                ? $config->logindesign : 'split';
+            $additionalclasses[] = 'lyra-login-' . $design;
+        }
+        if ($this->show_course_hero()) {
+            $additionalclasses[] = 'lyra-has-coursehero';
+        }
+        return parent::body_attributes($additionalclasses);
+    }
+
+    /**
+     * Whether the course hero header should replace the plain page header.
+     *
+     * @return bool
+     */
+    public function show_course_hero(): bool {
+        $enabled = get_config('theme_lyra', 'courseheader');
+        if ($enabled !== false && !$enabled) {
+            return false;
+        }
+        return $this->page->pagelayout === 'course'
+            && str_starts_with($this->page->pagetype, 'course-view')
+            && (int) $this->page->course->id !== SITEID;
+    }
+
+    /**
+     * Page header; on course pages it is wrapped into the Lyra course hero.
+     *
+     * @return string HTML.
+     */
+    public function full_header() {
+        $header = parent::full_header();
+        if (!$this->show_course_hero()) {
+            return $header;
+        }
+        $context = $this->course_hero_context();
+        $context['header'] = $header;
+        return $this->render_from_template('theme_lyra/course_hero', $context);
+    }
+
+    /**
+     * Export the data for the course hero.
+     *
+     * @return array Template context.
+     */
+    public function course_hero_context(): array {
+        global $USER, $DB;
+        $course = $this->page->course;
+        $config = get_config('theme_lyra');
+        $context = context_course::instance($course->id);
+
+        $image = \core_course\external\course_summary_exporter::get_course_image($course);
+        $category = core_course_category::get($course->category, IGNORE_MISSING, true);
+
+        $progress = null;
+        if (
+            ($config->courseheaderprogress ?? 1) && isloggedin() && !isguestuser()
+                && is_enrolled($context, $USER, '', true)
+        ) {
+            $percentage = \core_completion\progress::get_course_progress_percentage($course, $USER->id);
+            if ($percentage !== null) {
+                $progress = (int) floor($percentage);
+            }
+        }
+
+        $teachers = [];
+        if ($config->courseheaderteachers ?? 1) {
+            $listelement = new core_course_list_element($course);
+            $contacts = array_slice($listelement->get_course_contacts(), 0, 3, true);
+            if ($contacts) {
+                $fields = \core_user\fields::for_userpic()->get_sql('', false, '', '', false)->selects;
+                $users = $DB->get_records_list('user', 'id', array_keys($contacts), '', $fields);
+                foreach ($contacts as $userid => $contact) {
+                    if (empty($users[$userid])) {
+                        continue;
+                    }
+                    $teachers[] = [
+                        'name' => $contact['username'],
+                        'role' => $contact['rolename'],
+                        'picture' => $this->user_picture($users[$userid], [
+                            'size' => 35, 'link' => false, 'alttext' => false, 'class' => 'userpicture lyra-avatar',
+                        ]),
+                        'url' => (new \core\url('/user/view.php', ['id' => $userid, 'course' => $course->id]))->out(false),
+                    ];
+                }
+            }
+        }
+
+        return [
+            'hasimage' => !empty($image) && ($config->courseheaderimage ?? 1),
+            'image' => $image ?: '',
+            'category' => $category ? $category->get_formatted_name() : '',
+            'categoryurl' => $category ? $category->get_view_link()->out(false) : '',
+            'hasprogress' => $progress !== null,
+            'progress' => $progress,
+            'hasteachers' => !empty($teachers),
+            'teachers' => $teachers,
+            'shortname' => format_string($course->shortname, true, ['context' => $context]),
+        ];
+    }
+
+    /**
+     * Focus mode toggle for the header.
+     *
+     * @return string HTML or empty string.
+     */
+    public function lyra_focus_toggle(): string {
+        if (!self::focus_mode_available($this->page)) {
+            return '';
+        }
+        $active = (bool) get_user_preferences('theme_lyra_focusmode', false);
+        return $this->render_from_template('theme_lyra/focus_toggle', ['active' => $active]);
+    }
+
+    /**
+     * Data for the mega menu, parsed with the core custom menu parser.
+     *
+     * Level 1 lines become triggers, level 2 lines become column headings
+     * (or plain links when they have no children), level 3 lines become links.
+     *
+     * @return array List of top level items.
+     */
+    public function lyra_megamenu(): array {
+        $definition = (string) get_config('theme_lyra', 'megamenu');
+        if (trim($definition) === '') {
+            return [];
+        }
+        $menu = new \core\output\custom_menu($definition, current_language());
+        $items = [];
+        $index = 0;
+        foreach ($menu->get_children() as $top) {
+            $index++;
+            $columns = [];
+            $loose = [];
+            foreach ($top->get_children() as $second) {
+                $links = [];
+                foreach ($second->get_children() as $third) {
+                    $links[] = $this->export_menu_link($third);
+                }
+                if ($links) {
+                    $columns[] = ['heading' => $second->get_text(), 'links' => $links];
+                } else {
+                    $loose[] = $this->export_menu_link($second);
+                }
+            }
+            if ($loose) {
+                array_unshift($columns, ['heading' => '', 'links' => $loose]);
+            }
+            $url = $top->get_url();
+            $items[] = [
+                'id' => 'lyra-mega-' . $index,
+                'text' => $top->get_text(),
+                'url' => $url ? $url->out(false) : null,
+                'haspanel' => !empty($columns),
+                'columns' => $columns,
+                'columncount' => min(4, max(1, count($columns))),
+            ];
+        }
+        return $items;
+    }
+
+    /**
+     * Export a custom menu node as a simple link.
+     *
+     * @param \core\output\custom_menu_item $node Node.
+     * @return array Link data.
+     */
+    private function export_menu_link(\core\output\custom_menu_item $node): array {
+        $url = $node->get_url();
+        return [
+            'text' => $node->get_text(),
+            'url' => $url ? $url->out(false) : '#',
+            'title' => $node->get_title(),
+        ];
+    }
+
+    /**
+     * Template context for the Lyra site footer.
+     *
+     * @return array|null Context, or null when the footer is switched off.
+     */
+    public function lyra_footer_context(): ?array {
+        $config = get_config('theme_lyra');
+        $layout = $config->footerlayout ?? 'columns';
+        if ($layout === 'none' || in_array($this->page->pagelayout, ['embedded', 'popup', 'print', 'maintenance'], true)) {
+            return null;
+        }
+        $context = \context_system::instance();
+        $columns = linklist::parse_groups($config->footercolumns ?? '', $context, 4);
+        $about = '';
+        if (!empty($config->footerabout)) {
+            $about = format_text($config->footerabout, FORMAT_HTML, ['context' => $context, 'noclean' => false]);
+        }
+
+        $logos = [];
+        $files = get_file_storage()->get_area_files($context->id, 'theme_lyra', 'footerlogos', 0, 'sortorder, filename', false);
+        foreach ($files as $file) {
+            if (!$file->is_valid_image()) {
+                continue;
+            }
+            $alt = preg_replace('/[-_]+/', ' ', pathinfo($file->get_filename(), PATHINFO_FILENAME));
+            $logos[] = [
+                'url' => \core\url::make_pluginfile_url($context->id, 'theme_lyra', 'footerlogos', 0, '/', $file->get_filename())
+                    ->out(false),
+                'alt' => format_string($alt),
+            ];
+        }
+
+        $copyright = trim((string) ($config->footercopyright ?? ''));
+        $sitename = format_string(get_site()->fullname, true, ['context' => $context]);
+        $copyright = $copyright === '' ? '© {year} ' . $sitename : $copyright;
+        $copyright = str_replace(['{year}', '{site}'], [date('Y'), $sitename], format_string($copyright, true));
+
+        $social = linklist::parse_social($config->footersocial ?? '');
+        $legal = linklist::parse_links($config->footerlegal ?? '', $context);
+        return [
+            'compact' => $layout === 'compact',
+            'about' => $about,
+            'hasabout' => $about !== '',
+            'columns' => $columns,
+            'hascolumns' => !empty($columns),
+            'columncount' => max(1, count($columns)),
+            'social' => $social,
+            'hassocial' => !empty($social),
+            'legal' => $legal,
+            'haslegal' => !empty($legal),
+            'logos' => $logos,
+            'haslogos' => !empty($logos),
+            'copyright' => $copyright,
+            'langmenu' => ($config->footerlangmenu ?? 1) ? $this->lang_menu() : '',
+            'sitename' => $sitename,
+            'logourl' => $this->get_compact_logo_url(240, 96) ? $this->get_compact_logo_url(240, 96)->out(false) : '',
+        ];
+    }
+
+    /**
+     * Schema.org JSON-LD for the organisation on the front page.
+     *
+     * @return string Script element or empty string.
+     */
+    public function lyra_jsonld(): string {
+        if ($this->page->pagelayout !== 'frontpage') {
+            return '';
+        }
+        $site = get_site();
+        $data = [
+            '@context' => 'https://schema.org',
+            '@type' => 'EducationalOrganization',
+            'name' => format_string($site->fullname, true, ['context' => \context_system::instance()]),
+            'url' => (new \core\url('/'))->out(false),
+        ];
+        $logo = $this->get_logo_url();
+        if ($logo) {
+            $data['logo'] = $logo->out(false);
+        }
+        return '<script type="application/ld+json">'
+            . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>';
+    }
+}

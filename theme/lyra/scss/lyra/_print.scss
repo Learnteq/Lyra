@@ -1,0 +1,14 @@
+@media print {
+    .lyra-header,
+    .lyra-sitefooter,
+    .lyra-setupprompt,
+    .lyra-focus {
+        display: none !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .lyra-coursehero {
+        box-shadow: none;
+        border: 0;
+        padding: 0;
+    }
+}

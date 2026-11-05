@@ -1,0 +1,155 @@
+// Moodle surfaces: canvas, drawers, blocks, cards, page header, secondary navigation.
+
+body.lyra,
+.lyra #page,
+.lyra #page-wrapper {
+    background-color: var(--lyra-canvas);
+}
+
+.lyra .bg-white {
+    background-color: var(--lyra-surface) !important; // stylelint-disable-line declaration-no-important
+}
+
+.lyra .drawer,
+.lyra [data-region="fixed-drawer"] {
+    background-color: var(--lyra-surface-2);
+    border-color: var(--lyra-line);
+}
+
+.lyra .drawer-left {
+    border-inline-end: 1px solid var(--lyra-line);
+}
+
+.lyra .drawer-right {
+    border-inline-start: 1px solid var(--lyra-line);
+}
+
+// Course index: calmer active state with an inline start marker.
+.lyra .courseindex .courseindex-item.pageitem {
+    background-color: var(--lyra-primary-subtle);
+    color: var(--lyra-ink);
+    border-radius: var(--lyra-radius-s);
+    border-inline-start: 3px solid var(--lyra-primary);
+
+    a {
+        color: var(--lyra-ink);
+    }
+}
+
+.lyra .block.card {
+    border-radius: var(--lyra-radius-l);
+    box-shadow: var(--lyra-shadow-1);
+}
+
+.lyra .block .card-title,
+.lyra .block h3.h5 {
+    font-family: var(--lyra-font-body);
+    font-weight: 700;
+    font-size: var(--lyra-step-0);
+    letter-spacing: 0;
+}
+
+// Page header: editorial heading.
+.lyra #page-header {
+    .page-header-headings h1,
+    .page-context-header h1,
+    h1.h2 {
+        font-size: var(--lyra-step-4);
+        font-weight: 640;
+        letter-spacing: -.018em;
+    }
+}
+
+.lyra .breadcrumb {
+    --bs-breadcrumb-divider-color: var(--lyra-ink-muted);
+    --bs-breadcrumb-item-active-color: var(--lyra-ink-muted);
+    font-size: var(--lyra-step-n1);
+}
+
+// Secondary navigation (course, category, admin tabs).
+.lyra .secondary-navigation {
+    .navigation {
+        border-bottom-color: var(--lyra-line);
+    }
+
+    .nav-tabs .nav-link {
+        color: var(--lyra-ink-muted);
+        font-weight: 600;
+
+        &.active,
+        &:hover {
+            color: var(--lyra-ink);
+        }
+
+        &.active {
+            border-bottom-color: var(--lyra-primary);
+        }
+    }
+}
+
+// Course and dashboard cards (Bootstrap card markup used by core and many plugins).
+.lyra .dashboard-card,
+.lyra .coursebox,
+.lyra .course-card {
+    border-radius: var(--lyra-radius-l);
+    border-color: var(--lyra-line);
+    box-shadow: var(--lyra-shadow-1);
+    overflow: hidden;
+    transition: box-shadow var(--lyra-duration-2) var(--lyra-ease), transform var(--lyra-duration-2) var(--lyra-ease);
+
+    &:hover,
+    &:focus-within {
+        box-shadow: var(--lyra-shadow-2);
+    }
+
+    .card-img,
+    .card-img-top,
+    .dashboard-card-img {
+        aspect-ratio: 16 / 9;
+        block-size: auto;
+        object-fit: cover;
+    }
+}
+
+.lyra .dashboard-card .coursename,
+.lyra .coursebox .coursename {
+    font-weight: 650;
+    text-wrap: balance; // stylelint-disable-line csstree/validator
+}
+
+.lyra .course-section .sectionname {
+    font-size: var(--lyra-step-2);
+}
+
+.lyra .activity-item {
+    border-radius: var(--lyra-radius-m);
+}
+
+// Forms in Moodle (mform) keep labels readable.
+.lyra .mform .col-form-label {
+    font-weight: 600;
+}
+
+// Admin setting tabs (theme settings and others).
+.lyra .nav-tabs .nav-link {
+    border-width: 0 0 2px;
+}
+
+// Core uses a literal white background for ".whitebutton" buttons (course overview block),
+// which breaks dark mode. Point it to the surface token instead.
+.lyra .whitebutton .btn-secondary {
+    background: var(--lyra-surface);
+    border-color: var(--lyra-primary-line);
+    color: var(--lyra-link);
+}
+
+// Moodle 5.2 renders the main region as a white card and underlines the active primary
+// navigation item with the compiled primary colour; align both with the tokens.
+.lyra #region-main {
+    background-color: transparent;
+}
+
+.lyra .moremenu .nav-link.active,
+.lyra .moremenu .nav-link[aria-current="true"] {
+    border-bottom-color: var(--lyra-primary);
+}

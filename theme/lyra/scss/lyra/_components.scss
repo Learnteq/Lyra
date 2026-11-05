@@ -1,0 +1,144 @@
+// Small reusable Lyra components (also used by local_lyra sections).
+
+.lyra-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .25rem .75rem;
+    border-radius: var(--lyra-radius-pill);
+    background-color: var(--lyra-primary-subtle);
+    color: var(--lyra-ink);
+    font-size: var(--lyra-step-n1);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--lyra-primary-line);
+
+    &:hover {
+        color: var(--lyra-ink);
+        border-color: var(--lyra-primary);
+    }
+}
+
+.lyra-chip--quiet {
+    background-color: transparent;
+    border-color: var(--lyra-line-strong);
+    color: var(--lyra-ink-muted);
+    font-weight: 500;
+}
+
+.lyra-eyebrow {
+    display: inline-block;
+    font-size: var(--lyra-step-n1);
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--lyra-accent-strong);
+}
+
+.lyra-display {
+    font-family: var(--lyra-font-heading);
+    font-size: var(--lyra-step-6);
+    line-height: 1.04;
+    letter-spacing: -.025em;
+}
+
+.lyra-lead {
+    font-size: var(--lyra-step-1);
+    color: var(--lyra-ink-muted);
+    max-inline-size: 60ch;
+}
+
+.lyra-surface {
+    background-color: var(--lyra-surface);
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-l);
+    box-shadow: var(--lyra-shadow-1);
+}
+
+// Setup wizard prompt for administrators.
+.lyra-setupprompt {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 1040;
+    max-inline-size: #{"min(28rem, calc(100vw - 2.5rem))"};
+    background-color: var(--lyra-surface);
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-l);
+    box-shadow: var(--lyra-shadow-3);
+    padding: 1rem 1.25rem;
+}
+
+.lyra-setupprompt__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+}
+
+.lyra-setupprompt__icon {
+    color: var(--lyra-accent-strong);
+}
+
+.lyra-setupprompt__text {
+    flex: 1 1 14rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+// Setup wizard preset cards.
+.lyra-presetpicker {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: #{"repeat(auto-fill, minmax(13rem, 1fr))"};
+}
+
+.lyra-presetcard {
+    position: relative;
+    display: grid;
+    gap: .75rem;
+    padding: 1rem;
+    border: 2px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-l);
+    background-color: var(--lyra-surface);
+    cursor: pointer;
+
+    &:has(input:checked) {
+        border-color: var(--lyra-primary);
+        box-shadow: 0 0 0 4px rgba(var(--lyra-primary-rgb), .15);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 3px solid var(--lyra-focus);
+        outline-offset: 2px;
+    }
+
+    input {
+        position: absolute;
+        opacity: 0;
+    }
+}
+
+.lyra-presetcard__swatches {
+    display: flex;
+    gap: .25rem;
+
+    span {
+        flex: 1;
+        block-size: 2.5rem;
+        border-radius: var(--lyra-radius-s);
+        border: 1px solid rgba(0, 0, 0, .08);
+    }
+}
+
+.lyra-presetcard__name {
+    font-weight: 700;
+}
+
+.lyra-contrast {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    font-size: var(--lyra-step-n1);
+    margin-block-start: .5rem;
+}

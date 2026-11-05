@@ -1,0 +1,21 @@
+// Lyra by Learnteq: structure layer.
+// @copyright 2026 Learnteq UG (haftungsbeschränkt)
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+//
+// Rules of this layer:
+// * Colours, fonts, radius, shadow, spacing and motion come from --lyra-* tokens only.
+// * Logical properties only (RTL); no physical left/right.
+// * Style Bootstrap and Moodle standard markup, never plugin specific selectors.
+
+@import "lyra/fonts";
+@import "lyra/base";
+@import "lyra/bridge";
+@import "lyra/moodle";
+@import "lyra/header";
+@import "lyra/megamenu";
+@import "lyra/footer";
+@import "lyra/login";
+@import "lyra/coursehero";
+@import "lyra/focus";
+@import "lyra/components";
+@import "lyra/print";

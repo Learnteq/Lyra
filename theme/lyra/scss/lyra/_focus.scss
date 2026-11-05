@@ -1,0 +1,50 @@
+// Focus mode: distraction free learning on course and activity pages.
+
+.lyra-focus__icon-exit {
+    display: none;
+}
+
+.lyra-focus__toggle[aria-pressed="true"] {
+    background-color: var(--lyra-primary-subtle);
+    color: var(--lyra-link);
+
+    .lyra-focus__icon-enter {
+        display: none;
+    }
+
+    .lyra-focus__icon-exit {
+        display: inline;
+    }
+}
+
+html[data-lyra-focus="1"] {
+    .drawer-toggles,
+    .drawer:not(.drawer-primary),
+    [data-region="fixed-drawer"],
+    .lyra-header__nav,
+    .lyra-sitefooter,
+    .secondary-navigation,
+    #page-footer [data-region="footer-container-popover"],
+    .lyra-setupprompt {
+        display: none !important; // stylelint-disable-line declaration-no-important
+    }
+
+    #page.drawers {
+        margin-inline: 0 !important; // stylelint-disable-line declaration-no-important
+        padding-inline: 0 !important; // stylelint-disable-line declaration-no-important
+    }
+
+    #page.drawers .main-inner {
+        max-inline-size: 52rem;
+        margin-inline: auto;
+    }
+
+    #region-main {
+        font-size: var(--lyra-step-1);
+        line-height: 1.7;
+    }
+
+    .lyra-header {
+        background-color: rgba(var(--lyra-canvas-rgb), .92) !important; // stylelint-disable-line declaration-no-important
+    }
+}

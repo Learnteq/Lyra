@@ -1,0 +1,87 @@
+# Compatibility
+
+Status: Phase 1 (theme_lyra 0.1.0, 2026-11-05).
+
+## Supported platforms
+
+| Component | Supported | Tested in this phase |
+|---|---|---|
+| Moodle | 5.2, 5.3 (LTS) | 5.3+ (build 20261030): full; 5.2.4+ (build 20261030): install and smoke test |
+| Moodle `main` (6.0dev) | CI only, allowed to fail | not yet |
+| PHP | 8.3, 8.4 | 8.3.6 |
+| PostgreSQL | 17 (5.3 minimum), 16 for 5.2 | 16.15 (see note) |
+| MariaDB | 11.4 (5.3 minimum) | not yet |
+
+Note: the build container offered PostgreSQL 16 only. The local test site relaxed the
+PostgreSQL check in `admin/environment.xml` of the test copy. CI must run on PostgreSQL 17.
+
+## Overrides and copies of core code
+
+Every place where Lyra copies or overrides core output is listed here. Re-check each
+entry on every Moodle upgrade (see `UPGRADING.md`).
+
+| Lyra file | Core source | Core version copied | Reason | Diff check |
+|---|---|---|---|---|
+| `theme/lyra/layout/drawers.php` | `theme/boost/layout/drawers.php` | 5.3+ build 20261030 | Adds the Lyra context (header variant, mega menu, footer, JSON-LD) through `layout_context::extend()`. The Boost part is unchanged and marked with begin/end comments. | `diff <(sed -n '/Begin of Boost logic/,/End of Boost logic/p' theme/lyra/layout/drawers.php) theme/boost/layout/drawers.php` |
+| `theme/lyra/templates/drawers.mustache` | `theme/boost/templates/drawers.mustache` | 5.3+ build 20261030 | Four changes only: `theme_lyra/header` instead of `theme_boost/navbar`, Lyra site footer before `theme_boost/footer`, JSON-LD after `<body>`, `theme_lyra/header` JS init. | `diff theme/boost/templates/drawers.mustache theme/lyra/templates/drawers.mustache` and expect exactly those hunks plus the doc block. |
+| `theme/lyra/templates/header.mustache` | `theme/boost/templates/navbar.mustache` | 5.3+ build 20261030 | Header variants, mega menu slot, focus mode toggle. Reuses `core/primarymoremenu`, `core/user_menu`, `theme_boost/language_menu`, `theme_boost/primary-drawer-mobile` unchanged. | `diff theme/boost/templates/navbar.mustache theme/lyra/templates/header.mustache` |
+| `theme/lyra/layout/login.php` + `templates/login.mustache` | `theme/boost/layout/login.php`, `theme/boost/templates/login.mustache`, `core/login_layout` | 5.3+ build 20261030 | Three login designs. Keeps the ids `page`, `page-content`, `region-main`, `region-main-box` and the `.login-container` wrapper that core and Behat rely on. Honours `auth_instructions` like Boost. | Compare structure with `theme/boost/templates/core/login_layout.mustache`. |
+| `theme/lyra/classes/output/core_renderer.php` | extends `theme_boost\output\core_renderer` | 5.3 | `body_attributes()` adds classes and calls the parent; `full_header()` wraps the unchanged parent output. | Check that both parent methods still exist with the same signature. |
+
+No core activity, course format, form or block template is overridden.
+
+## Differences between Moodle 5.2 and 5.3 handled by Lyra
+
+| Area | 5.2 | 5.3 | Lyra |
+|---|---|---|---|
+| Primary navigation partial | `core/moremenu` | `core/primarymoremenu` (React) | `lyra.compat.moodle53` switch in `header.mustache` |
+| Secondary navigation partial | `core/moremenu` | `core/secondarymoremenu` | switch in `drawers.mustache` |
+| Course index drawer controls block | `drawerheadercontent` | `drawercontrols` | both blocks supplied; the parent template uses the one it knows |
+| Colour modes (dark mode) | not available | core feature | dark tokens are used from 5.3 on; on 5.2 the site stays light |
+| Main region | white card | transparent | made transparent on both |
+
+Mustache loads partials lazily, so a partial that only exists in 5.3 is never requested on 5.2.
+
+## Hooks used
+
+| Hook | Purpose |
+|---|---|
+| `core\hook\output\before_standard_head_html_generation` | Runtime design tokens, font preload, custom CSS |
+| `core\hook\output\before_html_attributes` | `data-lyra-header`, `data-lyra-sticky`, `data-lyra-focus` on `<html>` (no flash of wrong layout) |
+| `core\hook\output\before_standard_top_of_body_html_generation` | Setup wizard prompt for administrators |
+
+No legacy `*_before_standard_html_head` or `*_before_footer` callbacks are used.
+
+## Dark mode
+
+Lyra uses the core colour mode feature of Boost (`theme_boost/enablecolourmodes`).
+It does not add its own switch or preference. `colour_mode::is_boost_theme()` is true
+for Lyra because `boost` is its parent, so the core switch, the `data-bs-theme`
+attribute and the early "auto" script all work unchanged. Lyra contributes dark values
+for its tokens under `html:root[data-bs-theme=dark]`.
+
+## Known core issues affecting themes
+
+| Issue | Effect | Lyra workaround |
+|---|---|---|
+| RTL stylesheet generation drops the selectors of rules inside `@container` blocks (observed in 5.3+ build 20261030; core's own report builder rule is affected too). | Container queries do not work for right to left languages. | Lyra uses intrinsic layouts (flex wrapping, `auto-fit` grids, media queries) instead of `@container`. To be reported to the Moodle tracker. |
+| Core block_myoverview uses a literal white background for `.whitebutton .btn-secondary` (also in Boost dark mode). | White button in dark mode. | `_moodle.scss` points the core class `whitebutton` to the surface token. |
+| scssphp's `@extend` resolution emits "Array to string conversion" warnings for `:has()` selectors that contain attribute selectors. | PHP warnings during theme compilation. | Lyra uses the body class `lyra-has-hero` instead of `:has([data-lyra-hero])`. |
+| scssphp evaluates `clamp()`/`min()` arithmetic with mixed units. | Compilation error "Incompatible units". | Values with `clamp()`, `min()` or `max()` are interpolated as strings. |
+
+## Core pages checked in this phase
+
+Manually checked with screenshots (Light, Dark, LTR, RTL, 390 px mobile) on Moodle 5.3:
+login page (all three designs), dashboard, course page (topics format) as learner and
+teacher, course category listing, theme settings, setup wizard.
+
+Not yet checked (planned for Phase 5 with the full matrix): every core course format,
+H5P, BigBlueButton, Quiz, Forum, Assignment, Moodle App, Activity overview, and the
+plugins Tiles format, Level Up XP, Custom certificate, Questionnaire, Attendance,
+Board and Zoom.
+
+## Third party plugins
+
+Rule: plugins use Bootstrap 5 and Moodle standard markup. Lyra styles them through
+Bootstrap component variables (`scss/lyra/_bridge.scss`) and design tokens. There are
+no plugin specific selectors.

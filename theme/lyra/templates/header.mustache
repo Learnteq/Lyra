@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/header
+
+    Site header with three variants (classic, centered, transparent). It reuses
+    the core partials for the primary navigation, user menu and language menu, so
+    core behaviour (React primary navigation, overflow menu) is untouched.
+
+    Classes and data attributes required for JavaScript:
+    * data-region="lyra-header"
+
+    Example context (json):
+    {
+        "output": {
+            "should_display_navbar_logo": false,
+            "user_menu": "<div class='dropdown'>Jane Doe</div>"
+        },
+        "config": {"wwwroot": "#", "homeurl": "/my/"},
+        "sitename": "Moodle Site",
+        "mobileprimarynav": [],
+        "lyra": {"header": {"variant": "classic", "classic": true, "sticky": "fixed",
+            "hasmegamenu": false, "megamenu": [], "focustoggle": ""}, "compat": {"moodle53": true} }
+    }
+}}
+<nav class="navbar fixed-top bg-body navbar-expand lyra-header lyra-header--{{lyra.header.variant}}"
+     aria-label="{{#str}}sitemenubar, admin{{/str}}" data-region="lyra-header" data-sticky="{{lyra.header.sticky}}">
+    <div class="container-fluid lyra-header__inner">
+        <button class="navbar-toggler aabtn d-block d-md-none px-1 my-1 border-0 lyra-header__toggler" data-toggler="drawers"
+                data-action="toggle" data-target="theme_boost-drawers-primary">
+            <span class="navbar-toggler-icon"></span>
+            <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
+        </button>
+
+        <a href="{{{ config.homeurl }}}" class="navbar-brand d-none d-md-flex align-items-center m-0 p-0 aabtn lyra-header__brand">
+            {{# output.should_display_navbar_logo }}
+                <img src="{{output.get_compact_logo_url}}" class="logo" alt="{{sitename}}" height="40">
+            {{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                <span class="lyra-header__sitename">{{{ sitename }}}</span>
+            {{/ output.should_display_navbar_logo }}
+        </a>
+
+        <div class="lyra-header__nav">
+            {{#primarymoremenu}}
+                <div class="primary-navigation">
+                    {{#lyra.compat.moodle53}}{{> core/primarymoremenu}}{{/lyra.compat.moodle53}}
+                    {{^lyra.compat.moodle53}}{{> core/moremenu}}{{/lyra.compat.moodle53}}
+                </div>
+            {{/primarymoremenu}}
+            {{#lyra.header.hasmegamenu}}
+                {{> theme_lyra/megamenu }}
+            {{/lyra.header.hasmegamenu}}
+        </div>
+
+        {{# output.page_heading_menu}}
+            <ul class="navbar-nav d-none d-md-flex my-1 px-1">
+                {{{ output.page_heading_menu }}}
+            </ul>
+        {{/output.page_heading_menu}}
+
+        <div id="usernavigation" class="navbar-nav h-100 lyra-header__tools">
+            {{# output.search_box }}
+                {{{ output.search_box }}}
+            {{/output.search_box}}
+            {{#langmenu}}
+                {{> theme_boost/language_menu }}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/langmenu}}
+            {{# output.colour_mode_menu }}
+                {{{ . }}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/ output.colour_mode_menu }}
+            {{{ lyra.header.focustoggle }}}
+            {{{ output.edit_switch }}}
+            {{# output.navbar_plugin_output }}
+                {{{ . }}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/output.navbar_plugin_output}}
+            {{#usermenu}}
+                <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                    {{> core/user_menu }}
+                </div>
+            {{/usermenu}}
+        </div>
+    </div>
+</nav>
+
+{{> theme_boost/primary-drawer-mobile }}

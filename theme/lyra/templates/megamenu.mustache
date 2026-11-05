@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/megamenu
+
+    Mega menu built from the custom menu syntax in the "megamenu" setting.
+    Uses the disclosure pattern (button + region), not role="menu", because the
+    panels contain grouped links rather than application menu items.
+
+    Example context (json):
+    {
+        "lyra": {"header": {"megamenu": [
+            {"id": "lyra-mega-1", "text": "Programmes", "haspanel": true, "columncount": 2,
+             "columns": [
+                {"heading": "Degrees", "links": [{"text": "Bachelor", "url": "#"}]},
+                {"heading": "Continuing education", "links": [{"text": "Certificates", "url": "#"}]}
+             ]},
+            {"id": "lyra-mega-2", "text": "Contact", "url": "#", "haspanel": false}
+        ]} }
+    }
+}}
+<ul class="navbar-nav lyra-mega d-none d-md-flex" data-region="lyra-megamenu">
+    {{#lyra.header.megamenu}}
+        <li class="nav-item lyra-mega__item">
+            {{#haspanel}}
+                <button type="button" class="nav-link lyra-mega__trigger" aria-expanded="false" aria-controls="{{id}}"
+                        data-action="lyra-mega-toggle">
+                    <span>{{text}}</span>
+                    {{#pix}}ui/chevron, theme_lyra{{/pix}}
+                </button>
+                <div class="lyra-mega__panel" id="{{id}}" data-region="lyra-mega-panel">
+                    <div class="lyra-mega__grid lyra-mega__grid--{{columncount}}">
+                        {{#columns}}
+                            <div class="lyra-mega__col">
+                                {{#heading}}<p class="lyra-mega__heading">{{heading}}</p>{{/heading}}
+                                <ul class="lyra-mega__links">
+                                    {{#links}}
+                                        <li><a href="{{url}}" {{#title}}title="{{title}}"{{/title}}>{{text}}</a></li>
+                                    {{/links}}
+                                </ul>
+                            </div>
+                        {{/columns}}
+                    </div>
+                </div>
+            {{/haspanel}}
+            {{^haspanel}}
+                <a class="nav-link" href="{{url}}">{{text}}</a>
+            {{/haspanel}}
+        </li>
+    {{/lyra.header.megamenu}}
+</ul>

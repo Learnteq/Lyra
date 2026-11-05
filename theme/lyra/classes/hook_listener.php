@@ -1,0 +1,156 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace theme_lyra;
+
+use core\hook\output\before_html_attributes;
+use core\hook\output\before_standard_head_html_generation;
+use core\hook\output\before_standard_top_of_body_html_generation;
+use theme_lyra\local\tokens;
+
+/**
+ * Output hook callbacks.
+ *
+ * Hook callbacks are invoked whatever theme is active, so every callback first
+ * checks that Lyra (or a child of Lyra) renders the page.
+ *
+ * @package    theme_lyra
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+final class hook_listener {
+    /**
+     * Whether Lyra renders the current page.
+     *
+     * @return bool
+     */
+    public static function is_lyra_page(): bool {
+        global $PAGE;
+        if (during_initial_install() || empty($PAGE) || !$PAGE->theme) {
+            return false;
+        }
+        $theme = $PAGE->theme;
+        return $theme->name === 'lyra' || in_array('lyra', $theme->parents ?? [], true);
+    }
+
+    /**
+     * Print the design tokens, font preloads and custom CSS into the head.
+     *
+     * @param before_standard_head_html_generation $hook Hook.
+     */
+    public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
+        global $PAGE;
+        if (!self::is_lyra_page() || $PAGE->pagelayout === 'maintenance') {
+            return;
+        }
+        $config = get_config('theme_lyra');
+        $theme = $PAGE->theme;
+        $html = '';
+
+        // Preload the text font: it is used above the fold on every page.
+        $tokensmap = tokens::resolve($config);
+        if (($tokensmap['bodyfont'] ?? 'text') === 'text') {
+            $html .= '<link rel="preload" href="' . s($theme->font_url('lyra-text.woff2', 'theme')->out(false))
+                . '" as="font" type="font/woff2" crossorigin>' . "\n";
+        }
+
+        $fontface = '';
+        $hasheading = false;
+        $hasbody = false;
+        foreach (['fontheadingfile' => 'Lyra Custom Heading', 'fontbodyfile' => 'Lyra Custom Body'] as $setting => $family) {
+            $url = !empty($config->{$setting}) ? $theme->setting_file_url($setting, $setting) : null;
+            if ($url) {
+                $fontface .= '@font-face{font-family:"' . $family . '";src:url("' . s($url)
+                    . '") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}';
+                if ($setting === 'fontheadingfile') {
+                    $hasheading = true;
+                } else {
+                    $hasbody = true;
+                }
+            }
+        }
+
+        $css = $fontface . tokens::css($config, $hasheading, $hasbody);
+        if (!empty($config->customcss)) {
+            $css .= self::sanitise_css((string) $config->customcss);
+        }
+        $html .= '<style id="lyra-tokens">' . $css . "</style>\n";
+        $hook->add_html($html);
+    }
+
+    /**
+     * Add Lyra state attributes to the html element (focus mode, header variant).
+     *
+     * Doing this on the html element avoids a flash of the wrong layout,
+     * because the attributes are present before the first paint.
+     *
+     * @param before_html_attributes $hook Hook.
+     */
+    public static function before_html_attributes(before_html_attributes $hook): void {
+        global $PAGE;
+        if (!self::is_lyra_page()) {
+            return;
+        }
+        $config = get_config('theme_lyra');
+        $header = in_array($config->headervariant ?? '', ['classic', 'centered', 'transparent'], true)
+            ? $config->headervariant : 'classic';
+        if ($header === 'transparent' && !in_array($PAGE->pagelayout, ['frontpage'], true)) {
+            $header = 'classic';
+        }
+        $hook->add_attribute('data-lyra-header', $header);
+        $hook->add_attribute('data-lyra-sticky', ($config->headersticky ?? 'fixed') === 'smart' ? 'smart' : 'fixed');
+        if (output\core_renderer::focus_mode_available($PAGE) && get_user_preferences('theme_lyra_focusmode', false)) {
+            $hook->add_attribute('data-lyra-focus', '1');
+        }
+    }
+
+    /**
+     * Show the setup wizard prompt to site administrators until setup is done.
+     *
+     * @param before_standard_top_of_body_html_generation $hook Hook.
+     */
+    public static function before_standard_top_of_body_html_generation(
+        before_standard_top_of_body_html_generation $hook,
+    ): void {
+        global $PAGE, $OUTPUT;
+        if (!self::is_lyra_page() || !is_siteadmin() || get_config('theme_lyra', 'setupcompleted')) {
+            return;
+        }
+        if (
+            in_array($PAGE->pagelayout, ['maintenance', 'embedded', 'popup', 'print', 'redirect', 'login'], true)
+                || $PAGE->url->compare(new \core\url('/theme/lyra/setup.php'), URL_MATCH_BASE)
+        ) {
+            return;
+        }
+        $hook->add_html($OUTPUT->render_from_template('theme_lyra/setup_prompt', [
+            'url' => (new \core\url('/theme/lyra/setup.php'))->out(false),
+            'dismissurl' => (new \core\url('/theme/lyra/setup.php', ['skip' => 1, 'sesskey' => sesskey()]))->out(false),
+        ]));
+    }
+
+    /**
+     * Minimal sanitising of admin supplied CSS before it is printed inline.
+     *
+     * Only site administrators can edit it; this guards against accidentally
+     * breaking out of the style element.
+     *
+     * @param string $css Raw CSS.
+     * @return string Safe CSS.
+     */
+    public static function sanitise_css(string $css): string {
+        return str_ireplace(['</style', '<script', '<!--', '-->'], '', $css);
+    }
+}

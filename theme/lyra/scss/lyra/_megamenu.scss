@@ -1,0 +1,101 @@
+// Mega menu (disclosure pattern).
+
+.lyra-mega {
+    align-items: stretch;
+}
+
+.lyra-mega__item {
+    position: static;
+    display: flex;
+}
+
+.lyra-mega__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    background: none;
+    border: 0;
+    font-weight: 500;
+
+    .icon {
+        margin: 0;
+        font-size: .75em;
+        transition: transform var(--lyra-duration-2) var(--lyra-ease);
+    }
+
+    &[aria-expanded="true"] .icon {
+        transform: rotate(180deg);
+    }
+}
+
+.lyra-mega__panel {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    background-color: var(--lyra-surface);
+    border-block-end: 1px solid var(--lyra-line);
+    box-shadow: var(--lyra-shadow-3);
+    padding-block: 2rem 2.5rem;
+}
+
+.lyra-mega__trigger[aria-expanded="true"] + .lyra-mega__panel,
+body:not(.jsenabled) .lyra-mega__item:focus-within .lyra-mega__panel {
+    display: block;
+}
+
+.lyra-mega__grid {
+    display: grid;
+    gap: 2rem;
+    max-inline-size: var(--lyra-container);
+    margin-inline: auto;
+    padding-inline: #{"clamp(1rem, .5rem + 2vw, 2rem)"};
+}
+
+.lyra-mega__grid--1 {
+    grid-template-columns: minmax(0, 24rem);
+}
+
+.lyra-mega__grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lyra-mega__grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lyra-mega__grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lyra-mega__heading {
+    font-size: var(--lyra-step-n1);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--lyra-ink-muted);
+    margin-block-end: .75rem;
+}
+
+.lyra-mega__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .25rem;
+
+    a {
+        display: block;
+        padding: .375rem .5rem;
+        margin-inline: -.5rem;
+        border-radius: var(--lyra-radius-s);
+        color: var(--lyra-ink);
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+            background-color: var(--lyra-primary-subtle);
+            color: var(--lyra-ink);
+        }
+    }
+}

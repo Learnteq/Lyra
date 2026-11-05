@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/login
+
+    Login layout with three designs:
+    * split    Brand panel with optional image beside the form.
+    * centered Form card centred on the page canvas.
+    * fullbg   Form card on top of a full screen background image.
+
+    The ids page, page-content, region-main and region-main-box are kept
+    because core and Behat rely on them.
+
+    Example context (json):
+    {
+        "output": {"doctype": "<!DOCTYPE html>", "page_title": "Log in", "main_content": "<form></form>"},
+        "bodyattributes": "",
+        "lyra": {"design": "split", "split": true, "hasimage": false, "heading": "Lyra Academy",
+            "text": "<p>Welcome back.</p>", "footer": null}
+    }
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="mt-0 lyra-login lyra-login--{{lyra.design}}">
+        {{#lyra.fullbg}}
+            {{#lyra.hasimage}}
+                <img class="lyra-login__image" src="{{lyra.imageurl}}" alt="" fetchpriority="high" decoding="async">
+            {{/lyra.hasimage}}
+        {{/lyra.fullbg}}
+        <div id="page-content" class="lyra-login__grid">
+            {{#lyra.split}}
+                <aside class="lyra-login__panel{{#lyra.hasimage}} has-image{{/lyra.hasimage}}" aria-label="{{lyra.heading}}">
+                    {{#lyra.hasimage}}
+                        <img class="lyra-login__image" src="{{lyra.imageurl}}" alt="" fetchpriority="high" decoding="async">
+                    {{/lyra.hasimage}}
+                    <div class="lyra-login__panel-content">
+                        <p class="lyra-login__heading">{{lyra.heading}}</p>
+                        {{#lyra.text}}<div class="lyra-login__text">{{{lyra.text}}}</div>{{/lyra.text}}
+                    </div>
+                </aside>
+            {{/lyra.split}}
+            <div id="region-main" class="lyra-login__main">
+                <div id="region-main-box" class="lyra-login__card">
+                    <div class="login-container">
+                        {{{ output.main_content }}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{#lyra.footer}}{{> theme_lyra/footer }}{{/lyra.footer}}
+    </div>
+    {{> theme_boost/footer }}
+</div>
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

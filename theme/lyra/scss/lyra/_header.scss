@@ -1,0 +1,112 @@
+// Site header: classic, centered, transparent; fixed or smart sticky.
+
+.lyra-header {
+    --bs-navbar-color: var(--lyra-ink-muted);
+    --bs-navbar-hover-color: var(--lyra-ink);
+    --bs-navbar-active-color: var(--lyra-ink);
+    --bs-navbar-brand-color: var(--lyra-ink);
+    --bs-navbar-brand-hover-color: var(--lyra-ink);
+    background-color: rgba(var(--lyra-surface-rgb), .9) !important; // stylelint-disable-line declaration-no-important
+    border-block-end: 1px solid var(--lyra-line);
+    box-shadow: none;
+    backdrop-filter: saturate(1.4) blur(14px);
+    transition:
+        transform var(--lyra-duration-3) var(--lyra-ease),
+        background-color var(--lyra-duration-2) var(--lyra-ease);
+    min-block-size: 64px;
+}
+
+.lyra-header__inner {
+    gap: .25rem;
+    flex-wrap: nowrap;
+}
+
+.lyra-header__brand {
+    margin-inline-end: 1.25rem !important; // stylelint-disable-line declaration-no-important
+
+    .logo {
+        max-block-size: 40px;
+        inline-size: auto;
+    }
+}
+
+.lyra-header__sitename {
+    font-family: var(--lyra-font-heading);
+    font-size: var(--lyra-step-1);
+    font-weight: 650;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+}
+
+.lyra-header__nav {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.lyra-header__tools {
+    margin-inline-start: auto;
+    align-items: center;
+    gap: .125rem;
+}
+
+.lyra-header .primary-navigation {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+// Centered variant: navigation | brand | tools on one 64px row.
+@media (min-width: 768px) {
+    .lyra-header--centered .lyra-header__inner {
+        display: grid;
+        grid-template-columns: #{"minmax(0, 1fr) auto minmax(0, 1fr)"};
+        align-items: center;
+    }
+
+    .lyra-header--centered .lyra-header__brand {
+        grid-column: 2;
+        grid-row: 1;
+        margin-inline-end: 0 !important; // stylelint-disable-line declaration-no-important
+        justify-self: center;
+    }
+
+    .lyra-header--centered .lyra-header__nav {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .lyra-header--centered .lyra-header__tools {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+    }
+}
+
+// Transparent variant: only when the page starts with a builder hero
+// (body class lyra-has-hero, set by local_lyra); solid after scrolling.
+html[data-lyra-header="transparent"]:not(.lyra-scrolled) body.lyra-has-hero {
+    .lyra-header {
+        --bs-navbar-color: rgba(255, 255, 255, .86);
+        --bs-navbar-hover-color: #fff;
+        --bs-navbar-active-color: #fff;
+        --bs-navbar-brand-color: #fff;
+        --bs-navbar-brand-hover-color: #fff;
+        background-color: transparent !important; // stylelint-disable-line declaration-no-important
+        border-color: transparent;
+        backdrop-filter: none;
+        --bs-btn-color: #fff;
+        --bs-nav-link-color: #fff;
+        --bs-body-color: #fff;
+        color: #fff;
+    }
+}
+
+html[data-lyra-header="transparent"] body.lyra-has-hero #page {
+    margin-block-start: 0;
+}
+
+// Smart sticky: hide while scrolling down, reveal on scroll up or keyboard focus.
+html.lyra-header-hidden .lyra-header[data-sticky="smart"] {
+    transform: translateY(-100%);
+}

@@ -1,0 +1,85 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace theme_lyra\output;
+
+use moodle_page;
+
+/**
+ * Adds the Lyra specific values to a Boost layout context.
+ *
+ * Keeping this out of the layout files means the layout files stay a near
+ * verbatim copy of Boost and are easy to diff on upgrades.
+ *
+ * @package    theme_lyra
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+final class layout_context {
+    /**
+     * Extend a layout template context.
+     *
+     * @param array $context Boost layout context.
+     * @param moodle_page $page Page.
+     * @param \renderer_base $output Renderer (the Lyra core renderer).
+     * @return array Extended context.
+     */
+    public static function extend(array $context, moodle_page $page, \renderer_base $output): array {
+        global $CFG;
+        $config = get_config('theme_lyra');
+        $variant = in_array($config->headervariant ?? '', ['classic', 'centered', 'transparent'], true)
+            ? $config->headervariant : 'classic';
+        if ($variant === 'transparent' && $page->pagelayout !== 'frontpage') {
+            $variant = 'classic';
+        }
+
+        $megamenu = $output instanceof core_renderer ? $output->lyra_megamenu() : [];
+        foreach ($megamenu as $i => $item) {
+            $children = [];
+            foreach ($item['columns'] as $column) {
+                foreach ($column['links'] as $link) {
+                    $children[] = ['text' => $link['text'], 'url' => $link['url'], 'isactive' => false];
+                }
+            }
+            $context['mobileprimarynav'][] = [
+                'text' => $item['text'],
+                'url' => $item['url'] ?? '#',
+                'isactive' => false,
+                'haschildren' => !empty($children),
+                'children' => $children,
+                'sort' => 'lyra' . $i,
+            ];
+        }
+
+        $context['lyra'] = [
+            // Moodle 5.3 introduced the React primary navigation partials and the colour modes.
+            'compat' => ['moodle53' => (int) ($CFG->branch ?? 0) >= 503],
+            'header' => [
+                'variant' => $variant,
+                'classic' => $variant === 'classic',
+                'centered' => $variant === 'centered',
+                'transparent' => $variant === 'transparent',
+                'sticky' => ($config->headersticky ?? 'fixed') === 'smart' ? 'smart' : 'fixed',
+                'megamenu' => $megamenu,
+                'hasmegamenu' => !empty($megamenu),
+                'focustoggle' => $output instanceof core_renderer ? $output->lyra_focus_toggle() : '',
+            ],
+            'footer' => $output instanceof core_renderer ? $output->lyra_footer_context() : null,
+            'jsonld' => $output instanceof core_renderer ? $output->lyra_jsonld() : '',
+        ];
+        return $context;
+    }
+}

@@ -1,0 +1,187 @@
+// Login designs: split, centered, fullbg.
+
+.pagelayout-login #page.lyra-login {
+    position: relative;
+    min-block-size: 100vh;
+    margin: 0;
+    background-color: var(--lyra-canvas);
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+}
+
+.lyra-login__grid {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: #{"minmax(0, 1fr)"};
+    min-block-size: 100vh;
+}
+
+.lyra-login__main {
+    display: grid;
+    place-items: center;
+    padding: #{"clamp(1.25rem, .5rem + 3vw, 3rem)"};
+}
+
+// The id is part of the selector because Boost resets the background of #region-main-box
+// on the login layout.
+.pagelayout-login #region-main-box.lyra-login__card {
+    inline-size: 100%;
+    max-inline-size: 30rem;
+    background-color: var(--lyra-surface);
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-xl);
+    box-shadow: var(--lyra-shadow-3);
+    padding: #{"clamp(1.5rem, 1rem + 2vw, 2.75rem)"};
+
+    h1,
+    .h2 {
+        font-size: var(--lyra-step-3);
+    }
+
+    #logoimage {
+        max-block-size: 64px;
+        inline-size: auto;
+    }
+}
+
+.lyra-login .login-container .login-form .login-input-wrapper .form-control {
+    background-color: var(--lyra-surface-2);
+
+    &:focus,
+    &:hover {
+        background-color: var(--lyra-surface-2);
+    }
+}
+
+// Split: brand panel beside the form. In dark mode the panel is built from a deep tint
+// of the brand colour so that white text keeps its contrast.
+.lyra-login__panel {
+    position: relative;
+    display: none;
+    overflow: hidden;
+    color: #fff;
+    --lyra-login-deep: color-mix(in srgb, var(--lyra-primary) 55%, var(--lyra-ink));
+    background: linear-gradient(155deg, var(--lyra-primary) 0%, var(--lyra-login-deep) 100%);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(8, 12, 20, .78) 100%);
+        z-index: 1;
+    }
+
+    &:not(.has-image)::before {
+        // Quiet editorial pattern made of two soft circles in the accent colour.
+        content: "";
+        position: absolute;
+        inset-block-start: -18%;
+        inset-inline-end: -22%;
+        inline-size: 70%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(var(--lyra-accent-rgb), .55), rgba(var(--lyra-accent-rgb), 0) 70%);
+    }
+
+    .lyra-login__image {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+}
+
+html[data-bs-theme="dark"] .lyra-login__panel,
+html[data-bs-theme="dark"] .lyra-login--fullbg {
+    --lyra-login-deep: var(--lyra-canvas);
+    --lyra-login-fallback: var(--lyra-canvas);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--lyra-primary) 38%, var(--lyra-canvas)), var(--lyra-canvas));
+}
+
+.lyra-login__panel-content {
+    position: relative;
+    z-index: 2;
+    max-inline-size: 34rem;
+
+    a {
+        color: #fff;
+    }
+}
+
+.lyra-login__heading {
+    font-family: var(--lyra-font-heading);
+    font-size: var(--lyra-step-5);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    text-wrap: balance; // stylelint-disable-line csstree/validator
+    margin-block-end: 1rem;
+}
+
+.lyra-login__text {
+    font-size: var(--lyra-step-1);
+    opacity: .92;
+}
+
+@media (min-width: 992px) {
+    .lyra-login--split .lyra-login__grid {
+        grid-template-columns: #{"minmax(0, 5fr) minmax(0, 6fr)"};
+    }
+
+    .lyra-login--split .lyra-login__panel {
+        display: flex;
+        align-items: flex-end;
+        padding: #{"clamp(2rem, 1rem + 3vw, 4rem)"};
+        position: sticky;
+        inset-block-start: 0;
+        block-size: 100vh;
+    }
+}
+
+// Centered: card on a softly tinted canvas.
+.lyra-login--centered {
+    background:
+        radial-gradient(60rem 40rem at 50% -10%, var(--lyra-primary-subtle), transparent 70%),
+        var(--lyra-canvas) !important; // stylelint-disable-line declaration-no-important
+}
+
+// Full screen background image with a glass card.
+.lyra-login--fullbg {
+    --lyra-login-fallback: color-mix(in srgb, var(--lyra-primary) 50%, var(--lyra-ink));
+    // Overrides the canvas background of the login page wrapper.
+    // stylelint-disable-next-line declaration-no-important
+    background: linear-gradient(155deg, var(--lyra-primary), var(--lyra-login-fallback)) !important;
+
+    > .lyra-login__image {
+        position: fixed;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+
+    &::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 12, 20, .35);
+        z-index: -1;
+    }
+
+    #region-main-box.lyra-login__card {
+        background-color: rgba(var(--lyra-surface-rgb), .94);
+        backdrop-filter: blur(16px) saturate(1.2);
+    }
+
+    .lyra-sitefooter {
+        margin-block-start: 0;
+        background-color: rgba(8, 12, 20, .55);
+    }
+}
+
+.lyra-login .lyra-sitefooter {
+    margin-block-start: 0;
+}

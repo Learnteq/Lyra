@@ -1,0 +1,99 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/footer
+
+    Site footer built from the footer settings. It is rendered in addition to
+    the Boost footer (help popover, debugging output), never instead of it.
+
+    Example context (json):
+    {
+        "lyra": {"footer": {
+            "compact": false, "hasabout": true, "about": "<p>Learning that lasts.</p>",
+            "sitename": "Lyra Academy", "logourl": "",
+            "hascolumns": true, "columncount": 3,
+            "columns": [{"heading": "Learn", "hasheading": true, "haslinks": true,
+                "links": [{"text": "All courses", "url": "#", "external": false}]}],
+            "hassocial": true, "social": [{"network": "linkedin", "label": "LinkedIn", "url": "#", "icon": "social/linkedin"}],
+            "haslegal": true, "legal": [{"text": "Imprint", "url": "#"}],
+            "haslogos": false, "logos": [],
+            "copyright": "© 2026 Lyra Academy", "langmenu": ""
+        } }
+    }
+}}
+<div class="lyra-sitefooter{{#lyra.footer.compact}} is-compact{{/lyra.footer.compact}} d-print-none" data-region="lyra-footer" data-bs-theme="dark">
+    <div class="lyra-container">
+        {{^lyra.footer.compact}}
+            <div class="lyra-sitefooter__top lyra-sitefooter__top--{{lyra.footer.columncount}}">
+                <div class="lyra-sitefooter__brand">
+                    {{#lyra.footer.logourl}}
+                        <img src="{{lyra.footer.logourl}}" alt="{{lyra.footer.sitename}}" class="lyra-sitefooter__logo" height="48" loading="lazy">
+                    {{/lyra.footer.logourl}}
+                    {{^lyra.footer.logourl}}
+                        <p class="lyra-sitefooter__sitename">{{lyra.footer.sitename}}</p>
+                    {{/lyra.footer.logourl}}
+                    {{#lyra.footer.hasabout}}
+                        <div class="lyra-sitefooter__about">{{{lyra.footer.about}}}</div>
+                    {{/lyra.footer.hasabout}}
+                    {{#lyra.footer.hassocial}}
+                        {{> theme_lyra/footer_social }}
+                    {{/lyra.footer.hassocial}}
+                </div>
+                {{#lyra.footer.columns}}
+                    <nav class="lyra-sitefooter__col" {{#hasheading}}aria-label="{{heading}}"{{/hasheading}}>
+                        {{#hasheading}}<h2 class="lyra-sitefooter__heading">{{heading}}</h2>{{/hasheading}}
+                        <ul class="lyra-sitefooter__links">
+                            {{#links}}
+                                <li>
+                                    {{#url}}<a href="{{url}}">{{text}}</a>{{/url}}
+                                    {{^url}}<span>{{text}}</span>{{/url}}
+                                </li>
+                            {{/links}}
+                        </ul>
+                    </nav>
+                {{/lyra.footer.columns}}
+            </div>
+            {{#lyra.footer.haslogos}}
+                <ul class="lyra-sitefooter__logos" aria-label="{{#str}}footerlogos, theme_lyra{{/str}}">
+                    {{#lyra.footer.logos}}
+                        <li><img src="{{url}}" alt="{{alt}}" loading="lazy" height="40"></li>
+                    {{/lyra.footer.logos}}
+                </ul>
+            {{/lyra.footer.haslogos}}
+        {{/lyra.footer.compact}}
+        <div class="lyra-sitefooter__bottom">
+            <p class="lyra-sitefooter__copyright">{{lyra.footer.copyright}}</p>
+            {{#lyra.footer.haslegal}}
+                <nav aria-label="{{#str}}footerlegal, theme_lyra{{/str}}">
+                    <ul class="lyra-sitefooter__legal">
+                        {{#lyra.footer.legal}}
+                            <li><a href="{{url}}">{{text}}</a></li>
+                        {{/lyra.footer.legal}}
+                    </ul>
+                </nav>
+            {{/lyra.footer.haslegal}}
+            {{#lyra.footer.compact}}
+                {{#lyra.footer.hassocial}}
+                    {{> theme_lyra/footer_social }}
+                {{/lyra.footer.hassocial}}
+            {{/lyra.footer.compact}}
+            {{#lyra.footer.langmenu}}
+                <div class="lyra-sitefooter__lang">{{{lyra.footer.langmenu}}}</div>
+            {{/lyra.footer.langmenu}}
+        </div>
+    </div>
+</div>

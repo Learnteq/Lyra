@@ -1,0 +1,17 @@
+// Self hosted variable fonts (SIL OFL 1.1, see fonts/OFL-*.txt). No external requests.
+
+@font-face {
+    font-family: "Lyra Text";
+    src: url([[font:theme|lyra-text.woff2]]) format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lyra Display";
+    src: url([[font:theme|lyra-display.woff2]]) format("woff2");
+    font-weight: 300 800;
+    font-style: normal;
+    font-display: swap;
+}

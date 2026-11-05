@@ -1,0 +1,222 @@
+// Bridge: re-point compiled Bootstrap component variables to Lyra tokens.
+// This is what makes third party plugins with standard Bootstrap markup follow the brand
+// without plugin specific selectors, and what makes token changes work without recompiling.
+
+// Scoped to .lyra (body class) so the rules have the same specificity as core's
+// [data-bs-theme=dark] component overrides and win by source order.
+.lyra {
+    .btn {
+        --bs-btn-font-weight: 600;
+        --bs-btn-padding-x: 1rem;
+        --bs-btn-box-shadow: none;
+        letter-spacing: .005em;
+        transition:
+            background-color var(--lyra-duration-1) var(--lyra-ease),
+            border-color var(--lyra-duration-1) var(--lyra-ease),
+            color var(--lyra-duration-1) var(--lyra-ease),
+            box-shadow var(--lyra-duration-2) var(--lyra-ease);
+    }
+
+    .btn-primary {
+        --bs-btn-color: var(--lyra-on-primary);
+        --bs-btn-bg: var(--lyra-primary);
+        --bs-btn-border-color: var(--lyra-primary);
+        --bs-btn-hover-color: var(--lyra-on-primary);
+        --bs-btn-hover-bg: var(--lyra-primary-hover);
+        --bs-btn-hover-border-color: var(--lyra-primary-hover);
+        --bs-btn-focus-shadow-rgb: var(--lyra-primary-rgb);
+        --bs-btn-active-color: var(--lyra-on-primary);
+        --bs-btn-active-bg: var(--lyra-primary-active);
+        --bs-btn-active-border-color: var(--lyra-primary-active);
+        --bs-btn-disabled-color: var(--lyra-on-primary);
+        --bs-btn-disabled-bg: var(--lyra-primary);
+        --bs-btn-disabled-border-color: var(--lyra-primary);
+    }
+
+    .btn-outline-primary {
+        --bs-btn-color: var(--lyra-link);
+        --bs-btn-border-color: var(--lyra-primary-line);
+        --bs-btn-hover-color: var(--lyra-on-primary);
+        --bs-btn-hover-bg: var(--lyra-primary);
+        --bs-btn-hover-border-color: var(--lyra-primary);
+        --bs-btn-focus-shadow-rgb: var(--lyra-primary-rgb);
+        --bs-btn-active-color: var(--lyra-on-primary);
+        --bs-btn-active-bg: var(--lyra-primary-active);
+        --bs-btn-active-border-color: var(--lyra-primary-active);
+        --bs-btn-disabled-color: var(--lyra-link);
+        --bs-btn-disabled-border-color: var(--lyra-primary-line);
+    }
+
+    .btn-secondary {
+        --bs-btn-color: var(--lyra-ink);
+        --bs-btn-bg: var(--lyra-surface-2);
+        --bs-btn-border-color: var(--lyra-line-strong);
+        --bs-btn-hover-color: var(--lyra-ink);
+        --bs-btn-hover-bg: var(--lyra-surface-3);
+        --bs-btn-hover-border-color: var(--lyra-line-strong);
+        --bs-btn-focus-shadow-rgb: var(--lyra-ink-rgb);
+        --bs-btn-active-color: var(--lyra-ink);
+        --bs-btn-active-bg: var(--lyra-surface-3);
+        --bs-btn-active-border-color: var(--lyra-ink-muted);
+        --bs-btn-disabled-color: var(--lyra-ink-muted);
+        --bs-btn-disabled-bg: var(--lyra-surface-2);
+        --bs-btn-disabled-border-color: var(--lyra-line);
+    }
+
+    .btn-outline-secondary {
+        --bs-btn-color: var(--lyra-ink);
+        --bs-btn-border-color: var(--lyra-line-strong);
+        --bs-btn-hover-color: var(--lyra-ink);
+        --bs-btn-hover-bg: var(--lyra-surface-3);
+        --bs-btn-hover-border-color: var(--lyra-line-strong);
+        --bs-btn-active-color: var(--lyra-ink);
+        --bs-btn-active-bg: var(--lyra-surface-3);
+        --bs-btn-active-border-color: var(--lyra-ink-muted);
+    }
+
+    .btn-link {
+        --bs-btn-color: var(--lyra-link);
+        --bs-btn-hover-color: var(--lyra-link-hover);
+        --bs-btn-active-color: var(--lyra-link-hover);
+        --bs-btn-font-weight: 500;
+    }
+
+    .nav-pills {
+        --bs-nav-pills-link-active-color: var(--lyra-on-primary);
+        --bs-nav-pills-link-active-bg: var(--lyra-primary);
+        --bs-nav-pills-border-radius: var(--lyra-radius-pill);
+    }
+
+    .nav-tabs {
+        --bs-nav-tabs-border-color: var(--lyra-line);
+        --bs-nav-tabs-link-active-color: var(--lyra-ink);
+        --bs-nav-tabs-link-active-bg: transparent;
+        --bs-nav-tabs-link-active-border-color: transparent transparent var(--lyra-primary);
+        --bs-nav-tabs-link-hover-border-color: transparent transparent var(--lyra-line-strong);
+    }
+
+    .pagination {
+        --bs-pagination-color: var(--lyra-link);
+        --bs-pagination-bg: var(--lyra-surface);
+        --bs-pagination-border-color: var(--lyra-line);
+        --bs-pagination-hover-color: var(--lyra-link-hover);
+        --bs-pagination-focus-box-shadow: 0 0 0 .25rem rgba(var(--lyra-primary-rgb), .3);
+        --bs-pagination-active-color: var(--lyra-on-primary);
+        --bs-pagination-active-bg: var(--lyra-primary);
+        --bs-pagination-active-border-color: var(--lyra-primary);
+    }
+
+    .list-group {
+        --bs-list-group-bg: var(--lyra-surface);
+        --bs-list-group-border-color: var(--lyra-line);
+        --bs-list-group-active-color: var(--lyra-on-primary);
+        --bs-list-group-active-bg: var(--lyra-primary);
+        --bs-list-group-active-border-color: var(--lyra-primary);
+    }
+
+    .dropdown-menu {
+        --bs-dropdown-bg: var(--lyra-surface);
+        --bs-dropdown-border-color: var(--lyra-line);
+        --bs-dropdown-border-radius: var(--lyra-radius-m);
+        --bs-dropdown-inner-border-radius: calc(var(--lyra-radius-m) - 1px);
+        --bs-dropdown-box-shadow: var(--lyra-shadow-2);
+        --bs-dropdown-link-color: var(--lyra-ink);
+        --bs-dropdown-link-hover-color: var(--lyra-ink);
+        --bs-dropdown-link-hover-bg: var(--lyra-primary-subtle);
+        --bs-dropdown-link-active-color: var(--lyra-on-primary);
+        --bs-dropdown-link-active-bg: var(--lyra-primary);
+        --bs-dropdown-divider-bg: var(--lyra-line);
+        box-shadow: var(--bs-dropdown-box-shadow);
+        padding: .375rem;
+
+        .dropdown-item {
+            border-radius: var(--lyra-radius-s);
+        }
+    }
+
+    .progress,
+    .progress-stacked {
+        --bs-progress-bg: var(--lyra-surface-3);
+        --bs-progress-bar-bg: var(--lyra-primary);
+        --bs-progress-bar-color: var(--lyra-on-primary);
+        --bs-progress-border-radius: var(--lyra-radius-pill);
+    }
+
+    .card {
+        --bs-card-bg: var(--lyra-surface);
+        --bs-card-border-color: var(--lyra-line);
+        --bs-card-border-radius: var(--lyra-radius-l);
+        --bs-card-inner-border-radius: calc(var(--lyra-radius-l) - 1px);
+        --bs-card-cap-bg: var(--lyra-surface-2);
+    }
+
+    .modal {
+        --bs-modal-bg: var(--lyra-surface);
+        --bs-modal-border-color: var(--lyra-line);
+        --bs-modal-border-radius: var(--lyra-radius-l);
+        --bs-modal-inner-border-radius: calc(var(--lyra-radius-l) - 1px);
+        --bs-modal-box-shadow: var(--lyra-shadow-3);
+        --bs-modal-header-border-color: var(--lyra-line);
+        --bs-modal-footer-border-color: var(--lyra-line);
+    }
+
+    .popover {
+        --bs-popover-bg: var(--lyra-surface);
+        --bs-popover-border-color: var(--lyra-line);
+        --bs-popover-box-shadow: var(--lyra-shadow-2);
+    }
+
+    .toast {
+        --bs-toast-bg: var(--lyra-surface);
+        --bs-toast-border-color: var(--lyra-line);
+        --bs-toast-box-shadow: var(--lyra-shadow-2);
+    }
+
+    .form-control,
+    .form-select {
+        background-color: var(--lyra-surface);
+        border-color: var(--lyra-line-strong);
+
+        &:focus {
+            border-color: var(--lyra-primary);
+            box-shadow: 0 0 0 .25rem rgba(var(--lyra-primary-rgb), .22);
+        }
+    }
+
+    .form-check-input {
+        border-color: var(--lyra-line-strong);
+
+        &:checked,
+        &[type="checkbox"]:indeterminate {
+            background-color: var(--lyra-primary);
+            border-color: var(--lyra-primary);
+        }
+
+        &:focus {
+            border-color: var(--lyra-primary);
+            box-shadow: 0 0 0 .25rem rgba(var(--lyra-primary-rgb), .22);
+        }
+    }
+
+    .form-range {
+        accent-color: var(--lyra-primary);
+    }
+
+    .text-primary {
+        color: var(--lyra-link) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .border-primary {
+        border-color: var(--lyra-primary) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .link-primary {
+        color: var(--lyra-link) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .table {
+        --bs-table-border-color: var(--lyra-line);
+        --bs-table-striped-bg: var(--lyra-surface-2);
+        --bs-table-hover-bg: var(--lyra-primary-subtle);
+    }
+}

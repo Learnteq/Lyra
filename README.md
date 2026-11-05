@@ -1,0 +1,63 @@
+# Lyra by Learnteq
+
+Modernes, schnelles und upgrade-sicheres Theme für Moodle 5.2 und 5.3 LTS, mit
+visuellem Page Builder, Live-Customizer und Editor-Erweiterung.
+
+Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL v3 oder später.
+
+## Bestandteile
+
+| Komponente | Verzeichnis im Repository | Installationsort in Moodle | Status |
+|---|---|---|---|
+| `theme_lyra` | `theme/lyra` | `public/theme/lyra` | Phase 1 fertig (0.1.0) |
+| `local_lyra` | `local/lyra` | `public/local/lyra` | geplant (Phase 2 bis 4) |
+| `block_lyra` | `blocks/lyra` | `public/blocks/lyra` | geplant (Phase 2) |
+| `tiny_lyra` | `tiny/lyra` | `public/lib/editor/tiny/plugins/lyra` | geplant (Phase 4) |
+
+Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
+
+## Voraussetzungen
+
+* Moodle 5.2 oder 5.3 (ab 5.1 liegt der Web-Code unter `public/`)
+* PHP 8.3 oder 8.4
+* PostgreSQL 17 oder MariaDB 11.4 (Mindestversionen von Moodle 5.3)
+
+## Installation
+
+1. ZIP `theme_lyra-<version>.zip` unter *Website-Administration > Plugins > Plugin installieren* hochladen
+   oder den Ordner `theme/lyra` nach `public/theme/lyra` kopieren.
+2. Upgrade bestätigen (oder `php admin/cli/upgrade.php`).
+3. Unter *Darstellung > Themes* das Theme **Lyra** auswählen.
+4. Der **Einrichtungsassistent** erscheint als Hinweis unten rechts: Logo, Skin, Markenfarbe,
+   Header und Login wählen, fertig. Er ist jederzeit unter `/theme/lyra/setup.php` erreichbar.
+5. Optional: Dark Mode unter *Darstellung > Boost > Farbmodi* aktivieren. Lyra nutzt den Moodle-Mechanismus.
+
+Ausführliche Anleitung für Administrator:innen: [docs/ADMIN-GUIDE.de.md](docs/ADMIN-GUIDE.de.md).
+
+## Für Entwickler:innen
+
+* Architektur und Entscheidungen: [docs/adr/0001-architecture.md](docs/adr/0001-architecture.md)
+* Eigene Erweiterungen und Tokens: [docs/DEVELOPER-GUIDE.md](docs/DEVELOPER-GUIDE.md)
+* Kompatibilität und Overrides: [COMPATIBILITY.md](COMPATIBILITY.md)
+* Checkliste für neue Moodle-Versionen: [UPGRADING.md](UPGRADING.md)
+* Änderungen: [CHANGES.md](CHANGES.md)
+
+### Hilfsskripte
+
+| Skript | Zweck |
+|---|---|
+| `scripts/build-zips.sh` | Erzeugt installierbare ZIPs je Komponente in `dist/` |
+| `scripts/cleanroom-audit.sh` | Volltextsuche nach fremden Marken, Gedankenstrichen und unerlaubten externen URLs |
+| `scripts/rename-prefix.sh` | Benennt alle Komponenten auf das Präfix `ltlyra` um, falls die Namen im Plugin-Verzeichnis vergeben sind |
+
+## Datenschutz
+
+Lyra lädt im Standard keine externen Ressourcen: Schriften werden mitgeliefert, es gibt kein
+CDN und kein Tracking. Das Theme speichert nur die Nutzerpräferenz für den Fokus-Modus
+(Privacy-API-Export vorhanden).
+
+## Lizenz und Schriften
+
+* Code: GNU GPL v3 oder später, siehe [LICENSE](LICENSE).
+* Schriften: Fraunces und Atkinson Hyperlegible Next, SIL Open Font License 1.1
+  (Lizenztexte in `theme/lyra/fonts/`). Für Lyra auf Latin und Latin Extended reduziert.
