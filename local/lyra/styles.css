@@ -1,0 +1,785 @@
+/* Lyra builder sections. Plain CSS, logical properties only (RTL).
+   Uses the theme_lyra tokens with Bootstrap fallbacks, so sections also look right in Boost. */
+.lyra-section {
+    --ls-ink: var(--lyra-ink, var(--bs-body-color));
+    --ls-muted: var(--lyra-ink-muted, var(--bs-secondary-color));
+    --ls-surface: var(--lyra-card-bg, var(--bs-body-bg));
+    --ls-line: var(--lyra-card-border, var(--bs-border-color));
+    --ls-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+    --ls-radius-image: var(--lyra-radius-image, var(--bs-border-radius-lg));
+    --ls-shadow: var(--lyra-shadow-1, var(--bs-box-shadow-sm));
+    --ls-space: calc(clamp(2.5rem, 1.5rem + 4vw, 5rem) * var(--lyra-density, 1));
+    position: relative;
+    padding-block: var(--ls-space);
+    color: var(--ls-ink);
+}
+
+.lyra-section__inner {
+    inline-size: 100%;
+    max-inline-size: var(--lyra-container, 1240px);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, .5rem + 2vw, 2rem); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-width-narrow .lyra-section__inner {
+    max-inline-size: 52rem;
+}
+
+.lyra-width-wide .lyra-section__inner {
+    max-inline-size: none;
+}
+
+.lyra-space-none {
+    --ls-space: 0;
+}
+
+.lyra-space-s {
+    --ls-space: calc(clamp(1.25rem, 1rem + 1.5vw, 2rem) * var(--lyra-density, 1));
+}
+
+.lyra-space-l {
+    --ls-space: calc(clamp(3.5rem, 2rem + 6vw, 7rem) * var(--lyra-density, 1));
+}
+
+.lyra-space-xl {
+    --ls-space: calc(clamp(4.5rem, 2.5rem + 8vw, 9rem) * var(--lyra-density, 1));
+}
+
+.lyra-bg-surface {
+    background-color: var(--lyra-surface, var(--bs-body-bg));
+}
+
+.lyra-bg-subtle {
+    background-color: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle));
+}
+
+.lyra-bg-brand {
+    --ls-ink: var(--lyra-on-gradient, #fff);
+    --ls-muted: var(--lyra-on-gradient, #fff);
+    background: var(--lyra-gradient-strong, var(--bs-primary));
+}
+
+.lyra-bg-dark {
+    --ls-ink: #fff;
+    --ls-muted: rgba(255, 255, 255, .86);
+    background-color: color-mix(in srgb, var(--lyra-ink, #111) 92%, var(--lyra-primary, #000));
+}
+
+.lyra-bg-brand a:not(.btn),
+.lyra-bg-dark a:not(.btn) {
+    color: inherit;
+    text-decoration-line: underline;
+}
+
+.lyra-align-center .lyra-sectionhead,
+.lyra-align-center .lyra-hero__body,
+.lyra-align-center .lyra-cta__body {
+    text-align: center;
+    margin-inline: auto;
+}
+
+@media (max-width: 767.98px) {
+    .lyra-hide-sm {
+        display: none !important; /* stylelint-disable-line declaration-no-important */
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .lyra-hide-md {
+        display: none !important; /* stylelint-disable-line declaration-no-important */
+    }
+}
+
+@media (min-width: 1200px) {
+    .lyra-hide-lg {
+        display: none !important; /* stylelint-disable-line declaration-no-important */
+    }
+}
+
+.lyra-section__badge {
+    display: inline-block;
+    margin-block-end: 1rem;
+    padding: .25rem .75rem;
+    border: 1px dashed currentColor;
+    border-radius: 999px;
+    font-size: .8125rem;
+}
+
+/* Section header. */
+.lyra-sectionhead {
+    max-inline-size: 48rem;
+    margin-block-end: clamp(1.5rem, 1rem + 2vw, 2.5rem); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-sectionhead__title {
+    margin-block-end: .5rem;
+    font-size: var(--lyra-step-4, 2rem);
+}
+
+.lyra-section .lyra-eyebrow {
+    margin-block-end: .5rem;
+    font-size: var(--lyra-step-n1, .875rem);
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--lyra-accent-strong, var(--bs-primary-text-emphasis));
+}
+
+.lyra-bg-brand .lyra-eyebrow,
+.lyra-bg-dark .lyra-eyebrow {
+    color: inherit;
+}
+
+.lyra-section .lyra-lead {
+    font-size: var(--lyra-step-1, 1.125rem);
+    color: var(--ls-muted);
+}
+
+.lyra-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-block-start: 1.5rem;
+}
+
+.lyra-align-center .lyra-actions {
+    justify-content: center;
+}
+
+.lyra-more {
+    margin-block-start: 2rem;
+    text-align: center;
+}
+
+.lyra-empty {
+    color: var(--ls-muted);
+}
+
+/* Hero. */
+.lyra-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem clamp(2rem, 4vw, 4rem); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-hero__body {
+    flex: 3 1 24rem;
+    min-inline-size: 0;
+    max-inline-size: 46rem;
+}
+
+.lyra-hero__media {
+    flex: 2 1 18rem;
+}
+
+.lyra-hero__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--ls-radius-image);
+    box-shadow: var(--lyra-shadow-3, var(--bs-box-shadow));
+}
+
+.lyra-hero__title {
+    margin-block-end: 1rem;
+    font-size: var(--lyra-step-6, 3rem);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+}
+
+.lyra-hero__lead {
+    margin-block-end: 0;
+    font-size: var(--lyra-step-1, 1.25rem);
+    color: var(--ls-muted);
+    max-inline-size: 38rem;
+}
+
+.lyra-hero__search {
+    display: flex;
+    gap: .5rem;
+    margin-block-start: 1.75rem;
+    max-inline-size: 36rem;
+}
+
+.lyra-hero__search .form-control {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.lyra-variant--centered .lyra-hero {
+    justify-content: center;
+    text-align: center;
+}
+
+.lyra-variant--centered .lyra-hero__body {
+    margin-inline: auto;
+}
+
+.lyra-variant--centered .lyra-hero__lead,
+.lyra-variant--centered .lyra-hero__search {
+    margin-inline: auto;
+}
+
+.lyra-variant--centered .lyra-actions {
+    justify-content: center;
+}
+
+.lyra-variant--fullbleed {
+    --ls-ink: #fff;
+    --ls-muted: rgba(255, 255, 255, .9);
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--lyra-gradient-strong, var(--bs-primary));
+    min-block-size: min(80vh, 44rem); /* stylelint-disable-line csstree/validator */
+    display: flex;
+    align-items: center;
+}
+
+.lyra-variant--fullbleed .lyra-section__inner {
+    position: relative;
+}
+
+.lyra-hero__bg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.lyra-variant--fullbleed {
+    position: relative;
+}
+
+.lyra-variant--fullbleed::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(8, 12, 20, .72), rgba(8, 12, 20, .25));
+}
+
+[dir="rtl"] .lyra-variant--fullbleed::before {
+    background: linear-gradient(270deg, rgba(8, 12, 20, .72), rgba(8, 12, 20, .25));
+}
+
+.lyra-variant--fullbleed:has(.lyra-hero--overlay-strong)::before {
+    background: rgba(8, 12, 20, .74);
+}
+
+.lyra-variant--fullbleed:has(.lyra-hero--overlay-light)::before {
+    background: linear-gradient(90deg, rgba(8, 12, 20, .55), rgba(8, 12, 20, .1));
+}
+
+.lyra-variant--fullbleed .lyra-hero__title,
+.lyra-variant--fullbleed .lyra-eyebrow {
+    color: #fff;
+}
+
+/* Rich text. */
+.lyra-richtext {
+    max-inline-size: 48rem;
+}
+
+.lyra-variant--wide .lyra-richtext {
+    max-inline-size: none;
+}
+
+.lyra-variant--twocolumn .lyra-richtext {
+    max-inline-size: none;
+    columns: 2 22rem;
+    column-gap: 3rem;
+}
+
+.lyra-richtext img {
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--ls-radius-image);
+}
+
+/* Grids. */
+.lyra-features,
+.lyra-courses,
+.lyra-categories {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(1rem, .5rem + 1.5vw, 1.75rem); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-cols-2 {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-cols-3 {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-cols-4 {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-card {
+    position: relative;
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--ls-shadow);
+    color: var(--ls-ink);
+}
+
+.lyra-card .stretched-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.lyra-card .stretched-link:focus-visible {
+    outline: none;
+}
+
+.lyra-card:focus-within {
+    outline: 3px solid var(--lyra-focus, var(--bs-primary));
+    outline-offset: 2px;
+}
+
+/* Features. */
+.lyra-feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.lyra-variant--cards .lyra-feature {
+    padding: 1.5rem;
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--ls-shadow);
+    flex-direction: column;
+}
+
+.lyra-variant--list .lyra-features {
+    grid-template-columns: 1fr;
+    max-inline-size: 48rem;
+}
+
+.lyra-feature__icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--lyra-radius-button, .75rem);
+    background: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle));
+    color: var(--lyra-link, var(--bs-primary));
+}
+
+.lyra-bg-brand .lyra-feature__icon,
+.lyra-bg-dark .lyra-feature__icon {
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+}
+
+.lyra-feature__icon .icon {
+    margin: 0;
+    font-size: 1.25rem;
+    inline-size: auto;
+    block-size: auto;
+}
+
+.lyra-feature__title {
+    margin-block-end: .375rem;
+    font-size: var(--lyra-step-1, 1.25rem);
+}
+
+.lyra-feature__text {
+    margin: 0;
+    color: var(--ls-muted);
+}
+
+/* Course cards. */
+.lyra-coursecard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lyra-coursecard__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.lyra-coursecard__body {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    padding: 1.125rem 1.25rem 1.375rem;
+}
+
+.lyra-coursecard__category {
+    margin: 0;
+    font-size: var(--lyra-step-n1, .8125rem);
+    font-weight: 600;
+    color: var(--lyra-accent-strong, var(--bs-primary-text-emphasis));
+}
+
+.lyra-coursecard__title {
+    margin: 0;
+    font-size: var(--lyra-step-1, 1.2rem);
+    line-height: 1.25;
+}
+
+.lyra-coursecard__summary,
+.lyra-coursecard__teachers {
+    margin: 0;
+    color: var(--ls-muted);
+    font-size: var(--lyra-step-n1, .9375rem);
+}
+
+.lyra-coursecard.is-hidden {
+    opacity: .8;
+}
+
+.lyra-variant--list .lyra-courses {
+    grid-template-columns: 1fr;
+}
+
+.lyra-variant--list .lyra-coursecard {
+    flex-direction: row;
+}
+
+.lyra-variant--list .lyra-coursecard__media {
+    flex: 0 0 min(14rem, 35%); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-variant--list .lyra-coursecard__media img {
+    block-size: 100%;
+}
+
+.lyra-courses--carousel {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(80%, 20rem); /* stylelint-disable-line csstree/validator */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block-end: 1rem;
+    overscroll-behavior-x: contain;
+}
+
+.lyra-courses--carousel > li {
+    scroll-snap-align: start;
+}
+
+.lyra-courses--carousel:focus-visible {
+    outline: 3px solid var(--lyra-focus, var(--bs-primary));
+    outline-offset: 4px;
+}
+
+/* Categories. */
+.lyra-categories {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-category {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+}
+
+.lyra-category__initial {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border-radius: var(--lyra-radius-button, .75rem);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fff;
+    background: var(--lyra-gradient-strong, var(--bs-primary));
+}
+
+.lyra-tone-1 .lyra-category__initial {
+    background: var(--lyra-primary, var(--bs-primary));
+    color: var(--lyra-on-primary, #fff);
+}
+
+.lyra-tone-2 .lyra-category__initial {
+    background: var(--lyra-accent-deep, var(--bs-success));
+}
+
+.lyra-tone-3 .lyra-category__initial {
+    background: color-mix(in srgb, var(--lyra-ink, #111) 88%, var(--lyra-primary, #000));
+}
+
+.lyra-category__title {
+    margin: 0;
+    font-size: var(--lyra-step-1, 1.15rem);
+}
+
+.lyra-category__count,
+.lyra-category__text {
+    margin: .125rem 0 0;
+    color: var(--ls-muted);
+    font-size: var(--lyra-step-n1, .9rem);
+}
+
+.lyra-variant--list .lyra-categories {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+/* Stats. */
+.lyra-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* stylelint-disable-line csstree/validator */
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.lyra-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: .25rem;
+}
+
+.lyra-variant--cards .lyra-stat {
+    padding: 1.5rem;
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+}
+
+.lyra-stat__value {
+    margin: 0;
+    font-family: var(--lyra-font-heading, inherit);
+    font-size: var(--lyra-step-6, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.lyra-stat__suffix {
+    margin-inline-start: .125rem;
+}
+
+.lyra-stat__label {
+    font-weight: 600;
+    color: var(--ls-muted);
+}
+
+/* Call to action. */
+.lyra-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem clamp(2rem, 4vw, 4rem); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-cta__body {
+    flex: 3 1 24rem;
+}
+
+.lyra-cta__media {
+    flex: 2 1 16rem;
+}
+
+.lyra-cta__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--ls-radius-image);
+}
+
+.lyra-cta__title {
+    font-size: var(--lyra-step-4, 2rem);
+    margin-block-end: .75rem;
+}
+
+.lyra-cta__text {
+    font-size: var(--lyra-step-1, 1.125rem);
+    color: var(--ls-muted);
+    max-inline-size: 40rem;
+}
+
+.lyra-variant--card .lyra-cta {
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem); /* stylelint-disable-line csstree/validator */
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--lyra-shadow-2, var(--bs-box-shadow));
+}
+
+.lyra-variant--band .lyra-cta {
+    justify-content: space-between;
+}
+
+/* FAQ. */
+.lyra-faq__items {
+    display: grid;
+    gap: .75rem;
+    max-inline-size: 52rem;
+}
+
+.lyra-variant--twocolumn .lyra-faq {
+    display: grid;
+    gap: 2rem 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); /* stylelint-disable-line csstree/validator */
+    align-items: start;
+}
+
+.lyra-faq__item {
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--lyra-radius-menu, var(--bs-border-radius));
+}
+
+.lyra-faq__question {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+}
+
+.lyra-faq__question::-webkit-details-marker {
+    display: none;
+}
+
+.lyra-faq__question::after {
+    content: "+";
+    flex: none;
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform var(--lyra-duration-2, .2s);
+}
+
+.lyra-faq__item[open] > .lyra-faq__question::after {
+    transform: rotate(45deg);
+}
+
+.lyra-faq__question:focus-visible {
+    outline: 3px solid var(--lyra-focus, var(--bs-primary));
+    outline-offset: 2px;
+    border-radius: inherit;
+}
+
+.lyra-faq__answer {
+    padding: 0 1.25rem 1.125rem;
+    color: var(--ls-muted);
+}
+
+.lyra-faq__answer > :last-child {
+    margin-block-end: 0;
+}
+
+/* Builder pages: full width canvas, page header replaced by the sections. */
+html[data-lyra-builderpage] #page-header {
+    display: none;
+}
+
+/* Extra element selectors: plugin styles load before the theme's compiled CSS. */
+html[data-lyra-builderpage] body #page.drawers .main-inner,
+html body.lyra-builderpage #page.drawers .main-inner {
+    max-width: none;
+    max-inline-size: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+html[data-lyra-builderpage] body #page-content,
+html[data-lyra-builderpage] body #region-main {
+    padding: 0;
+}
+
+html[data-lyra-builderpage] body #page.drawers {
+    padding-inline: 0;
+}
+
+html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
+    display: none;
+}
+
+.lyra-pagetools {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1.25rem;
+    z-index: 1030;
+}
+
+.lyra-jsoneditor {
+    font-family: var(--lyra-font-mono, monospace);
+    font-size: .875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyra-faq__question::after {
+        transition: none;
+    }
+}
+
+/* Sections inside block_lyra (narrow regions): compact spacing and type. */
+.block-lyra-content .lyra-section {
+    --ls-space: 1rem;
+    padding-block: .5rem;
+}
+
+.block-lyra-content .lyra-section__inner {
+    padding-inline: 0;
+}
+
+.block-lyra-content .lyra-sectionhead__title,
+.block-lyra-content .lyra-cta__title {
+    font-size: var(--lyra-step-2, 1.25rem);
+}
+
+.block-lyra-content .lyra-hero__title {
+    font-size: var(--lyra-step-3, 1.5rem);
+}
+
+.block-lyra-content .lyra-stat__value {
+    font-size: var(--lyra-step-3, 1.75rem);
+}
+
+.block-lyra-content .lyra-features,
+.block-lyra-content .lyra-courses,
+.block-lyra-content .lyra-categories {
+    grid-template-columns: 1fr;
+}
+
+.block-lyra-content .lyra-actions .btn-lg {
+    --bs-btn-padding-y: .5rem;
+    --bs-btn-font-size: 1rem;
+}
+
+.block-lyra-content .lyra-variant--card .lyra-cta {
+    padding: 1rem;
+    box-shadow: none;
+}
+
+.block-lyra-content .lyra-cta__body {
+    flex-basis: 100%;
+}
+
+.block-lyra-content .lyra-cta__text,
+.block-lyra-content .lyra-section .lyra-lead {
+    font-size: var(--lyra-step-0, 1rem);
+}
+
+.block-lyra-content .lyra-stats {
+    gap: .75rem;
+}

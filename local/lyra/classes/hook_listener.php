@@ -1,0 +1,82 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_lyra;
+
+use core\hook\output\before_html_attributes;
+use core\hook\output\before_standard_head_html_generation;
+
+/**
+ * Output hook callbacks of the Lyra builder (work with every theme).
+ *
+ * @package    local_lyra
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+final class hook_listener {
+    /**
+     * Whether a builder page renders the main content of this request.
+     *
+     * @return bool
+     */
+    private static function builder_page_active(): bool {
+        global $PAGE;
+        if (during_initial_install() || empty($PAGE)) {
+            return false;
+        }
+        if ($PAGE->pagetype === 'site-index' && api::frontpage_active()) {
+            api::set_current((int) get_config('local_lyra', 'frontpageid'));
+        }
+        return api::get_current() !== null;
+    }
+
+    /**
+     * Mark builder pages on the html element (header can become transparent above a hero).
+     *
+     * @param before_html_attributes $hook Hook.
+     */
+    public static function before_html_attributes(before_html_attributes $hook): void {
+        if (!self::builder_page_active()) {
+            return;
+        }
+        $hook->add_attribute('data-lyra-builderpage', '1');
+        global $PAGE;
+        if ($PAGE->pagetype === 'site-index' && get_config('local_lyra', 'frontpagemode') !== 'above') {
+            $hook->add_attribute('data-lyra-frontreplace', '1');
+        }
+        if (api::current_starts_with_hero()) {
+            $hook->add_attribute('data-lyra-hero', '1');
+        }
+    }
+
+    /**
+     * Meta description and robots for builder pages.
+     *
+     * @param before_standard_head_html_generation $hook Hook.
+     */
+    public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
+        if (!self::builder_page_active()) {
+            return;
+        }
+        $seo = json_decode((string) (api::get_current()['page']->seo ?? ''), true) ?: [];
+        if (!empty($seo['description'])) {
+            $hook->add_html('<meta name="description" content="' . s(format_string($seo['description'])) . '">' . "\n");
+        }
+        if (!empty($seo['noindex'])) {
+            $hook->add_html('<meta name="robots" content="noindex">' . "\n");
+        }
+    }
+}

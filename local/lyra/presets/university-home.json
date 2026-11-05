@@ -1,0 +1,67 @@
+{
+    "lyra": 1,
+    "title": "University: home page (English)",
+    "description": "Calm, editorial home page for universities: centered hero with search, faculties, featured programmes, key figures and FAQ.",
+    "slug": "university",
+    "pagetype": "landing",
+    "seo": {"description": "Study online: programmes, short courses and open learning resources."},
+    "document": {
+        "schemaversion": 1,
+        "sections": [
+            {
+                "uid": "s-uhero1",
+                "type": "hero",
+                "variant": "centered",
+                "settings": {
+                    "eyebrow": "Online campus",
+                    "heading": "Study at your own pace, with people who care.",
+                    "lead": "Degree programmes, short courses and open resources, in one accessible place.",
+                    "showsearch": true,
+                    "searchplaceholder": "Search programmes and courses"
+                },
+                "style": {"spacing": "xl", "background": "subtle", "align": "center"}
+            },
+            {
+                "uid": "s-ucats1",
+                "type": "categories",
+                "variant": "list",
+                "settings": {"heading": "Faculties", "intro": "Browse the faculties and their programmes.", "parentid": 0, "showcount": true, "showdescription": true},
+                "style": {"spacing": "l"}
+            },
+            {
+                "uid": "s-ugrid1",
+                "type": "coursegrid",
+                "variant": "carousel",
+                "settings": {"heading": "Featured courses", "source": "alphabetical", "limit": 9, "showsummary": true, "buttonlabel": "Browse all courses", "buttonurl": "/course/index.php"},
+                "style": {"spacing": "l", "background": "surface"}
+            },
+            {
+                "uid": "s-ustat1",
+                "type": "stats",
+                "variant": "cards",
+                "settings": {"heading": "The campus in numbers", "items": [
+                    {"source": "courses", "label": "Courses"}, {"source": "categories", "label": "Subject areas"},
+                    {"source": "activities", "label": "Learning activities"}, {"source": "users", "label": "Learners"}
+                ]},
+                "style": {"spacing": "l"}
+            },
+            {
+                "uid": "s-utext1",
+                "type": "richtext",
+                "variant": "twocolumn",
+                "settings": {"heading": "Accessible by design", "content": "<p>All courses follow WCAG 2.2 AA. Every learner can adjust text size, spacing and contrast with the display panel in the header.</p><p>Need support? The accessibility office helps with assistive technology, exam arrangements and alternative formats.</p>"},
+                "style": {"spacing": "l", "width": "narrow"}
+            },
+            {
+                "uid": "s-ufaq01",
+                "type": "faq",
+                "variant": "accordion",
+                "settings": {"heading": "Frequently asked questions", "items": [
+                    {"question": "How do I enrol?", "answer": "<p>Open a course and choose <strong>Enrol me</strong>.</p>"},
+                    {"question": "Can guests look around?", "answer": "<p>Many courses offer guest access to the first unit.</p>"}
+                ]},
+                "style": {"spacing": "l", "width": "narrow"}
+            }
+        ]
+    }
+}

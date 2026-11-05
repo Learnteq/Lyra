@@ -1,0 +1,19 @@
+{
+    "type": "coursegrid",
+    "variants": ["grid", "list", "carousel"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "intro": {"type": "text", "maxLength": 400, "default": ""},
+        "source": {"type": "enum", "enum": ["newest", "alphabetical", "category", "selected", "enrolled"]},
+        "categoryid": {"type": "integer", "minimum": 0, "default": 0},
+        "courseids": {"type": "intlist", "maxItems": 48},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 24, "default": 6},
+        "columns": {"type": "enum", "enum": ["3", "2", "4"]},
+        "showsummary": {"type": "boolean", "default": true},
+        "showcategory": {"type": "boolean", "default": true},
+        "showteachers": {"type": "boolean", "default": false},
+        "buttonlabel": {"type": "string", "maxLength": 60, "default": ""},
+        "buttonurl": {"type": "url", "default": "/course/index.php"}
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "type": "hero",
+    "variants": ["split", "centered", "fullbleed"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": "Learning that lasts."},
+        "lead": {"type": "text", "maxLength": 400, "default": ""},
+        "primarylabel": {"type": "string", "maxLength": 60, "default": ""},
+        "primaryurl": {"type": "url", "default": ""},
+        "secondarylabel": {"type": "string", "maxLength": 60, "default": ""},
+        "secondaryurl": {"type": "url", "default": ""},
+        "showsearch": {"type": "boolean", "default": true},
+        "searchplaceholder": {"type": "string", "maxLength": 80, "default": ""},
+        "image": {"type": "image", "default": ""},
+        "imagealt": {"type": "string", "maxLength": 200, "default": ""},
+        "overlay": {"type": "enum", "enum": ["medium", "light", "strong"]}
+    }
+}

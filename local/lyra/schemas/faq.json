@@ -1,0 +1,20 @@
+{
+    "type": "faq",
+    "variants": ["accordion", "twocolumn"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "intro": {"type": "text", "maxLength": 400, "default": ""},
+        "structureddata": {"type": "boolean", "default": true},
+        "items": {
+            "type": "items",
+            "maxItems": 30,
+            "items": {
+                "properties": {
+                    "question": {"type": "string", "maxLength": 200, "default": ""},
+                    "answer": {"type": "html", "maxLength": 4000, "default": ""}
+                }
+            }
+        }
+    }
+}

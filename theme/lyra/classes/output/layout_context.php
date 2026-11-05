@@ -84,6 +84,7 @@ final class layout_context {
                 'darkscope' => self::header_is_dark($config),
             ],
             'announcement' => $output instanceof core_renderer ? $output->lyra_announcement() : null,
+            'builder' => self::builder_context($page),
             'footer' => $output instanceof core_renderer ? $output->lyra_footer_context() : null,
             'jsonld' => $output instanceof core_renderer ? $output->lyra_jsonld() : '',
         ];
@@ -102,5 +103,26 @@ final class layout_context {
             return \theme_lyra\local\colour::readable_on($custom) === '#ffffff';
         }
         return in_array($config->headerstyle ?? 'light', ['brand', 'dark'], true);
+    }
+
+    /**
+     * Front page content from the Lyra builder (local_lyra), if installed and configured.
+     *
+     * The builder output is placed after the core main content marker, which Moodle needs to
+     * split the layout. In "replace" mode the core front page items are hidden with CSS
+     * (html[data-lyra-frontreplace]), so the skip link still lands right before the sections.
+     *
+     * @param moodle_page $page Page.
+     * @return array|null ['html' => string, 'above' => bool] or null.
+     */
+    public static function builder_context(moodle_page $page): ?array {
+        if ($page->pagetype !== 'site-index' || !class_exists('\\local_lyra\\api')) {
+            return null;
+        }
+        $html = \local_lyra\api::frontpage_html();
+        if ($html === '') {
+            return null;
+        }
+        return ['html' => $html, 'above' => get_config('local_lyra', 'frontpagemode') === 'above'];
     }
 }

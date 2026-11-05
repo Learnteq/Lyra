@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/categories
+
+    Course categories. Variants: tiles, list.
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "hascategories": true,
+        "categories": [{"name": "Data", "initial": "D", "url": "#", "hascount": true, "count": 4, "description": "", "tone": 0}]
+    }
+}}
+{{#hasheading}}
+    <header class="lyra-sectionhead">
+        {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+        <{{headingtag}} id="{{headingid}}" class="lyra-sectionhead__title">{{{heading}}}</{{headingtag}}>
+        {{#intro}}<p class="lyra-lead">{{{intro}}}</p>{{/intro}}
+    </header>
+{{/hasheading}}
+{{#hascategories}}
+    <ul class="lyra-categories">
+        {{#categories}}
+            <li class="lyra-category lyra-card lyra-tone-{{tone}}">
+                <span class="lyra-category__initial" aria-hidden="true">{{initial}}</span>
+                <div class="lyra-category__body">
+                    <h3 class="lyra-category__title"><a class="stretched-link" href="{{url}}">{{{name}}}</a></h3>
+                    {{#hascount}}<p class="lyra-category__count">{{#str}}coursecount, local_lyra, {{count}}{{/str}}</p>{{/hascount}}
+                    {{#description}}<p class="lyra-category__text">{{description}}</p>{{/description}}
+                </div>
+            </li>
+        {{/categories}}
+    </ul>
+{{/hascategories}}

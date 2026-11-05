@@ -1,0 +1,128 @@
+{
+    "lyra": 1,
+    "title": "Learnteq: Startseite (Weiterbildung)",
+    "description": "Startseite für Weiterbildungsanbieter und Akademien: Hero mit Kurssuche, Vorteile, aktuelle Kurse, Kennzahlen, Kategorien, FAQ und Call to Action.",
+    "slug": "startseite",
+    "pagetype": "frontpage",
+    "seo": {"description": "Digitale Weiterbildung, die bleibt: Kurse, Zertifikate und Lernpfade für Teams und Einzelpersonen."},
+    "document": {
+        "schemaversion": 1,
+        "sections": [
+            {
+                "uid": "s-hero01",
+                "type": "hero",
+                "variant": "split",
+                "settings": {
+                    "eyebrow": "Enabling digital education",
+                    "heading": "Weiterbildung, die im Alltag ankommt.",
+                    "lead": "Praxisnahe Kurse, klare Lernpfade und Zertifikate, die zählen. Für Teams, Hochschulen und alle, die weiterkommen wollen.",
+                    "primarylabel": "Kurse entdecken",
+                    "primaryurl": "/course/index.php",
+                    "secondarylabel": "Für Organisationen",
+                    "secondaryurl": "#angebot",
+                    "showsearch": true,
+                    "searchplaceholder": "Was möchten Sie lernen?",
+                    "image": "pix:demo/hero",
+                    "imagealt": ""
+                },
+                "style": {"spacing": "l", "background": "none"}
+            },
+            {
+                "uid": "s-feat01",
+                "type": "features",
+                "variant": "cards",
+                "settings": {
+                    "eyebrow": "Warum Learnteq",
+                    "heading": "Lernen, das zu Ihrem Arbeitstag passt",
+                    "columns": "3",
+                    "items": [
+                        {"icon": "clock", "title": "In kleinen Einheiten", "text": "Lerneinheiten von 10 bis 20 Minuten, die sich in jeden Kalender fügen."},
+                        {"icon": "certificate", "title": "Mit Nachweis", "text": "Zertifikate und Badges, die Lernerfolge sichtbar und überprüfbar machen."},
+                        {"icon": "users", "title": "Gemeinsam statt allein", "text": "Foren, Lerngruppen und Feedback von Lehrenden, die erreichbar sind."},
+                        {"icon": "device", "title": "Überall verfügbar", "text": "Im Browser und in der Moodle App, auch offline lesbar."},
+                        {"icon": "shield", "title": "DSGVO-konform", "text": "Betrieb in Deutschland, keine Tracker, keine externen Schriftarten."},
+                        {"icon": "chart", "title": "Fortschritt im Blick", "text": "Klare Lernpfade und Fortschrittsanzeigen für Lernende und Teams."}
+                    ]
+                },
+                "style": {"spacing": "l", "background": "surface", "anchor": "angebot"}
+            },
+            {
+                "uid": "s-grid01",
+                "type": "coursegrid",
+                "variant": "grid",
+                "settings": {
+                    "eyebrow": "Neu im Programm",
+                    "heading": "Aktuelle Kurse",
+                    "intro": "Frisch veröffentlicht und sofort startklar.",
+                    "source": "newest",
+                    "limit": 6,
+                    "columns": "3",
+                    "showsummary": true,
+                    "showcategory": true,
+                    "buttonlabel": "Alle Kurse ansehen",
+                    "buttonurl": "/course/index.php"
+                },
+                "style": {"spacing": "l"}
+            },
+            {
+                "uid": "s-stat01",
+                "type": "stats",
+                "variant": "band",
+                "settings": {
+                    "items": [
+                        {"source": "courses", "label": "Kurse"},
+                        {"source": "users", "suffix": "+", "label": "Lernende"},
+                        {"source": "manual", "value": "98", "suffix": "%", "label": "Weiterempfehlung"},
+                        {"source": "manual", "value": "24/7", "label": "Zugang, auch mobil"}
+                    ]
+                },
+                "style": {"spacing": "m", "background": "brand"}
+            },
+            {
+                "uid": "s-cats01",
+                "type": "categories",
+                "variant": "tiles",
+                "settings": {
+                    "eyebrow": "Themen",
+                    "heading": "Finden Sie Ihr Thema",
+                    "parentid": 0,
+                    "limit": 8,
+                    "showcount": true
+                },
+                "style": {"spacing": "l"}
+            },
+            {
+                "uid": "s-faq001",
+                "type": "faq",
+                "variant": "twocolumn",
+                "settings": {
+                    "eyebrow": "Fragen und Antworten",
+                    "heading": "Gut zu wissen",
+                    "intro": "Sie finden Ihre Frage nicht? Schreiben Sie uns, wir antworten in der Regel am selben Werktag.",
+                    "items": [
+                        {"question": "Wie melde ich mich für einen Kurs an?", "answer": "<p>Öffnen Sie den Kurs und wählen Sie <strong>Einschreiben</strong>. Bei kostenpflichtigen Kursen führt Sie Moodle durch die Zahlung.</p>"},
+                        {"question": "Erhalte ich ein Zertifikat?", "answer": "<p>Ja. Nach Abschluss aller Pflichtaktivitäten steht Ihr Zertifikat im Kurs zum Download bereit.</p>"},
+                        {"question": "Kann ich mobil lernen?", "answer": "<p>Ja, im Browser auf jedem Gerät und in der kostenlosen Moodle App.</p>"},
+                        {"question": "Gibt es Angebote für Teams?", "answer": "<p>Ja. Wir richten Lernpfade, Gruppen und Berichte für Ihr Team ein.</p>"}
+                    ]
+                },
+                "style": {"spacing": "l", "background": "surface"}
+            },
+            {
+                "uid": "s-cta001",
+                "type": "cta",
+                "variant": "split",
+                "settings": {
+                    "heading": "Bereit für den nächsten Schritt?",
+                    "text": "Starten Sie heute mit einem kostenfreien Einstiegskurs oder sprechen Sie mit uns über Ihr Team.",
+                    "primarylabel": "Jetzt starten",
+                    "primaryurl": "/login/signup.php",
+                    "secondarylabel": "Kontakt aufnehmen",
+                    "secondaryurl": "mailto:info@example.org",
+                    "image": "pix:demo/cta"
+                },
+                "style": {"spacing": "l"}
+            }
+        ]
+    }
+}

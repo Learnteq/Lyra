@@ -1,0 +1,8 @@
+{
+    "type": "richtext",
+    "variants": ["narrow", "wide", "twocolumn"],
+    "properties": {
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "content": {"type": "html", "maxLength": 40000, "default": ""}
+    }
+}

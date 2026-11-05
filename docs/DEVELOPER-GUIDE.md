@@ -1,8 +1,6 @@
 # Lyra developer guide
 
-This guide covers the theme layer (Phase 1). The section API of `local_lyra` (custom
-sections with class, Mustache template and JSON schema) is specified in
-`docs/adr/0001-architecture.md` section 7 and will be documented here in Phase 2.
+This guide covers the theme layer and the section API of `local_lyra`.
 
 ## Repository layout
 
@@ -70,3 +68,78 @@ about 4 KB minified). No jQuery, no framework.
 vendor/bin/phpunit --filter theme_lyra
 vendor/bin/behat --config <behat_dataroot>/behatrun/behat/behat.yml --tags=@theme_lyra
 ```
+
+## Building your own section (local_lyra)
+
+A section type is three files in any plugin, here `local_mysections`:
+
+1. **Class** `classes/lyra/section/pricing.php`
+
+```php
+namespace local_mysections\lyra\section;
+
+class pricing extends \local_lyra\local\section\base {
+    public static function get_type(): string {
+        return 'pricing';
+    }
+
+    public static function get_component(): string {
+        return 'local_mysections';
+    }
+
+    public function export_for_template(\renderer_base $output): array {
+        return $this->header_context() + [
+            'plans' => array_map(fn($p) => [
+                'name' => $this->text($p['name']),
+                'price' => $this->text($p['price']),
+            ], $this->settings['plans']),
+        ];
+    }
+}
+```
+
+2. **Schema** `schemas/pricing.json` (types: string, text, html, url, image, boolean,
+   integer, enum, intlist, items)
+
+```json
+{
+    "type": "pricing",
+    "variants": ["cards", "table"],
+    "properties": {
+        "heading": {"type": "string", "maxLength": 160},
+        "plans": {"type": "items", "maxItems": 4, "items": {"properties": {
+            "name": {"type": "string"}, "price": {"type": "string"}
+        }}}
+    }
+}
+```
+
+3. **Template** `templates/sections/pricing.mustache`, plus the string `section_pricing`.
+
+Register it with a hook listener (`db/hooks.php`):
+
+```php
+$callbacks = [[
+    'hook' => \local_lyra\hook\register_sections::class,
+    'callback' => [\local_mysections\hook_listener::class, 'register'],
+]];
+// In the listener: $hook->add(\local_mysections\lyra\section\pricing::class);
+```
+
+Rules:
+
+* Escape plain text with `$this->text()`, clean rich text with `$this->html()`, resolve URLs
+  with `$this->url()`. Never print raw settings.
+* Use `$this->heading_tag()` for the section heading (h1 on the first section of a page).
+* Override `get_cache_scope()` (return `CACHE_NONE` for personal content) and
+  `get_cache_key_parts()` (capability buckets) when the output depends on the viewer.
+* Style with `--lyra-*` tokens and Bootstrap fallbacks so the section works without theme_lyra.
+
+## Public API
+
+| Method | Purpose |
+|---|---|
+| `\local_lyra\api::render_page($pageid, $region)` | Published page as HTML (respects visibility, login, cache) |
+| `\local_lyra\api::frontpage_html()` | Front page content (used by theme_lyra) |
+| `\local_lyra\api::get_block_pages()` | Pages selectable in block_lyra |
+| `\local_lyra\local\page_manager` | Create, save draft, publish, rollback, duplicate, import, export, delete |

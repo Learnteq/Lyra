@@ -84,8 +84,8 @@
 }
 
 // Transparent variant: only when the page starts with a builder hero
-// (body class lyra-has-hero, set by local_lyra); solid after scrolling.
-html[data-lyra-header="transparent"]:not(.lyra-scrolled) body.lyra-has-hero {
+// (attribute data-lyra-hero on <html>, set by local_lyra); solid after scrolling.
+html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) {
     .lyra-header {
         --bs-navbar-color: rgba(255, 255, 255, .86);
         --bs-navbar-hover-color: #fff;
@@ -102,7 +102,7 @@ html[data-lyra-header="transparent"]:not(.lyra-scrolled) body.lyra-has-hero {
     }
 }
 
-html[data-lyra-header="transparent"] body.lyra-has-hero #page {
+html[data-lyra-header="transparent"][data-lyra-hero] #page {
     margin-block-start: 0;
 }
 

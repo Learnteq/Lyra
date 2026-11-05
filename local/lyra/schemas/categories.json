@@ -1,0 +1,13 @@
+{
+    "type": "categories",
+    "variants": ["tiles", "list"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "intro": {"type": "text", "maxLength": 400, "default": ""},
+        "parentid": {"type": "integer", "minimum": 0, "default": 0},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 24, "default": 8},
+        "showcount": {"type": "boolean", "default": true},
+        "showdescription": {"type": "boolean", "default": false}
+    }
+}

@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/manage
+
+    List of Lyra pages with actions.
+
+    Example context (json):
+    {
+        "haspages": true, "newurl": "#", "importurl": "#", "settingsurl": "#",
+        "pages": [{"title": "Home", "slug": "home", "viewurl": "#", "type": "Front page", "published": true,
+            "visible": true, "isfrontpage": true, "modified": "5/11/26",
+            "actions": [{"url": "#", "label": "Edit"}]}]
+    }
+}}
+<div class="lyra-manage">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a class="btn btn-primary" href="{{newurl}}">{{#str}}newpage, local_lyra{{/str}}</a>
+        <a class="btn btn-secondary" href="{{importurl}}">{{#str}}importpage, local_lyra{{/str}}</a>
+        <a class="btn btn-link" href="{{settingsurl}}">{{#str}}settings, local_lyra{{/str}}</a>
+    </div>
+    {{#haspages}}
+        <div class="table-responsive">
+            <table class="table generaltable align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}pagetitle, local_lyra{{/str}}</th>
+                        <th scope="col">{{#str}}pagetype, local_lyra{{/str}}</th>
+                        <th scope="col">{{#str}}status{{/str}}</th>
+                        <th scope="col">{{#str}}lastmodified{{/str}}</th>
+                        <th scope="col">{{#str}}actions{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#pages}}
+                        <tr>
+                            <td><a href="{{viewurl}}">{{title}}</a><br><small class="text-body-secondary">/{{slug}}</small></td>
+                            <td>{{type}}{{#isfrontpage}} <span class="badge text-bg-info">{{#str}}isfrontpage, local_lyra{{/str}}</span>{{/isfrontpage}}</td>
+                            <td>
+                                {{#published}}<span class="badge text-bg-success">{{#str}}status_published, local_lyra{{/str}}</span>{{/published}}
+                                {{^published}}<span class="badge text-bg-secondary">{{#str}}status_draft, local_lyra{{/str}}</span>{{/published}}
+                                {{^visible}}<span class="badge text-bg-warning">{{#str}}hidden, local_lyra{{/str}}</span>{{/visible}}
+                            </td>
+                            <td>{{modified}}</td>
+                            <td>
+                                <ul class="list-inline mb-0">
+                                    {{#actions}}<li class="list-inline-item"><a href="{{url}}">{{label}}</a></li>{{/actions}}
+                                </ul>
+                            </td>
+                        </tr>
+                    {{/pages}}
+                </tbody>
+            </table>
+        </div>
+    {{/haspages}}
+    {{^haspages}}
+        <p>{{#str}}nopages, local_lyra{{/str}}</p>
+    {{/haspages}}
+</div>

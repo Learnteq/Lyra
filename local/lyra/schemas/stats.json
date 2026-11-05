@@ -1,0 +1,19 @@
+{
+    "type": "stats",
+    "variants": ["band", "cards"],
+    "properties": {
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "items": {
+            "type": "items",
+            "maxItems": 6,
+            "items": {
+                "properties": {
+                    "source": {"type": "enum", "enum": ["manual", "courses", "users", "categories", "activities"]},
+                    "value": {"type": "string", "maxLength": 16, "default": ""},
+                    "suffix": {"type": "string", "maxLength": 8, "default": ""},
+                    "label": {"type": "string", "maxLength": 80, "default": ""}
+                }
+            }
+        }
+    }
+}

@@ -1,5 +1,16 @@
 # Changes
 
+## local_lyra 0.1.0 and block_lyra 0.1.0 (2026-11-05), Phase 2
+- Data model: pages (`local_lyra_page`) and revisions (`local_lyra_revision`, whole page document as JSON); draft, publish, archive (30 kept), rollback, duplicate, JSON import and export.
+- Section framework: class + Mustache template + JSON schema per type; strict normalisation (unknown keys dropped, unsafe URLs rejected, HTML cleaned on output); hook `\local_lyra\hook\register_sections` for third party sections.
+- Eight sections with variants: hero (split, centered, fullbleed; course search), rich text, features, course grid (grid, list, scroll snap carousel; real courses with visibility), category tiles, key figures (manual or live counts), call to action, FAQ (native details, schema.org FAQPage).
+- Per section: spacing, background, width, alignment, anchor, hide per breakpoint; visibility rules (audience, roles, cohorts, languages, time window), evaluated before caching.
+- Rendering with MUC cache per revision, section, language and theme revision; course and category events purge data driven output.
+- Landing pages `/local/lyra/page.php?slug=...` with draft preview, meta description and noindex; front page integration (replace or above core content); transparent header above a hero.
+- Administration: page list, page settings, expert JSON editor with schema reference, revisions; two starter presets (Learnteq Startseite, University home) with own SVG illustrations; CLI `local/lyra/cli/demo.php`.
+- block_lyra: renders a published Lyra page in any block region, compact styles for narrow regions.
+- Privacy: authorship export and anonymisation.
+
 ## 0.3.0 (2026-11-05)
 - Default design in the style of the Learnteq logo: mint to blue gradient (`#2BE19E` to `#117DD6`) as accent line, progress and login panel; gradient buttons with an accessible variant (`#19835C` to `#1077CB`, white text 4.5:1 on both ends); generous radii; lift effects.
 - Login page: failed attempts of the current browser session with the lockout rule (not account specific, no account enumeration); security notice after login with the number of failed attempts on the account since the last login. Design options: card style, position and width, panel style and width, image overlay, background, logo in the panel, footer on/off.

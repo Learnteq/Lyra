@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [theme/lyra]
+        plugin: [theme/lyra, local/lyra, blocks/lyra]
         php: ['8.3', '8.4']
         moodle-branch: ['MOODLE_502_STABLE', 'MOODLE_503_STABLE']
         database: [pgsql, mariadb]
@@ -56,7 +56,11 @@ jobs:
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
       - name: Install moodle-plugin-ci
-        run: moodle-plugin-ci install --plugin ./plugin/${{ matrix.plugin }} --db-host=127.0.0.1
+        run: |
+          # block_lyra depends on local_lyra: install the builder as extra plugin for the other components.
+          mkdir -p extra
+          if [ "${{ matrix.plugin }}" != "local/lyra" ]; then cp -r ./plugin/local/lyra ./extra/local_lyra; fi
+          moodle-plugin-ci install --plugin ./plugin/${{ matrix.plugin }} --extra-plugins ./extra --db-host=127.0.0.1
         env:
           DB: ${{ matrix.database }}
           MOODLE_BRANCH: ${{ matrix.moodle-branch }}

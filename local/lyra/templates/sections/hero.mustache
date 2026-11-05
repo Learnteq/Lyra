@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/hero
+
+    Hero with heading, lead, buttons, optional course search and image. Variants: split, centered, fullbleed.
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "lead": "Lead", "showsearch": true, "searchurl": "#", "searchid": "s-1-search",
+        "searchplaceholder": "Search courses", "hasimage": false, "split": true, "fullbleed": false, "overlay": "medium"
+    }
+}}
+<div class="lyra-hero{{#fullbleed}} lyra-hero--overlay-{{overlay}}{{/fullbleed}}">
+    {{#fullbleed}}{{#hasimage}}<img class="lyra-hero__bg" src="{{image}}" alt="" fetchpriority="high" decoding="async">{{/hasimage}}{{/fullbleed}}
+    <div class="lyra-hero__body">
+        {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+        <{{headingtag}} id="{{headingid}}" class="lyra-hero__title">{{{heading}}}</{{headingtag}}>
+        {{#lead}}<p class="lyra-hero__lead">{{{lead}}}</p>{{/lead}}
+        {{#showsearch}}
+            <form class="lyra-hero__search" action="{{searchurl}}" method="get" role="search">
+                <label class="visually-hidden" for="{{searchid}}">{{#str}}searchcourses{{/str}}</label>
+                <input class="form-control form-control-lg" type="search" id="{{searchid}}" name="search" placeholder="{{searchplaceholder}}">
+                <button class="btn btn-primary btn-lg" type="submit">{{#str}}search{{/str}}</button>
+            </form>
+        {{/showsearch}}
+        {{#primary}}{{> local_lyra/sections/buttons }}{{/primary}}
+        {{^primary}}{{#secondary}}{{> local_lyra/sections/buttons }}{{/secondary}}{{/primary}}
+    </div>
+    {{^fullbleed}}
+        {{#hasimage}}
+            <div class="lyra-hero__media">
+                <img src="{{image}}" alt="{{imagealt}}" width="720" height="540" fetchpriority="high" decoding="async">
+            </div>
+        {{/hasimage}}
+    {{/fullbleed}}
+</div>

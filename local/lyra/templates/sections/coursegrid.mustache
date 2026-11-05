@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/coursegrid
+
+    Course cards from real Moodle data. Variants: grid, list, carousel (scroll snap, no JavaScript).
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "columns": "3", "hascourses": true, "carousel": false,
+        "courses": [{"id": 2, "name": "Course", "url": "#", "image": "", "hasimage": false, "summary": "Summary",
+            "category": "Category", "teachers": "", "hidden": false}],
+        "button": {"label": "All courses", "url": "#"}
+    }
+}}
+{{#hasheading}}
+    <header class="lyra-sectionhead">
+        {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+        <{{headingtag}} id="{{headingid}}" class="lyra-sectionhead__title">{{{heading}}}</{{headingtag}}>
+        {{#intro}}<p class="lyra-lead">{{{intro}}}</p>{{/intro}}
+    </header>
+{{/hasheading}}
+{{#hascourses}}
+    <ul class="lyra-courses lyra-cols-{{columns}}{{#carousel}} lyra-courses--carousel{{/carousel}}"{{#carousel}} tabindex="0" aria-label="{{heading}}"{{/carousel}}>
+        {{#courses}}
+            <li class="lyra-coursecard lyra-card{{#hidden}} is-hidden{{/hidden}}">
+                <div class="lyra-coursecard__media">
+                    <img src="{{image}}" alt="" loading="lazy" decoding="async" width="480" height="270">
+                </div>
+                <div class="lyra-coursecard__body">
+                    {{#category}}<p class="lyra-coursecard__category">{{{category}}}</p>{{/category}}
+                    <h3 class="lyra-coursecard__title"><a class="stretched-link" href="{{url}}">{{{name}}}</a></h3>
+                    {{#summary}}<p class="lyra-coursecard__summary">{{summary}}</p>{{/summary}}
+                    {{#teachers}}<p class="lyra-coursecard__teachers">{{teachers}}</p>{{/teachers}}
+                    {{#hidden}}<span class="badge text-bg-warning">{{#str}}hiddenfromstudents{{/str}}</span>{{/hidden}}
+                </div>
+            </li>
+        {{/courses}}
+    </ul>
+{{/hascourses}}
+{{^hascourses}}
+    <p class="lyra-empty">{{#str}}nocourses_found, local_lyra{{/str}}</p>
+{{/hascourses}}
+{{#button}}
+    <p class="lyra-more"><a class="btn btn-outline-secondary" href="{{url}}">{{{label}}}</a></p>
+{{/button}}

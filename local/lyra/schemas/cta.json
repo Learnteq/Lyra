@@ -1,0 +1,14 @@
+{
+    "type": "cta",
+    "variants": ["band", "card", "split"],
+    "properties": {
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "text": {"type": "text", "maxLength": 400, "default": ""},
+        "primarylabel": {"type": "string", "maxLength": 60, "default": ""},
+        "primaryurl": {"type": "url", "default": ""},
+        "secondarylabel": {"type": "string", "maxLength": 60, "default": ""},
+        "secondaryurl": {"type": "url", "default": ""},
+        "image": {"type": "image", "default": ""},
+        "imagealt": {"type": "string", "maxLength": 200, "default": ""}
+    }
+}

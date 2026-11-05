@@ -164,7 +164,9 @@
                                 </div>
                             </div>
                         {{/overflow}}
+                        {{#lyra.builder.above}}<div class="lyra-page" data-region="lyra-page">{{{lyra.builder.html}}}</div>{{/lyra.builder.above}}
                         {{{ output.main_content }}}
+                        {{#lyra.builder}}{{^above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}{{/lyra.builder}}
                         {{{ output.activity_navigation }}}
                         {{{ output.course_content_footer }}}
 

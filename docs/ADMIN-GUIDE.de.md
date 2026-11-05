@@ -127,6 +127,38 @@ Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterst
   über die Anmeldeseite Konten ausspähen kann. Nach erfolgreicher Anmeldung sieht die Person einmalig,
   wie viele Fehlversuche es seit ihrer letzten Anmeldung auf ihrem Konto gab, mit Link zum Passwortwechsel.
 
+## 3c. Lyra Builder (local_lyra) und Lyra-Inhaltsblock (block_lyra)
+
+**Seiten verwalten**: *Website-Administration > Darstellung > Lyra Builder > Seiten*.
+
+1. **Neue Seite**: Titel, Adresse (Slug), Seitentyp und optional eine Startvorlage wählen
+   (z. B. "Learnteq: Startseite").
+2. **Bearbeiten**: In dieser Version mit dem Experten-Editor (JSON). Jede Eingabe wird gegen das
+   Schema des Section-Typs geprüft; unsichere Links und Skripte werden entfernt. Der visuelle Editor
+   mit Drag and Drop folgt in der nächsten Version.
+3. **Entwurf ansehen** zeigt die Seite, wie sie nach dem Veröffentlichen aussieht; Sections, die für
+   Sie aufgrund von Sichtbarkeitsregeln verborgen wären, sind markiert.
+4. **Veröffentlichen**: Erst dann sehen Besucher:innen die Änderungen. Frühere Fassungen bleiben unter
+   *Revisionen* erhalten (die letzten 30) und lassen sich als Entwurf wiederherstellen.
+5. **Export/Import**: Seiten als JSON-Datei sichern oder auf eine andere Website übertragen.
+
+**Startseite**: *Lyra Builder > Einstellungen > Startseite* wählt die veröffentlichte Seite. Im Modus
+"Ersetzen" werden die Standardinhalte der Moodle-Startseite ausgeblendet. Hinweis: In Moodle 5.3 muss
+die Startseite aktiviert sein (*Darstellung > Navigation*, "Startseite aktivieren"), sonst leitet
+Moodle nicht angemeldete Personen zur Anmeldung um.
+
+**Landingpages**: Jede veröffentlichte Seite ist unter `/local/lyra/page.php?slug=...` erreichbar
+(optional nur für angemeldete Personen, mit Meta-Beschreibung und "noindex").
+
+**Inhaltsblock**: Den Block "Lyra-Inhalt" im Bearbeitungsmodus auf Dashboard, Kurs- oder
+Kategorieseiten hinzufügen und in den Blockeinstellungen eine Seite (z. B. vom Typ "Blockinhalt")
+wählen.
+
+**Sections (Version 0.1.0)**: Hero (mit Kurssuche), Text, Vorteile, Kurs-Grid (echte Kurse, auch als
+Karussell), Kategorie-Kacheln, Kennzahlen (manuell oder live gezählt), Call to Action, FAQ.
+Pro Section: Abstand, Hintergrund (u. a. Markenverlauf), Breite, Ausrichtung, Anker, Ausblenden pro
+Bildschirmgröße und Sichtbarkeitsregeln (angemeldet/Gäste, Rollen, Kohorten, Sprachen, Zeitraum).
+
 ## 4. Dark Mode
 
 Lyra verwendet die Farbmodus-Funktion von Moodle:

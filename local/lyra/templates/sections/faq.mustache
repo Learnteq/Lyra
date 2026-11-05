@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/faq
+
+    Frequently asked questions with native details/summary (keyboard accessible without JavaScript). Variants: accordion, twocolumn.
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "items": [{"id": "s-1-q0", "question": "Question?", "answer": "<p>Answer</p>"}], "jsonld": ""
+    }
+}}
+<div class="lyra-faq">
+    {{#hasheading}}
+        <header class="lyra-sectionhead lyra-faq__head">
+            {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+            <{{headingtag}} id="{{headingid}}" class="lyra-sectionhead__title">{{{heading}}}</{{headingtag}}>
+            {{#intro}}<p class="lyra-lead">{{{intro}}}</p>{{/intro}}
+        </header>
+    {{/hasheading}}
+    <div class="lyra-faq__items">
+        {{#items}}
+            <details class="lyra-faq__item" id="{{id}}">
+                <summary class="lyra-faq__question">{{{question}}}</summary>
+                <div class="lyra-faq__answer">{{{answer}}}</div>
+            </details>
+        {{/items}}
+    </div>
+</div>
+{{#jsonld}}<script type="application/ld+json">{{{jsonld}}}</script>{{/jsonld}}

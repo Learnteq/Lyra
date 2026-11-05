@@ -1,0 +1,23 @@
+{
+    "type": "features",
+    "variants": ["grid", "cards", "list"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "intro": {"type": "text", "maxLength": 400, "default": ""},
+        "columns": {"type": "enum", "enum": ["3", "2", "4"]},
+        "items": {
+            "type": "items",
+            "maxItems": 12,
+            "items": {
+                "properties": {
+                    "icon": {"type": "enum", "enum": ["star", "graduation", "users", "clock", "certificate", "chat", "device",
+                        "chart", "shield", "globe", "lightbulb", "rocket", "heart", "book", "compass", "puzzle"]},
+                    "title": {"type": "string", "maxLength": 100, "default": ""},
+                    "text": {"type": "text", "maxLength": 400, "default": ""},
+                    "url": {"type": "url", "default": ""}
+                }
+            }
+        }
+    }
+}
