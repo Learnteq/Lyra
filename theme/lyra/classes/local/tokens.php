@@ -501,7 +501,13 @@ final class tokens {
         $config = $config ?? get_config('theme_lyra');
         $tokens = self::resolve($config);
         $fonts = self::font_stacks($tokens, $hascustomheading, $hascustombody);
-        $lightroles = self::colour_roles($tokens['primary'], $tokens['accent'], $tokens['ink'], $tokens['canvas'], $tokens['surface']);
+        $lightroles = self::colour_roles(
+            $tokens['primary'],
+            $tokens['accent'],
+            $tokens['ink'],
+            $tokens['canvas'],
+            $tokens['surface']
+        );
         $light = array_merge(
             self::structural($tokens, $fonts),
             self::element_metrics($tokens),
