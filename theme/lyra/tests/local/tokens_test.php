@@ -125,4 +125,54 @@ final class tokens_test extends \advanced_testcase {
         $this->assertStringStartsWith('"Lyra Brand"', $fonts['heading']);
         $this->assertStringStartsWith('"Lyra Brand"', $fonts['body']);
     }
+
+    /**
+     * Custom element colours are corrected to WCAG AA; dark mode ignores them.
+     */
+    public function test_element_roles_contrast(): void {
+        $tokens = tokens::resolve((object) [
+            'preset' => 'learnteq', 'buttonbg' => '#7fd3ff', 'buttonink' => '#ffffff', 'headingcolour' => '#cccccc',
+            'fieldborder' => '#f0f0f0', 'headerbg' => '#0c1022',
+        ]);
+        $roles = tokens::colour_roles($tokens['primary'], $tokens['accent'], $tokens['ink'], $tokens['canvas'], $tokens['surface']);
+        $el = tokens::element_roles($tokens, $roles, false);
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($el['lyra-btn-ink'], $el['lyra-btn-bg']), 'button');
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($el['lyra-btn-ink'], $el['lyra-btn-hover-bg']), 'button hover');
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($el['lyra-heading'], $roles['lyra-canvas']), 'heading');
+        $this->assertGreaterThanOrEqual(3.0, colour::contrast($el['lyra-field-border'], $el['lyra-field-bg']), 'field border');
+        $this->assertSame('#ffffff', $el['lyra-header-ink']);
+        // Both ends of the strong gradient carry white text.
+        $this->assertSame('#ffffff', $el['lyra-on-gradient']);
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($el['lyra-accent-deep'], '#ffffff'));
+        // Dark mode does not use light mode element colours.
+        $dark = tokens::colour_roles(
+            $tokens['primarydark'],
+            $tokens['accentdark'],
+            $tokens['inkdark'],
+            $tokens['canvasdark'],
+            $tokens['surfacedark']
+        );
+        $eldark = tokens::element_roles($tokens, $dark, true);
+        $this->assertArrayNotHasKey('lyra-header-bg', $eldark);
+        $this->assertSame($dark['lyra-surface'], $eldark['lyra-card-bg']);
+    }
+
+    /**
+     * The Learnteq preset follows the logo style; settings override presets; invalid values are ignored.
+     */
+    public function test_style_options(): void {
+        $tokens = tokens::resolve((object) ['preset' => 'learnteq']);
+        $this->assertSame([
+            'data-lyra-btn' => 'gradient', 'data-lyra-btnhover' => 'lift', 'data-lyra-linkfx' => 'rect',
+            'data-lyra-cardfx' => 'lift', 'data-lyra-accentline' => '1',
+        ], tokens::style_attributes($tokens));
+        $tokens = tokens::resolve((object) ['preset' => 'learnteq', 'buttonstyle' => 'outline', 'linkeffect' => 'bogus',
+            'radiuschip' => '6', 'radiusbutton' => 'pill']);
+        $this->assertSame('outline', $tokens['buttonstyle']);
+        $this->assertSame('rect', $tokens['linkeffect']);
+        $metrics = tokens::element_metrics($tokens);
+        $this->assertSame('6px', $metrics['lyra-radius-chip']);
+        $this->assertSame('999px', $metrics['lyra-radius-button']);
+        $this->assertSame('22px', $metrics['lyra-radius-card']);
+    }
 }

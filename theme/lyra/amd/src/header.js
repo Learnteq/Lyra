@@ -140,6 +140,10 @@ const initAnnouncement = () => {
         document.cookie = `lyra_announce=${bar.dataset.id}; Max-Age=31536000; Path=/; SameSite=Lax`;
         bar.remove();
     });
+    document.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-action="lyra-dismiss"]');
+        button?.closest('[data-region]')?.remove();
+    });
 };
 
 /**

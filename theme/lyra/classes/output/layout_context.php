@@ -81,12 +81,26 @@ final class layout_context {
                     ? ($config->headernavalign ?? 'start') : 'start',
                 'showsitename' => !empty($config->headersitename),
                 // Brand and dark headers switch Bootstrap components inside them to the dark scheme.
-                'darkscope' => in_array($config->headerstyle ?? 'light', ['brand', 'dark'], true),
+                'darkscope' => self::header_is_dark($config),
             ],
             'announcement' => $output instanceof core_renderer ? $output->lyra_announcement() : null,
             'footer' => $output instanceof core_renderer ? $output->lyra_footer_context() : null,
             'jsonld' => $output instanceof core_renderer ? $output->lyra_jsonld() : '',
         ];
         return $context;
+    }
+
+    /**
+     * Whether the header renders light text on a dark or brand background.
+     *
+     * @param \stdClass $config Theme config.
+     * @return bool
+     */
+    public static function header_is_dark(\stdClass $config): bool {
+        $custom = \theme_lyra\local\colour::normalise($config->headerbg ?? null);
+        if ($custom) {
+            return \theme_lyra\local\colour::readable_on($custom) === '#ffffff';
+        }
+        return in_array($config->headerstyle ?? 'light', ['brand', 'dark'], true);
     }
 }

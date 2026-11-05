@@ -43,6 +43,26 @@ final class tokens {
     /** @var array<string, float> Density multipliers. */
     public const DENSITY = ['compact' => 0.8, 'comfortable' => 1.0, 'airy' => 1.25];
 
+    /** @var array<string, string[]> Style options resolved from preset and settings (first value = neutral default). */
+    public const STYLE_OPTIONS = [
+        'buttonstyle' => ['solid', 'gradient', 'outline', 'soft'],
+        'buttonhover' => ['darken', 'lift', 'glow', 'shift', 'none'],
+        'buttonsize' => ['regular', 'compact', 'large'],
+        'buttontransform' => ['none', 'uppercase'],
+        'buttonweight' => ['600', '500', '700'],
+        'linkeffect' => ['underline', 'rect', 'grow', 'highlight'],
+        'cardhover' => ['none', 'lift', 'glow', 'border'],
+        'accentline' => ['0', '1'],
+    ];
+
+    /** @var string[] Element radius settings ('' = derived from the base radius, 'pill' = fully rounded). */
+    public const RADIUS_KEYS = ['radiusbutton', 'radiusfield', 'radiuscard', 'radiuschip', 'radiusmenu', 'radiusimage'];
+
+    /** @var string[] Element colour settings (light mode). */
+    public const ELEMENT_COLOUR_KEYS = [
+        'buttonbg', 'buttonink', 'cardbg', 'cardborder', 'fieldbg', 'fieldborder', 'headingcolour', 'headerbg', 'footerbg',
+    ];
+
     /** @var float[] Allowed modular type scale ratios. */
     public const TYPESCALES = ['1.2', '1.25', '1.333'];
 
@@ -80,6 +100,24 @@ final class tokens {
         }
         if (isset($config->radius) && $config->radius !== '' && is_numeric($config->radius)) {
             $tokens['radius'] = (string) max(0, min(32, (int) $config->radius));
+        }
+        foreach (self::STYLE_OPTIONS as $key => $values) {
+            if (isset($config->{$key}) && in_array((string) $config->{$key}, $values, true)) {
+                $tokens[$key] = (string) $config->{$key};
+            } else if (!in_array($tokens[$key] ?? null, $values, true)) {
+                $tokens[$key] = $values[0];
+            }
+        }
+        foreach (self::RADIUS_KEYS as $key) {
+            $value = (string) ($config->{$key} ?? '');
+            if ($value === 'pill' || ($value !== '' && is_numeric($value))) {
+                $tokens[$key] = $value === 'pill' ? 'pill' : (string) max(0, min(48, (int) $value));
+            } else if (!isset($tokens[$key])) {
+                $tokens[$key] = '';
+            }
+        }
+        foreach (self::ELEMENT_COLOUR_KEYS as $key) {
+            $tokens[$key] = colour::normalise($config->{$key} ?? null) ?? ($tokens[$key] ?? '');
         }
         $tokens['basefontsize'] = (string) max(14, min(20, (int) ($config->basefontsize ?? 16) ?: 16));
         $tokens['containerwidth'] = (string) max(960, min(1680, (int) ($config->containerwidth ?? 1240) ?: 1240));
@@ -266,6 +304,134 @@ final class tokens {
     }
 
     /**
+     * Element level colours, gradients and button colours for one colour mode.
+     *
+     * Admin chosen element colours apply to light mode only; dark mode always derives them from
+     * the dark tokens. Every combination that carries text is checked and corrected for WCAG AA.
+     *
+     * @param array $tokens Resolved tokens.
+     * @param array $roles Output of {@see colour_roles()} for the same mode.
+     * @param bool $dark Whether this is the dark mode block.
+     * @return array<string, string>
+     */
+    public static function element_roles(array $tokens, array $roles, bool $dark): array {
+        $canvas = $roles['lyra-canvas'];
+        $surface = $roles['lyra-surface'];
+        $ink = $roles['lyra-ink'];
+        $custom = static fn(string $key): ?string => (!$dark && !empty($tokens[$key])) ? $tokens[$key] : null;
+
+        // Brand gradient: decorative original (accent to brand, like the logo) and a "strong"
+        // variant whose both ends carry white text with at least 4.5:1.
+        $accentdeep = colour::satisfy($roles['lyra-accent'], [['#ffffff', colour::AA_TEXT]]) ?? $roles['lyra-primary'];
+        $gradientink = colour::contrast($roles['lyra-primary'], '#ffffff') >= colour::AA_TEXT
+            && colour::contrast($accentdeep, '#ffffff') >= colour::AA_TEXT ? '#ffffff' : $roles['lyra-on-primary'];
+
+        // Buttons.
+        $btnbg = $custom('buttonbg') ?? $roles['lyra-primary'];
+        $btnink = $custom('buttonink');
+        if ($btnink === null || colour::contrast($btnink, $btnbg) < colour::AA_TEXT) {
+            $btnink = $custom('buttonbg') ? colour::readable_on($btnbg, '#ffffff', colour::mix($ink, '#000000', 0.4))
+                : $roles['lyra-on-primary'];
+        }
+        if (colour::contrast($btnink, $btnbg) < colour::AA_TEXT) {
+            $btnbg = colour::satisfy($btnbg, [[$btnink, colour::AA_TEXT]]) ?? $roles['lyra-primary'];
+        }
+        $towards = colour::luminance($btnink) > 0.5 ? '#000000' : '#ffffff';
+        $btnhover = colour::satisfy(colour::mix($btnbg, $towards, 0.12), [[$btnink, colour::AA_TEXT]]) ?? $btnbg;
+        $btnactive = colour::satisfy(colour::mix($btnbg, $towards, 0.22), [[$btnink, colour::AA_TEXT]]) ?? $btnbg;
+
+        // Cards, fields and headings.
+        $cardbg = $custom('cardbg') ?? $surface;
+        $cardink = colour::satisfy($ink, [[$cardbg, colour::AAA_TEXT]]) ?? colour::readable_on($cardbg, '#ffffff', '#000000');
+        $cardborder = $custom('cardborder') ?? $roles['lyra-line'];
+        $fieldbg = $custom('fieldbg') ?? $surface;
+        $fieldborder = colour::satisfy($custom('fieldborder') ?? $roles['lyra-line-strong'], [
+            [$fieldbg, colour::AA_UI], [$canvas, colour::AA_UI],
+        ]) ?? $roles['lyra-line-strong'];
+        $heading = colour::satisfy($custom('headingcolour') ?? $ink, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT]])
+            ?? $ink;
+
+        $vars = [
+            'lyra-gradient' => 'linear-gradient(90deg, ' . $roles['lyra-accent'] . ', ' . $roles['lyra-brand'] . ')',
+            'lyra-gradient-strong' => 'linear-gradient(90deg, ' . $accentdeep . ', ' . $roles['lyra-primary'] . ')',
+            'lyra-on-gradient' => $gradientink,
+            'lyra-accent-deep' => $accentdeep,
+            'lyra-btn-bg' => $btnbg,
+            'lyra-btn-bg-rgb' => colour::rgb_list($btnbg),
+            'lyra-btn-ink' => $btnink,
+            'lyra-btn-hover-bg' => $btnhover,
+            'lyra-btn-active-bg' => $btnactive,
+            'lyra-card-bg' => $cardbg,
+            'lyra-card-ink' => $cardink,
+            'lyra-card-border' => $cardborder,
+            'lyra-field-bg' => $fieldbg,
+            'lyra-field-border' => $fieldborder,
+            'lyra-heading' => $heading,
+            'bs-heading-color' => $heading,
+        ];
+        $headerbg = $custom('headerbg');
+        if ($headerbg) {
+            $vars['lyra-header-bg'] = $headerbg;
+            $vars['lyra-header-ink'] = colour::readable_on($headerbg, '#ffffff', colour::mix($ink, '#000000', 0.4));
+        }
+        $footerbg = $custom('footerbg');
+        if ($footerbg) {
+            $footerink = colour::readable_on($footerbg, '#ffffff', colour::mix($ink, '#000000', 0.4));
+            $vars['lyra-footer-custom-bg'] = $footerbg;
+            $vars['lyra-footer-custom-ink'] = $footerink;
+            $vars['lyra-footer-custom-muted'] = colour::satisfy(
+                colour::mix($footerink, $footerbg, 0.2),
+                [[$footerbg, colour::MUTED_TEXT]]
+            ) ?? $footerink;
+        }
+        return $vars;
+    }
+
+    /**
+     * Element radii and button metrics (mode independent).
+     *
+     * @param array $tokens Resolved tokens.
+     * @return array<string, string>
+     */
+    public static function element_metrics(array $tokens): array {
+        $base = (int) $tokens['radius'];
+        $defaults = [
+            'radiusbutton' => $base * 0.75, 'radiusfield' => $base * 0.5, 'radiuscard' => $base * 1.5,
+            'radiuschip' => 'pill', 'radiusmenu' => $base, 'radiusimage' => $base,
+        ];
+        $vars = [];
+        foreach ($defaults as $key => $default) {
+            $value = $tokens[$key] !== '' ? $tokens[$key] : $default;
+            $vars['lyra-radius-' . substr($key, 6)] = $value === 'pill' ? '999px' : self::num((float) $value) . 'px';
+        }
+        $sizes = ['compact' => ['.375rem', '.875rem'], 'regular' => ['.5rem', '1.125rem'], 'large' => ['.75rem', '1.5rem']];
+        [$py, $px] = $sizes[$tokens['buttonsize']] ?? $sizes['regular'];
+        return $vars + [
+            'lyra-btn-py' => $py,
+            'lyra-btn-px' => $px,
+            'lyra-btn-weight' => $tokens['buttonweight'],
+            'lyra-btn-transform' => $tokens['buttontransform'],
+            'lyra-btn-tracking' => $tokens['buttontransform'] === 'uppercase' ? '.06em' : '.005em',
+        ];
+    }
+
+    /**
+     * Html attributes that switch style variants (buttons, links, cards, accent line).
+     *
+     * @param array $tokens Resolved tokens.
+     * @return array<string, string>
+     */
+    public static function style_attributes(array $tokens): array {
+        return [
+            'data-lyra-btn' => $tokens['buttonstyle'],
+            'data-lyra-btnhover' => $tokens['buttonhover'],
+            'data-lyra-linkfx' => $tokens['linkeffect'],
+            'data-lyra-cardfx' => $tokens['cardhover'],
+            'data-lyra-accentline' => $tokens['accentline'],
+        ];
+    }
+
+    /**
      * Non colour tokens shared by both colour modes.
      *
      * @param array $tokens Resolved tokens.
@@ -335,17 +501,21 @@ final class tokens {
         $config = $config ?? get_config('theme_lyra');
         $tokens = self::resolve($config);
         $fonts = self::font_stacks($tokens, $hascustomheading, $hascustombody);
+        $lightroles = self::colour_roles($tokens['primary'], $tokens['accent'], $tokens['ink'], $tokens['canvas'], $tokens['surface']);
         $light = array_merge(
             self::structural($tokens, $fonts),
-            self::colour_roles($tokens['primary'], $tokens['accent'], $tokens['ink'], $tokens['canvas'], $tokens['surface'])
+            self::element_metrics($tokens),
+            $lightroles,
+            self::element_roles($tokens, $lightroles, false)
         );
-        $dark = self::colour_roles(
+        $darkroles = self::colour_roles(
             $tokens['primarydark'],
             $tokens['accentdark'],
             $tokens['inkdark'],
             $tokens['canvasdark'],
             $tokens['surfacedark']
         );
+        $dark = array_merge($darkroles, self::element_roles($tokens, $darkroles, true));
         return 'html:root{' . self::declarations($light) . '}'
             . 'html:root[data-bs-theme=dark]{color-scheme:dark;' . self::declarations($dark) . '}'
             . '@media (prefers-reduced-motion: reduce){html:root{--lyra-duration-1:0ms;--lyra-duration-2:0ms;'

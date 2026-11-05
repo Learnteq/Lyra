@@ -6,31 +6,47 @@
 // [data-bs-theme=dark] component overrides and win by source order.
 .lyra {
     .btn {
-        --bs-btn-font-weight: 600;
-        --bs-btn-padding-x: 1rem;
+        --bs-btn-font-weight: var(--lyra-btn-weight);
+        --bs-btn-padding-x: var(--lyra-btn-px);
+        --bs-btn-padding-y: var(--lyra-btn-py);
+        --bs-btn-border-radius: var(--lyra-radius-button);
         --bs-btn-box-shadow: none;
-        letter-spacing: .005em;
+        letter-spacing: var(--lyra-btn-tracking);
+        text-transform: var(--lyra-btn-transform);
         transition:
             background-color var(--lyra-duration-1) var(--lyra-ease),
+            background-position var(--lyra-duration-3) var(--lyra-ease),
             border-color var(--lyra-duration-1) var(--lyra-ease),
             color var(--lyra-duration-1) var(--lyra-ease),
-            box-shadow var(--lyra-duration-2) var(--lyra-ease);
+            box-shadow var(--lyra-duration-2) var(--lyra-ease),
+            transform var(--lyra-duration-2) var(--lyra-ease);
+    }
+
+    .btn-sm {
+        --bs-btn-padding-x: .75rem;
+        --bs-btn-padding-y: .25rem;
+    }
+
+    .btn-icon {
+        --bs-btn-padding-x: .5rem;
+        text-transform: none;
+        letter-spacing: 0;
     }
 
     .btn-primary {
-        --bs-btn-color: var(--lyra-on-primary);
-        --bs-btn-bg: var(--lyra-primary);
-        --bs-btn-border-color: var(--lyra-primary);
-        --bs-btn-hover-color: var(--lyra-on-primary);
-        --bs-btn-hover-bg: var(--lyra-primary-hover);
-        --bs-btn-hover-border-color: var(--lyra-primary-hover);
-        --bs-btn-focus-shadow-rgb: var(--lyra-primary-rgb);
-        --bs-btn-active-color: var(--lyra-on-primary);
-        --bs-btn-active-bg: var(--lyra-primary-active);
-        --bs-btn-active-border-color: var(--lyra-primary-active);
-        --bs-btn-disabled-color: var(--lyra-on-primary);
-        --bs-btn-disabled-bg: var(--lyra-primary);
-        --bs-btn-disabled-border-color: var(--lyra-primary);
+        --bs-btn-color: var(--lyra-btn-ink);
+        --bs-btn-bg: var(--lyra-btn-bg);
+        --bs-btn-border-color: var(--lyra-btn-bg);
+        --bs-btn-hover-color: var(--lyra-btn-ink);
+        --bs-btn-hover-bg: var(--lyra-btn-hover-bg);
+        --bs-btn-hover-border-color: var(--lyra-btn-hover-bg);
+        --bs-btn-focus-shadow-rgb: var(--lyra-btn-bg-rgb);
+        --bs-btn-active-color: var(--lyra-btn-ink);
+        --bs-btn-active-bg: var(--lyra-btn-active-bg);
+        --bs-btn-active-border-color: var(--lyra-btn-active-bg);
+        --bs-btn-disabled-color: var(--lyra-btn-ink);
+        --bs-btn-disabled-bg: var(--lyra-btn-bg);
+        --bs-btn-disabled-border-color: var(--lyra-btn-bg);
     }
 
     .btn-outline-primary {
@@ -117,8 +133,8 @@
     .dropdown-menu {
         --bs-dropdown-bg: var(--lyra-surface);
         --bs-dropdown-border-color: var(--lyra-line);
-        --bs-dropdown-border-radius: var(--lyra-radius-m);
-        --bs-dropdown-inner-border-radius: calc(var(--lyra-radius-m) - 1px);
+        --bs-dropdown-border-radius: var(--lyra-radius-menu);
+        --bs-dropdown-inner-border-radius: calc(var(--lyra-radius-menu) - 1px);
         --bs-dropdown-box-shadow: var(--lyra-shadow-2);
         --bs-dropdown-link-color: var(--lyra-ink);
         --bs-dropdown-link-hover-color: var(--lyra-ink);
@@ -143,24 +159,26 @@
     }
 
     .card {
-        --bs-card-bg: var(--lyra-surface);
-        --bs-card-border-color: var(--lyra-line);
-        --bs-card-border-radius: var(--lyra-radius-l);
-        --bs-card-inner-border-radius: calc(var(--lyra-radius-l) - 1px);
+        --bs-card-bg: var(--lyra-card-bg);
+        --bs-card-color: var(--lyra-card-ink);
+        --bs-card-border-color: var(--lyra-card-border);
+        --bs-card-border-radius: var(--lyra-radius-card);
+        --bs-card-inner-border-radius: calc(var(--lyra-radius-card) - 1px);
         --bs-card-cap-bg: var(--lyra-surface-2);
     }
 
     .modal {
         --bs-modal-bg: var(--lyra-surface);
         --bs-modal-border-color: var(--lyra-line);
-        --bs-modal-border-radius: var(--lyra-radius-l);
-        --bs-modal-inner-border-radius: calc(var(--lyra-radius-l) - 1px);
+        --bs-modal-border-radius: var(--lyra-radius-menu);
+        --bs-modal-inner-border-radius: calc(var(--lyra-radius-menu) - 1px);
         --bs-modal-box-shadow: var(--lyra-shadow-3);
         --bs-modal-header-border-color: var(--lyra-line);
         --bs-modal-footer-border-color: var(--lyra-line);
     }
 
     .popover {
+        --bs-popover-border-radius: var(--lyra-radius-menu);
         --bs-popover-bg: var(--lyra-surface);
         --bs-popover-border-color: var(--lyra-line);
         --bs-popover-box-shadow: var(--lyra-shadow-2);
@@ -174,8 +192,9 @@
 
     .form-control,
     .form-select {
-        background-color: var(--lyra-surface);
-        border-color: var(--lyra-line-strong);
+        background-color: var(--lyra-field-bg);
+        border-color: var(--lyra-field-border);
+        border-radius: var(--lyra-radius-field);
 
         &:focus {
             border-color: var(--lyra-primary);
@@ -200,6 +219,26 @@
 
     .form-range {
         accent-color: var(--lyra-primary);
+    }
+
+    .badge {
+        --bs-badge-border-radius: var(--lyra-radius-chip);
+    }
+
+    .input-group > .form-control,
+    .input-group > .form-select,
+    .input-group > .btn {
+        border-radius: 0;
+    }
+
+    .input-group > :first-child {
+        border-start-start-radius: var(--lyra-radius-field);
+        border-end-start-radius: var(--lyra-radius-field);
+    }
+
+    .input-group > :last-child {
+        border-start-end-radius: var(--lyra-radius-field);
+        border-end-end-radius: var(--lyra-radius-field);
     }
 
     .text-primary {

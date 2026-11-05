@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0 (2026-11-05)
+- Default design in the style of the Learnteq logo: mint to blue gradient (`#2BE19E` to `#117DD6`) as accent line, progress and login panel; gradient buttons with an accessible variant (`#19835C` to `#1077CB`, white text 4.5:1 on both ends); generous radii; lift effects.
+- Login page: failed attempts of the current browser session with the lockout rule (not account specific, no account enumeration); security notice after login with the number of failed attempts on the account since the last login. Design options: card style, position and width, panel style and width, image overlay, background, logo in the panel, footer on/off.
+- Elements tab: corner radius per element (buttons, fields, cards, chips, menus, images) and colours per element (card, field, heading, header and footer background), each corrected to WCAG AA automatically.
+- Buttons & effects tab: button style (solid, gradient, outline, soft), hover effect (darken, lift, glow, colour sweep, none), size, weight, capitalisation, own button colours with contrast guard; link effects (underline, highlight box, growing line, marker), card effects (lift, glow, border), brand accent line.
+
 ## 0.2.0 (2026-11-05)
 - Stricter contrast engine: body text at least 7:1 (WCAG AAA), muted text 5.5:1, links 4.5:1 on page and surface backgrounds, focus rings and field borders 3:1, all in light and dark mode. New solver `colour::satisfy()` finds the closest brand compatible variant.
 - Links without underline by default (underline on hover and keyboard focus). Allowed only when links reach 3:1 against body text (WCAG technique G183); otherwise, or when the link colour would drift too far from the brand, Lyra underlines automatically. Option "Links: always underline".

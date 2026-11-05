@@ -139,6 +139,55 @@ if ($ADMIN->fulltree) {
     $page->add($select('linkstyle', ['auto' => $str('linkstyle_auto'), 'underline' => $str('linkstyle_underline')], 'auto'));
     $settings->add($page);
 
+    // Tab: Elements (radius and colours per element).
+    $page = new admin_settingpage('theme_lyra_elements', $str('tab_elements'));
+    $page->add(new admin_setting_heading('theme_lyra/elementradius', $str('elementradius'), $str('elementradius_desc')));
+    $radiuschoices = ['' => $str('radius_auto')];
+    foreach ([0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32] as $r) {
+        $radiuschoices[(string) $r] = $r . ' px';
+    }
+    $radiuschoices['pill'] = $str('radius_pill');
+    foreach (\theme_lyra\local\tokens::RADIUS_KEYS as $key) {
+        $page->add($select($key, $radiuschoices, ''));
+    }
+    $page->add(new admin_setting_heading('theme_lyra/elementcolours', $str('elementcolours'), $str('elementcolours_desc')));
+    foreach (['cardbg', 'cardborder', 'fieldbg', 'fieldborder', 'headingcolour', 'headerbg', 'footerbg'] as $key) {
+        $page->add(new \theme_lyra\admin\setting_colour($key));
+    }
+    $settings->add($page);
+
+    // Tab: Buttons and effects.
+    $page = new admin_settingpage('theme_lyra_buttons', $str('tab_buttons'));
+    $page->add(new admin_setting_heading('theme_lyra/buttonsheading', $str('buttons'), $str('buttons_desc')));
+    $page->add($select('buttonstyle', $presetdefault + [
+        'solid' => $str('buttonstyle_solid'), 'gradient' => $str('buttonstyle_gradient'),
+        'outline' => $str('buttonstyle_outline'), 'soft' => $str('buttonstyle_soft'),
+    ], ''));
+    $page->add($select('buttonhover', $presetdefault + [
+        'darken' => $str('buttonhover_darken'), 'lift' => $str('buttonhover_lift'), 'glow' => $str('buttonhover_glow'),
+        'shift' => $str('buttonhover_shift'), 'none' => $str('buttonhover_none'),
+    ], ''));
+    $page->add($select('buttonsize', $presetdefault + [
+        'compact' => $str('buttonsize_compact'), 'regular' => $str('buttonsize_regular'), 'large' => $str('buttonsize_large'),
+    ], ''));
+    $page->add($select('buttonweight', $presetdefault + ['500' => '500', '600' => '600', '700' => '700'], ''));
+    $page->add($select('buttontransform', $presetdefault + [
+        'none' => $str('buttontransform_none'), 'uppercase' => $str('buttontransform_uppercase'),
+    ], ''));
+    $page->add(new \theme_lyra\admin\setting_colour('buttonbg'));
+    $page->add(new \theme_lyra\admin\setting_colour('buttonink'));
+    $page->add(new admin_setting_heading('theme_lyra/effectsheading', $str('effects'), $str('effects_desc')));
+    $page->add($select('linkeffect', $presetdefault + [
+        'underline' => $str('linkeffect_underline'), 'rect' => $str('linkeffect_rect'),
+        'grow' => $str('linkeffect_grow'), 'highlight' => $str('linkeffect_highlight'),
+    ], ''));
+    $page->add($select('cardhover', $presetdefault + [
+        'none' => $str('cardhover_none'), 'lift' => $str('cardhover_lift'), 'glow' => $str('cardhover_glow'),
+        'border' => $str('cardhover_border'),
+    ], ''));
+    $page->add($select('accentline', $presetdefault + ['1' => $str('yes_'), '0' => $str('no_')], ''));
+    $settings->add($page);
+
     // Tab: Header.
     $page = new admin_settingpage('theme_lyra_header', $str('tab_header'));
     $page->add($select('headervariant', [
@@ -253,6 +302,32 @@ if ($ADMIN->fulltree) {
         PARAM_TEXT
     ));
     $page->add(new admin_setting_confightmleditor("$component/logintext", $str('logintext'), $str('logintext_desc'), ''));
+    $page->add(new admin_setting_heading('theme_lyra/logindesignheading', $str('logindesignoptions'), ''));
+    $page->add($select('logincardstyle', [
+        'elevated' => $str('logincard_elevated'), 'flat' => $str('logincard_flat'),
+        'outlined' => $str('logincard_outlined'), 'glass' => $str('logincard_glass'),
+    ], 'elevated'));
+    $page->add($select('logincardposition', [
+        'center' => $str('align_center'), 'start' => $str('align_start'), 'end' => $str('align_end'),
+    ], 'center'));
+    $page->add($select('logincardwidth', [
+        'narrow' => $str('width_narrow'), 'regular' => $str('width_regular'), 'wide' => $str('width_wide'),
+    ], 'regular'));
+    $page->add($select('loginpanelstyle', [
+        'gradient' => $str('loginpanel_gradient'), 'brand' => $str('loginpanel_brand'), 'dark' => $str('loginpanel_dark'),
+    ], 'gradient'));
+    $page->add($select('loginpanelwidth', ['35' => '35 %', '45' => '45 %', '55' => '55 %'], '45'));
+    $page->add($select('loginoverlay', [
+        'light' => $str('overlay_light'), 'medium' => $str('overlay_medium'), 'strong' => $str('overlay_strong'),
+    ], 'medium'));
+    $page->add($select('loginbackground', [
+        'subtle' => $str('loginbg_subtle'), 'canvas' => $str('loginbg_canvas'), 'gradient' => $str('loginbg_gradient'),
+    ], 'subtle'));
+    $page->add($checkbox('loginlogo', 1));
+    $page->add($checkbox('loginshowfooter', 1));
+    $page->add(new admin_setting_heading('theme_lyra/loginsecurityheading', $str('loginsecurity'), $str('loginsecurity_desc')));
+    $page->add($checkbox('loginfailures', 1));
+    $page->add($checkbox('loginfailurenotice', 1));
     $settings->add($page);
 
     // Tab: Course pages.

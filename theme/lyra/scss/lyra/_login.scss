@@ -185,3 +185,122 @@ html[data-bs-theme="dark"] .lyra-login--fullbg {
 .lyra-login .lyra-sitefooter {
     margin-block-start: 0;
 }
+
+// Login design options (data attributes on #page, see layout/login.php).
+.lyra-login[data-panel="gradient"] .lyra-login__panel:not(.has-image) {
+    background: var(--lyra-gradient-strong);
+}
+
+.lyra-login[data-panel="brand"] .lyra-login__panel:not(.has-image) {
+    background: var(--lyra-primary);
+}
+
+.lyra-login[data-panel="dark"] .lyra-login__panel:not(.has-image) {
+    background: color-mix(in srgb, var(--lyra-ink) 92%, var(--lyra-primary));
+}
+
+.lyra-login[data-overlay="light"] .lyra-login__panel.has-image::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(8, 12, 20, .62) 100%);
+}
+
+.lyra-login[data-overlay="strong"] .lyra-login__panel.has-image::after {
+    background: linear-gradient(180deg, rgba(8, 12, 20, .45) 0%, rgba(8, 12, 20, .88) 100%);
+}
+
+@media (min-width: 992px) {
+    .lyra-login--split[data-panelwidth="35"] .lyra-login__grid {
+        grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    }
+
+    .lyra-login--split[data-panelwidth="55"] .lyra-login__grid {
+        grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    }
+
+    .lyra-login[data-position="start"] .lyra-login__main {
+        justify-items: start;
+        padding-inline-start: #{"clamp(2rem, 6vw, 6rem)"};
+    }
+
+    .lyra-login[data-position="end"] .lyra-login__main {
+        justify-items: end;
+        padding-inline-end: #{"clamp(2rem, 6vw, 6rem)"};
+    }
+}
+
+.pagelayout-login .lyra-login[data-width="narrow"] #region-main-box.lyra-login__card {
+    max-inline-size: 26rem;
+}
+
+.pagelayout-login .lyra-login[data-width="wide"] #region-main-box.lyra-login__card {
+    max-inline-size: 36rem;
+}
+
+.pagelayout-login .lyra-login[data-card="flat"] #region-main-box.lyra-login__card {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.pagelayout-login .lyra-login[data-card="outlined"] #region-main-box.lyra-login__card {
+    box-shadow: none;
+    border: 2px solid var(--lyra-line-strong);
+}
+
+.pagelayout-login .lyra-login[data-card="glass"] #region-main-box.lyra-login__card {
+    background-color: rgba(var(--lyra-surface-rgb), .82);
+    backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.lyra-login--centered[data-background="canvas"] {
+    background: var(--lyra-canvas) !important; // stylelint-disable-line declaration-no-important
+}
+
+.lyra-login--centered[data-background="gradient"] {
+    background: var(--lyra-gradient-strong) !important; // stylelint-disable-line declaration-no-important
+}
+
+.lyra-login__logo {
+    display: block;
+    max-block-size: 56px;
+    inline-size: auto;
+    margin-block-end: 2rem;
+}
+
+.lyra-login--split .lyra-login__panel-content {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.lyra-loginfailures {
+    font-size: var(--lyra-step-n1);
+
+    p {
+        margin-block-end: .25rem;
+    }
+}
+
+.lyra-loginfailures__count {
+    font-weight: 700;
+}
+
+// Security notice after login.
+.lyra-securitynotice {
+    position: fixed;
+    inset-block-start: calc(64px + .75rem);
+    inset-inline: 0;
+    z-index: 1035;
+    display: flex;
+    justify-content: center;
+    padding-inline: 1rem;
+    pointer-events: none;
+}
+
+.lyra-securitynotice__inner {
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    max-inline-size: 48rem;
+    box-shadow: var(--lyra-shadow-3);
+}

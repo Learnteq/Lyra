@@ -4,11 +4,11 @@
     position: relative;
     margin-block: .5rem 2rem;
     padding: #{"clamp(1.25rem, .75rem + 2vw, 2.5rem)"};
-    border: 1px solid var(--lyra-line);
-    border-radius: var(--lyra-radius-xl);
+    border: 1px solid var(--lyra-card-border);
+    border-radius: var(--lyra-radius-card);
     background:
         radial-gradient(40rem 20rem at 0% 0%, var(--lyra-primary-subtle), transparent 70%),
-        var(--lyra-surface);
+        var(--lyra-card-bg);
     box-shadow: var(--lyra-shadow-1);
     overflow: hidden;
 
@@ -48,7 +48,7 @@
     inline-size: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: var(--lyra-radius-l);
+    border-radius: var(--lyra-radius-image);
     box-shadow: var(--lyra-shadow-2);
 }
 

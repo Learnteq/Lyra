@@ -116,9 +116,12 @@ final class hook_listener {
         if (output\core_renderer::focus_mode_available($PAGE) && get_user_preferences('theme_lyra_focusmode', false)) {
             $hook->add_attribute('data-lyra-focus', '1');
         }
+        foreach (local\tokens::style_attributes(local\tokens::resolve($config)) as $name => $value) {
+            $hook->add_attribute($name, $value);
+        }
         $hook->add_attribute('data-lyra-layout', ($config->layoutwidth ?? 'boxed') === 'full' ? 'full' : 'boxed');
-        $headerstyle = $config->headerstyle ?? 'light';
-        $hook->add_attribute('data-lyra-headerstyle', in_array($headerstyle, ['light', 'brand', 'dark', 'glass'], true)
+        $headerstyle = !empty(local\colour::normalise($config->headerbg ?? null)) ? 'custom' : ($config->headerstyle ?? 'light');
+        $hook->add_attribute('data-lyra-headerstyle', in_array($headerstyle, ['light', 'brand', 'dark', 'glass', 'custom'], true)
             ? $headerstyle : 'light');
         if (($config->a11ypanel ?? 1) || local\a11y::uses_preference()) {
             foreach (local\a11y::attributes(local\a11y::current()) as $name => $value) {
@@ -135,8 +138,23 @@ final class hook_listener {
     public static function before_standard_top_of_body_html_generation(
         before_standard_top_of_body_html_generation $hook,
     ): void {
-        global $PAGE, $OUTPUT;
-        if (!self::is_lyra_page() || !is_siteadmin() || get_config('theme_lyra', 'setupcompleted')) {
+        global $PAGE, $OUTPUT, $SESSION;
+        if (!self::is_lyra_page()) {
+            return;
+        }
+        // Security notice after login: failed attempts on this account since the last success.
+        if (!empty($SESSION->lyra_failnotice) && isloggedin() && !isguestuser()) {
+            unset($SESSION->lyra_failnotice);
+            $enabled = get_config('theme_lyra', 'loginfailurenotice');
+            $count = (int) get_user_preferences('login_failed_count_since_success', 0);
+            if (($enabled === false || $enabled) && $count > 0) {
+                $hook->add_html($OUTPUT->render_from_template('theme_lyra/loginfailures_notice', [
+                    'count' => $count,
+                    'changeurl' => (new \core\url('/login/change_password.php'))->out(false),
+                ]));
+            }
+        }
+        if (!is_siteadmin() || get_config('theme_lyra', 'setupcompleted')) {
             return;
         }
         if (

@@ -1,0 +1,190 @@
+// Button styles, hover effects, link effects, card effects, brand accent line and custom
+// header and footer colours. Switched by attributes on <html> (see tokens::style_attributes()).
+
+$lyra-content-links: "a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link):not(.lyra-person)";
+
+// Button styles.
+html[data-lyra-btn="gradient"] .lyra .btn-primary {
+    --bs-btn-color: var(--lyra-on-gradient);
+    --bs-btn-hover-color: var(--lyra-on-gradient);
+    --bs-btn-active-color: var(--lyra-on-gradient);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
+    background-image: var(--lyra-gradient-strong);
+    background-size: 160% 100%;
+    background-position: 0% 50%;
+
+    &:hover,
+    &:focus-visible {
+        background-position: 100% 50%;
+    }
+
+    &:active {
+        filter: brightness(.92);
+    }
+}
+
+html[data-lyra-btn="outline"] .lyra .btn-primary {
+    --bs-btn-color: var(--lyra-link);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--lyra-btn-bg);
+    --bs-btn-hover-color: var(--lyra-btn-ink);
+    --bs-btn-hover-bg: var(--lyra-btn-bg);
+    --bs-btn-hover-border-color: var(--lyra-btn-bg);
+    --bs-btn-border-width: 2px;
+}
+
+html[data-lyra-btn="soft"] .lyra .btn-primary {
+    --bs-btn-color: var(--lyra-link-hover);
+    --bs-btn-bg: var(--lyra-primary-subtle);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--lyra-btn-ink);
+    --bs-btn-hover-bg: var(--lyra-btn-bg);
+    --bs-btn-hover-border-color: var(--lyra-btn-bg);
+}
+
+// Button hover effects (text buttons and icon buttons stay calm).
+html[data-lyra-btnhover="lift"] .lyra .btn:not(.btn-link):not(.btn-icon):not(.dropdown-toggle):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lyra-shadow-2);
+}
+
+html[data-lyra-btnhover="glow"] .lyra .btn-primary:hover {
+    box-shadow: 0 0 0 4px rgba(var(--lyra-btn-bg-rgb), .18), 0 10px 24px -8px rgba(var(--lyra-btn-bg-rgb), .6);
+}
+
+html[data-lyra-btnhover="shift"]:not([data-lyra-btn="gradient"]) .lyra .btn-primary {
+    background-image: linear-gradient(90deg, var(--lyra-btn-bg) 50%, var(--lyra-btn-hover-bg) 50%);
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+
+    &:hover {
+        background-position: 100% 50%;
+    }
+}
+
+html[data-lyra-btnhover="none"] .lyra .btn-primary {
+    --bs-btn-hover-bg: var(--bs-btn-bg);
+    --bs-btn-hover-border-color: var(--bs-btn-border-color);
+}
+
+// Link effects for content links. Every effect adds a non colour cue on hover and focus,
+// as WCAG technique G183 requires for links without permanent underline.
+html[data-lyra-linkfx] body.lyra :is(#region-main, .lyra-sitefooter, .lyra-section, .block) #{$lyra-content-links} {
+    border-radius: .25em;
+    transition:
+        background-color var(--lyra-duration-1) var(--lyra-ease),
+        background-size var(--lyra-duration-2) var(--lyra-ease),
+        box-shadow var(--lyra-duration-1) var(--lyra-ease),
+        color var(--lyra-duration-1) var(--lyra-ease);
+}
+
+html[data-lyra-linkfx="rect"] body.lyra :is(#region-main, .lyra-section, .block) #{$lyra-content-links} {
+    &:hover,
+    &:focus-visible {
+        color: var(--lyra-link-hover);
+        background-color: var(--lyra-primary-subtle);
+        box-shadow: 0 0 0 .18em var(--lyra-primary-subtle);
+        text-decoration-line: none;
+    }
+
+    &:focus-visible {
+        text-decoration-line: underline;
+    }
+}
+
+html[data-lyra-linkfx="grow"] body.lyra :is(#region-main, .lyra-sitefooter, .lyra-section, .block) #{$lyra-content-links} {
+    background-image: linear-gradient(currentcolor, currentcolor);
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    border-radius: 0;
+
+    &:hover,
+    &:focus-visible {
+        background-size: 100% 2px;
+        text-decoration-line: none;
+    }
+}
+
+[dir="rtl"][data-lyra-linkfx="grow"] body.lyra :is(#region-main, .lyra-sitefooter, .lyra-section, .block) #{$lyra-content-links} {
+    background-position: 100% 100%;
+}
+
+html[data-lyra-linkfx="highlight"] body.lyra :is(#region-main, .lyra-section, .block) #{$lyra-content-links} {
+    &:hover,
+    &:focus-visible {
+        color: var(--lyra-link-hover);
+        background-image: linear-gradient(transparent 55%, var(--lyra-accent-subtle) 55%);
+        text-decoration-line: underline;
+    }
+}
+
+// Card effects for interactive cards.
+html[data-lyra-cardfx] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card) {
+    transition:
+        transform var(--lyra-duration-2) var(--lyra-ease),
+        box-shadow var(--lyra-duration-2) var(--lyra-ease),
+        border-color var(--lyra-duration-2) var(--lyra-ease);
+}
+
+html[data-lyra-cardfx="lift"] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card):is(:hover, :focus-within) {
+    transform: translateY(-4px);
+    box-shadow: var(--lyra-shadow-3);
+}
+
+html[data-lyra-cardfx="glow"] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card):is(:hover, :focus-within) {
+    box-shadow: 0 0 0 3px rgba(var(--lyra-primary-rgb), .2), var(--lyra-shadow-2);
+}
+
+html[data-lyra-cardfx="border"] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card):is(:hover, :focus-within) {
+    border-color: var(--lyra-primary);
+}
+
+// Brand accent line in the colours of the logo gradient.
+html[data-lyra-accentline="1"] {
+    .lyra-header::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: -1px;
+        block-size: 3px;
+        background-image: var(--lyra-gradient);
+        pointer-events: none;
+    }
+
+    .lyra-coursehero::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: 0;
+        block-size: 5px;
+        background-image: var(--lyra-gradient);
+    }
+
+    .lyra-progress__bar {
+        background-image: var(--lyra-gradient-strong);
+    }
+}
+
+// Custom header and footer colours.
+html[data-lyra-headerstyle="custom"] .lyra-header {
+    --bs-navbar-color: var(--lyra-header-ink);
+    --bs-navbar-hover-color: var(--lyra-header-ink);
+    --bs-navbar-active-color: var(--lyra-header-ink);
+    --bs-navbar-brand-color: var(--lyra-header-ink);
+    --bs-navbar-brand-hover-color: var(--lyra-header-ink);
+    --bs-btn-color: var(--lyra-header-ink);
+    background-color: var(--lyra-header-bg) !important; // stylelint-disable-line declaration-no-important
+    color: var(--lyra-header-ink);
+    border-color: transparent;
+    backdrop-filter: none;
+}
+
+.lyra-sitefooter--custom {
+    --lyra-footer-bg: var(--lyra-footer-custom-bg);
+    --lyra-footer-ink: var(--lyra-footer-custom-ink);
+    --lyra-footer-muted: var(--lyra-footer-custom-muted);
+    --lyra-footer-line: color-mix(in srgb, var(--lyra-footer-custom-ink) 22%, transparent);
+}

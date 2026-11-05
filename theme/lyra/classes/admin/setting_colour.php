@@ -95,7 +95,10 @@ class setting_colour extends \admin_setting_configcolourpicker {
         $canvas = $tokens[$dark ? 'canvasdark' : 'canvas'];
         $surface = $tokens[$dark ? 'surfacedark' : 'surface'];
         $value = $tokens[$tokenkey] ?? null;
-        if ($value === null || in_array($role, ['canvas', 'surface'], true)) {
+        if (in_array($tokenkey, ['buttonbg', 'buttonink', 'headingcolour'], true)) {
+            return self::element_report($tokenkey, $tokens);
+        }
+        if (empty($value) || in_array($role, ['canvas', 'surface'], true)) {
             return '';
         }
         $checks = [];
@@ -129,6 +132,37 @@ class setting_colour extends \admin_setting_configcolourpicker {
             $class = $pass ? 'text-success' : 'alert alert-warning py-1 px-2 mb-0';
             $text = get_string($pass ? 'contrast_pass' : 'contrast_fail', 'theme_lyra', $a);
             $out .= \html_writer::div($text, 'lyra-contrast ' . $class, ['data-region' => 'lyra-contrast']);
+        }
+        return \html_writer::div($out, 'form-setting offset-sm-3 ps-sm-3 mb-3 d-flex flex-wrap gap-2');
+    }
+
+    /**
+     * Contrast report for element colours, based on the effective (auto corrected) values.
+     *
+     * @param string $tokenkey Setting.
+     * @param array $tokens Resolved tokens.
+     * @return string HTML.
+     */
+    protected static function element_report(string $tokenkey, array $tokens): string {
+        $roles = tokens::colour_roles($tokens['primary'], $tokens['accent'], $tokens['ink'], $tokens['canvas'], $tokens['surface']);
+        $elements = tokens::element_roles($tokens, $roles, false);
+        if ($tokenkey === 'headingcolour') {
+            $ratio = colour::contrast($elements['lyra-heading'], $roles['lyra-canvas']);
+            $label = get_string('contrast_oncanvas', 'theme_lyra');
+        } else {
+            $ratio = colour::contrast($elements['lyra-btn-ink'], $elements['lyra-btn-bg']);
+            $label = get_string('contrast_buttontext', 'theme_lyra');
+        }
+        $a = (object) ['ratio' => number_format($ratio, 2), 'min' => '4.5', 'label' => $label];
+        $out = \html_writer::div(get_string('contrast_pass', 'theme_lyra', $a), 'lyra-contrast text-success');
+        $chosen = $tokens[$tokenkey] ?? '';
+        $effective = $tokenkey === 'headingcolour' ? $elements['lyra-heading']
+            : ($tokenkey === 'buttonbg' ? $elements['lyra-btn-bg'] : $elements['lyra-btn-ink']);
+        if ($chosen !== '' && colour::normalise($chosen) !== $effective) {
+            $out .= \html_writer::div(
+                get_string('contrast_adjusted', 'theme_lyra', $effective),
+                'lyra-contrast alert alert-warning py-1 px-2 mb-0'
+            );
         }
         return \html_writer::div($out, 'form-setting offset-sm-3 ps-sm-3 mb-3 d-flex flex-wrap gap-2');
     }

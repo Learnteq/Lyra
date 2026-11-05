@@ -381,9 +381,14 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $social = linklist::parse_social($config->footersocial ?? '');
         $legal = linklist::parse_links($config->footerlegal ?? '', $context);
         $footerstyle = in_array($config->footerstyle ?? 'dark', ['dark', 'brand', 'light'], true) ? $config->footerstyle : 'dark';
+        $footercustom = \theme_lyra\local\colour::normalise($config->footerbg ?? null);
+        if ($footercustom) {
+            $footerstyle = 'custom';
+        }
         return [
             'style' => $footerstyle,
-            'darkscope' => $footerstyle !== 'light',
+            'darkscope' => $footercustom ? \theme_lyra\local\colour::readable_on($footercustom) === '#ffffff'
+                : $footerstyle !== 'light',
             'backtotop' => (bool) ($config->footerbacktotop ?? 1),
             'compact' => $layout === 'compact',
             'about' => $about,

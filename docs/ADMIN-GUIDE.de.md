@@ -110,6 +110,23 @@ Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterst
   besonders gut lesbare Schrift einstellt. Gespeichert pro Person (Gäste: Cookie) und schon beim
   Laden der Seite angewendet.
 
+## 3b. Neue Optionen ab Version 0.3.0
+
+* **Elemente**: Eckenradius pro Element (Buttons, Felder, Karten, Chips, Menüs, Bilder) und Farben
+  pro Element (Karte, Feld, Überschrift, Header- und Footer-Hintergrund). Jede Farbe wird geprüft
+  und bei Bedarf automatisch auf WCAG AA angepasst; die Einstellungsseite zeigt den angepassten Wert.
+* **Buttons & Effekte**: Button-Stil (vollflächig, Markenverlauf, Kontur, soft), Hover-Effekt
+  (abdunkeln, anheben, leuchten, Farbwischer, keiner), Größe, Schriftstärke, Großbuchstaben und
+  eigene Buttonfarben. Link-Effekte (Unterstreichen, Hervorhebungsfläche, wachsende Linie, Textmarker),
+  Karten-Effekte und die Marken-Akzentlinie.
+* **Login**: Kartenstil, -position und -breite, Markenbereich (Verlauf, Markenfarbe, dunkel),
+  Breite, Bildabdunklung, Hintergrund, Logo und Footer.
+* **Fehlgeschlagene Anmeldeversuche**: Die Anmeldeseite zeigt die Fehlversuche der laufenden
+  Browsersitzung und die Sperrregel (Website-Administration > Sicherheit > Sicherheit der Website,
+  "Schwellenwert für Kontosperre"). Die Anzeige ist bewusst nicht kontobezogen, damit niemand
+  über die Anmeldeseite Konten ausspähen kann. Nach erfolgreicher Anmeldung sieht die Person einmalig,
+  wie viele Fehlversuche es seit ihrer letzten Anmeldung auf ihrem Konto gab, mit Link zum Passwortwechsel.
+
 ## 4. Dark Mode
 
 Lyra verwendet die Farbmodus-Funktion von Moodle:

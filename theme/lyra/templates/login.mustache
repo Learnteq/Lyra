@@ -42,7 +42,9 @@
 
     {{{ output.standard_top_of_body_html }}}
 
-    <div id="page" class="mt-0 lyra-login lyra-login--{{lyra.design}}">
+    <div id="page" class="mt-0 lyra-login lyra-login--{{lyra.design}}" data-card="{{lyra.options.card}}"
+         data-position="{{lyra.options.position}}" data-width="{{lyra.options.width}}" data-panel="{{lyra.options.panel}}"
+         data-panelwidth="{{lyra.options.panelwidth}}" data-overlay="{{lyra.options.overlay}}" data-background="{{lyra.options.background}}">
         {{#lyra.fullbg}}
             {{#lyra.hasimage}}
                 <img class="lyra-login__image" src="{{lyra.imageurl}}" alt="" fetchpriority="high" decoding="async">
@@ -55,6 +57,7 @@
                         <img class="lyra-login__image" src="{{lyra.imageurl}}" alt="" fetchpriority="high" decoding="async">
                     {{/lyra.hasimage}}
                     <div class="lyra-login__panel-content">
+                        {{#lyra.showlogo}}{{#lyra.panellogourl}}<img class="lyra-login__logo" src="{{lyra.panellogourl}}" alt="" height="56">{{/lyra.panellogourl}}{{/lyra.showlogo}}
                         <p class="lyra-login__heading">{{lyra.heading}}</p>
                         {{#lyra.text}}<div class="lyra-login__text">{{{lyra.text}}}</div>{{/lyra.text}}
                     </div>
@@ -62,6 +65,7 @@
             {{/lyra.split}}
             <div id="region-main" class="lyra-login__main">
                 <div id="region-main-box" class="lyra-login__card">
+                    {{#lyra.hasfailures}}{{> theme_lyra/login_failures }}{{/lyra.hasfailures}}
                     <div class="login-container">
                         {{{ output.main_content }}}
                     </div>
