@@ -185,10 +185,11 @@ audiences. Sections with user specific data (`get_cache_scope() === 'none'`) are
 
 ## 11. Assumptions (documented instead of asked)
 
-* learnteq.de could not be reached from the build environment. The "Learnteq" skin
-  uses placeholder brand colours (`#1F4E79` ink blue, `#E8803A` signal orange) that are
-  marked as such in `classes/local/presets.php` and must be confirmed by Learnteq.
-* Fonts: Fraunces (headings) and Atkinson Hyperlegible Next (text), both SIL OFL 1.1,
+* The "Learnteq" skin uses the brand values published on learnteq.de (Elementor global tokens,
+  read 2026-11-05): primary `#117DD6`, accent `#2BE19E`, text `#141B23`, dark `#0C1022`, and the
+  house font Poppins (SIL OFL). Because white on `#117DD6` reaches only 4.26:1, the interactive
+  primary is shifted to `#1077CB`; the exact brand colour stays available as `--lyra-brand`.
+* Fonts: Poppins (Learnteq skin), Fraunces (headings) and Atkinson Hyperlegible Next (text), all SIL OFL 1.1,
   subset to Latin and Latin Extended. Scripts outside that range (Arabic, Hebrew,
   Cyrillic, Greek) fall back to the system font stack.
 * The local development site runs on PostgreSQL 16 with a locally relaxed environment

@@ -59,5 +59,5 @@ CDN und kein Tracking. Das Theme speichert nur die Nutzerpräferenz für den Fok
 ## Lizenz und Schriften
 
 * Code: GNU GPL v3 oder später, siehe [LICENSE](LICENSE).
-* Schriften: Fraunces und Atkinson Hyperlegible Next, SIL Open Font License 1.1
+* Schriften: Poppins (Learnteq-Hausschrift), Fraunces und Atkinson Hyperlegible Next, SIL Open Font License 1.1
   (Lizenztexte in `theme/lyra/fonts/`). Für Lyra auf Latin und Latin Extended reduziert.

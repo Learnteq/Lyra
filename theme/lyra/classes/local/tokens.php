@@ -66,8 +66,8 @@ final class tokens {
             }
         }
         $allowed = [
-            'headingfont' => ['display', 'text', 'system', 'custom'],
-            'bodyfont' => ['text', 'system', 'custom'],
+            'headingfont' => ['display', 'text', 'brand', 'system', 'custom'],
+            'bodyfont' => ['text', 'brand', 'system', 'custom'],
             'density' => array_keys(self::DENSITY),
             'shadow' => ['none', 'soft', 'lifted'],
             'typescale' => self::TYPESCALES,
@@ -98,10 +98,25 @@ final class tokens {
      * @return array<string, string> CSS variable name (without --) => value
      */
     public static function colour_roles(string $primary, string $accent, string $ink, string $canvas, string $surface): array {
+        // Keep the exact brand colour for decorative use (--lyra-brand) and derive the interactive
+        // primary: if no label colour reaches 4.5:1 on the brand colour, the interactive variant is
+        // shifted just far enough that white or dark labels pass WCAG AA.
+        $brand = $primary;
         // The dark label candidate is derived from the darker of ink and canvas, so it stays
         // dark in both colour modes (in dark mode the ink colour is light).
         $darklabel = colour::mix(colour::luminance($ink) < colour::luminance($canvas) ? $ink : $canvas, '#000000', 0.4);
-        $onprimary = colour::readable_on($primary, '#ffffff', $darklabel);
+        // Brands usually expect white button labels. Keep white when a barely visible shift of the
+        // brand colour (contrast between brand and shifted colour at most 1.25:1) reaches AA.
+        $whiteprimary = colour::ensure_contrast($brand, '#ffffff', colour::AA_TEXT);
+        if (colour::contrast($whiteprimary, '#ffffff') >= colour::AA_TEXT && colour::contrast($brand, $whiteprimary) <= 1.25) {
+            $onprimary = '#ffffff';
+            $primary = $whiteprimary;
+        } else {
+            $onprimary = colour::readable_on($brand, '#ffffff', $darklabel);
+            if (colour::contrast($onprimary, $brand) < colour::AA_TEXT) {
+                $primary = colour::ensure_contrast($brand, $onprimary, colour::AA_TEXT);
+            }
+        }
         $linkcolour = colour::ensure_contrast($primary, $canvas, colour::AA_TEXT);
         $linkhover = colour::mix($linkcolour, $ink, 0.35);
         $muted = colour::ensure_contrast(colour::mix($ink, $canvas, 0.32), $canvas, colour::AA_TEXT);
@@ -113,6 +128,8 @@ final class tokens {
         $focus = $isdark ? colour::mix($primary, '#ffffff', 0.3) : $linkcolour;
 
         return [
+            'lyra-brand' => $brand,
+            'lyra-brand-rgb' => colour::rgb_list($brand),
             'lyra-primary' => $primary,
             'lyra-primary-rgb' => colour::rgb_list($primary),
             'lyra-on-primary' => $onprimary,
@@ -216,6 +233,7 @@ final class tokens {
         $families = [
             'display' => '"Lyra Display", Georgia, "Times New Roman", serif',
             'text' => '"Lyra Text", ' . self::SYSTEM_STACK,
+            'brand' => '"Lyra Brand", ' . self::SYSTEM_STACK,
             'system' => self::SYSTEM_STACK,
             'customheading' => '"Lyra Custom Heading", ' . self::SYSTEM_STACK,
             'custombody' => '"Lyra Custom Body", ' . self::SYSTEM_STACK,

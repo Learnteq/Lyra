@@ -28,7 +28,7 @@ All brand values are CSS custom properties on `<html>`:
 
 | Group | Tokens |
 |---|---|
-| Colour roles | `--lyra-primary`, `--lyra-on-primary`, `--lyra-primary-hover`, `--lyra-primary-active`, `--lyra-primary-subtle`, `--lyra-primary-line`, `--lyra-accent`, `--lyra-accent-strong`, `--lyra-on-accent`, `--lyra-accent-subtle`, `--lyra-ink`, `--lyra-ink-muted`, `--lyra-canvas`, `--lyra-surface`, `--lyra-surface-2`, `--lyra-surface-3`, `--lyra-line`, `--lyra-line-strong`, `--lyra-link`, `--lyra-link-hover`, `--lyra-focus`, and `*-rgb` triplets |
+| Colour roles | `--lyra-brand` (exact brand colour, decorative only), `--lyra-primary` (interactive, AA safe), `--lyra-on-primary`, `--lyra-primary-hover`, `--lyra-primary-active`, `--lyra-primary-subtle`, `--lyra-primary-line`, `--lyra-accent`, `--lyra-accent-strong`, `--lyra-on-accent`, `--lyra-accent-subtle`, `--lyra-ink`, `--lyra-ink-muted`, `--lyra-canvas`, `--lyra-surface`, `--lyra-surface-2`, `--lyra-surface-3`, `--lyra-line`, `--lyra-line-strong`, `--lyra-link`, `--lyra-link-hover`, `--lyra-focus`, and `*-rgb` triplets |
 | Typography | `--lyra-font-heading`, `--lyra-font-body`, `--lyra-font-mono`, `--lyra-step-n2` ... `--lyra-step-6` (fluid `clamp()` scale) |
 | Shape and depth | `--lyra-radius-s/m/l/xl/pill`, `--lyra-shadow-1/2/3` |
 | Space and size | `--lyra-density` (multiplier), `--lyra-container` |

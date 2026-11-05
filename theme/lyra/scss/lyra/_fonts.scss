@@ -1,4 +1,5 @@
-// Self hosted variable fonts (SIL OFL 1.1, see fonts/OFL-*.txt). No external requests.
+// Self hosted fonts (SIL OFL 1.1, see fonts/OFL-*.txt). No external requests.
+// Lyra Text: Atkinson Hyperlegible Next, Lyra Display: Fraunces, Lyra Brand: Poppins (Learnteq house font).
 
 @font-face {
     font-family: "Lyra Text";
@@ -12,6 +13,38 @@
     font-family: "Lyra Display";
     src: url([[font:theme|lyra-display.woff2]]) format("woff2");
     font-weight: 300 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lyra Brand";
+    src: url([[font:theme|lyra-brand-400.woff2]]) format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lyra Brand";
+    src: url([[font:theme|lyra-brand-500.woff2]]) format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lyra Brand";
+    src: url([[font:theme|lyra-brand-600.woff2]]) format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lyra Brand";
+    src: url([[font:theme|lyra-brand-700.woff2]]) format("woff2");
+    font-weight: 700;
     font-style: normal;
     font-display: swap;
 }

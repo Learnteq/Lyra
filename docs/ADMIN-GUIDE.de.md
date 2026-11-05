@@ -50,7 +50,9 @@ Unter jeder Farbe zeigt Lyra die Kontrastwerte nach WCAG 2.2 AA:
   abgedunkelte (im Dark Mode aufgehellte) Variante, die 4,5:1 erreicht.
 
 Eine gelbe Warnung bedeutet: Die Farbe ist für Text auf diesem Untergrund zu schwach.
-Links leitet Lyra automatisch in einer ausreichend kontrastreichen Abstufung ab.
+Links und Buttons leitet Lyra automatisch in einer ausreichend kontrastreichen Abstufung ab.
+Beispiel Learnteq: Die Markenfarbe `#117DD6` bleibt für dekorative Flächen erhalten, Buttons
+nutzen das optisch fast identische `#1077CB`, damit die weiße Schrift 4,5:1 erreicht.
 
 ### Mega-Menü
 

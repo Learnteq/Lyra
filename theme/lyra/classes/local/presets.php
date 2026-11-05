@@ -59,25 +59,26 @@ final class presets {
     /**
      * Definitions of the bundled presets.
      *
-     * The Learnteq colours are placeholders until the brand guide is confirmed
-     * (learnteq.de was not reachable when the preset was created).
+     * The Learnteq preset uses the brand colours and the house font (Poppins) of learnteq.de.
      *
      * @return array<string, array<string, string>>
      */
     public static function definitions(): array {
         return [
             'learnteq' => [
-                'primary' => '#1f4e79',
-                'accent' => '#e8803a',
-                'ink' => '#14202e',
-                'canvas' => '#fbfaf7',
+                // Brand values from learnteq.de (Elementor global colours and typography, 2026-11-05).
+                'primary' => '#117dd6',
+                'accent' => '#2be19e',
+                'ink' => '#141b23',
+                'canvas' => '#f6f9fc',
                 'surface' => '#ffffff',
-                'primarydark' => '#8db8e3',
-                'accentdark' => '#f2a066',
-                'inkdark' => '#e7ecf2',
-                'canvasdark' => '#0f1620',
-                'surfacedark' => '#16202c',
-                'headingfont' => 'display',
+                'primarydark' => '#5aaef0',
+                'accentdark' => '#2be19e',
+                'inkdark' => '#e5edf7',
+                'canvasdark' => '#0c1022',
+                'surfacedark' => '#141b2e',
+                'headingfont' => 'brand',
+                'bodyfont' => 'brand',
                 'radius' => '12',
                 'density' => 'comfortable',
                 'shadow' => 'soft',

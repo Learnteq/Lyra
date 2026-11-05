@@ -62,8 +62,9 @@ final class hook_listener {
 
         // Preload the text font: it is used above the fold on every page.
         $tokensmap = tokens::resolve($config);
-        if (($tokensmap['bodyfont'] ?? 'text') === 'text') {
-            $html .= '<link rel="preload" href="' . s($theme->font_url('lyra-text.woff2', 'theme')->out(false))
+        $preload = ['text' => 'lyra-text.woff2', 'brand' => 'lyra-brand-400.woff2'][$tokensmap['bodyfont'] ?? 'text'] ?? null;
+        if ($preload) {
+            $html .= '<link rel="preload" href="' . s($theme->font_url($preload, 'theme')->out(false))
                 . '" as="font" type="font/woff2" crossorigin>' . "\n";
         }
 

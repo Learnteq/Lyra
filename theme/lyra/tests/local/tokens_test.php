@@ -56,8 +56,8 @@ final class tokens_test extends \advanced_testcase {
         $css = tokens::css((object) ['preset' => 'learnteq', 'motion' => '0']);
         $this->assertStringStartsWith('html:root{', $css);
         $this->assertStringContainsString('html:root[data-bs-theme=dark]{color-scheme:dark;', $css);
-        $this->assertStringContainsString('--lyra-primary:#1f4e79;', $css);
-        $this->assertStringContainsString('--bs-primary-rgb:31, 78, 121;', $css);
+        $this->assertStringContainsString('--lyra-brand:#117dd6;', $css);
+        $this->assertMatchesRegularExpression('/--bs-primary-rgb:\d+, \d+, \d+;/', $css);
         $this->assertStringContainsString('--lyra-duration-2:0ms;', $css);
         $this->assertStringContainsString('prefers-reduced-motion', $css);
         $this->assertStringNotContainsString('<', $css);
@@ -100,5 +100,29 @@ final class tokens_test extends \advanced_testcase {
         $this->assertSame(tokens::SYSTEM_STACK, $fonts['body']);
         $fonts = tokens::font_stacks($tokens, true, false);
         $this->assertStringStartsWith('"Lyra Custom Heading"', $fonts['heading']);
+    }
+
+    /**
+     * The exact brand colour is kept for decoration, while the interactive primary reaches AA.
+     */
+    public function test_brand_and_accessible_primary(): void {
+        // Learnteq blue: white labels reach only 4.26:1 on it.
+        $roles = tokens::colour_roles('#117dd6', '#2be19e', '#141b23', '#f6f9fc', '#ffffff');
+        $this->assertSame('#117dd6', $roles['lyra-brand']);
+        $this->assertNotSame('#117dd6', $roles['lyra-primary']);
+        $this->assertSame('#ffffff', $roles['lyra-on-primary'], 'White labels are kept when a small shift suffices');
+        $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-on-primary'], $roles['lyra-primary']));
+        // A colour that already passes is used unchanged.
+        $roles = tokens::colour_roles('#1f4e79', '#e8803a', '#14202e', '#fbfaf7', '#ffffff');
+        $this->assertSame('#1f4e79', $roles['lyra-primary']);
+    }
+
+    /**
+     * The Learnteq preset uses the house font for headings and text.
+     */
+    public function test_learnteq_preset_uses_brand_font(): void {
+        $fonts = tokens::font_stacks(presets::get('learnteq'));
+        $this->assertStringStartsWith('"Lyra Brand"', $fonts['heading']);
+        $this->assertStringStartsWith('"Lyra Brand"', $fonts['body']);
     }
 }

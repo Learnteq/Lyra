@@ -90,11 +90,13 @@ if ($ADMIN->fulltree) {
     }
     $page->add(new admin_setting_heading('theme_lyra/typography', $str('typography'), ''));
     $page->add($select('headingfont', $presetdefault + [
-        'display' => $str('font_display'), 'text' => $str('font_text'), 'system' => $str('font_system'),
+        'display' => $str('font_display'), 'text' => $str('font_text'), 'brand' => $str('font_brand'),
+        'system' => $str('font_system'),
         'custom' => $str('font_custom'),
     ], ''));
     $page->add($select('bodyfont', $presetdefault + [
-        'text' => $str('font_text'), 'system' => $str('font_system'), 'custom' => $str('font_custom'),
+        'text' => $str('font_text'), 'brand' => $str('font_brand'), 'system' => $str('font_system'),
+        'custom' => $str('font_custom'),
     ], ''));
     foreach (['fontheadingfile', 'fontbodyfile'] as $name) {
         $setting = new admin_setting_configstoredfile(
