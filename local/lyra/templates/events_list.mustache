@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/events_list
+
+    List of event cards. Used by the events page, the events section and the Lyra block.
+    Variants: list (default), cards, compact.
+
+    Example context (json):
+    {
+        "variant": "list", "hasevents": true, "emptytext": "No upcoming events.",
+        "events": [{"id": 1, "name": "Kick off", "url": "#", "day": "12", "month": "Nov", "datetime": "2026-11-12T10:00:00+01:00",
+            "time": "10:00 - 11:30", "location": "Room 2", "hasonline": true, "onlineurl": "#", "course": "",
+            "myresponse": "Yes", "mine": "yes", "hascapacity": true, "spots": 4, "full": false, "past": false}]
+    }
+}}
+{{#hasevents}}
+<ul class="lyra-events lyra-events--{{variant}}" role="list">
+    {{#events}}
+    <li class="lyra-event{{#past}} lyra-event--past{{/past}}">
+        <time class="lyra-event__date" datetime="{{datetime}}"><span class="lyra-event__day">{{day}}</span><span class="lyra-event__month">{{month}}</span></time>
+        <div class="lyra-event__body">
+            <h3 class="lyra-event__title"><a href="{{url}}">{{{name}}}</a></h3>
+            <p class="lyra-event__meta">
+                <span>{{#pix}}ui/calendar, local_lyra{{/pix}} {{time}}</span>
+                {{#location}}<span>{{#pix}}ui/location, local_lyra{{/pix}} {{location}}</span>{{/location}}
+                {{#hasonline}}<span>{{#pix}}ui/online, local_lyra{{/pix}} {{#str}}event_online, local_lyra{{/str}}</span>{{/hasonline}}
+                {{#course}}<span class="lyra-event__course">{{{course}}}</span>{{/course}}
+            </p>
+            <p class="lyra-event__status">
+                {{#myresponse}}<span class="lyra-chip lyra-chip--{{mine}}">{{myresponse}}</span>{{/myresponse}}
+                {{#hascapacity}}{{#full}}<span class="lyra-chip lyra-chip--full">{{#str}}event_full, local_lyra{{/str}}</span>{{/full}}{{^full}}<span class="lyra-chip">{{#str}}event_spots, local_lyra, {{spots}}{{/str}}</span>{{/full}}{{/hascapacity}}
+            </p>
+        </div>
+    </li>
+    {{/events}}
+</ul>
+{{/hasevents}}
+{{^hasevents}}<p class="lyra-events__empty">{{emptytext}}</p>{{/hasevents}}
+{{#viewallurl}}<p class="lyra-events__all"><a class="btn btn-secondary" href="{{viewallurl}}">{{#str}}events_viewall, local_lyra{{/str}}</a></p>{{/viewallurl}}

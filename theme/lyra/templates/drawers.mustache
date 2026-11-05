@@ -97,6 +97,8 @@
     {{/hasblocks}}
     <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers {{#courseindexopen}}show-drawer-left{{/courseindexopen}} {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
         {{#lyra.announcement}}{{> theme_lyra/announcement }}{{/lyra.announcement}}
+        {{{lyra.ticker}}}
+        {{#lyra.regions.top}}<div class="lyra-band lyra-band--top lyra-band--{{lyra.regions.bandwidth}}">{{> theme_lyra/region }}</div>{{/lyra.regions.top}}
         <div id="topofscroll" class="main-inner">
             <div class="drawer-toggles d-flex">
                 {{#courseindex}}
@@ -134,6 +136,7 @@
                     </div>
                 {{/hasblocks}}
             </div>
+            {{#lyra.greeting}}<p class="lyra-greeting"><span class="lyra-greeting__text">{{text}}</span> <span class="lyra-greeting__date">{{date}}</span></p>{{/lyra.greeting}}
             {{{ output.full_header }}}
             {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">
@@ -164,9 +167,11 @@
                                 </div>
                             </div>
                         {{/overflow}}
+                        {{#lyra.regions.contenttop}}{{> theme_lyra/region }}{{/lyra.regions.contenttop}}
                         {{#lyra.builder.above}}<div class="lyra-page" data-region="lyra-page">{{{lyra.builder.html}}}</div>{{/lyra.builder.above}}
                         {{{ output.main_content }}}
                         {{#lyra.builder}}{{^above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}{{/lyra.builder}}
+                        {{#lyra.regions.contentbottom}}{{> theme_lyra/region }}{{/lyra.regions.contentbottom}}
                         {{{ output.activity_navigation }}}
                         {{{ output.course_content_footer }}}
 
@@ -174,6 +179,7 @@
                 </div>
             </div>
         </div>
+        {{#lyra.regions.bottom}}<div class="lyra-band lyra-band--bottom lyra-band--{{lyra.regions.bandwidth}}">{{> theme_lyra/region }}</div>{{/lyra.regions.bottom}}
         {{#lyra.footer}}{{> theme_lyra/footer }}{{/lyra.footer}}
         {{> theme_boost/footer }}
     </div>

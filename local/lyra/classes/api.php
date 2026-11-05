@@ -156,4 +156,36 @@ final class api {
         }
         return $out;
     }
+
+    /**
+     * News ticker HTML for the current visitor ('' when switched off or empty).
+     *
+     * @return string
+     */
+    public static function ticker_html(): string {
+        global $OUTPUT;
+        $context = engagement\ticker::context();
+        return $context ? $OUTPUT->render_from_template('local_lyra/ticker', $context) : '';
+    }
+
+    /**
+     * Upcoming events as HTML (block_lyra and themes). '' when events are switched off.
+     *
+     * @param string $scope auto, site, mine or course.
+     * @param int $limit Number of events.
+     * @param int $courseid Course of the current page.
+     * @param string $variant list, cards or compact.
+     * @return string
+     */
+    public static function events_html(string $scope, int $limit, int $courseid, string $variant = 'compact'): string {
+        global $OUTPUT;
+        if (!engagement\config::enabled('events')) {
+            return '';
+        }
+        if ($scope === 'auto') {
+            $scope = $courseid !== (int) SITEID ? 'course' : (isloggedin() && !isguestuser() ? 'mine' : 'site');
+        }
+        $context = engagement\events::list_context($scope, $scope === 'course' ? $courseid : 0, max(1, min(24, $limit)), $variant);
+        return $OUTPUT->render_from_template('local_lyra/events_list', $context);
+    }
 }

@@ -47,7 +47,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         if ($enabled !== false && !$enabled) {
             return false;
         }
-        return in_array($page->pagelayout, ['course', 'incourse'], true) && (int) $page->course->id !== SITEID;
+        return in_array($page->pagelayout, ['course', 'incourse'], true) && (int) $page->course->id !== (int) SITEID;
     }
 
     /**
@@ -86,7 +86,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         }
         return $this->page->pagelayout === 'course'
             && str_starts_with($this->page->pagetype, 'course-view')
-            && (int) $this->page->course->id !== SITEID;
+            && (int) $this->page->course->id !== (int) SITEID;
     }
 
     /**

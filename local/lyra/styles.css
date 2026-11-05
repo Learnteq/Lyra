@@ -783,3 +783,1008 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
 .block-lyra-content .lyra-stats {
     gap: .75rem;
 }
+
+/* Engagement: ticker, dialogs, level chip, progress overview and events.
+   Same token approach as the sections: Lyra tokens with Bootstrap fallbacks. */
+.lyra-ticker,
+.lyra-dialog,
+.lyra-levelchip,
+.lyra-profile,
+.lyra-events,
+.lyra-eventdetail {
+    --le-ink: var(--lyra-ink, var(--bs-body-color));
+    --le-muted: var(--lyra-ink-muted, var(--bs-secondary-color));
+    --le-surface: var(--lyra-card-bg, var(--bs-body-bg));
+    --le-surface-2: var(--lyra-surface-2, var(--bs-tertiary-bg));
+    --le-line: var(--lyra-card-border, var(--bs-border-color));
+    --le-primary: var(--lyra-primary, var(--bs-primary));
+    --le-on-primary: var(--lyra-on-primary, #fff);
+    --le-primary-subtle: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle));
+    --le-accent: var(--lyra-accent, var(--bs-success));
+    --le-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+    --le-radius-s: var(--lyra-radius-s, var(--bs-border-radius));
+    --le-shadow: var(--lyra-shadow-1, var(--bs-box-shadow-sm));
+}
+
+/* News ticker. */
+.lyra-ticker {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-block-size: 2.5rem;
+    padding-inline: 1rem .25rem;
+    font-size: .9375rem;
+    background-color: var(--le-primary);
+    color: var(--le-on-primary);
+    overflow: hidden;
+}
+
+.lyra-ticker--subtle {
+    background-color: var(--le-primary-subtle);
+    color: var(--le-ink);
+    border-block-end: 1px solid var(--le-line);
+}
+
+.lyra-ticker--dark {
+    background-color: #0f1720;
+    color: #f4f7fb;
+}
+
+.lyra-ticker a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.lyra-ticker__label {
+    flex: none;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .8125rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background-color: rgba(255, 255, 255, .18);
+}
+
+.lyra-ticker--subtle .lyra-ticker__label {
+    background-color: var(--le-primary);
+    color: var(--le-on-primary);
+}
+
+.lyra-ticker__viewport {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+
+.lyra-ticker__track {
+    display: flex;
+    inline-size: max-content;
+    animation: lyra-ticker var(--lyra-ticker-duration, 30s) linear infinite;
+}
+
+.lyra-ticker__list {
+    display: flex;
+    gap: 3rem;
+    margin: 0;
+    padding: 0 3rem 0 0;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.lyra-ticker__date {
+    opacity: .85;
+    font-variant-numeric: tabular-nums;
+}
+
+.lyra-ticker:hover .lyra-ticker__track,
+.lyra-ticker:focus-within .lyra-ticker__track,
+.lyra-ticker.is-paused .lyra-ticker__track {
+    animation-play-state: paused;
+}
+
+.lyra-ticker__toggle {
+    flex: none;
+    color: inherit;
+}
+
+.lyra-ticker__toggle .icon {
+    color: inherit;
+}
+
+.lyra-ticker .lyra-ticker__play,
+.lyra-ticker.is-paused .lyra-ticker__pause {
+    display: none;
+}
+
+.lyra-ticker.is-paused .lyra-ticker__play {
+    display: inline;
+}
+
+@keyframes lyra-ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+[dir="rtl"] .lyra-ticker__track {
+    animation-name: lyra-ticker-rtl;
+}
+
+[dir="rtl"] .lyra-ticker__list {
+    padding: 0 0 0 3rem;
+}
+
+@keyframes lyra-ticker-rtl {
+    to {
+        transform: translateX(50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyra-ticker__track {
+        animation: none;
+    }
+
+    .lyra-ticker__viewport {
+        overflow-x: auto;
+        mask-image: none;
+    }
+
+    .lyra-ticker__list[aria-hidden="true"],
+    .lyra-ticker__toggle {
+        display: none;
+    }
+}
+
+html[data-lyra-motion="reduce"] .lyra-ticker__track {
+    animation: none;
+}
+
+html[data-lyra-motion="reduce"] .lyra-ticker__list[aria-hidden="true"] {
+    display: none;
+}
+
+/* Dialogs (pop-ups, course welcome, celebration). */
+.lyra-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    inline-size: min(34rem, calc(100vw - 2rem)); /* stylelint-disable-line csstree/validator */
+    max-block-size: calc(100vh - 4rem);
+    margin: auto;
+    padding: 1.75rem;
+    overflow: auto;
+    border: 1px solid var(--le-line);
+    border-radius: var(--le-radius);
+    background-color: var(--le-surface);
+    color: var(--le-ink);
+    box-shadow: var(--lyra-shadow-3, 0 1rem 3rem rgba(0, 0, 0, .2));
+}
+
+.lyra-dialog:not([open]) {
+    display: none;
+}
+
+.lyra-dialog::backdrop {
+    background-color: rgba(10, 14, 20, .5);
+}
+
+.lyra-dialog__close-form {
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-end: .75rem;
+}
+
+.lyra-dialog__title {
+    margin-block: 0 .75rem;
+    padding-inline-end: 2rem;
+    font-size: 1.5rem;
+}
+
+.lyra-dialog__content > :last-child {
+    margin-block-end: 0;
+}
+
+.lyra-dialog__level {
+    display: inline-block;
+    margin-block: 1rem 0;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    background-color: var(--le-primary-subtle);
+    font-weight: 600;
+}
+
+.lyra-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-block-start: 1.5rem;
+}
+
+.lyra-dialog__actions form {
+    margin: 0;
+}
+
+.lyra-dialog--celebrate {
+    text-align: center;
+    overflow: hidden;
+}
+
+.lyra-dialog--celebrate .lyra-dialog__actions {
+    justify-content: center;
+}
+
+.lyra-confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.lyra-confetti span {
+    position: absolute;
+    inset-block-start: -1rem;
+    inline-size: .55rem;
+    block-size: .9rem;
+    border-radius: 2px;
+    background-color: var(--le-primary);
+    animation: lyra-confetti 2.4s ease-in 2 forwards;
+}
+
+.lyra-confetti span:nth-child(1) {
+    inset-inline-start: 10%;
+}
+
+.lyra-confetti span:nth-child(2) {
+    inset-inline-start: 25%;
+    background-color: var(--le-accent);
+    animation-delay: .3s;
+}
+
+.lyra-confetti span:nth-child(3) {
+    inset-inline-start: 42%;
+    background-color: #f6b73c;
+    animation-delay: .6s;
+}
+
+.lyra-confetti span:nth-child(4) {
+    inset-inline-start: 58%;
+    animation-delay: .15s;
+}
+
+.lyra-confetti span:nth-child(5) {
+    inset-inline-start: 74%;
+    background-color: var(--le-accent);
+    animation-delay: .45s;
+}
+
+.lyra-confetti span:nth-child(6) {
+    inset-inline-start: 90%;
+    background-color: #f6b73c;
+    animation-delay: .75s;
+}
+
+@keyframes lyra-confetti {
+    to {
+        transform: translateY(32rem) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyra-confetti {
+        display: none;
+    }
+}
+
+html[data-lyra-motion="reduce"] .lyra-confetti {
+    display: none;
+}
+
+/* Level chip in the header. */
+.lyra-levelchip__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .2rem .6rem .2rem .2rem;
+    border-radius: 999px;
+    background-color: var(--le-primary-subtle);
+    color: var(--le-ink);
+    font-weight: 600;
+    font-size: .875rem;
+    text-decoration: none;
+}
+
+.lyra-levelchip__link:hover,
+.lyra-levelchip__link:focus-visible {
+    color: var(--le-ink);
+    box-shadow: inset 0 0 0 2px var(--le-primary);
+}
+
+.lyra-levelchip__level {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    background: var(--lyra-gradient-strong, var(--le-primary));
+    color: #fff;
+}
+
+.lyra-levelchip__streak {
+    display: inline-flex;
+    align-items: center;
+    gap: .15rem;
+    margin-inline-start: .15rem;
+}
+
+.lyra-levelchip__streak .icon {
+    margin: 0;
+    font-size: .8rem;
+    inline-size: .8rem;
+    block-size: .8rem;
+}
+
+/* Progress overview. */
+.lyra-profile {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.lyra-panel {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--le-radius);
+    background-color: var(--le-surface);
+    box-shadow: var(--le-shadow);
+}
+
+.lyra-panel__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 0 1rem;
+    font-size: 1.25rem;
+}
+
+.lyra-panel__subtitle {
+    margin-block: 1.5rem .75rem;
+    font-size: 1rem;
+}
+
+.lyra-panel__lead {
+    color: var(--le-muted);
+}
+
+.lyra-panel__count {
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--le-muted);
+}
+
+.lyra-profile__hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--lyra-primary-rgb, 13, 110, 253), .08),
+            rgba(var(--lyra-primary-rgb, 13, 110, 253), 0) 60%
+        ),
+        var(--le-surface);
+}
+
+.lyra-profile__identity {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.lyra-profile__identity .userinitials {
+    inline-size: 5rem;
+    block-size: 5rem;
+    font-size: 1.5rem;
+}
+
+.lyra-profile__identity .userpicture {
+    inline-size: 5rem;
+    block-size: 5rem;
+    border-radius: 50%;
+}
+
+.lyra-profile__name {
+    margin: 0 0 .25rem;
+    font-size: 1.75rem;
+}
+
+.lyra-profile__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-block-end: .75rem;
+    color: var(--le-muted);
+}
+
+.lyra-ring {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    position: relative;
+}
+
+.lyra-ring svg {
+    flex: none;
+}
+
+.lyra-ring__track {
+    fill: none;
+    stroke: color-mix(in srgb, var(--le-primary) 14%, var(--le-surface));
+    stroke-width: 12;
+}
+
+.lyra-ring__value {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .8s ease;
+}
+
+.lyra-ring__stop1 {
+    stop-color: var(--lyra-accent-deep, var(--le-accent)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-ring__stop2 {
+    stop-color: var(--le-primary); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-ring__center {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lyra-ring__big {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.lyra-ring__small {
+    font-size: .8125rem;
+    color: var(--le-muted);
+}
+
+.lyra-ring__caption {
+    max-inline-size: 16rem;
+    color: var(--le-muted);
+}
+
+.lyra-ring__caption strong {
+    color: var(--le-ink);
+}
+
+.lyra-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-kpi {
+    display: grid;
+    gap: .15rem;
+    padding: 1rem 1.25rem;
+}
+
+.lyra-kpi__icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    margin-block-end: .35rem;
+    border-radius: var(--le-radius-s);
+    background-color: var(--le-primary-subtle);
+    color: var(--le-primary);
+}
+
+.lyra-kpi__icon .icon {
+    margin: 0;
+}
+
+.lyra-kpi__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.lyra-kpi__label {
+    font-weight: 600;
+}
+
+.lyra-kpi__hint {
+    font-size: .8125rem;
+    color: var(--le-muted);
+}
+
+.lyra-profile__grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-progresslist,
+.lyra-timeline,
+.lyra-achievements,
+.lyra-badges,
+.lyra-certs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-progressitem {
+    display: flex;
+    gap: 1rem;
+    padding-block: .85rem;
+    border-block-end: 1px solid var(--le-line);
+}
+
+.lyra-progressitem:last-child {
+    border-block-end: 0;
+}
+
+.lyra-progressitem__img {
+    flex: none;
+    inline-size: 72px;
+    block-size: 48px;
+    border-radius: var(--le-radius-s);
+    object-fit: cover;
+    background-color: var(--le-surface-2);
+}
+
+.lyra-progressitem__body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .35rem .75rem;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.lyra-progressitem__name {
+    grid-column: 1 / -1;
+    font-weight: 600;
+}
+
+.lyra-progressitem__meta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    font-size: .8125rem;
+    color: var(--le-muted);
+}
+
+.lyra-progressitem__percent {
+    font-size: .875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.lyra-bar {
+    display: block;
+    block-size: .5rem;
+    border-radius: 999px;
+    background-color: var(--le-surface-2);
+    overflow: hidden;
+}
+
+.lyra-bar--small {
+    block-size: .35rem;
+    margin-block-start: .5rem;
+}
+
+.lyra-bar__fill {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--lyra-gradient-strong, var(--le-primary));
+}
+
+.lyra-heatmap {
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.lyra-heat-0 {
+    fill: var(--le-surface-2);
+    background-color: var(--le-surface-2);
+}
+
+.lyra-heat-1 {
+    fill: color-mix(in srgb, var(--le-primary) 30%, var(--le-surface));
+    background-color: color-mix(in srgb, var(--le-primary) 30%, var(--le-surface));
+}
+
+.lyra-heat-2 {
+    fill: color-mix(in srgb, var(--le-primary) 55%, var(--le-surface));
+    background-color: color-mix(in srgb, var(--le-primary) 55%, var(--le-surface));
+}
+
+.lyra-heat-3 {
+    fill: color-mix(in srgb, var(--le-primary) 78%, var(--le-surface));
+    background-color: color-mix(in srgb, var(--le-primary) 78%, var(--le-surface));
+}
+
+.lyra-heat-4 {
+    fill: var(--le-primary);
+    background-color: var(--le-primary);
+}
+
+.lyra-heatmap__legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .25rem;
+    margin-block-start: .5rem;
+    font-size: .75rem;
+    color: var(--le-muted);
+}
+
+.lyra-heatmap__legend i {
+    inline-size: .75rem;
+    block-size: .75rem;
+    border-radius: 3px;
+}
+
+.lyra-timeline li {
+    display: flex;
+    gap: .75rem;
+    padding-block: .5rem;
+}
+
+.lyra-timeline li div {
+    display: grid;
+}
+
+.lyra-timeline span {
+    font-size: .8125rem;
+    color: var(--le-muted);
+}
+
+.lyra-achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: .85rem;
+}
+
+.lyra-achievement {
+    display: grid;
+    gap: .2rem;
+    padding: 1rem;
+    border: 1px dashed var(--le-line);
+    border-radius: var(--le-radius-s);
+    color: var(--le-muted);
+}
+
+.lyra-achievement.is-unlocked {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--le-primary) 35%, var(--le-line));
+    background-color: var(--le-primary-subtle);
+    color: var(--le-ink);
+}
+
+.lyra-achievement__icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    margin-block-end: .35rem;
+    border-radius: 50%;
+    background-color: var(--le-surface-2);
+}
+
+.lyra-achievement.is-unlocked .lyra-achievement__icon {
+    background: var(--lyra-gradient-strong, var(--le-primary));
+    color: #fff;
+}
+
+.lyra-achievement__icon .icon {
+    margin: 0;
+}
+
+.lyra-achievement__title {
+    font-weight: 700;
+    color: var(--le-ink);
+}
+
+.lyra-achievement__desc {
+    font-size: .8125rem;
+}
+
+.lyra-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+}
+
+.lyra-badges a {
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    text-align: center;
+}
+
+.lyra-badges small,
+.lyra-certs span {
+    color: var(--le-muted);
+}
+
+.lyra-certs li {
+    display: grid;
+    padding-block: .5rem;
+    border-block-end: 1px solid var(--le-line);
+}
+
+/* Events. */
+.lyra-events {
+    display: grid;
+    gap: .85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-events--cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-event {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--le-radius);
+    background-color: var(--le-surface);
+    color: var(--le-ink);
+    position: relative;
+}
+
+.lyra-event:hover {
+    border-color: color-mix(in srgb, var(--le-primary) 40%, var(--le-line));
+}
+
+.lyra-event__title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.lyra-event--past {
+    opacity: .8;
+}
+
+.lyra-event__date {
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 3.5rem;
+    block-size: 3.75rem;
+    border-radius: var(--le-radius-s);
+    background-color: var(--le-primary-subtle);
+    color: var(--le-ink);
+    text-align: center;
+    line-height: 1.1;
+}
+
+.lyra-event__date--large {
+    inline-size: 4.5rem;
+    block-size: 4.75rem;
+}
+
+.lyra-event__day {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.lyra-event__date--large .lyra-event__day {
+    font-size: 2rem;
+}
+
+.lyra-event__month {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.lyra-event__body {
+    min-inline-size: 0;
+}
+
+.lyra-event__title {
+    margin: 0 0 .25rem;
+    font-size: 1.0625rem;
+}
+
+.lyra-event__meta,
+.lyra-event__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .85rem;
+    margin: 0;
+    font-size: .875rem;
+    color: var(--le-muted);
+}
+
+.lyra-event__meta .icon {
+    margin-inline-end: .2rem;
+    font-size: .85rem;
+}
+
+.lyra-event__status:not(:empty) {
+    margin-block-start: .5rem;
+}
+
+.lyra-event__course {
+    font-weight: 600;
+}
+
+.lyra-events--compact .lyra-event {
+    padding: .6rem .75rem;
+    border-radius: var(--le-radius-s);
+}
+
+.lyra-events--compact .lyra-event__date {
+    inline-size: 2.75rem;
+    block-size: 3rem;
+}
+
+.lyra-events--compact .lyra-event__day {
+    font-size: 1.125rem;
+}
+
+.lyra-events--compact .lyra-event__title {
+    font-size: .9375rem;
+}
+
+.lyra-events__empty {
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}
+
+.lyra-events__all {
+    margin-block: 1rem 0;
+}
+
+.lyra-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));
+    color: var(--lyra-ink, var(--bs-body-color));
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.lyra-chip--yes {
+    background-color: var(--bs-success-bg-subtle);
+    color: var(--bs-success-text-emphasis);
+}
+
+.lyra-chip--maybe,
+.lyra-chip--invited {
+    background-color: var(--bs-warning-bg-subtle);
+    color: var(--bs-warning-text-emphasis);
+}
+
+.lyra-chip--no,
+.lyra-chip--full {
+    background-color: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+.lyra-eventdetail__head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-block-end: 1.5rem;
+}
+
+.lyra-eventdetail__title {
+    margin: 0 0 .25rem;
+    font-size: 1.75rem;
+}
+
+.lyra-eventdetail__grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+@media (min-width: 992px) {
+    .lyra-eventdetail__grid {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        align-items: start;
+    }
+}
+
+.lyra-eventdetail__facts {
+    padding: 1.25rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--le-radius);
+    background-color: var(--le-surface);
+}
+
+.lyra-eventdetail__facts dt {
+    font-weight: 600;
+}
+
+.lyra-eventdetail__facts dd {
+    margin-block-end: .85rem;
+    color: var(--le-muted);
+}
+
+.lyra-rsvp fieldset {
+    margin-block: .5rem 1rem;
+}
+
+.lyra-rsvp legend {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.lyra-rsvp__options,
+.lyra-eventdetail__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.lyra-attendees {
+    margin-block-start: 2rem;
+}
+
+.lyra-attendees__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.lyra-attendees__group {
+    padding: 1rem;
+    border: 1px solid var(--lyra-card-border, var(--bs-border-color));
+    border-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+}
+
+.lyra-attendees__group h4 {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1rem;
+}
+
+.lyra-attendees__group li {
+    padding-block: .2rem;
+}
+
+.block-lyra-events .lyra-events--compact .lyra-event {
+    border: 0;
+    padding-inline: 0;
+    background: none;
+}

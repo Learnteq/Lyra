@@ -345,6 +345,43 @@ if ($ADMIN->fulltree) {
     $page->add($checkbox('a11ypanel', 1));
     $settings->add($page);
 
+    // Tab: Block regions.
+    $page = new admin_settingpage('theme_lyra_regions', $str('tab_regions'));
+    $page->add(new admin_setting_heading("$component/regionsinfo", '', $str('regionsinfo')));
+    $page->add($checkbox('regionsenabled', 1));
+    $layouts = [];
+    foreach (\theme_lyra\local\regions::LAYOUTS as $layout) {
+        $layouts[$layout] = $str('layout_' . $layout);
+    }
+    $page->add(new admin_setting_configmulticheckbox(
+        "$component/regionlayouts",
+        $str('regionlayouts'),
+        $str('regionlayouts_desc'),
+        array_fill_keys(\theme_lyra\local\regions::DEFAULT_LAYOUTS, 1),
+        $layouts
+    ));
+    $columns = [];
+    foreach (\theme_lyra\local\regions::COLUMN_OPTIONS as $option) {
+        $columns[$option] = $str('regioncolumns_' . $option);
+    }
+    foreach (\theme_lyra\local\regions::DEFAULT_COLUMNS as $key => $default) {
+        $page->add($select('regioncolumns' . $key, $columns, $default));
+    }
+    $page->add($select('regionbandwidth', [
+        'contained' => $str('regionbandwidth_contained'),
+        'full' => $str('regionbandwidth_full'),
+    ], 'contained'));
+    $settings->add($page);
+
+    // Tab: Usability perks.
+    $page = new admin_settingpage('theme_lyra_perks', $str('tab_perks'));
+    $page->add(new admin_setting_heading("$component/perksinfo", '', $str('perksinfo')));
+    foreach (\theme_lyra\local\perks::DEFAULTS as $perk => $default) {
+        $page->add($checkbox('perk' . $perk, $default));
+    }
+    $page->add($textarea('palettelinks'));
+    $settings->add($page);
+
     // Tabs: Catalogue and Builder are provided by local_lyra.
     $haslocal = core_component::get_component_directory('local_lyra') !== null;
     foreach (['catalogue', 'builder'] as $tab) {

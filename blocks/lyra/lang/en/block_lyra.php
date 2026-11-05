@@ -24,6 +24,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['configcontent'] = 'Content';
+$string['configcontent_events'] = 'Upcoming events';
+$string['configcontent_page'] = 'Lyra page';
+$string['configeventlimit'] = 'Number of events';
+$string['configeventscope'] = 'Events to show';
+$string['configeventscope_auto'] = 'Automatic';
+$string['configeventscope_course'] = 'Current course';
+$string['configeventscope_help'] = 'Automatic shows the events of the current course in courses, otherwise the site events and the events of the courses of the person.';
+$string['configeventscope_mine'] = 'Site events and my courses';
+$string['configeventscope_site'] = 'Site events';
 $string['configpage'] = 'Lyra page';
 $string['configpage_help'] = 'Published Lyra page shown in this block. Pages of the types block content, landing page, dashboard and category page can be selected.';
 $string['configtitle'] = 'Block title';

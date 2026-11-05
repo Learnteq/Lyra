@@ -1,0 +1,209 @@
+// Usability perks (see \theme_lyra\local\perks and theme_lyra/perks).
+
+// Password visibility and caps lock hint.
+.lyra-pw {
+    position: relative;
+    display: block;
+
+    > input {
+        padding-inline-end: 2.75rem;
+    }
+}
+
+.lyra-pw__toggle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: .25rem;
+    margin-block: auto;
+    block-size: 2.25rem;
+    inline-size: 2.25rem;
+    color: var(--lyra-ink-muted);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--lyra-ink);
+    }
+}
+
+// Eye icon drawn with CSS (no extra request); struck through while the password is visible.
+.lyra-pw__eye {
+    position: relative;
+    display: inline-block;
+    inline-size: 1.15rem;
+    block-size: .75rem;
+    border: 2px solid currentColor;
+    border-radius: 75% 15%;
+    transform: rotate(45deg);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        inline-size: .3rem;
+        block-size: .3rem;
+        border-radius: 50%;
+        background-color: currentColor;
+    }
+
+    [aria-pressed="true"] > & {
+        &::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 50%;
+            inset-block-start: -.45rem;
+            block-size: 1.5rem;
+            border-inline-start: 2px solid currentColor;
+            transform: rotate(45deg);
+        }
+    }
+}
+
+.lyra-pw__caps {
+    margin-block: .35rem 0;
+    font-size: var(--lyra-step-n1);
+    font-weight: 600;
+    color: var(--bs-warning-text-emphasis, #664d03);
+
+    &::before {
+        content: "\21EA\00A0";
+    }
+}
+
+// Quick navigation dialog.
+.lyra-palette {
+    inline-size: #{"min(36rem, calc(100vw - 2rem))"};
+    max-block-size: #{"min(32rem, calc(100vh - 6rem))"};
+    margin-block-start: 10vh;
+    padding: 0;
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-l);
+    background-color: var(--lyra-surface);
+    color: var(--lyra-ink);
+    box-shadow: var(--lyra-shadow-3);
+
+    &::backdrop {
+        background-color: rgba(10, 14, 20, .45);
+    }
+}
+
+.lyra-palette__form {
+    display: flex;
+    flex-direction: column;
+    max-block-size: inherit;
+}
+
+.lyra-palette__input {
+    border: 0;
+    border-block-end: 1px solid var(--lyra-line);
+    border-radius: 0;
+    padding: 1rem 1.25rem;
+    font-size: var(--lyra-step-1);
+    background-color: transparent;
+}
+
+.lyra-palette__list {
+    list-style: none;
+    margin: 0;
+    padding: .5rem;
+    overflow-y: auto;
+
+    > li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .6rem .75rem;
+        border-radius: var(--lyra-radius-s);
+        cursor: pointer;
+
+        &[aria-selected="true"],
+        &:hover {
+            background-color: var(--lyra-primary-subtle);
+            color: var(--lyra-ink);
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+.lyra-palette__group {
+    font-size: var(--lyra-step-n1);
+    color: var(--lyra-ink-muted);
+    white-space: nowrap;
+}
+
+.lyra-palette__empty {
+    padding: 1rem 1.25rem;
+    margin: 0;
+    color: var(--lyra-ink-muted);
+}
+
+.lyra-palette__hint {
+    margin: 0;
+    padding: .5rem 1.25rem;
+    border-block-start: 1px solid var(--lyra-line);
+    font-size: var(--lyra-step-n1);
+    color: var(--lyra-ink-muted);
+
+    kbd {
+        background-color: var(--lyra-surface-3);
+        color: var(--lyra-ink);
+        margin-inline-end: .2rem;
+    }
+}
+
+// Reading progress.
+.lyra-readprogress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 1050;
+    block-size: 3px;
+    background: var(--lyra-gradient-strong);
+    transform: scaleX(var(--lyra-read, 0));
+    transform-origin: left center;
+    pointer-events: none;
+
+    [dir="rtl"] & {
+        transform-origin: right center;
+    }
+}
+
+// External links.
+.lyra-extlink::after {
+    content: "\2197";
+    display: inline-block;
+    margin-inline-start: .15em;
+    font-size: .8em;
+    text-decoration: none;
+
+    [dir="rtl"] & {
+        content: "\2196";
+    }
+}
+
+// Links to headings.
+.lyra-headinglink {
+    margin-inline-start: .35rem;
+    padding: 0 .25rem;
+    font-size: .8em;
+    opacity: 0;
+    text-decoration: none;
+
+    :hover > &,
+    &:focus-visible {
+        opacity: 1;
+    }
+
+    &[data-copied]::after {
+        content: attr(data-copied);
+        margin-inline-start: .5rem;
+        font-size: var(--lyra-step-n1);
+    }
+
+    @media (hover: none) {
+        opacity: .6;
+    }
+}

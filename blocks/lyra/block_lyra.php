@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Block that renders a Lyra page in any block region (dashboard, course, category, site home).
+ * Block that renders a Lyra page or upcoming events in any block region (dashboard, course, category, site home).
  *
  * @package    block_lyra
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -77,7 +77,7 @@ class block_lyra extends block_base {
     }
 
     /**
-     * Content: the published Lyra page selected in the configuration.
+     * Content: the published Lyra page or the upcoming events selected in the configuration.
      *
      * @return stdClass
      */
@@ -89,11 +89,22 @@ class block_lyra extends block_base {
         if (!class_exists('\local_lyra\api')) {
             return $this->content;
         }
-        $pageid = (int) ($this->config->pageid ?? 0);
-        if ($pageid) {
-            $html = \local_lyra\api::render_page($pageid, 'block');
+        if (($this->config->content ?? 'page') === 'events') {
+            $html = \local_lyra\api::events_html(
+                (string) ($this->config->eventscope ?? 'auto'),
+                (int) ($this->config->eventlimit ?? 4),
+                (int) $this->page->course->id
+            );
             if ($html !== '') {
-                $this->content->text = html_writer::div($html, 'block-lyra-content');
+                $this->content->text = html_writer::div($html, 'block-lyra-content block-lyra-events');
+            }
+        } else {
+            $pageid = (int) ($this->config->pageid ?? 0);
+            if ($pageid) {
+                $html = \local_lyra\api::render_page($pageid, 'block');
+                if ($html !== '') {
+                    $this->content->text = html_writer::div($html, 'block-lyra-content');
+                }
             }
         }
         if ($this->content->text === '' && $this->page->user_is_editing()) {

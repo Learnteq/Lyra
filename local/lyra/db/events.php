@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Event observers: purge data driven section output when courses or categories change.
+ * Event observers: purge data driven section output when courses or categories change, record
+ * active learning days, celebrate course completions and clean up when courses or users go.
  *
  * @package    local_lyra
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -38,3 +39,28 @@ foreach (
         'callback' => '\local_lyra\observer::purge_sections',
     ];
 }
+
+// Engagement: active learning days, celebrations.
+$engagementevents = [
+    '\\core\\event\\course_viewed',
+    '\\core\\event\\course_module_completion_updated',
+    '\\core\\event\\user_loggedin',
+];
+foreach ($engagementevents as $eventname) {
+    $observers[] = [
+        'eventname' => $eventname,
+        'callback' => '\\local_lyra\\engagement\\activity::record',
+    ];
+}
+$observers[] = [
+    'eventname' => '\\core\\event\\course_completed',
+    'callback' => '\\local_lyra\\engagement\\gamification::course_completed',
+];
+$observers[] = [
+    'eventname' => '\\core\\event\\course_deleted',
+    'callback' => '\\local_lyra\\observer::course_deleted',
+];
+$observers[] = [
+    'eventname' => '\\core\\event\\user_deleted',
+    'callback' => '\\local_lyra\\observer::user_deleted',
+];

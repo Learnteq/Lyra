@@ -32,4 +32,33 @@ final class observer {
     public static function purge_sections(\core\event\base $event): void {
         \cache::make('local_lyra', 'sections')->purge();
     }
+
+    /**
+     * Remove the course welcome and the events of a deleted course (the calendar entries are
+     * removed by Moodle itself).
+     *
+     * @param \core\event\course_deleted $event Event.
+     */
+    public static function course_deleted(\core\event\course_deleted $event): void {
+        global $DB;
+        $courseid = (int) $event->objectid;
+        $DB->delete_records('local_lyra_welcome', ['courseid' => $courseid]);
+        $DB->delete_records_select(
+            'local_lyra_eventresponse',
+            'eventid IN (SELECT id FROM {local_lyra_event} WHERE courseid = ?)',
+            [$courseid]
+        );
+        $DB->delete_records('local_lyra_event', ['courseid' => $courseid]);
+    }
+
+    /**
+     * Remove personal engagement data of a deleted user.
+     *
+     * @param \core\event\user_deleted $event Event.
+     */
+    public static function user_deleted(\core\event\user_deleted $event): void {
+        global $DB;
+        $DB->delete_records('local_lyra_activity', ['userid' => $event->objectid]);
+        $DB->delete_records('local_lyra_eventresponse', ['userid' => $event->objectid]);
+    }
 }

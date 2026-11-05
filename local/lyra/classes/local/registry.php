@@ -36,6 +36,7 @@ final class registry {
         section\stats::class,
         section\cta::class,
         section\faq::class,
+        section\events::class,
     ];
 
     /** @var array<string, string>|null type => class */

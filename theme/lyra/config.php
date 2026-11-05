@@ -17,9 +17,10 @@
 /**
  * Theme configuration for theme_lyra.
  *
- * Layouts are intentionally not redefined: they cascade from Boost and the
- * layout files that Lyra ships (drawers.php, login.php) take precedence
- * because the child theme directory is searched first.
+ * The layouts mirror Boost and add the Lyra block regions to the layouts chosen in
+ * the settings (see \theme_lyra\local\regions). Layout files Lyra ships
+ * (drawers.php, login.php) take precedence because the child theme directory is
+ * searched first; the others come from Boost.
  *
  * @package    theme_lyra
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -35,6 +36,7 @@ $THEME->parents = ['boost'];
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
 $THEME->usefallback = true;
+$THEME->layouts = \theme_lyra\local\regions::layouts();
 $THEME->scss = function ($theme) {
     return theme_lyra_get_main_scss_content($theme);
 };

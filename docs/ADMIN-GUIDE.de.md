@@ -159,6 +159,46 @@ Karussell), Kategorie-Kacheln, Kennzahlen (manuell oder live gezählt), Call to 
 Pro Section: Abstand, Hintergrund (u. a. Markenverlauf), Breite, Ausrichtung, Anker, Ausblenden pro
 Bildschirmgröße und Sichtbarkeitsregeln (angemeldet/Gäste, Rollen, Kohorten, Sprachen, Zeitraum).
 
+## 3d. Neu ab theme_lyra 0.4.0 und local_lyra 0.2.0
+
+Alle neuen Funktionen lassen sich einzeln aktivieren, anpassen und wieder deaktivieren. Ausgeschaltete Funktionen erzeugen keine Ausgabe und keine zusätzlichen Datenbankabfragen auf den Seiten.
+
+### Block-Regionen (Darstellung > Lyra > Block-Regionen)
+Lyra ergänzt die gewählten Layouts um vier Regionen: **Band unter dem Header**, **Über dem Inhalt**, **Unter dem Inhalt** und **Band über dem Footer**. Bearbeitungsmodus einschalten, in der gewünschten Region "Block hinzufügen" wählen. Pro Region wählen Sie die Spaltenzahl (Automatisch oder 1 bis 4). Die Bänder können die Inhaltsbreite oder die volle Fensterbreite nutzen. Blöcke lassen sich wie gewohnt per Drag and Drop zwischen allen Regionen verschieben. Leere Regionen sehen Besucher:innen nicht.
+
+### Komfort (Darstellung > Lyra > Komfort)
+- **Schnellzugriff (Strg+K / Cmd+K)**: Suchschaltfläche im Header; Tippen filtert eigene Kurse und wichtige Seiten. Eigene Einträge unter "Weitere Links im Schnellzugriff" als `Bezeichnung|URL`.
+- **Passwort anzeigen** und **Warnung bei Feststelltaste** in Passwortfeldern. Wo Moodle bereits eine eigene Anzeigen-Schaltfläche hat (Anmeldeseite), ergänzt Lyra nur die Warnung.
+- **Begrüßung im Dashboard**, **Lesefortschritt** auf Aktivitätsseiten, **Externe Links kennzeichnen**, **Links zu Überschriften**.
+
+### Lyra Builder > News-Ticker
+Meldungen je Zeile, optional mit Link (`Text|URL`), getrennt für Gäste und angemeldete Personen. Optional werden Website-Ankündigungen ergänzt. Der Ticker hält bei Maus und Tastaturfokus an und hat eine Pause-Taste; bei reduzierter Bewegung läuft er nicht.
+
+### Lyra Builder > Pop-ups und Ankündigungen
+- **Pop-up vor der Anmeldung**: auf Anmeldeseite und Startseite.
+- **Ankündigung nach der Anmeldung**: auf Dashboard und Startseite oder auf jeder Seite.
+- Häufigkeit: einmal, einmal pro Sitzung, einmal am Tag, bei jedem Aufruf. Ein geänderter Text erscheint erneut. Zeitfenster mit "Anzeigen ab" und "Anzeigen bis" (z. B. `2026-12-01 08:00`).
+
+### Lyra Builder > Kurs-Begrüßung
+Standardtext für alle Kurse mit Platzhaltern `{coursename}`, `{firstname}`, `{fullname}`. Lehrende passen den Text pro Kurs im Kursmenü unter "Begrüßung" an (Berechtigung `local/lyra:managewelcome`).
+
+### Lyra Builder > Gamification
+Punkte je Aktivität, Kurs, Badge und aktivem Tag, Level als `Name|Punkte`, Level-Chip im Header, Gratulation nach Kursabschluss. Es werden nur Daten genutzt, die Moodle ohnehin speichert, plus ein Zähler pro Person und Tag (wird nach 400 Tagen gelöscht).
+
+### Lyra Builder > Lernerfolg
+Seite "Mein Lernerfolg" (`/local/lyra/profile.php`) mit Level-Ring, Kennzahlen, Kursfortschritt, Aktivitätskalender, Erfolgen, Badges und Zertifikaten. Manager:innen sehen den Lernerfolg anderer Personen (Berechtigung `local/lyra:viewprogress`). Optional Link im Personenmenü.
+
+### Lyra Builder > Events
+Nach dem Aktivieren:
+- **Website-Events**: `/local/lyra/events.php`, "Neues Event".
+- **Kurs-Events**: im Kursmenü unter "Events".
+- Anlegen dürfen Personen mit `moodle/calendar:manageentries` (Standard: Manager:innen, Lehrende im Kurs).
+- Pro Event: Beginn, Dauer, Beschreibung, Ort, Online-Link, Rückmeldungen (Ja, Vielleicht, Nein), Plätze. Ist ein Event ausgebucht, ist "Ja" nicht mehr möglich.
+- **Einladungen**: einzelne Personen, alle Kursteilnehmer:innen oder Mitglieder einer globalen Gruppe. Eingeladene erhalten eine Moodle-Mitteilung (einstellbar unter Mitteilungseinstellungen).
+- Events stehen im Moodle-Kalender und lassen sich als `.ics` in eigene Kalender übernehmen.
+- **Als Block**: Block "Lyra-Inhalt" hinzufügen, Inhalt "Anstehende Events" wählen (Automatisch, Website-Events, Website und eigene Kurse, aktueller Kurs).
+- **Auf Builder-Seiten**: Section-Typ "Events".
+
 ## 4. Dark Mode
 
 Lyra verwendet die Farbmodus-Funktion von Moodle:

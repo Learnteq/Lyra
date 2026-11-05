@@ -143,3 +143,27 @@ Rules:
 | `\local_lyra\api::frontpage_html()` | Front page content (used by theme_lyra) |
 | `\local_lyra\api::get_block_pages()` | Pages selectable in block_lyra |
 | `\local_lyra\local\page_manager` | Create, save draft, publish, rollback, duplicate, import, export, delete |
+
+## Block regions (theme_lyra 0.4.0)
+
+`\theme_lyra\local\regions` declares the layouts (Boost plus `lyra-top`, `lyra-above`, `lyra-below`, `lyra-bottom`).
+Region names must not exceed 16 characters (`block_instances.defaultregion`). The template partial
+`theme_lyra/region` renders a region with its add block button; child themes can place the regions
+elsewhere by overriding `drawers.mustache`.
+
+## Engagement API (local_lyra 0.2.0)
+
+| Class | Purpose |
+|---|---|
+| `\local_lyra\engagement\config` | Feature switches (`<feature>enabled`) and settings |
+| `\local_lyra\engagement\events` | Events: `save()`, `list()`, `respond()`, `invite()`, `ics()`, `list_context()` |
+| `\local_lyra\engagement\gamification` | Points, levels, achievements |
+| `\local_lyra\engagement\activity` | Daily activity counter, streaks, heatmap |
+| `\local_lyra\engagement\popups` | Pop-up frequencies and dialogs |
+| `\local_lyra\engagement\ticker` | News ticker |
+| `\local_lyra\engagement\progress` | Progress overview |
+
+Themes other than Lyra can show the ticker and event lists with `\local_lyra\api::ticker_html()` and
+`\local_lyra\api::events_html($scope, $limit, $courseid)`.
+
+Note: `SITEID` is a string in Moodle; compare with `(int) SITEID`.

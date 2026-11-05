@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/ticker
+
+    News ticker. The list is rendered twice for a seamless loop; the copy is hidden from assistive technology.
+    The pause button stops the movement (WCAG 2.2.2); with reduced motion the list is static and scrollable.
+
+    Example context (json):
+    {
+        "label": "News", "style": "brand", "duration": 30,
+        "items": [{"text": "Enrolment is open", "url": "#", "date": ""}]
+    }
+}}
+<section class="lyra-ticker lyra-ticker--{{style}} d-print-none" aria-label="{{label}}" data-region="lyra-ticker">
+    <span class="lyra-ticker__label">{{label}}</span>
+    <div class="lyra-ticker__viewport">
+        <div class="lyra-ticker__track" style="--lyra-ticker-duration: {{duration}}s">
+            <ul class="lyra-ticker__list">
+                {{#items}}
+                    <li>{{#date}}<span class="lyra-ticker__date">{{date}}</span> {{/date}}{{#url}}<a href="{{url}}">{{text}}</a>{{/url}}{{^url}}{{text}}{{/url}}</li>
+                {{/items}}
+            </ul>
+            <ul class="lyra-ticker__list" aria-hidden="true">
+                {{#items}}
+                    <li>{{#date}}<span class="lyra-ticker__date">{{date}}</span> {{/date}}{{#url}}<a href="{{url}}" tabindex="-1">{{text}}</a>{{/url}}{{^url}}{{text}}{{/url}}</li>
+                {{/items}}
+            </ul>
+        </div>
+    </div>
+    <button type="button" class="btn btn-icon lyra-ticker__toggle" data-action="lyra-ticker-toggle" aria-pressed="false">
+        <span class="lyra-ticker__pause">{{#pix}}ui/pause, local_lyra{{/pix}}</span>
+        <span class="lyra-ticker__play">{{#pix}}ui/play, local_lyra{{/pix}}</span>
+        <span class="visually-hidden">{{#str}}ticker_pause, local_lyra{{/str}}</span>
+    </button>
+</section>
+{{#js}}
+require(['local_lyra/ticker'], function(Ticker) {
+    Ticker.init();
+});
+{{/js}}

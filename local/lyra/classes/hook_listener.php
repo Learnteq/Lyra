@@ -17,7 +17,11 @@
 namespace local_lyra;
 
 use core\hook\output\before_html_attributes;
+use core\hook\output\before_footer_html_generation;
 use core\hook\output\before_standard_head_html_generation;
+use core\hook\output\before_standard_top_of_body_html_generation;
+use local_lyra\engagement\gamification;
+use local_lyra\engagement\popups;
 
 /**
  * Output hook callbacks of the Lyra builder (work with every theme).
@@ -78,5 +82,41 @@ final class hook_listener {
         if (!empty($seo['noindex'])) {
             $hook->add_html('<meta name="robots" content="noindex">' . "\n");
         }
+    }
+
+    /**
+     * Pop-ups (login, site, course welcome) and the course completion celebration.
+     *
+     * @param before_standard_top_of_body_html_generation $hook Hook.
+     */
+    public static function before_standard_top_of_body_html_generation(
+        before_standard_top_of_body_html_generation $hook,
+    ): void {
+        global $PAGE, $OUTPUT;
+        $skip = ['embedded', 'popup', 'print', 'maintenance', 'redirect'];
+        if (during_initial_install() || in_array($PAGE->pagelayout, $skip, true)) {
+            return;
+        }
+        foreach (
+            [gamification::celebration(), popups::configured('login'), popups::configured('site'),
+                popups::course_welcome()] as $dialog
+        ) {
+            if ($dialog) {
+                $hook->add_html($OUTPUT->render_from_template('local_lyra/popup', $dialog));
+            }
+        }
+    }
+
+    /**
+     * News ticker for themes other than Lyra (Lyra places it below the header itself).
+     *
+     * @param before_footer_html_generation $hook Hook.
+     */
+    public static function before_footer_html_generation(before_footer_html_generation $hook): void {
+        global $PAGE;
+        if (during_initial_install() || $PAGE->theme->name === 'lyra' || in_array('lyra', $PAGE->theme->parents ?? [], true)) {
+            return;
+        }
+        $hook->add_html(api::ticker_html());
     }
 }

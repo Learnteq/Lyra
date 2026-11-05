@@ -1,5 +1,21 @@
 # Changes
 
+## theme_lyra 0.4.0, local_lyra 0.2.0, block_lyra 0.2.0 (2026-11-06)
+
+### Engagement (local_lyra, every feature with its own switch and settings page)
+- News ticker below the header with separate messages for visitors and logged in users, optional site announcements, style, speed and limit; pauses on hover, focus and with its pause button (WCAG 2.2.2), static with reduced motion; also on the login page and in other themes.
+- Pop-ups: one before login (login page and site home) and one announcement after login (dashboard or every page); title, rich text, button, frequency (once, per session, daily, always), optional time window; a changed text is shown again. Native `<dialog>`, focus returns to where it was.
+- Course welcome: default text for all courses with placeholders `{coursename}`, `{firstname}`, `{fullname}`, own text per course (capability `local/lyra:managewelcome`), learners only or everybody, "show again".
+- Gamification: points from completions, courses, badges and active days (weights configurable), levels ("Name|points"), nine achievements, level chip in the header, celebration with confetti after a course completion.
+- Progress overview "My progress": level ring, key figures, courses with progress and grade, activity calendar of the last year, recently completed activities, achievements, badges and certificates (mod_customcert if installed); link in profile and optionally in the user menu.
+- Events for the site and for courses: stored in the Moodle calendar (also in timeline and calendar exports), place, online link, capacity, responses yes, maybe, no, invitations to people, cohorts or all course participants (Moodle notification), attendee lists, calendar file (.ics). New section type "Events" and block mode "Upcoming events".
+- Privacy API covers activity counters, event responses, authorship and preferences; data is removed when courses or users are deleted. Daily counters older than 400 days are removed by a scheduled task.
+
+### Theme 0.4.0
+- Four additional block regions per layout: band below the header, above and below the content, band above the footer; blocks arranged in a grid (automatic or 1 to 4 columns), bands in content or full width; choice of layouts. Empty regions are invisible.
+- Usability perks, each switchable: quick navigation with Ctrl+K (own courses and key pages, extendable list), show password button where Moodle has none, caps lock warning, dashboard greeting, reading progress bar, marking of external links, copy links to headings.
+- Layouts are now declared by Lyra (identical to Boost plus the regions).
+
 ## local_lyra 0.1.0 and block_lyra 0.1.0 (2026-11-05), Phase 2
 - Data model: pages (`local_lyra_page`) and revisions (`local_lyra_revision`, whole page document as JSON); draft, publish, archive (30 kept), rollback, duplicate, JSON import and export.
 - Section framework: class + Mustache template + JSON schema per type; strict normalisation (unknown keys dropped, unsafe URLs rejected, HTML cleaned on output); hook `\local_lyra\hook\register_sections` for third party sections.

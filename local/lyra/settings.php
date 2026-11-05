@@ -61,3 +61,138 @@ if ($hassiteconfig || has_capability('local/lyra:design', context_system::instan
     }
     $ADMIN->add('local_lyra', $settings);
 }
+
+if ($hassiteconfig) {
+    $component = 'local_lyra';
+    $str = static fn(string $id): string => get_string($id, $component);
+    $check = static fn(string $name, int $default) => new admin_setting_configcheckbox(
+        "$component/$name",
+        $str($name),
+        $str($name . '_desc'),
+        $default
+    );
+    $text = static fn(string $name, string $default = '', $type = PARAM_TEXT) => new admin_setting_configtext(
+        "$component/$name",
+        $str($name),
+        $str($name . '_desc'),
+        $default,
+        $type
+    );
+    $area = static fn(string $name, string $default = '') => new admin_setting_configtextarea(
+        "$component/$name",
+        $str($name),
+        $str($name . '_desc'),
+        $default,
+        PARAM_RAW,
+        60,
+        6
+    );
+    $html = static fn(string $name, string $default = '') => new admin_setting_confightmleditor(
+        "$component/$name",
+        $str($name),
+        $str($name . '_desc'),
+        $default
+    );
+    $select = static fn(string $name, array $options, string $default) => new admin_setting_configselect(
+        "$component/$name",
+        $str($name),
+        $str($name . '_desc'),
+        $default,
+        $options
+    );
+    $choices = static function (string $prefix, array $keys) use ($str): array {
+        $options = [];
+        foreach ($keys as $key) {
+            $options[$key] = $str($prefix . '_' . $key);
+        }
+        return $options;
+    };
+    $enable = static function (string $feature) use ($component, $str) {
+        return new admin_setting_configcheckbox(
+            "$component/{$feature}enabled",
+            $str('enable_' . $feature),
+            $str('enable_' . $feature . '_desc'),
+            (int) \local_lyra\engagement\config::FEATURES[$feature]
+        );
+    };
+    $frequencies = $choices('frequency', \local_lyra\engagement\popups::FREQUENCIES);
+
+    // News ticker.
+    $page = new admin_settingpage('local_lyra_ticker', $str('settings_ticker'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('ticker'));
+        $page->add($text('tickerlabel', $str('ticker_defaultlabel')));
+        $page->add($area('tickerguests'));
+        $page->add($area('tickerinternal'));
+        $page->add($select('tickersitenews', $choices('tickersitenews', ['none', 'all', 'internal', 'guests']), 'none'));
+        $page->add($select('tickerstyle', $choices('tickerstyle', ['brand', 'subtle', 'dark']), 'brand'));
+        $page->add($select('tickerspeed', $choices('tickerspeed', ['slow', 'normal', 'fast']), 'normal'));
+        $page->add($select('tickermax', array_combine(range(1, 20), range(1, 20)), '8'));
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // Pop-ups and announcements.
+    $page = new admin_settingpage('local_lyra_popups', $str('settings_popups'));
+    if ($ADMIN->fulltree) {
+        foreach (['loginpopup', 'sitepopup'] as $feature) {
+            $page->add(new admin_setting_heading("$component/{$feature}heading", $str($feature), $str($feature . '_info')));
+            $page->add($enable($feature));
+            $page->add($text($feature . 'title'));
+            $page->add($html($feature . 'content'));
+            $page->add($text($feature . 'buttonlabel'));
+            $page->add($text($feature . 'buttonurl', '', PARAM_RAW_TRIMMED));
+            $page->add($select($feature . 'frequency', $frequencies, 'once'));
+            if ($feature === 'sitepopup') {
+                $page->add($select('sitepopuppages', $choices('sitepopuppages', ['dashboard', 'all']), 'dashboard'));
+            }
+            $page->add($text($feature . 'start', '', PARAM_RAW_TRIMMED));
+            $page->add($text($feature . 'end', '', PARAM_RAW_TRIMMED));
+        }
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // Course welcome.
+    $page = new admin_settingpage('local_lyra_coursewelcome', $str('settings_coursewelcome'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('coursewelcome'));
+        $page->add($check('coursewelcomedefault', 1));
+        $page->add($text('coursewelcometitle', $str('coursewelcome_defaulttitle')));
+        $page->add($html('coursewelcomecontent', $str('coursewelcome_defaultcontent')));
+        $page->add($select('coursewelcomefrequency', $frequencies, 'once'));
+        $page->add($select('coursewelcomeaudience', $choices('coursewelcomeaudience', ['learners', 'everyone']), 'learners'));
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // Gamification.
+    $page = new admin_settingpage('local_lyra_gamification', $str('settings_gamification'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('gamification'));
+        foreach (['pointsactivity' => 10, 'pointscourse' => 100, 'pointsbadge' => 50, 'pointsday' => 5] as $name => $default) {
+            $page->add($text($name, (string) $default, PARAM_INT));
+        }
+        $page->add($area('levels', \local_lyra\engagement\gamification::DEFAULT_LEVELS));
+        $page->add($check('celebrate', 1));
+        $page->add($check('navbarchip', 1));
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // Progress overview.
+    $page = new admin_settingpage('local_lyra_progress', $str('settings_progress'));
+    if ($ADMIN->fulltree) {
+        $setting = $enable('progress');
+        $setting->set_updatedcallback('local_lyra_sync_usermenu');
+        $page->add($setting);
+        $page->add($check('progressgrades', 1));
+        $setting = $check('progressusermenu', 0);
+        $setting->set_updatedcallback('local_lyra_sync_usermenu');
+        $page->add($setting);
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // Events.
+    $page = new admin_settingpage('local_lyra_events', $str('settings_events'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('events'));
+    }
+    $ADMIN->add('local_lyra', $page);
+}

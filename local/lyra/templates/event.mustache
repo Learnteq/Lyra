@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/event
+
+    Event detail with responses and attendee lists.
+
+    Example context (json):
+    {
+        "name": "Kick off", "date": "Thursday, 12 November 2026, 10:00", "dateonly": "Thursday, 12 November 2026", "time": "10:00 - 11:30", "day": "12", "month": "Nov",
+        "datetime": "2026-11-12T10:00:00+01:00", "location": "Room 2", "hasonline": true, "onlineurl": "#", "description": "<p>Agenda</p>",
+        "rsvp": true, "responses": [{"status": "yes", "label": "Yes", "selected": true}], "actionurl": "#", "sesskey": "x",
+        "icsurl": "#", "calendarurl": "#", "hascapacity": true, "capacity": 20, "yes": 4, "spots": 16, "full": false,
+        "invited": false, "canmanage": true, "editurl": "#", "deleteurl": "#",
+        "groups": [{"status": "yes", "label": "Attending", "count": 1, "haspeople": true, "people": [{"name": "Ada", "picture": ""}]}]
+    }
+}}
+<article class="lyra-eventdetail" aria-labelledby="lyra-eventdetail-title">
+    <header class="lyra-eventdetail__head">
+        <time class="lyra-event__date lyra-event__date--large" datetime="{{datetime}}"><span class="lyra-event__day">{{day}}</span><span class="lyra-event__month">{{month}}</span></time>
+        <div>
+            <h2 id="lyra-eventdetail-title" class="lyra-eventdetail__title">{{{name}}}</h2>
+            {{#course}}<p class="lyra-event__course">{{{course}}}</p>{{/course}}
+            {{#past}}<span class="lyra-chip">{{#str}}event_past, local_lyra{{/str}}</span>{{/past}}
+        </div>
+    </header>
+    <div class="lyra-eventdetail__grid">
+        <div class="lyra-eventdetail__main">
+            {{#invited}}<div class="alert alert-info">{{#str}}event_youareinvited, local_lyra{{/str}}</div>{{/invited}}
+            <div class="lyra-eventdetail__description">{{{description}}}</div>
+        </div>
+        <aside class="lyra-eventdetail__facts" aria-label="{{#str}}event_details, local_lyra{{/str}}">
+            <dl>
+                <dt>{{#pix}}ui/calendar, local_lyra{{/pix}} {{#str}}event_when, local_lyra{{/str}}</dt>
+                <dd>{{dateonly}}<br>{{time}}</dd>
+                {{#location}}<dt>{{#pix}}ui/location, local_lyra{{/pix}} {{#str}}event_location, local_lyra{{/str}}</dt><dd>{{location}}</dd>{{/location}}
+                {{#hasonline}}<dt>{{#pix}}ui/online, local_lyra{{/pix}} {{#str}}event_online, local_lyra{{/str}}</dt><dd><a href="{{onlineurl}}" rel="noopener">{{#str}}event_join, local_lyra{{/str}}</a></dd>{{/hasonline}}
+                {{#hascapacity}}<dt>{{#str}}event_capacity, local_lyra{{/str}}</dt><dd>{{#full}}{{#str}}event_full, local_lyra{{/str}}{{/full}}{{^full}}{{#str}}event_spotsof, local_lyra, { "spots": {{spots}}, "capacity": {{capacity}} }{{/str}}{{/full}}</dd>{{/hascapacity}}
+            </dl>
+            {{#rsvp}}
+            <form method="post" action="{{actionurl}}" class="lyra-rsvp">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="action" value="respond">
+                <fieldset>
+                    <legend>{{#str}}rsvp_question, local_lyra{{/str}}</legend>
+                    <div class="lyra-rsvp__options">
+                        {{#responses}}
+                            <button type="submit" name="status" value="{{status}}" class="btn {{#selected}}btn-primary{{/selected}}{{^selected}}btn-secondary{{/selected}}" aria-pressed="{{#selected}}true{{/selected}}{{^selected}}false{{/selected}}">{{label}}</button>
+                        {{/responses}}
+                    </div>
+                </fieldset>
+            </form>
+            {{/rsvp}}
+            <p class="lyra-eventdetail__links">
+                <a class="btn btn-secondary" href="{{icsurl}}">{{#str}}event_ics, local_lyra{{/str}}</a>
+                <a class="btn btn-link" href="{{calendarurl}}">{{#str}}event_calendar, local_lyra{{/str}}</a>
+            </p>
+            {{#canmanage}}
+            <p class="lyra-eventdetail__links">
+                <a class="btn btn-secondary" href="{{editurl}}">{{#str}}edit{{/str}}</a>
+                <a class="btn btn-link text-danger" href="{{deleteurl}}">{{#str}}delete{{/str}}</a>
+            </p>
+            {{/canmanage}}
+        </aside>
+    </div>
+    {{#canmanage}}
+    <section class="lyra-attendees" aria-labelledby="lyra-attendees-title">
+        <h3 id="lyra-attendees-title">{{#str}}event_attendees, local_lyra{{/str}}</h3>
+        <div class="lyra-attendees__groups">
+            {{#groups}}
+            <div class="lyra-attendees__group lyra-attendees__group--{{status}}">
+                <h4>{{label}} <span class="lyra-chip">{{count}}</span></h4>
+                {{#haspeople}}<ul class="list-unstyled">{{#people}}<li>{{{picture}}} {{name}}</li>{{/people}}</ul>{{/haspeople}}
+            </div>
+            {{/groups}}
+        </div>
+    </section>
+    {{/canmanage}}
+</article>

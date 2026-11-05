@@ -1,0 +1,13 @@
+{
+    "type": "events",
+    "variants": ["list", "cards", "compact"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "intro": {"type": "text", "maxLength": 400, "default": ""},
+        "scope": {"type": "enum", "enum": ["site", "mine", "course"]},
+        "courseid": {"type": "integer", "minimum": 0, "default": 0},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 24, "default": 4},
+        "showlink": {"type": "boolean", "default": true}
+    }
+}

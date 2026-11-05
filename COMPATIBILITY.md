@@ -23,9 +23,10 @@ entry on every Moodle upgrade (see `UPGRADING.md`).
 | Lyra file | Core source | Core version copied | Reason | Diff check |
 |---|---|---|---|---|
 | `theme/lyra/layout/drawers.php` | `theme/boost/layout/drawers.php` | 5.3+ build 20261030 | Adds the Lyra context (header variant, mega menu, footer, JSON-LD) through `layout_context::extend()`. The Boost part is unchanged and marked with begin/end comments. | `diff <(sed -n '/Begin of Boost logic/,/End of Boost logic/p' theme/lyra/layout/drawers.php) theme/boost/layout/drawers.php` |
-| `theme/lyra/templates/drawers.mustache` | `theme/boost/templates/drawers.mustache` | 5.3+ build 20261030 | Four changes only: `theme_lyra/header` instead of `theme_boost/navbar`, Lyra site footer before `theme_boost/footer`, JSON-LD after `<body>`, `theme_lyra/header` JS init. | `diff theme/boost/templates/drawers.mustache theme/lyra/templates/drawers.mustache` and expect exactly those hunks plus the doc block. |
+| `theme/lyra/templates/drawers.mustache` | `theme/boost/templates/drawers.mustache` | 5.3+ build 20261030 | Additions only: `theme_lyra/header` instead of `theme_boost/navbar`, announcement bar, news ticker, Lyra block regions (band top, above and below the content, band bottom), dashboard greeting, builder content around `main_content`, Lyra site footer before `theme_boost/footer`, JSON-LD after `<body>`, `theme_lyra/header` JS init, 5.2/5.3 navigation switches. | `diff theme/boost/templates/drawers.mustache theme/lyra/templates/drawers.mustache` and expect only those hunks plus the doc block. |
 | `theme/lyra/templates/header.mustache` | `theme/boost/templates/navbar.mustache` | 5.3+ build 20261030 | Header variants, mega menu slot, focus mode toggle. Reuses `core/primarymoremenu`, `core/user_menu`, `theme_boost/language_menu`, `theme_boost/primary-drawer-mobile` unchanged. | `diff theme/boost/templates/navbar.mustache theme/lyra/templates/header.mustache` |
 | `theme/lyra/layout/login.php` + `templates/login.mustache` | `theme/boost/layout/login.php`, `theme/boost/templates/login.mustache`, `core/login_layout` | 5.3+ build 20261030 | Three login designs. Keeps the ids `page`, `page-content`, `region-main`, `region-main-box` and the `.login-container` wrapper that core and Behat rely on. Honours `auth_instructions` like Boost. | Compare structure with `theme/boost/templates/core/login_layout.mustache`. |
+| `theme/lyra/classes/local/regions.php` (`$THEME->layouts`) | `theme/boost/config.php` layouts | 5.2 and 5.3 (identical) | Lyra declares the layouts to add its block regions. Files are still taken from Boost where Lyra ships none. | `diff` the layout keys, files, regions and options against `theme/boost/config.php`; `regions_test` checks the structure. |
 | `theme/lyra/classes/output/core_renderer.php` | extends `theme_boost\output\core_renderer` | 5.3 | `body_attributes()` adds classes and calls the parent; `full_header()` wraps the unchanged parent output. | Check that both parent methods still exist with the same signature. |
 
 No core activity, course format, form or block template is overridden.
@@ -41,6 +42,11 @@ No core activity, course format, form or block template is overridden.
 | Main region | white card | transparent | made transparent on both |
 
 Mustache loads partials lazily, so a partial that only exists in 5.3 is never requested on 5.2.
+
+## Notes on core behaviour
+
+- Moodle 5.3 brings its own password reveal button on the login form (`toggle-sensitive`); the Lyra perk skips fields that already have one and only adds the caps lock warning there.
+- `block_instances.defaultregion` is limited to 16 characters; the Lyra region names respect this.
 
 ## Hooks used
 

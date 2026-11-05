@@ -1,0 +1,163 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/profile
+
+    Progress overview: level, key figures, activity heatmap, courses, achievements, badges, certificates, timeline.
+
+    Example context (json):
+    {
+        "fullname": "Lea Student", "picture": "", "isown": true, "membersince": "1 Nov 2026", "lastaccess": "",
+        "profileurl": "#", "gamification": true, "level": {"number": 2, "name": "Explorer", "points": 140, "hasnext": true,
+        "next": "Achiever", "tonext": 160, "progress": 20}, "ring": {"radius": 52, "circumference": 326.73, "offset": 261.38},
+        "ringvalue": 20, "avgprogress": 50, "kpis": [{"label": "Courses", "value": 3, "icon": "feature/book"}],
+        "heatmap": [{"cells": [{"x": 0, "y": 0, "level": 1, "label": "Mon: 1", "future": false}]}], "activedays": 4,
+        "courses": [], "hascourses": false, "achievements": [], "unlocked": 0, "achievementcount": 0, "recent": [], "hasrecent": false,
+        "badges": [], "hasbadges": false, "certificates": [], "hascertificates": false
+    }
+}}
+<div class="lyra-profile" data-region="lyra-profile">
+    <section class="lyra-profile__hero lyra-panel" aria-labelledby="lyra-profile-name">
+        <div class="lyra-profile__identity">
+            <div>
+                <h2 class="lyra-profile__name" id="lyra-profile-name">{{fullname}}</h2>
+                <p class="lyra-profile__meta">
+                    {{#membersince}}<span>{{#str}}membersince, local_lyra, {{membersince}}{{/str}}</span>{{/membersince}}
+                    {{#lastaccess}}<span>{{#str}}lastaccessed, local_lyra, {{lastaccess}}{{/str}}</span>{{/lastaccess}}
+                </p>
+                <a class="btn btn-outline-secondary btn-sm" href="{{profileurl}}">{{#str}}viewprofile{{/str}}</a>
+            </div>
+        </div>
+        <figure class="lyra-ring" aria-labelledby="lyra-ring-caption">
+            <svg viewBox="0 0 128 128" width="160" height="160" role="img" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="lyra-ring-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="lyra-ring__stop1"/><stop offset="1" class="lyra-ring__stop2"/></linearGradient></defs>
+                <circle class="lyra-ring__track" cx="64" cy="64" r="{{ring.radius}}"/>
+                <circle class="lyra-ring__value" stroke="url(#lyra-ring-grad)" cx="64" cy="64" r="{{ring.radius}}" stroke-dasharray="{{ring.circumference}}" stroke-dashoffset="{{ring.offset}}" transform="rotate(-90 64 64)"/>
+            </svg>
+            <div class="lyra-ring__center">
+                {{#gamification}}<span class="lyra-ring__big">{{level.number}}</span><span class="lyra-ring__small">{{#str}}level, local_lyra{{/str}}</span>{{/gamification}}
+                {{^gamification}}<span class="lyra-ring__big">{{avgprogress}}%</span><span class="lyra-ring__small">{{#str}}avgprogress, local_lyra{{/str}}</span>{{/gamification}}
+            </div>
+            <figcaption id="lyra-ring-caption" class="lyra-ring__caption">
+                {{#gamification}}
+                    <strong>{{level.name}}</strong> &middot; {{#str}}pointsvalue, local_lyra, {{level.points}}{{/str}}<br>
+                    {{#level.hasnext}}{{#str}}tonextlevel, local_lyra, {"points": {{level.tonext}}, "name": "{{level.next}}"}{{/str}}{{/level.hasnext}}
+                    {{^level.hasnext}}{{#str}}maxlevel, local_lyra{{/str}}{{/level.hasnext}}
+                {{/gamification}}
+                {{^gamification}}{{#str}}avgprogress_desc, local_lyra{{/str}}{{/gamification}}
+            </figcaption>
+        </figure>
+    </section>
+
+    <ul class="lyra-kpis" aria-label="{{#str}}keyfigures, local_lyra{{/str}}">
+        {{#kpis}}
+            <li class="lyra-kpi lyra-panel">
+                <span class="lyra-kpi__icon">{{#pix}}{{icon}}, local_lyra{{/pix}}</span>
+                <span class="lyra-kpi__value">{{value}}</span>
+                <span class="lyra-kpi__label">{{label}}</span>
+                {{#hint}}<span class="lyra-kpi__hint">{{hint}}</span>{{/hint}}
+            </li>
+        {{/kpis}}
+    </ul>
+
+    <div class="lyra-profile__grid">
+        <section class="lyra-panel lyra-profile__courses" aria-labelledby="lyra-profile-courses">
+            <h2 class="lyra-panel__title" id="lyra-profile-courses">{{#str}}mycourses{{/str}}</h2>
+            {{#hascourses}}
+                <ul class="lyra-progresslist">
+                    {{#courses}}
+                        <li class="lyra-progressitem">
+                            <img src="{{image}}" alt="" class="lyra-progressitem__img" width="72" height="48" loading="lazy">
+                            <div class="lyra-progressitem__body">
+                                <a class="lyra-progressitem__name" href="{{url}}">{{name}}</a>
+                                <div class="lyra-progressitem__meta">
+                                    {{#completed}}<span class="badge text-bg-success">{{#str}}completedon, local_lyra, {{completeddate}}{{/str}}</span>{{/completed}}
+                                    {{#hasgrade}}<span class="lyra-progressitem__grade">{{#str}}gradepercent, local_lyra, {{grade}}{{/str}}</span>{{/hasgrade}}
+                                    {{#lastaccess}}<span>{{#str}}lastaccessed, local_lyra, {{lastaccess}}{{/str}}</span>{{/lastaccess}}
+                                </div>
+                                {{#hasprogress}}
+                                    <div class="lyra-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progress}}" aria-label="{{name}}">
+                                        <span class="lyra-bar__fill" style="inline-size: {{progress}}%"></span>
+                                    </div>
+                                    <span class="lyra-progressitem__percent">{{progress}}%</span>
+                                {{/hasprogress}}
+                            </div>
+                        </li>
+                    {{/courses}}
+                </ul>
+            {{/hascourses}}
+            {{^hascourses}}<p class="text-body-secondary">{{#str}}nocourses{{/str}}</p>{{/hascourses}}
+        </section>
+
+        <section class="lyra-panel lyra-profile__activity" aria-labelledby="lyra-profile-activity">
+            <h2 class="lyra-panel__title" id="lyra-profile-activity">{{#str}}activityheatmap, local_lyra{{/str}}</h2>
+            <p class="lyra-panel__lead">{{#str}}activedays_summary, local_lyra, {{activedays}}{{/str}}</p>
+            <svg class="lyra-heatmap" viewBox="0 0 364 98" role="img" aria-label="{{#str}}activedays_summary, local_lyra, {{activedays}}{{/str}}">
+                {{#heatmap}}{{#cells}}{{^future}}<rect x="{{x}}" y="{{y}}" width="12" height="12" rx="3" class="lyra-heat-{{level}}"><title>{{label}}</title></rect>{{/future}}{{/cells}}{{/heatmap}}
+            </svg>
+            <div class="lyra-heatmap__legend" aria-hidden="true">
+                <span>{{#str}}less, local_lyra{{/str}}</span><i class="lyra-heat-0"></i><i class="lyra-heat-1"></i><i class="lyra-heat-2"></i><i class="lyra-heat-3"></i><i class="lyra-heat-4"></i><span>{{#str}}more, local_lyra{{/str}}</span>
+            </div>
+            {{#hasrecent}}
+                <h3 class="lyra-panel__subtitle">{{#str}}recentcompletions, local_lyra{{/str}}</h3>
+                <ol class="lyra-timeline">
+                    {{#recent}}
+                        <li><img src="{{icon}}" alt="" width="20" height="20"><div><a href="{{url}}">{{name}}</a><span>{{course}} &middot; {{date}}</span></div></li>
+                    {{/recent}}
+                </ol>
+            {{/hasrecent}}
+        </section>
+    </div>
+
+    {{#gamification}}
+        <section class="lyra-panel" aria-labelledby="lyra-profile-achievements">
+            <h2 class="lyra-panel__title" id="lyra-profile-achievements">{{#str}}achievements, local_lyra{{/str}}
+                <span class="lyra-panel__count">{{unlocked}} / {{achievementcount}}</span></h2>
+            <ul class="lyra-achievements">
+                {{#achievements}}
+                    <li class="lyra-achievement{{#unlocked}} is-unlocked{{/unlocked}}">
+                        <span class="lyra-achievement__icon">{{#pix}}{{icon}}, local_lyra{{/pix}}</span>
+                        <span class="lyra-achievement__title">{{title}}</span>
+                        <span class="lyra-achievement__desc">{{description}}</span>
+                        {{^unlocked}}
+                            <span class="lyra-bar lyra-bar--small" role="progressbar" aria-valuemin="0" aria-valuemax="{{target}}" aria-valuenow="{{value}}" aria-label="{{title}}"><span class="lyra-bar__fill" style="inline-size: {{progress}}%"></span></span>
+                        {{/unlocked}}
+                        {{#unlocked}}<span class="visually-hidden">{{#str}}unlocked, local_lyra{{/str}}</span>{{/unlocked}}
+                    </li>
+                {{/achievements}}
+            </ul>
+        </section>
+    {{/gamification}}
+
+    {{#hasbadges}}
+        <section class="lyra-panel" aria-labelledby="lyra-profile-badges">
+            <h2 class="lyra-panel__title" id="lyra-profile-badges">{{#str}}badges{{/str}}</h2>
+            <ul class="lyra-badges">
+                {{#badges}}<li><a href="{{url}}"><img src="{{image}}" alt="" width="72" height="72"><span>{{name}}</span><small>{{date}}</small></a></li>{{/badges}}
+            </ul>
+        </section>
+    {{/hasbadges}}
+
+    {{#hascertificates}}
+        <section class="lyra-panel" aria-labelledby="lyra-profile-certs">
+            <h2 class="lyra-panel__title" id="lyra-profile-certs">{{#str}}certificates, local_lyra{{/str}}</h2>
+            <ul class="lyra-certs">
+                {{#certificates}}<li><strong>{{name}}</strong><span>{{course}} &middot; {{date}}</span></li>{{/certificates}}
+            </ul>
+        </section>
+    {{/hascertificates}}
+</div>

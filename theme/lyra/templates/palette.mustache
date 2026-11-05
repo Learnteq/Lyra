@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/palette
+
+    Quick navigation dialog: filter field and a list of links (combobox pattern).
+
+    Example context (json):
+    {
+        "links": [{"text": "Dashboard", "url": "#", "group": "Pages"}]
+    }
+}}
+<dialog class="lyra-palette" aria-labelledby="lyra-palette-title">
+    <form method="dialog" class="lyra-palette__form" role="search">
+        <h2 id="lyra-palette-title" class="visually-hidden">{{#str}}palette, theme_lyra{{/str}}</h2>
+        <label for="lyra-palette-input" class="visually-hidden">{{#str}}palette_placeholder, theme_lyra{{/str}}</label>
+        <input id="lyra-palette-input" class="form-control lyra-palette__input" type="text" autocomplete="off" role="combobox"
+               aria-expanded="true" aria-controls="lyra-palette-list" aria-autocomplete="list"
+               placeholder="{{#str}}palette_placeholder, theme_lyra{{/str}}">
+        <ul id="lyra-palette-list" class="lyra-palette__list" role="listbox" aria-label="{{#str}}palette_results, theme_lyra{{/str}}">
+            {{#links}}
+                <li role="option" id="lyra-palette-o{{index}}" aria-selected="false" data-url="{{url}}"><span class="lyra-palette__text">{{text}}</span><span class="lyra-palette__group">{{group}}</span></li>
+            {{/links}}
+        </ul>
+        <p class="lyra-palette__empty" hidden>{{#str}}palette_none, theme_lyra{{/str}}</p>
+        <p class="lyra-palette__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> {{#str}}palette_hintmove, theme_lyra{{/str}} <kbd>Enter</kbd> {{#str}}palette_hintopen, theme_lyra{{/str}} <kbd>Esc</kbd> {{#str}}palette_hintclose, theme_lyra{{/str}}</p>
+    </form>
+</dialog>

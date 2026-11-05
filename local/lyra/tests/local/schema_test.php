@@ -101,6 +101,6 @@ final class schema_test extends \advanced_testcase {
             $this->assertNotEmpty($class::get_variants(), $type);
             $this->assertIsArray($class::normalise_settings([]), $type);
         }
-        $this->assertCount(8, registry::get_types());
+        $this->assertCount(count(registry::BUILTIN), registry::get_types());
     }
 }

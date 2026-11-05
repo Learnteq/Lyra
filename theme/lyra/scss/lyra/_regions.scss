@@ -1,0 +1,102 @@
+// Additional block regions (see \theme_lyra\local\regions).
+
+.lyra-band {
+    padding-block: 1.25rem;
+    padding-inline: 1rem;
+
+    &.lyra-band--contained > .lyra-regionwrap {
+        max-inline-size: 75rem;
+        margin-inline: auto;
+    }
+
+    &.lyra-band--top {
+        background-color: var(--lyra-surface-2);
+        border-block-end: 1px solid var(--lyra-line);
+    }
+
+    &.lyra-band--bottom {
+        background-color: var(--lyra-surface-2);
+        border-block-start: 1px solid var(--lyra-line);
+        margin-block-start: 2rem;
+    }
+}
+
+.lyra-regionwrap {
+    margin-block: 0 1.25rem;
+
+    .lyra-band & {
+        margin-block: 0;
+    }
+
+    &.lyra-regionwrap--editing {
+        border: 2px dashed var(--lyra-line-strong);
+        border-radius: var(--lyra-radius-m);
+        padding: .75rem;
+    }
+}
+
+.lyra-regionwrap__label {
+    font-size: var(--lyra-step-n1);
+    font-weight: 600;
+    color: var(--lyra-ink-muted);
+    margin-block-end: .5rem;
+}
+
+.lyra-region {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    > .block {
+        margin-block-end: 0;
+        min-inline-size: 0;
+    }
+
+    // Skip links and their targets that Moodle prints around each block must not take grid cells.
+    > :not(.block) {
+        position: absolute;
+    }
+
+    &.lyra-cols-auto {
+        grid-template-columns: repeat(auto-fit, minmax(#{"min(18rem, 100%)"}, 1fr));
+    }
+
+    @include media-breakpoint-up(md) {
+        &.lyra-cols-2,
+        &.lyra-cols-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &.lyra-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @include media-breakpoint-up(xl) {
+        &.lyra-cols-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+}
+
+// Dashboard greeting.
+.lyra-greeting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    margin-block: .75rem 0;
+    padding-inline: 1rem;
+}
+
+.lyra-greeting__text {
+    font-family: var(--lyra-font-heading);
+    font-size: var(--lyra-step-2);
+    font-weight: 600;
+    color: var(--lyra-ink);
+}
+
+.lyra-greeting__date {
+    color: var(--lyra-ink-muted);
+}

@@ -64,6 +64,7 @@ final class layout_context {
             ];
         }
 
+        \theme_lyra\local\perks::require_js($page);
         $context['lyra'] = [
             // Moodle 5.3 introduced the React primary navigation partials and the colour modes.
             'compat' => ['moodle53' => (int) ($CFG->branch ?? 0) >= 503],
@@ -77,6 +78,7 @@ final class layout_context {
                 'hasmegamenu' => !empty($megamenu),
                 'focustoggle' => $output instanceof core_renderer ? $output->lyra_focus_toggle() : '',
                 'a11ypanel' => $output instanceof core_renderer ? $output->lyra_a11y_panel() : '',
+                'palette' => \theme_lyra\local\perks::for_page($page)['palette'],
                 'navalign' => in_array($config->headernavalign ?? 'start', ['start', 'center', 'end'], true)
                     ? ($config->headernavalign ?? 'start') : 'start',
                 'showsitename' => !empty($config->headersitename),
@@ -85,6 +87,9 @@ final class layout_context {
             ],
             'announcement' => $output instanceof core_renderer ? $output->lyra_announcement() : null,
             'builder' => self::builder_context($page),
+            'regions' => \theme_lyra\local\regions::context($page, $output),
+            'greeting' => \theme_lyra\local\perks::greeting($page),
+            'ticker' => class_exists('\\local_lyra\\api') ? \local_lyra\api::ticker_html() : '',
             'footer' => $output instanceof core_renderer ? $output->lyra_footer_context() : null,
             'jsonld' => $output instanceof core_renderer ? $output->lyra_jsonld() : '',
         ];

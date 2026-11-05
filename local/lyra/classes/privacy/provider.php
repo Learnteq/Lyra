@@ -27,9 +27,11 @@ use core_privacy\local\request\writer;
 /**
  * Privacy provider of the Lyra builder.
  *
- * Pages and revisions record who changed them. On deletion the authorship is anonymised
- * (set to 0) because the content belongs to the site, not to the author. Form submissions
- * (Phase 4) will be added here with full export and deletion.
+ * - Pages, revisions, course welcome messages and events record who changed them. On deletion the
+ *   authorship is anonymised (set to 0) because the content belongs to the site or course.
+ * - Daily activity counters (user context) and event invitations and responses (course context,
+ *   the site course for site events) are personal data: exported and deleted completely.
+ * - Pop-up and celebration preferences are exported as user preferences.
  *
  * @package    local_lyra
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -38,7 +40,8 @@ use core_privacy\local\request\writer;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
-    \core_privacy\local\request\plugin\provider {
+    \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider {
     /**
      * Describe stored data.
      *
@@ -55,6 +58,26 @@ class provider implements
             'timemodified' => 'privacy:metadata:local_lyra_revision:timemodified',
             'note' => 'privacy:metadata:local_lyra_revision:note',
         ], 'privacy:metadata:local_lyra_revision');
+        $collection->add_database_table('local_lyra_activity', [
+            'userid' => 'privacy:metadata:local_lyra_activity:userid',
+            'day' => 'privacy:metadata:local_lyra_activity:day',
+            'hits' => 'privacy:metadata:local_lyra_activity:hits',
+        ], 'privacy:metadata:local_lyra_activity');
+        $collection->add_database_table('local_lyra_welcome', [
+            'usermodified' => 'privacy:metadata:local_lyra_welcome:usermodified',
+        ], 'privacy:metadata:local_lyra_welcome');
+        $collection->add_database_table('local_lyra_event', [
+            'usermodified' => 'privacy:metadata:local_lyra_event:usermodified',
+        ], 'privacy:metadata:local_lyra_event');
+        $collection->add_database_table('local_lyra_eventresponse', [
+            'userid' => 'privacy:metadata:local_lyra_eventresponse:userid',
+            'status' => 'privacy:metadata:local_lyra_eventresponse:status',
+            'invitedby' => 'privacy:metadata:local_lyra_eventresponse:invitedby',
+            'timemodified' => 'privacy:metadata:local_lyra_eventresponse:timemodified',
+        ], 'privacy:metadata:local_lyra_eventresponse');
+        $collection->add_user_preference('local_lyra_popup_*', 'privacy:metadata:preference:popup');
+        $collection->add_user_preference(\local_lyra\engagement\gamification::CELEBRATE, 'privacy:metadata:preference:celebrate');
+        $collection->add_subsystem_link('core_message', [], 'privacy:metadata:message');
         return $collection;
     }
 
@@ -69,6 +92,19 @@ class provider implements
         $list->add_from_sql("SELECT DISTINCT p.contextid FROM {local_lyra_page} p
                               LEFT JOIN {local_lyra_revision} r ON r.pageid = p.id
                               WHERE p.usermodified = :u1 OR r.usercreated = :u2", ['u1' => $userid, 'u2' => $userid]);
+        $list->add_from_sql("SELECT ctx.id FROM {context} ctx
+                              JOIN {local_lyra_activity} a ON a.userid = ctx.instanceid
+                             WHERE ctx.contextlevel = :level AND a.userid = :u", ['level' => CONTEXT_USER, 'u' => $userid]);
+        $list->add_from_sql("SELECT ctx.id FROM {context} ctx
+                              JOIN {local_lyra_welcome} w ON w.courseid = ctx.instanceid AND ctx.contextlevel = :level
+                             WHERE w.usermodified = :u", ['level' => CONTEXT_COURSE, 'u' => $userid]);
+        $list->add_from_sql(
+            "SELECT ctx.id FROM {context} ctx
+                              JOIN {local_lyra_event} e ON e.courseid = ctx.instanceid AND ctx.contextlevel = :level
+                         LEFT JOIN {local_lyra_eventresponse} r ON r.eventid = e.id
+                             WHERE e.usermodified = :u1 OR r.userid = :u2 OR r.invitedby = :u3",
+            ['level' => CONTEXT_COURSE, 'u1' => $userid, 'u2' => $userid, 'u3' => $userid]
+        );
         return $list;
     }
 
@@ -82,6 +118,31 @@ class provider implements
         $userlist->add_from_sql('usermodified', 'SELECT usermodified FROM {local_lyra_page} WHERE contextid = :contextid', $params);
         $userlist->add_from_sql('usercreated', 'SELECT r.usercreated FROM {local_lyra_revision} r
             JOIN {local_lyra_page} p ON p.id = r.pageid WHERE p.contextid = :contextid', $params);
+        $context = $userlist->get_context();
+        if ($context instanceof \context_user) {
+            $userlist->add_from_sql(
+                'userid',
+                'SELECT userid FROM {local_lyra_activity} WHERE userid = :userid',
+                ['userid' => $context->instanceid]
+            );
+        }
+        if ($context instanceof \context_course) {
+            $params = ['courseid' => $context->instanceid];
+            $userlist->add_from_sql(
+                'usermodified',
+                'SELECT usermodified FROM {local_lyra_welcome} WHERE courseid = :courseid',
+                $params
+            );
+            $userlist->add_from_sql(
+                'usermodified',
+                'SELECT usermodified FROM {local_lyra_event} WHERE courseid = :courseid',
+                $params
+            );
+            foreach (['userid', 'invitedby'] as $field) {
+                $userlist->add_from_sql($field, "SELECT r.$field FROM {local_lyra_eventresponse} r
+                    JOIN {local_lyra_event} e ON e.id = r.eventid WHERE e.courseid = :courseid", $params);
+            }
+        }
     }
 
     /**
@@ -96,6 +157,7 @@ class provider implements
             $revisions = $DB->get_records_sql("SELECT r.id, p.title, p.slug, r.status, r.note, r.timemodified
                 FROM {local_lyra_revision} r JOIN {local_lyra_page} p ON p.id = r.pageid
                 WHERE p.contextid = :contextid AND r.usercreated = :userid", ['contextid' => $context->id, 'userid' => $userid]);
+            self::export_personal($context, (int) $userid);
             if (!$revisions) {
                 continue;
             }
@@ -114,6 +176,68 @@ class provider implements
     }
 
     /**
+     * Export activity counters and event responses of a user in a context.
+     *
+     * @param \context $context Context.
+     * @param int $userid User.
+     */
+    private static function export_personal(\context $context, int $userid): void {
+        global $DB;
+        if ($context instanceof \context_user && (int) $context->instanceid === $userid) {
+            $days = $DB->get_records('local_lyra_activity', ['userid' => $userid], 'day ASC', 'day, hits');
+            if ($days) {
+                writer::with_context($context)->export_data(
+                    [get_string('privacy:path', 'local_lyra'), get_string('privacy:path:activity', 'local_lyra')],
+                    (object) ['days' => array_map(
+                        static fn($d) => ['day' => $d->day, 'hits' => (int) $d->hits],
+                        array_values($days)
+                    )]
+                );
+            }
+        }
+        if ($context instanceof \context_course) {
+            $responses = $DB->get_records_sql("SELECT r.id, ev.name, ev.timestart, r.status, r.timemodified
+                  FROM {local_lyra_eventresponse} r
+                  JOIN {local_lyra_event} e ON e.id = r.eventid
+                  JOIN {event} ev ON ev.id = e.calendareventid
+                 WHERE e.courseid = :courseid AND r.userid = :userid", ['courseid' => $context->instanceid, 'userid' => $userid]);
+            if ($responses) {
+                writer::with_context($context)->export_data(
+                    [get_string('privacy:path', 'local_lyra'), get_string('privacy:path:events', 'local_lyra')],
+                    (object) ['responses' => array_map(static fn($r) => [
+                        'event' => format_string($r->name),
+                        'start' => transform::datetime($r->timestart),
+                        'status' => $r->status,
+                        'timemodified' => transform::datetime($r->timemodified),
+                    ], array_values($responses))]
+                );
+            }
+        }
+    }
+
+    /**
+     * Export user preferences.
+     *
+     * @param int $userid User.
+     */
+    public static function export_user_preferences(int $userid): void {
+        foreach (get_user_preferences(null, null, $userid) as $name => $value) {
+            if (str_starts_with($name, 'local_lyra_popup_') || $name === \local_lyra\engagement\gamification::CELEBRATE) {
+                writer::export_user_preference(
+                    'local_lyra',
+                    $name,
+                    $value,
+                    get_string(
+                        str_starts_with($name, 'local_lyra_popup_') ? 'privacy:metadata:preference:popup'
+                        : 'privacy:metadata:preference:celebrate',
+                        'local_lyra'
+                    )
+                );
+            }
+        }
+    }
+
+    /**
      * Anonymise authorship in a context for all users.
      *
      * @param \context $context Context.
@@ -126,6 +250,18 @@ class provider implements
             [$insql, $params] = $DB->get_in_or_equal($pageids);
             $DB->set_field_select('local_lyra_revision', 'usercreated', 0, "pageid $insql", $params);
             $DB->set_field_select('local_lyra_revision', 'note', '', "pageid $insql", $params);
+        }
+        if ($context instanceof \context_user) {
+            $DB->delete_records('local_lyra_activity', ['userid' => $context->instanceid]);
+        }
+        if ($context instanceof \context_course) {
+            $DB->set_field('local_lyra_welcome', 'usermodified', 0, ['courseid' => $context->instanceid]);
+            $DB->set_field('local_lyra_event', 'usermodified', 0, ['courseid' => $context->instanceid]);
+            $DB->delete_records_select(
+                'local_lyra_eventresponse',
+                'eventid IN (SELECT id FROM {local_lyra_event} WHERE courseid = ?)',
+                [$context->instanceid]
+            );
         }
     }
 
@@ -157,6 +293,39 @@ class provider implements
         global $DB;
         if (!$userids || !$contextids) {
             return;
+        }
+        foreach ($contextids as $contextid) {
+            $context = \context::instance_by_id($contextid, IGNORE_MISSING);
+            if ($context instanceof \context_user && in_array((int) $context->instanceid, array_map('intval', $userids), true)) {
+                $DB->delete_records('local_lyra_activity', ['userid' => $context->instanceid]);
+            }
+            if ($context instanceof \context_course) {
+                [$usql2, $uparams2] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'v');
+                $courseparams = ['courseid' => $context->instanceid];
+                $DB->set_field_select(
+                    'local_lyra_welcome',
+                    'usermodified',
+                    0,
+                    "courseid = :courseid AND usermodified $usql2",
+                    $courseparams + $uparams2
+                );
+                $DB->set_field_select(
+                    'local_lyra_event',
+                    'usermodified',
+                    0,
+                    "courseid = :courseid AND usermodified $usql2",
+                    $courseparams + $uparams2
+                );
+                $eventsql = 'eventid IN (SELECT id FROM {local_lyra_event} WHERE courseid = :courseid)';
+                $DB->delete_records_select('local_lyra_eventresponse', "$eventsql AND userid $usql2", $courseparams + $uparams2);
+                $DB->set_field_select(
+                    'local_lyra_eventresponse',
+                    'invitedby',
+                    0,
+                    "$eventsql AND invitedby $usql2",
+                    $courseparams + $uparams2
+                );
+            }
         }
         [$usql, $uparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'u');
         [$csql, $cparams] = $DB->get_in_or_equal($contextids, SQL_PARAMS_NAMED, 'c');

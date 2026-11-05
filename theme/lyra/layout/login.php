@@ -91,6 +91,7 @@ $templatecontext = [
         'panellogourl' => $OUTPUT->get_logo_url(null, 96) ? $OUTPUT->get_logo_url(null, 96)->out(false) : '',
         'hasfailures' => $failures !== null,
         'failures' => $failures,
+        'ticker' => class_exists('\\local_lyra\\api') ? \local_lyra\api::ticker_html() : '',
     ],
 ];
 if ($templatecontext['lyra']['footer']) {
@@ -98,4 +99,5 @@ if ($templatecontext['lyra']['footer']) {
     $templatecontext['lyra']['footer']['compact'] = true;
 }
 
+\theme_lyra\local\perks::require_js($PAGE);
 echo $OUTPUT->render_from_template('theme_lyra/login', $templatecontext);

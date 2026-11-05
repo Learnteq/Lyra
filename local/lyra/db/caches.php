@@ -42,4 +42,10 @@ $definitions = [
         'staticacceleration' => true,
         'staticaccelerationsize' => 16,
     ],
+    // Per user statistics for gamification and the progress overview (points, streaks, counts).
+    'userstats' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'ttl' => 900,
+    ],
 ];
