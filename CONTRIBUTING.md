@@ -11,6 +11,7 @@ theme_lyra (`theme/lyra`), local_lyra (`local/lyra`), block_lyra
 | `main` | Always releasable. Protected: changes only via pull request with green CI. |
 | `feature/<topic>`, `fix/<topic>` | Short lived work branches, merged into `main` by pull request. |
 | `MOODLE_<xyz>_STABLE` | Created only when a Moodle release needs its own maintenance line. |
+| `MOODLE_500_STABLE` | Maintenance line for Moodle 5.0 and 5.1. Changes land in `main` first and are cherry-picked here by pull request against this branch. Releases are tagged `v<release>+moodle50` with target `MOODLE_500_STABLE`, so the tag matches `$plugin->release`. The weekly full CI run only covers `main`; run the full matrix here with "Run workflow" or a release tag. |
 
 ## Commit messages
 

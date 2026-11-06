@@ -21,6 +21,8 @@
     Differences: Lyra header partial, Lyra site footer, JSON-LD, header module, and
     Moodle 5.2 compatibility (core/moremenu instead of the 5.3 partials, drawerheadercontent
     block in addition to the 5.3 drawercontrols block; the unused one is ignored).
+    Moodle 5.0 and 5.1 compatibility (branch MOODLE_500_STABLE): no course index drawer heading,
+    the older drawer toggle icons, and core/url_select for the tertiary navigation.
     See COMPATIBILITY.md for the diff procedure.
 
     Example context (json):
@@ -40,7 +42,7 @@
         "regionmainsettingsmenu": "",
         "hasregionmainsettingsmenu": false,
         "addblockbutton": "",
-        "lyra": {"header": {"variant": "classic", "classic": true}, "footer": null, "jsonld": "", "compat": {"moodle53": true} }
+        "lyra": {"header": {"variant": "classic", "classic": true}, "footer": null, "jsonld": "", "compat": {"moodle52": true, "moodle53": true} }
     }
 }}
 {{> theme_boost/head }}
@@ -56,7 +58,7 @@
     {{#courseindex}}
         {{< theme_boost/drawer }}
             {{$id}}theme_boost-drawers-courseindex{{/id}}
-            {{$drawerheading}}{{> theme_boost/courseindexdrawerheading}}{{/drawerheading}}
+            {{$drawerheading}}{{#lyra.compat.moodle52}}{{> theme_boost/courseindexdrawerheading}}{{/lyra.compat.moodle52}}{{/drawerheading}}
             {{$drawercontrols}}{{> theme_boost/courseindexdrawercontrols}}{{/drawercontrols}}
             {{$drawerheadercontent}}{{> theme_boost/courseindexdrawercontrols}}{{/drawerheadercontent}}
             {{$drawerclasses}}drawer drawer-left {{#courseindexopen}}show{{/courseindexopen}}{{/drawerclasses}}
@@ -104,7 +106,7 @@
                 {{#courseindex}}
                     <div class="drawer-toggler drawer-left-toggle open-nav d-print-none">
                         <button
-                            class="btn btn-icon icon-size-3"
+                            class="btn {{#lyra.compat.moodle52}}btn-icon icon-size-3{{/lyra.compat.moodle52}}{{^lyra.compat.moodle52}}icon-no-margin{{/lyra.compat.moodle52}}"
                             data-toggler="drawers"
                             data-action="toggle"
                             data-target="theme_boost-drawers-courseindex"
@@ -113,15 +115,18 @@
                             title="{{#str}}opendrawerindex, core{{/str}}"
                         >
                             <span class="visually-hidden">{{#str}}opendrawerindex, core{{/str}}</span>
+                            {{#lyra.compat.moodle52}}
                             <span class="dir-rtl-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
                             <span class="dir-ltr-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                            {{/lyra.compat.moodle52}}
+                            {{^lyra.compat.moodle52}}{{#pix}} t/index_drawer, moodle {{/pix}}{{/lyra.compat.moodle52}}
                         </button>
                     </div>
                 {{/courseindex}}
                 {{#hasblocks}}
                     <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
                         <button
-                            class="btn btn-icon icon-size-3"
+                            class="btn {{#lyra.compat.moodle52}}btn-icon icon-size-3{{/lyra.compat.moodle52}}{{^lyra.compat.moodle52}}icon-no-margin{{/lyra.compat.moodle52}}"
                             data-toggler="drawers"
                             data-action="toggle"
                             data-target="theme_boost-drawers-blocks"
@@ -130,8 +135,14 @@
                             title="{{#str}}opendrawerblocks, core{{/str}}"
                         >
                             <span class="visually-hidden">{{#str}}opendrawerblocks, core{{/str}}</span>
+                            {{#lyra.compat.moodle52}}
                             <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
                             <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                            {{/lyra.compat.moodle52}}
+                            {{^lyra.compat.moodle52}}
+                            <span class="dir-rtl-hide">{{#pix}}t/blocks_drawer, core{{/pix}}</span>
+                            <span class="dir-ltr-hide">{{#pix}}t/blocks_drawer_rtl, core{{/pix}}</span>
+                            {{/lyra.compat.moodle52}}
                         </button>
                     </div>
                 {{/hasblocks}}
@@ -163,7 +174,8 @@
                         {{#overflow}}
                             <div class="container-fluid tertiary-navigation">
                                 <div class="navitem">
-                                    {{> core/tertiary_navigation_selector}}
+                                    {{#overflowurlselect}}{{> core/url_select}}{{/overflowurlselect}}
+                                    {{^overflowurlselect}}{{> core/tertiary_navigation_selector}}{{/overflowurlselect}}
                                 </div>
                             </div>
                         {{/overflow}}

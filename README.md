@@ -1,7 +1,12 @@
 # Lyra by Learnteq
 
-Modernes, schnelles und upgrade-sicheres Theme für Moodle 5.2 und 5.3 LTS, mit
-visuellem Page Builder, Live-Customizer und Editor-Erweiterung.
+Modernes, schnelles und upgrade-sicheres Theme für Moodle, mit visuellem Page Builder,
+Live-Customizer und Editor-Erweiterung.
+
+> **Dies ist der Zweig `MOODLE_500_STABLE` für Moodle 5.0 und 5.1.** Für Moodle 5.2 und 5.3
+> gilt der Hauptzweig `main`. Releases dieses Zweigs tragen den Zusatz `+moodle50`
+> (zum Beispiel `1.0.0-beta.3+moodle50`). Funktionen und Korrekturen entstehen zuerst in
+> `main` und werden hierher übernommen.
 
 Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL v3 oder später.
 
@@ -9,23 +14,27 @@ Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL
 
 | Komponente | Verzeichnis im Repository | Installationsort in Moodle | Status |
 |---|---|---|---|
-| `theme_lyra` | `theme/lyra` | `public/theme/lyra` | 1.0.0-beta.3 |
-| `local_lyra` | `local/lyra` | `public/local/lyra` | 1.0.0-beta.3 |
-| `block_lyra` | `blocks/lyra` | `public/blocks/lyra` | 1.0.0-beta.3 |
-| `tiny_lyra` | `tiny/lyra` | `public/lib/editor/tiny/plugins/lyra` | 1.0.0-beta.3 |
+| `theme_lyra` | `theme/lyra` | `theme/lyra` | 1.0.0-beta.3+moodle50 |
+| `local_lyra` | `local/lyra` | `local/lyra` | 1.0.0-beta.3+moodle50 |
+| `block_lyra` | `blocks/lyra` | `blocks/lyra` | 1.0.0-beta.3+moodle50 |
+| `tiny_lyra` | `tiny/lyra` | `lib/editor/tiny/plugins/lyra` | 1.0.0-beta.3+moodle50 |
 
 Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
 
 ## Voraussetzungen
 
-* Moodle 5.2 oder 5.3 (ab 5.1 liegt der Web-Code unter `public/`)
-* PHP 8.3 oder 8.4
-* PostgreSQL 17 oder MariaDB 11.4 (Mindestversionen von Moodle 5.3)
+* Moodle 5.0 oder 5.1
+* PHP 8.2, 8.3 oder 8.4
+* PostgreSQL ab 14, MariaDB ab 10.11 oder MySQL ab 8.4 (Mindestversionen von Moodle 5.0)
+
+Hinweis: Moodle 5.0 und 5.1 sind keine Langzeit-Releases und erhalten nur begrenzt Sicherheitsupdates
+(siehe https://moodledev.io/general/releases). Ein Update auf Moodle 5.2 oder 5.3 mit dem Hauptzweig
+von Lyra wird empfohlen.
 
 ## Installation
 
 1. ZIP `theme_lyra-<version>.zip` unter *Website-Administration > Plugins > Plugin installieren* hochladen
-   oder den Ordner `theme/lyra` nach `public/theme/lyra` kopieren.
+   oder den Ordner `theme/lyra` nach `theme/lyra` in Moodle kopieren (Moodle 5.0 hat noch keinen Ordner `public/`).
 2. Upgrade bestätigen (oder `php admin/cli/upgrade.php`).
 3. Unter *Darstellung > Themes* das Theme **Lyra** auswählen.
 4. Der **Einrichtungsassistent** erscheint als Hinweis unten rechts: Logo, Skin, Markenfarbe,

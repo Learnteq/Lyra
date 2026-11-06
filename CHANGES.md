@@ -1,5 +1,14 @@
 # Changes
 
+## 1.0.0-beta.3+moodle50 (2026-11-06), branch MOODLE_500_STABLE
+
+First release of the maintenance branch for Moodle 5.0 and 5.1, with the features of 1.0.0-beta.3.
+
+- Requires Moodle 5.0 (2025041400), supports 5.0 and 5.1, PHP 8.2 to 8.4.
+- Page layout: no course index drawer heading, the older drawer toggle icons and `core/url_select` for the tertiary navigation on Moodle 5.0 and 5.1 (course pages failed with "template not found").
+- CI matrix for Moodle 5.0 and 5.1 with PHP 8.2 and 8.4, PostgreSQL 14, MariaDB 10.11 and MySQL 8.4.
+- QA scripts wait at most 10 seconds for network quiet, so a development server that keeps a connection open does not stop the run.
+
 ## 1.0.0-beta.3 (2026-11-06)
 
 - Fix: the AI writing assistant could not be used by anyone who had not yet accepted the AI policy of the site. The policy dialog of Moodle opened behind the assistant dialog and could not be reached. The assistant now steps aside for the policy and waits until the acceptance is stored.

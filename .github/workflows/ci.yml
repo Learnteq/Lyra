@@ -1,11 +1,12 @@
 name: Moodle Plugin CI
 
+# Branch MOODLE_500_STABLE: Moodle 5.0 and 5.1 with PHP 8.2 to 8.4 and the minimum database versions of 5.0.
 # Lean on every pull request and push to main (4 jobs), full matrix weekly,
 # on demand and for release tags (32 jobs plus Firefox and Moodle main).
 # Keeps a private repository within the free Actions minutes.
 on:
   push:
-    branches: [main]
+    branches: [main, MOODLE_500_STABLE]
     tags: ['v*']
     paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
   pull_request:
@@ -38,9 +39,9 @@ jobs:
           case "${{ github.ref }}" in refs/tags/*) full=true;; esac
           plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
           if [ $full = true ]; then
-            m="{\"plugin\":$plugins,\"php\":[\"8.3\",\"8.4\"],\"moodle-branch\":[\"MOODLE_502_STABLE\",\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"local/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"}]}"
+            m="{\"plugin\":$plugins,\"php\":[\"8.2\",\"8.4\"],\"moodle-branch\":[\"MOODLE_500_STABLE\",\"MOODLE_501_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.2\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.2\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"local/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"}]}"
           else
-            m="{\"plugin\":$plugins,\"php\":[\"8.3\"],\"moodle-branch\":[\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\"],\"browser\":[\"chrome\"]}"
+            m="{\"plugin\":$plugins,\"php\":[\"8.2\"],\"moodle-branch\":[\"MOODLE_500_STABLE\"],\"database\":[\"pgsql\"],\"browser\":[\"chrome\"]}"
           fi
           echo "full=$full" >> "$GITHUB_OUTPUT"
           echo "matrix=$m" >> "$GITHUB_OUTPUT"
@@ -52,14 +53,14 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgres:17
+        image: postgres:14
         env:
           POSTGRES_USER: postgres
           POSTGRES_HOST_AUTH_METHOD: trust
         ports: [5432:5432]
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
       mariadb:
-        image: mariadb:11.4
+        image: mariadb:10.11
         env:
           MYSQL_USER: root
           MYSQL_ALLOW_EMPTY_PASSWORD: "true"
@@ -146,12 +147,13 @@ jobs:
   main:
     # Early warning against the next Moodle version. Allowed to fail.
     needs: plan
-    if: ${{ needs.plan.outputs.full == 'true' }}
+    # Not needed on the Moodle 5.0 maintenance branch: main is covered by the main branch of Lyra.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     services:
       postgres:
-        image: postgres:17
+        image: postgres:14
         env:
           POSTGRES_USER: postgres
           POSTGRES_HOST_AUTH_METHOD: trust

@@ -1,6 +1,9 @@
 # Compatibility
 
-Status: 1.0.0-beta.3 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-06.
+Status: 1.0.0-beta.3+moodle50 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-06.
+
+This is the maintenance branch `MOODLE_500_STABLE` for Moodle 5.0 and 5.1. Moodle 5.2 and 5.3
+are supported by `main`.
 
 ## Supported platforms and test matrix
 
@@ -23,6 +26,22 @@ Notes:
   `admin/cli/check_database_schema.php` reports "Database structure is ok" on 5.3 and 5.2.
 - Behat with JavaScript needs ChromeDriver, which could not be downloaded in the build container.
   The JavaScript scenarios (`@javascript`) run in CI; the same flows were tested with Playwright.
+
+## Moodle 5.0 branch: tested
+
+| Platform | Tested |
+|---|---|
+| Moodle 5.0.11 (build 20261005), PHP 8.3, PostgreSQL 16 | install, upgrade, PHPUnit (84 tests), browser check of 20 pages as visitor, learner and admin without PHP or JavaScript errors, axe on 10 pages light and dark, desktop and phone (0 violations), keyboard check (no findings) |
+| Moodle 5.1, PHP 8.2 and 8.4, PostgreSQL 14, MariaDB 10.11, MySQL 8.4 | CI matrix of this branch |
+
+## Differences between Moodle 5.0/5.1 and 5.2 handled by this branch
+
+| Area | 5.0 and 5.1 | 5.2 and later | Lyra |
+|---|---|---|---|
+| Course index drawer heading | no `theme_boost/courseindexdrawerheading` | partial exists | rendered only with `lyra.compat.moodle52` |
+| Drawer toggle icons | `t/index_drawer`, `t/blocks_drawer` | `e/sidebar_left`, `e/sidebar_right` | chosen by `lyra.compat.moodle52` |
+| Tertiary navigation | overflow menu is a `url_select` (`core/url_select`) | `select_menu` (`core/tertiary_navigation_selector`) | detected by type in `layout/drawers.php` |
+| Code location | no `public/` folder | web code under `public/` | install paths without `public/` |
 
 ## Overrides and copies of core code
 

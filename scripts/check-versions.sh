@@ -18,7 +18,7 @@ done
 if ! grep -q "'local_lyra' => $version" blocks/lyra/version.php; then
     echo "ERROR: blocks/lyra must depend on local_lyra $version"; fail=1
 fi
-if ! echo "$release" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$'; then
+if ! echo "$release" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?(\+moodle[0-9]+)?$'; then
     echo "ERROR: release $release is not semantic versioning"; fail=1
 fi
 case "$release" in

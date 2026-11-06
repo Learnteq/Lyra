@@ -66,8 +66,12 @@ final class layout_context {
 
         \theme_lyra\local\perks::require_js($page);
         $context['lyra'] = [
-            // Moodle 5.3 introduced the React primary navigation partials and the colour modes.
-            'compat' => ['moodle53' => (int) ($CFG->branch ?? 0) >= 503],
+            // Moodle 5.3 introduced the React primary navigation partials and the colour modes,
+            // Moodle 5.2 the course index drawer heading and the sidebar toggle icons.
+            'compat' => [
+                'moodle52' => (int) ($CFG->branch ?? 0) >= 502,
+                'moodle53' => (int) ($CFG->branch ?? 0) >= 503,
+            ],
             'header' => [
                 'variant' => $variant,
                 'classic' => $variant === 'classic',

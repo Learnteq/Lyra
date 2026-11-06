@@ -25,7 +25,7 @@
 
 const fs = require('fs');
 const {chromium} = require('playwright');
-const {config, dismissPopups, login} = require('./lib');
+const {config, dismissPopups, goto, login} = require('./lib');
 
 const MAXTABS = 80;
 
@@ -115,7 +115,7 @@ const widgets = async(page, cfg) => {
     const check = (name, ok) => out.push({name, ok: !!ok});
     const focusInDialog = () => page.evaluate(() => !!document.activeElement.closest('dialog, [role="dialog"], .modal'));
 
-    await page.goto(cfg.base + cfg.widgets.palette, {waitUntil: 'networkidle'});
+    await goto(page, cfg.base + cfg.widgets.palette);
     await dismissPopups(page);
     await page.keyboard.press('Control+k');
     await page.waitForTimeout(300);
@@ -124,7 +124,7 @@ const widgets = async(page, cfg) => {
     await page.waitForTimeout(300);
     check('Befehlspalette schliesst mit Escape', !(await focusInDialog()));
 
-    await page.goto(cfg.base + cfg.widgets.landingpage, {waitUntil: 'networkidle'});
+    await goto(page, cfg.base + cfg.widgets.landingpage);
     await dismissPopups(page);
     const tab = page.locator('[data-region="lyra-tabs"] [role="tab"]').first();
     if (await tab.count()) {
@@ -150,7 +150,7 @@ const widgets = async(page, cfg) => {
         check('Ticker: Pause per Leertaste', before !== await pause.getAttribute('aria-pressed'));
     }
 
-    await page.goto(cfg.base + cfg.widgets.editor, {waitUntil: 'networkidle'});
+    await goto(page, cfg.base + cfg.widgets.editor);
     await dismissPopups(page);
     const library = page.locator('[data-action="library"]').first();
     if (await library.count()) {
@@ -175,7 +175,7 @@ const widgets = async(page, cfg) => {
         const errors = [];
         page.on('pageerror', (e) => errors.push(e.message));
         await login(page, cfg, target.user);
-        await page.goto(cfg.base + target.path, {waitUntil: 'networkidle'});
+        await goto(page, cfg.base + target.path);
         await dismissPopups(page);
         report.push({page: target.name, ...(await tabThrough(page)), errors});
         await ctx.close();
