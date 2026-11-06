@@ -5,6 +5,18 @@ name: Release
 on:
   push:
     tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build, for example v1.0.0-beta.1'
+        required: true
+
+# Creating a release in the web interface fires both the tag push and the
+# release event; run them one after the other so the second only re-uploads.
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
 
 permissions:
   contents: write
@@ -13,19 +25,29 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     steps:
+      - name: Resolve tag
+        run: echo "TAG=${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref }}
       - name: Check versions match the tag
-        run: scripts/check-versions.sh "${GITHUB_REF_NAME}"
+        run: scripts/check-versions.sh "${TAG}"
       - name: Build ZIPs
         run: scripts/build-zips.sh
       - name: Extract release notes
         run: |
-          release="${GITHUB_REF_NAME#v}"
+          release="${TAG#v}"
           awk -v r="$release" '$0 ~ "^## \\[?"r {f=1; next} /^## / && f {exit} f' CHANGES.md > notes.md
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           pre=""
-          case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
-          gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Lyra ${GITHUB_REF_NAME#v}" --notes-file notes.md $pre
+          case "$TAG" in *-*) pre="--prerelease";; esac
+          # A release drafted in the GitHub web interface already exists:
+          # then only attach the ZIPs, otherwise create the release.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --title "Lyra ${TAG#v}" --notes-file notes.md $pre
+          fi

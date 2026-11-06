@@ -50,6 +50,9 @@ release workflow.
 3. Run `scripts/check-versions.sh`, the test suites and `scripts/cleanroom-audit.sh`.
 4. Merge to `main`, then tag and push:
    `git tag -a v1.1.0 -m "Lyra 1.1.0"` and `git push origin v1.1.0`.
+   Without command line access: GitHub, Releases, "Draft a new release",
+   enter the new tag (`v1.1.0`), target `main`, paste the CHANGES.md section
+   and publish. Tick "Set as a pre-release" for tags with a suffix.
 5. The release workflow builds the ZIPs and publishes a GitHub release.
    Tags with a suffix (`v1.1.0-rc.1`) become pre-releases.
 
