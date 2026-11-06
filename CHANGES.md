@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.3 (2026-11-06)
 
 - Fix: the AI writing assistant could not be used by anyone who had not yet accepted the AI policy of the site. The policy dialog of Moodle opened behind the assistant dialog and could not be reached. The assistant now steps aside for the policy and waits until the acceptance is stored.
 - Fix: errors in the media library (for example a rejected SVG) are shown inside the dialog instead of behind it, and a finished upload no longer leaves a pending marker that would stall automated tests.
