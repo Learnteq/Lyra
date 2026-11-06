@@ -1,6 +1,6 @@
-# Qualitätsbericht Lyra 1.0.0-beta.1
+# Qualitätsbericht Lyra 1.0.0-beta.2
 
-Stand: 6. November 2026, ergänzt um GitHub-CI, Tastatur- und Lasttest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 6. November 2026 (1.0.0-beta.2). Gegenüber beta.1 ergänzt: GitHub-CI, Tastatur-, Last- und Skalierungstest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
 
 ## Zusammenfassung
 
@@ -50,11 +50,15 @@ Die absoluten Performance-Werte sind auf dem Entwicklungsserver (PHP-Testserver 
 - "Eigenes HTML" nur mit eigener Berechtigung (RISK_XSS), auch über die Schnittstelle nicht umgehbar.
 - Formulare: Spam-Schutz ohne externe Dienste, keine IP-Speicherung, automatische Löschung nach Frist.
 
-## GitHub-CI (erster Lauf der vollen Matrix)
+## GitHub-CI
 
-- PHPUnit grün in allen abgeschlossenen Jobs: PHP 8.3 und 8.4, Moodle 5.2 und 5.3, PostgreSQL 17 und MariaDB 11.4.
-- Behat mit Chrome (inklusive JavaScript-Szenarien) grün auf Moodle 5.3. Auf 5.2 schlugen zwei Szenarien fehl, die Funktionen von 5.3 prüfen; sie werden auf 5.2 jetzt übersprungen bzw. versionsunabhängig geprüft.
-- Neue Befunde der Moodle-Prüfwerkzeuge, die lokal nicht liefen: 7 PHPDoc-Angaben, 9 JavaScript-Warnungen, 4 ungültige Template-Beispiele. Alle behoben; die Bestätigung durch den nächsten CI-Lauf steht aus.
+Volle Matrix auf `main`: **37 von 37 Jobs grün.**
+
+- PHPUnit, Behat mit Chrome und Firefox (inklusive JavaScript-Szenarien), PHPDoc-, Template- und JavaScript-Prüfung, Clean-Room-Audit.
+- PHP 8.3 und 8.4, Moodle 5.2 und 5.3, PostgreSQL 17 und MariaDB 11.4, dazu Moodle main als Frühwarnung.
+- MySQL 8.4 ist ab beta.2 in der vollen Matrix; das erste Ergebnis kommt mit dem Release-Lauf.
+
+Der erste Lauf hatte Befunde gefunden, die lokal nicht geprüft wurden: 7 PHPDoc-Angaben, 9 JavaScript-Warnungen, 4 ungültige Template-Beispiele und 2 Behat-Szenarien, die auf Moodle 5.2 Funktionen von 5.3 voraussetzten. Alle sind behoben.
 
 ## Tastaturtest
 
@@ -82,12 +86,29 @@ Gleiche Testsite, PHP-Testserver mit 4 Prozessen, 8 gleichzeitige anonyme Nutzer
 
 Keine Fehler bei 5.000 Aufrufen. Lyra erreicht 85 bis 97 Prozent des Durchsatzes von Boost und braucht 1 bis 2 Datenbankabfragen mehr pro Seite. Die absoluten Werte gelten nur für den Testserver; auf einem Produktionsserver mit OPcache-Tuning und Webserver liegen sie deutlich höher.
 
+## Katalog mit vielen Kursen
+
+Testsite mit 3004 Kursen, Filter "Zugang" und ein Kursfeld gleichzeitig aktiv:
+
+| | Datenbankabfragen | Antwortzeit |
+|---|---|---|
+| beta.1, Cache kalt | 4502 | 1,23 s |
+| beta.1, Cache warm | 4340 | 0,82 s |
+| beta.2, Cache kalt | 315 | 0,69 s |
+| beta.2, Cache warm | 153 | 0,29 s |
+
+Ohne Filter: 84 Abfragen, 0,17 s. Die Ergebnisse beider Versionen sind für alle Kurse identisch.
+
+## Profiling gegen Boost
+
+Gemessen mit Excimer auf der Landingpage, je 60 Aufrufe. Lyra braucht rund 10 ms mehr pro Seite als Boost (82 gegenüber 72 ms). Davon entfallen in beta.2 3,6 ms auf die Layoutdaten (beta.1: 6,4 ms; Ankündigung und Footer werden jetzt zwischengespeichert). Der Rest entsteht beim Darstellen der zusätzlichen Bereiche (Mega-Menü, Footer, Barrierefreiheits-Panel, Ticker). Lyra stellt pro Seite eine Datenbankabfrage mehr als Boost.
+
 ## Nicht geprüft oder offen
 
-- MySQL (nicht in der CI-Matrix; Moodle unterstützt es, Lyra nutzt nur Moodles Datenbank-API).
-- Firefox in CI vorgesehen (wöchentlicher Lauf), Safari nicht.
+- MySQL: ab beta.2 in der vollen CI-Matrix, Ergebnis steht aus.
+- Safari (Firefox läuft in der CI).
 - KI-Schreibassistent mit echtem KI-Anbieter (keiner in der Testumgebung).
-- Katalog mit sehr vielen Kursen (filtert in PHP; geeignet bis einige tausend Kurse).
+- Katalog mit deutlich mehr als 10.000 Kursen (getestet bis 3000).
 - Prüfung mit Screenreader (NVDA, VoiceOver) und durch Menschen mit Behinderung (BITV-Test).
 
 ## Bekannte Moodle-Kernprobleme (in Boost identisch)
