@@ -45,8 +45,8 @@ release workflow.
 
 Pull requests and pushes to `main` run a lean matrix: every component on
 Moodle 5.3, PHP 8.3 and PostgreSQL, including Behat with Chrome. The full
-matrix (Moodle 5.2 and 5.3, PHP 8.3 and 8.4, PostgreSQL and MariaDB, Behat
-with Firefox, Moodle main as early warning) runs every Monday night, for
+matrix (Moodle 5.2 and 5.3, PHP 8.3 and 8.4, PostgreSQL and MariaDB, MySQL 8.4
+for builder and theme, Behat with Firefox, Moodle main as early warning) runs every Monday night, for
 release tags and on demand via "Run workflow". Changes that touch only
 Markdown or `docs/` do not start a run. Start a full run before merging
 changes to `db/`, SQL or platform specific code.
