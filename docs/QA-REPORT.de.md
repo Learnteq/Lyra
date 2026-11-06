@@ -1,6 +1,6 @@
 # Qualitätsbericht Lyra 1.0.0-beta.1
 
-Stand: 6. November 2026. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 6. November 2026, ergänzt um GitHub-CI, Tastatur- und Lasttest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
 
 ## Zusammenfassung
 
@@ -50,14 +50,45 @@ Die absoluten Performance-Werte sind auf dem Entwicklungsserver (PHP-Testserver 
 - "Eigenes HTML" nur mit eigener Berechtigung (RISK_XSS), auch über die Schnittstelle nicht umgehbar.
 - Formulare: Spam-Schutz ohne externe Dienste, keine IP-Speicherung, automatische Löschung nach Frist.
 
+## GitHub-CI (erster Lauf der vollen Matrix)
+
+- PHPUnit grün in allen abgeschlossenen Jobs: PHP 8.3 und 8.4, Moodle 5.2 und 5.3, PostgreSQL 17 und MariaDB 11.4.
+- Behat mit Chrome (inklusive JavaScript-Szenarien) grün auf Moodle 5.3. Auf 5.2 schlugen zwei Szenarien fehl, die Funktionen von 5.3 prüfen; sie werden auf 5.2 jetzt übersprungen bzw. versionsunabhängig geprüft.
+- Neue Befunde der Moodle-Prüfwerkzeuge, die lokal nicht liefen: 7 PHPDoc-Angaben, 9 JavaScript-Warnungen, 4 ungültige Template-Beispiele. Alle behoben; die Bestätigung durch den nächsten CI-Lauf steht aus.
+
+## Tastaturtest
+
+Automatisiert mit Playwright auf 9 Seiten (Anmeldung, Startseite, Landingpage, Katalog, Kursinfoseite, Events, Kurs, Customizer, Editor): Tab-Reihenfolge, sichtbarer Fokus, keine Fokusfallen, Fokus nicht verdeckt, Skip-Link als erster Tabstopp. Dazu 9 Bedienelemente: Befehlspalette (Strg+K, Pfeiltasten, Escape), Tabs (Pfeiltasten), FAQ (Enter), Ticker-Pause (Leertaste), Editor-Bibliothek (öffnen, Escape mit Fokusrückgabe), Verschieben von Sections per Tastatur.
+
+Ergebnis nach den Korrekturen: alle Bedienelemente bestanden, keine Fokusfalle, Skip-Link überall zuerst (außer auf der Anmeldeseite, die in Moodle keinen hat), keine JavaScript-Fehler.
+
+Behobene Befunde:
+- **Wichtig:** Tabs, Countdown und Video verloren ihr JavaScript, sobald die Seite aus dem Section-Cache kam, also bei jedem Aufruf nach dem ersten. Die Tabs-Section zeigte dann nur den ersten Inhalt. Behoben, mit Regressionstest.
+- Ein fokussierter Ticker-Link konnte hinter dem Label "News" verschwinden (WCAG 2.4.11). Bei Tastaturfokus hält der Ticker jetzt an und scrollt wie eine Liste.
+- Auf der Anmeldeseite erschienen zwei Schaltflächen zum Anzeigen des Passworts (Moodle und Lyra).
+- Der Kursindex zeigte den Fokus nur über die Textfarbe (Moodle-Kern); Lyra ergänzt einen Fokusrahmen.
+
+## Lasttest
+
+Gleiche Testsite, PHP-Testserver mit 4 Prozessen, 8 gleichzeitige anonyme Nutzer, je 200 Aufrufe pro Seite; Vergleich mit Boost auf denselben Seiten.
+
+| Seite | Lyra Aufrufe/s (Median) | Boost Aufrufe/s (Median) | DB-Abfragen Lyra / Boost |
+|---|---|---|---|
+| Startseite | 32 (227 ms) | 36 (222 ms) | 53 / 52 |
+| Landingpage | 47 (174 ms) | 56 (148 ms) | 18 / 16 |
+| Katalog | 41 (196 ms) | 47 (172 ms) | 38 / 36 |
+| Kursinfoseite | 40 (208 ms) | 46 (176 ms) | 50 / 48 |
+| Anmeldung | 56 (149 ms) | 58 (141 ms) | 8 / 7 |
+
+Keine Fehler bei 5.000 Aufrufen. Lyra erreicht 85 bis 97 Prozent des Durchsatzes von Boost und braucht 1 bis 2 Datenbankabfragen mehr pro Seite. Die absoluten Werte gelten nur für den Testserver; auf einem Produktionsserver mit OPcache-Tuning und Webserver liegen sie deutlich höher.
+
 ## Nicht geprüft oder offen
 
-- Behat-Szenarien mit JavaScript (ChromeDriver im Build-Container nicht verfügbar); in CI vorgesehen, Abläufe per Playwright geprüft.
-- PHP 8.4, PostgreSQL 17, MariaDB 11.4, MySQL (nicht installierbar); CI-Matrix deckt sie ab.
-- Firefox und Safari.
+- MySQL (nicht in der CI-Matrix; Moodle unterstützt es, Lyra nutzt nur Moodles Datenbank-API).
+- Firefox in CI vorgesehen (wöchentlicher Lauf), Safari nicht.
 - KI-Schreibassistent mit echtem KI-Anbieter (keiner in der Testumgebung).
-- Lasttests mit vielen Kursen (Katalog filtert in PHP; geeignet bis einige tausend Kurse).
-- Manuelle Prüfung mit Screenreader und Tastatur.
+- Katalog mit sehr vielen Kursen (filtert in PHP; geeignet bis einige tausend Kurse).
+- Prüfung mit Screenreader (NVDA, VoiceOver) und durch Menschen mit Behinderung (BITV-Test).
 
 ## Bekannte Moodle-Kernprobleme (in Boost identisch)
 
