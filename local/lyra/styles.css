@@ -1434,6 +1434,21 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     display: inline;
 }
 
+/* Keyboard browsing: stop the motion and scroll like a list, so the focused link is never hidden (WCAG 2.4.11). */
+.lyra-ticker.is-browsing .lyra-ticker__track {
+    animation: none;
+}
+
+.lyra-ticker.is-browsing .lyra-ticker__viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: none;
+}
+
+.lyra-ticker.is-browsing .lyra-ticker__list[aria-hidden="true"] {
+    display: none;
+}
+
 /* Keep the pause button clear of the floating drawer toggles of Boost based themes (WCAG 2.5.8). */
 #page.drawers .lyra-ticker {
     padding-inline-end: 3.5rem;

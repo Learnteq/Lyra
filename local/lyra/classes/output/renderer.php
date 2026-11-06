@@ -78,6 +78,10 @@ class renderer extends \plugin_renderer_base {
         }
         /** @var base $instance */
         $instance = new $class($section['settings'], $section['variant'], $context);
+        // Required on every render: a cached section must still get its behaviour.
+        foreach ($instance->get_amd_modules() as $module) {
+            $this->page->requires->js_call_amd($module, 'init');
+        }
         $cacheable = $context->revisionid > 0 && !$context->preview && $instance->get_cache_scope() === base::CACHE_SITE;
         $key = null;
         if ($cacheable) {

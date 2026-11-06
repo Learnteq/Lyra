@@ -161,6 +161,19 @@ abstract class base {
     }
 
     /**
+     * AMD modules with an init() function that this section needs on the page.
+     *
+     * The renderer requires them on every render, also when the section HTML
+     * comes from the cache. Do not use {{#js}} blocks in section templates for
+     * this: they are lost on cached renders.
+     *
+     * @return string[] Module names, for example local_lyra/tabs.
+     */
+    public function get_amd_modules(): array {
+        return [];
+    }
+
+    /**
      * Template name.
      *
      * @return string

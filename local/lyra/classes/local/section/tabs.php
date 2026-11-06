@@ -55,4 +55,13 @@ class tabs extends base {
         return $this->header_context() + ['items' => $items, 'hasitems' => !empty($items),
             'accordion' => $this->variant === 'accordion'];
     }
+
+    /**
+     * Interactive behaviour of the section.
+     *
+     * @return string[]
+     */
+    public function get_amd_modules(): array {
+        return ['local_lyra/tabs'];
+    }
 }

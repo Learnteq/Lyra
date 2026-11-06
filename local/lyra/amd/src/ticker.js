@@ -14,7 +14,10 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * News ticker: pause and resume button (WCAG 2.2.2).
+ * News ticker: pause and resume button (WCAG 2.2.2) and keyboard browsing.
+ *
+ * While keyboard focus is inside the moving list the ticker stops, scrolls
+ * like a normal list and keeps the focused link fully visible (WCAG 2.4.11).
  *
  * @module     local_lyra/ticker
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -40,5 +43,20 @@ export const init = () => {
         const paused = button.getAttribute('aria-pressed') !== 'true';
         button.setAttribute('aria-pressed', paused ? 'true' : 'false');
         ticker.classList.toggle('is-paused', paused);
+    });
+    document.addEventListener('focusin', (e) => {
+        const viewport = e.target.closest('.lyra-ticker__viewport');
+        if (!viewport) {
+            return;
+        }
+        viewport.closest('[data-region="lyra-ticker"]').classList.add('is-browsing');
+        e.target.scrollIntoView({behavior: 'instant', block: 'nearest', inline: 'nearest'});
+    });
+    document.addEventListener('focusout', (e) => {
+        const ticker = e.target.closest('[data-region="lyra-ticker"]');
+        if (ticker && !ticker.contains(e.relatedTarget)) {
+            ticker.classList.remove('is-browsing');
+            ticker.querySelector('.lyra-ticker__viewport').scrollLeft = 0;
+        }
     });
 };
