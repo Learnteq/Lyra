@@ -35,7 +35,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: plugin
 
@@ -108,7 +108,7 @@ jobs:
           POSTGRES_HOST_AUTH_METHOD: trust
         ports: [5432:5432]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: plugin
       - uses: shivammathur/setup-php@v2
@@ -131,5 +131,5 @@ jobs:
   cleanroom:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: scripts/cleanroom-audit.sh
