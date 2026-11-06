@@ -74,7 +74,10 @@ const persist = (panel, prefs) => {
     const value = JSON.stringify(prefs);
     if (panel.dataset.persist === 'preference') {
         const pending = new Pending('theme_lyra/a11y:save');
-        setUserPreference(PREFERENCE, value).finally(() => pending.resolve());
+        // A failed save keeps the choice for this page view only.
+        setUserPreference(PREFERENCE, value)
+            .then(() => pending.resolve())
+            .catch(() => pending.resolve());
     } else {
         document.cookie = `${COOKIE}=${encodeURIComponent(value)}; Max-Age=31536000; Path=/; SameSite=Lax`;
     }

@@ -1,9 +1,54 @@
 name: Moodle Plugin CI
 
-on: [push, pull_request]
+# Lean on every pull request and push to main (4 jobs), full matrix weekly,
+# on demand and for release tags (32 jobs plus Firefox and Moodle main).
+# Keeps a private repository within the free Actions minutes.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Run the full matrix'
+        type: boolean
+        default: true
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      full: ${{ steps.m.outputs.full }}
+    steps:
+      - id: m
+        run: |
+          full=false
+          case "${{ github.event_name }}" in schedule) full=true;; esac
+          [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ] && full=true
+          case "${{ github.ref }}" in refs/tags/*) full=true;; esac
+          plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
+          if [ $full = true ]; then
+            m="{\"plugin\":$plugins,\"php\":[\"8.3\",\"8.4\"],\"moodle-branch\":[\"MOODLE_502_STABLE\",\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"}]}"
+          else
+            m="{\"plugin\":$plugins,\"php\":[\"8.3\"],\"moodle-branch\":[\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\"],\"browser\":[\"chrome\"]}"
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+          echo "$m" | python3 -m json.tool
+
   test:
+    needs: plan
+    name: ${{ matrix.plugin }} php${{ matrix.php }} ${{ matrix.moodle-branch }} ${{ matrix.database }} ${{ matrix.browser }}
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -25,13 +70,7 @@ jobs:
 
     strategy:
       fail-fast: false
-      matrix:
-        plugin: [theme/lyra, local/lyra, blocks/lyra, tiny/lyra]
-        php: ['8.3', '8.4']
-        moodle-branch: ['MOODLE_502_STABLE', 'MOODLE_503_STABLE']
-        database: [pgsql, mariadb]
-        experimental: [false]
-    continue-on-error: ${{ matrix.experimental }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
 
     steps:
       - name: Check out repository
@@ -94,10 +133,12 @@ jobs:
         run: moodle-plugin-ci phpunit --fail-on-warning
       - name: Behat features
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci behat --profile chrome --scss-deprecations
+        run: moodle-plugin-ci behat --profile ${{ matrix.browser }} --scss-deprecations
 
   main:
     # Early warning against the next Moodle version. Allowed to fail.
+    needs: plan
+    if: ${{ needs.plan.outputs.full == 'true' }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     services:

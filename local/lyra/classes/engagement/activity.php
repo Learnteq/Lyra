@@ -107,7 +107,7 @@ final class activity {
      *
      * The current streak is still alive when the last active day was today or yesterday.
      *
-     * @param array<int, int> $days day => hits (any order).
+     * @param array $days day => hits (any order).
      * @param int|null $today YYYYMMDD (for tests).
      * @return array{current: int, longest: int}
      */
@@ -133,7 +133,7 @@ final class activity {
     /**
      * Heatmap data: weeks as columns (Monday first), with intensity levels 0..4.
      *
-     * @param array<int, int> $days day => hits.
+     * @param array $days day => hits.
      * @param int $weeks Number of weeks.
      * @param int|null $today Timestamp for tests.
      * @return array List of weeks, each a list of 7 cells.

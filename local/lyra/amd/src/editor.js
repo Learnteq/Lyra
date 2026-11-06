@@ -208,8 +208,8 @@ class Editor {
                 return;
             }
             e.preventDefault();
-            let next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : index + (e.key === 'ArrowRight' ? 1 : -1);
-            next = (next + tabs.length) % tabs.length;
+            const targets = {Home: 0, End: tabs.length - 1, ArrowRight: index + 1, ArrowLeft: index - 1};
+            const next = (targets[e.key] + tabs.length) % tabs.length;
             this.selectTab(tabs[next].dataset.tab);
             tabs[next].focus();
         });
@@ -253,73 +253,38 @@ class Editor {
      * @param {Event} e Event.
      */
     action(action, button, e) {
-        const uid = button.closest('[data-uid]') ? button.closest('[data-uid]').dataset.uid : null;
-        switch (action) {
-            case 'undo':
-                this.travel(false);
-                break;
-            case 'redo':
-                this.travel(true);
-                break;
-            case 'save':
-                this.save(false);
-                break;
-            case 'publish':
-                Notification.saveCancelPromise(this.str.editor_published, this.str.editor_publishconfirm,
-                    button.textContent.trim()).then(() => this.save(true)).catch(() => null);
-                break;
-            case 'library':
-                this.openLibrary();
-                break;
-            case 'insert':
-                this.insert(button.dataset.kind, button.dataset.key);
-                break;
-            case 'select':
-                this.select(uid, true);
-                break;
-            case 'closeinspector':
-                this.showList();
-                break;
-            case 'up':
-            case 'down':
-                this.move(uid, action === 'up' ? -1 : 1);
-                break;
-            case 'duplicate':
-                this.duplicate(uid);
-                break;
-            case 'delete':
-                this.remove(uid, button);
-                break;
-            case 'togglehidden':
-                this.toggleHidden(uid);
-                break;
-            case 'additem':
-            case 'removeitem':
-            case 'itemup':
-            case 'itemdown':
-                this.itemAction(action, button);
-                break;
-            case 'chooseimage':
-                this.openMedia(button);
-                break;
-            case 'pickimage':
-                this.pickImage(button.dataset.url);
-                break;
-            case 'ai':
-                this.openAi(button);
-                break;
-            case 'aigenerate':
-                this.aiGenerate();
-                break;
-            case 'aiapply':
-                this.aiApply();
-                break;
-            case 'clearimage':
-                this.setImage(button.closest('[data-image]').querySelector('input'), '');
-                break;
-            default:
-                return;
+        const row = button.closest('[data-uid]');
+        const uid = row ? row.dataset.uid : null;
+        const handlers = {
+            undo: () => this.travel(false),
+            redo: () => this.travel(true),
+            save: () => this.save(false),
+            publish: () => Notification.saveCancelPromise(this.str.editor_published, this.str.editor_publishconfirm,
+                button.textContent.trim()).then(() => this.save(true)).catch(() => null),
+            library: () => this.openLibrary(),
+            insert: () => this.insert(button.dataset.kind, button.dataset.key),
+            select: () => this.select(uid, true),
+            closeinspector: () => this.showList(),
+            up: () => this.move(uid, -1),
+            down: () => this.move(uid, 1),
+            duplicate: () => this.duplicate(uid),
+            'delete': () => this.remove(uid, button),
+            togglehidden: () => this.toggleHidden(uid),
+            additem: () => this.itemAction(action, button),
+            removeitem: () => this.itemAction(action, button),
+            itemup: () => this.itemAction(action, button),
+            itemdown: () => this.itemAction(action, button),
+            chooseimage: () => this.openMedia(button),
+            pickimage: () => this.pickImage(button.dataset.url),
+            ai: () => this.openAi(button),
+            aigenerate: () => this.aiGenerate(),
+            aiapply: () => this.aiApply(),
+            clearimage: () => this.setImage(button.closest('[data-image]').querySelector('input'), ''),
+        };
+        if (!Object.prototype.hasOwnProperty.call(handlers, action)) {
+            return;
         }
+        handlers[action]();
         e.preventDefault();
     }
 
@@ -622,70 +587,90 @@ class Editor {
      * @return {HTMLElement}
      */
     field(property, value, path) {
+        if (property.type === 'items') {
+            return this.repeater(property, Array.isArray(value) ? value : [], path);
+        }
         const id = 'lyra-f-' + path.replace(/[^a-z0-9]/gi, '-');
         const wrap = document.createElement('div');
         wrap.className = 'lyra-editor__field lyra-editor__field--' + property.type;
-        const aitypes = ['string', 'text', 'html'];
-        const aibutton = this.data.ai && aitypes.includes(property.type) && path.startsWith('settings.')
-            ? `<button type="button" class="btn btn-link btn-sm lyra-editor__aibutton" data-action="ai" data-target="${id}"
-                aria-label="${this.esc(this.str.ai_button + ': ' + property.label)}">${this.esc(this.str.ai_button)}</button>` : '';
-        const label = `<span class="lyra-editor__labelrow"><label for="${id}">${this.esc(property.label)}</label>`
-            + `${aibutton}</span>`;
+        if (property.type === 'image') {
+            wrap.dataset.image = '1';
+        }
         const help = property.help ? `<p class="lyra-editor__help" id="${id}-help">${this.esc(property.help)}</p>` : '';
         const described = property.help ? `aria-describedby="${id}-help"` : '';
-        const common = `id="${id}" data-path="${path}" data-type="${property.type}" ${described}`;
-        const max = property.maxLength ? `maxlength="${property.maxLength}"` : '';
-        switch (property.type) {
-            case 'boolean':
-                wrap.innerHTML = `<div class="form-check"><input type="checkbox" class="form-check-input" ${common}
-                    ${value ? 'checked' : ''}><label class="form-check-label" for="${id}">${this.esc(property.label)}</label></div>
-                    ${help}`;
-                break;
-            case 'enum':
-                wrap.innerHTML = label + `<select class="form-select" ${common}>${property.options.map((o) =>
-                    `<option value="${this.esc(o.value)}" ${String(o.value) === String(value) ? 'selected' : ''}>
-                    ${this.esc(o.label)}</option>`).join('')}</select>` + help;
-                break;
-            case 'integer':
-                wrap.innerHTML = label + `<input type="number" class="form-control" ${common} value="${this.esc(value)}"
-                    ${property.minimum !== undefined ? 'min="' + property.minimum + '"' : ''}
-                    ${property.maximum !== undefined ? 'max="' + property.maximum + '"' : ''}>` + help;
-                break;
-            case 'text':
-            case 'html':
-                wrap.innerHTML = label + `<textarea class="form-control" rows="${property.type === 'html' ? 6 : 3}" ${common}
-                    ${max}>${this.esc(value)}</textarea>`
-                    + (property.type === 'html' ? `<p class="lyra-editor__help">${this.esc(this.str.editor_htmlhint)}</p>` : '')
-                    + help;
-                break;
-            case 'intlist':
-                wrap.innerHTML = label + `<input type="text" class="form-control" ${common}
-                    value="${this.esc((value || []).join(', '))}" inputmode="numeric">
-                    <p class="lyra-editor__help">${this.esc(this.str.editor_idlist)}</p>` + help;
-                break;
-            case 'datetime':
-                wrap.innerHTML = label + `<input type="datetime-local" class="form-control" ${common}
-                    value="${value ? this.toLocal(value) : ''}">` + help;
-                break;
-            case 'image':
-                wrap.dataset.image = '1';
-                wrap.innerHTML = label + `<div class="lyra-editor__image">
-                    <span class="lyra-editor__thumb" data-region="thumb">${this.thumb(value)}</span>
-                    <input type="text" class="form-control" ${common} value="${this.esc(value)}">
-                    <span class="lyra-editor__imagebuttons">
-                    <button type="button" class="btn btn-secondary btn-sm" data-action="chooseimage">
-                        ${this.esc(this.str.editor_chooseimage)}</button>
-                    <button type="button" class="btn btn-link btn-sm" data-action="clearimage">
-                        ${this.esc(this.str.editor_none)}</button>
-                    </span></div>` + help;
-                break;
-            case 'items':
-                return this.repeater(property, Array.isArray(value) ? value : [], path);
-            default:
-                wrap.innerHTML = label + `<input type="text" class="form-control" ${common} value="${this.esc(value)}" ${max}>`
-                    + help;
-        }
+        const ctx = {
+            id,
+            label: this.labelRow(property, id, path),
+            common: `id="${id}" data-path="${path}" data-type="${property.type}" ${described}`,
+            max: property.maxLength ? `maxlength="${property.maxLength}"` : '',
+        };
+        wrap.innerHTML = this.control(property, value, ctx) + help;
         return wrap;
+    }
+
+    /**
+     * Label row of a field, with the AI button for text fields when available.
+     *
+     * @param {Object} property Labelled schema property.
+     * @param {String} id Field id.
+     * @param {String} path Path in the section.
+     * @return {String} HTML.
+     */
+    labelRow(property, id, path) {
+        const aitypes = ['string', 'text', 'html'];
+        let aibutton = '';
+        if (this.data.ai && aitypes.includes(property.type) && path.startsWith('settings.')) {
+            aibutton = `<button type="button" class="btn btn-link btn-sm lyra-editor__aibutton" data-action="ai"
+                data-target="${id}" aria-label="${this.esc(this.str.ai_button + ': ' + property.label)}">`
+                + `${this.esc(this.str.ai_button)}</button>`;
+        }
+        return `<span class="lyra-editor__labelrow"><label for="${id}">${this.esc(property.label)}</label>${aibutton}</span>`;
+    }
+
+    /**
+     * Control markup of a field, including its label.
+     *
+     * @param {Object} property Labelled schema property.
+     * @param {*} value Current value.
+     * @param {Object} ctx Shared parts: id, label, common attributes, maxlength.
+     * @return {String} HTML.
+     */
+    control(property, value, ctx) {
+        const {id, label, common, max} = ctx;
+        const attr = (name, v) => (v === undefined ? '' : `${name}="${v}"`);
+        const textarea = () => {
+            const html = property.type === 'html';
+            const hint = html ? `<p class="lyra-editor__help">${this.esc(this.str.editor_htmlhint)}</p>` : '';
+            return label + `<textarea class="form-control" rows="${html ? 6 : 3}" ${common} ${max}>${this.esc(value)}</textarea>`
+                + hint;
+        };
+        const renderers = {
+            'boolean': () => `<div class="form-check"><input type="checkbox" class="form-check-input" ${common}
+                ${value ? 'checked' : ''}><label class="form-check-label" for="${id}">${this.esc(property.label)}</label></div>`,
+            'enum': () => label + `<select class="form-select" ${common}>${property.options.map((o) =>
+                `<option value="${this.esc(o.value)}" ${String(o.value) === String(value) ? 'selected' : ''}>
+                ${this.esc(o.label)}</option>`).join('')}</select>`,
+            integer: () => label + `<input type="number" class="form-control" ${common} value="${this.esc(value)}"
+                ${attr('min', property.minimum)} ${attr('max', property.maximum)}>`,
+            text: textarea,
+            html: textarea,
+            intlist: () => label + `<input type="text" class="form-control" ${common}
+                value="${this.esc((value || []).join(', '))}" inputmode="numeric">
+                <p class="lyra-editor__help">${this.esc(this.str.editor_idlist)}</p>`,
+            datetime: () => label + `<input type="datetime-local" class="form-control" ${common}
+                value="${value ? this.toLocal(value) : ''}">`,
+            image: () => label + `<div class="lyra-editor__image">
+                <span class="lyra-editor__thumb" data-region="thumb">${this.thumb(value)}</span>
+                <input type="text" class="form-control" ${common} value="${this.esc(value)}">
+                <span class="lyra-editor__imagebuttons">
+                <button type="button" class="btn btn-secondary btn-sm" data-action="chooseimage">
+                    ${this.esc(this.str.editor_chooseimage)}</button>
+                <button type="button" class="btn btn-link btn-sm" data-action="clearimage">
+                    ${this.esc(this.str.editor_none)}</button>
+                </span></div>`,
+        };
+        const render = renderers[property.type];
+        return render ? render() : label + `<input type="text" class="form-control" ${common} value="${this.esc(value)}" ${max}>`;
     }
 
     /**
@@ -757,8 +742,9 @@ class Editor {
         this.setPath(section, path, items);
         const fresh = this.repeater(property, items, path);
         repeater.replaceWith(fresh);
-        const focusIndex = action === 'additem' ? items.length - 1 : Math.min(Math.max(0, index + (action === 'itemup' ? -1
-            : action === 'itemdown' ? 1 : 0)), items.length - 1);
+        const shift = {itemup: -1, itemdown: 1}[action] || 0;
+        const wanted = action === 'additem' ? items.length - 1 : index + shift;
+        const focusIndex = Math.min(Math.max(0, wanted), items.length - 1);
         const target = fresh.querySelector(`[data-index="${focusIndex}"] input, [data-index="${focusIndex}"] select`)
             || fresh.querySelector('[data-action="additem"]');
         target.focus();
@@ -884,8 +870,14 @@ class Editor {
             return `<span class="lyra-editor__nothumb">${this.esc(this.str.editor_noimage)}</span>`;
         }
         const known = this.data.demoimages.concat(this.media || []).find((m) => m.url === value);
-        const src = known ? known.previewurl : (/^https?:\/\//.test(value) ? value
-            : (value.startsWith('/') ? M.cfg.wwwroot + value : ''));
+        let src = '';
+        if (known) {
+            src = known.previewurl;
+        } else if (/^https?:\/\//.test(value)) {
+            src = value;
+        } else if (value.startsWith('/')) {
+            src = M.cfg.wwwroot + value;
+        }
         return src ? `<img src="${this.esc(src)}" alt="">` : '';
     }
 
@@ -958,8 +950,9 @@ class Editor {
             Ajax.call([{methodname: 'local_lyra_upload_media', args: {filename: file.name, content}}])[0]
                 .then((media) => {
                     input.value = '';
-                    return this.loadMedia().then(() => this.pickImage(media.url));
+                    return Promise.all([media, this.loadMedia()]);
                 })
+                .then(([media]) => this.pickImage(media.url))
                 .catch(() => Notification.alert('', this.str.editor_uploadfailed))
                 .finally(() => pending.resolve());
         };
@@ -1261,11 +1254,15 @@ class Editor {
         const pending = new Pending('local_lyra/editor:render');
         const params = {pageid: this.data.page.id, section: JSON.stringify(section), first: index === 0 ? 1 : 0};
         const request = Fragment.loadFragment('local_lyra', 'section', this.data.page.contextid, params);
-        return Promise.all([this.frameReady, Promise.resolve(request)]).then(() => request.then((html, js) => {
-            this.place(section.uid, html, js);
+        // The fragment promise resolves with two values (html, js): keep both.
+        const fragment = new Promise((resolve, reject) => {
+            request.done((html, js) => resolve({html, js})).fail(reject);
+        });
+        return Promise.all([this.frameReady, fragment]).then(([, result]) => {
+            this.place(section.uid, result.html, result.js);
             pending.resolve();
-            return html;
-        })).catch((e) => {
+            return result.html;
+        }).catch((e) => {
             pending.resolve();
             throw e;
         });

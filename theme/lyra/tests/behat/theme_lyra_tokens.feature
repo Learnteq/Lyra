@@ -17,7 +17,8 @@ Feature: Lyra design tokens and dark mode
     And the "data-lyra-header" attribute of "html" "css_element" should contain "classic"
 
   Scenario: Lyra follows the core dark colour mode
-    Given the following config values are set as admin:
+    Given the Moodle branch is at least "503" for Lyra
+    And the following config values are set as admin:
       | config            | value | plugin      |
       | enablecolourmodes | 1     | theme_boost |
       | defaultcolourmode | dark  | theme_boost |

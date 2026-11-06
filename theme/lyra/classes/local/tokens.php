@@ -542,7 +542,7 @@ final class tokens {
     /**
      * Turn a variable map into CSS declarations.
      *
-     * @param array<string, string> $vars Map.
+     * @param array $vars Map.
      * @return string Declarations.
      */
     public static function declarations(array $vars): string {

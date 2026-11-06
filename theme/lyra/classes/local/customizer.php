@@ -160,7 +160,7 @@ final class customizer {
     /**
      * Config with unsaved values applied.
      *
-     * @param array<string, string> $values Clean values.
+     * @param array $values Clean values.
      * @return stdClass
      */
     public static function config(array $values): stdClass {
@@ -174,7 +174,7 @@ final class customizer {
     /**
      * Preview data: token CSS, html attributes and a contrast report.
      *
-     * @param array<string, string> $values Clean values.
+     * @param array $values Clean values.
      * @return array
      */
     public static function preview(array $values): array {
@@ -224,7 +224,7 @@ final class customizer {
     /**
      * Save values (only those that changed).
      *
-     * @param array<string, string> $values Clean values.
+     * @param array $values Clean values.
      * @return int Number of changed settings.
      */
     public static function save(array $values): int {

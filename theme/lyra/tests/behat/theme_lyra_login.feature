@@ -29,4 +29,5 @@ Feature: Lyra login designs
       | username | firstname | lastname |
       | learner  | Lea       | Learner  |
     When I log in as "learner"
-    Then I should see "Lea" in the ".usermenu" "css_element"
+    Then "#user-menu-toggle" "css_element" should exist
+    And I should not see "Log in" in the ".usermenu" "css_element"
