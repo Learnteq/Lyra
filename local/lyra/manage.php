@@ -136,6 +136,13 @@ foreach (page_manager::get_all() as $page) {
         ['url' => new moodle_url($baseurl, ['action' => 'export', 'id' => $page->id, 'sesskey' => sesskey()]),
             'label' => get_string('export', 'local_lyra')],
     ];
+    if (
+        has_capability('local/lyra:viewsubmissions', context::instance_by_id($page->contextid))
+            && \local_lyra\engagement\forms::sections((int) $page->id)
+    ) {
+        $actions[] = ['url' => new moodle_url('/local/lyra/submissions.php', ['id' => $page->id]),
+            'label' => get_string('submissions', 'local_lyra')];
+    }
     if ($canpublish) {
         array_splice($actions, 1, 0, [['url' => new moodle_url($baseurl, ['action' => 'publish', 'id' => $page->id,
             'sesskey' => sesskey()]), 'label' => get_string('publish', 'local_lyra')]]);

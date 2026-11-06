@@ -41,4 +41,8 @@ $callbacks = [
         'hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => [\local_lyra\hook_listener::class, 'before_footer_html_generation'],
     ],
+    [
+        'hook' => \core\hook\output\before_http_headers::class,
+        'callback' => [\local_lyra\hook_listener::class, 'before_http_headers'],
+    ],
 ];

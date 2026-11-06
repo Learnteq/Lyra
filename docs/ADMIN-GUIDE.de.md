@@ -223,6 +223,36 @@ Skin, Farben (hell und dunkel), Schriften, Formen, Buttons und Effekte ändern u
 ### Styleguide
 `/theme/lyra/styleguide.php` zeigt alle gängigen Komponenten (Farben, Schriftgrößen, Buttons, Formulare, Hinweise, Karten, Navigation, Tabellen) im aktuellen Design.
 
+## 3f. Neu in Phase 4
+
+### Schriftenbibliothek (Darstellung > Designs > Schriftenbibliothek)
+- **Standard**: Der Learnteq-Skin nutzt die Hausschrift Poppins für Überschriften und Fließtext. Solange unter "Farben und Schriften" bei Überschrift und Fließtext "Aus dem Skin" gewählt ist, bleibt das so.
+- **21 mitgelieferte Schriften** (alle unter SIL Open Font License, auf Ihrer Website gespeichert, keine Anfragen an Google Fonts oder andere Dienste): serifenlose, geometrische, Serifen-, besonders gut lesbare (Lexend, Andika, Atkinson) und eine Festbreitenschrift.
+- Auf der Seite **Schriftenbibliothek** sehen Sie jede Schrift mit eigenem Beispieltext und wählen sie mit einem Klick für Überschriften oder Fließtext. Auch der Live-Customizer bietet alle Schriften an.
+- **Eigene Schriften**: Darstellung > Lyra > Farben und Schriften > "Eigene Schriften". Dateien hochladen (WOFF2 empfohlen). Der Dateiname bestimmt Familie, Stärke und Stil, zum Beispiel `Hausschrift-Regular.woff2`, `Hausschrift-Bold.woff2`, `Hausschrift-Italic.woff2` oder `Hausschrift[wght].woff2` für eine variable Schrift. Bitte nur Schriften hochladen, deren Lizenz die Nutzung im Web erlaubt.
+- Geladen werden nur die gewählten Schriften, aufgeteilt in Latein und Latein erweitert.
+
+### Kurskatalog (Lyra Builder > Kurskatalog)
+- Aufruf unter `/local/lyra/catalogue.php` mit Suche, Kategorie, Zugang (Selbsteinschreibung, Gastzugang, kostenfrei, kostenpflichtig), Sortierung und Seitenblättern. Funktioniert auch ohne JavaScript.
+- **Kursfelder**: Kurznamen benutzerdefinierter Kursfelder eintragen (zum Beispiel `dauer,niveau`). Sie erscheinen auf den Karten, Auswahlmenü-Felder zusätzlich als Filter.
+- **Kursinfoseite**: Nicht eingeschriebene Personen landen auf einer Infoseite mit Beschreibung, Eckdaten, Gliederung, Lehrenden, Terminen und dem passenden Button (Einschreiben, Gastzugang, Anmelden).
+- **Statt der Moodle-Kursliste**: Optional führt `/course/index.php` zum Katalog (nicht für Personen, die Kursbereiche verwalten).
+
+### Formulare (Section "Formular" im visuellen Editor)
+- Fertiger Baustein "Kontaktformular" in der Bibliothek. Feldtypen: Text, E-Mail, langer Text, Auswahlmenü, Kontrollkästchen, Datum, Telefon, Zahl.
+- **Einwilligung**: Text für die Einwilligungs-Checkbox eintragen (Zweck und Löschfrist nennen). Ohne Text wird keine Checkbox gezeigt.
+- **Speicherung**: Einsendungen werden nach der eingestellten Frist (Standard 180 Tage) automatisch gelöscht. Optional geht jede Einsendung zusätzlich per E-Mail an eine Adresse.
+- **Spam-Schutz** ohne externe Dienste: verstecktes Feld, Mindestzeit beim Ausfüllen, höchstens 5 Einsendungen in 10 Minuten pro Netzwerkadresse (es wird nur ein Hash verwendet, keine IP gespeichert).
+- **Einsendungen** ansehen, herunterladen (CSV, Excel, ODS, JSON, HTML, PDF) und löschen: Seiten-Liste > "Einsendungen" (Berechtigung `local/lyra:viewsubmissions`, Standard: Manager:innen).
+
+### KI-Schreibassistent (Lyra Builder > KI-Schreibassistent, standardmäßig aus)
+- Voraussetzung: ein KI-Anbieter unter Website-Administration > Allgemein > KI mit aktivierter Aktion "Text erzeugen".
+- Im visuellen Editor erscheint an Textfeldern "KI": neu schreiben, verbessern, kürzen, einfache Sprache, einladender, übersetzen, optional mit eigener Anweisung. Der Vorschlag wird erst nach "Text übernehmen" eingesetzt.
+- Datenschutz: Lyra nutzt ausschließlich das Moodle-KI-Subsystem; es gelten dessen Anbieter, Protokollierung und die KI-Richtlinie, die jede Person einmal bestätigt.
+
+### Lyra-Bausteine im Texteditor (tiny_lyra)
+Im TinyMCE-Editor gibt es die Schaltfläche **Lyra-Bausteine** (und im Menü Einfügen): Hinweisboxen (Information, Tipp, Achtung, Wichtig, Lernziele), Hervorhebungsbox, zwei oder drei Spalten, aufklappbare Abschnitte, nummerierte Schritte und Button-Links. Die Bausteine sehen auch in anderen Themes ordentlich aus. Freigabe über die Berechtigung `tiny/lyra:use`.
+
 ## 4. Dark Mode
 
 Lyra verwendet die Farbmodus-Funktion von Moodle:

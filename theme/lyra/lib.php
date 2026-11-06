@@ -87,7 +87,7 @@ function theme_lyra_get_precompiled_css(): string {
  * @return bool False when the file was not found.
  */
 function theme_lyra_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    $areas = ['loginimage', 'fontheadingfile', 'fontbodyfile', 'footerlogos', 'courseheaderimage'];
+    $areas = ['loginimage', 'fontheadingfile', 'fontbodyfile', 'footerlogos', 'courseheaderimage', 'fontlibrary'];
     if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, $areas, true)) {
         send_file_not_found();
     }
@@ -95,7 +95,7 @@ function theme_lyra_pluginfile($course, $cm, $context, $filearea, $args, $forced
     if (!array_key_exists('cacheability', $options)) {
         $options['cacheability'] = 'public';
     }
-    if ($filearea === 'footerlogos') {
+    if ($filearea === 'footerlogos' || $filearea === 'fontlibrary') {
         // Multiple files: serve them directly from the file area.
         $itemid = array_shift($args);
         $filename = array_pop($args);
@@ -186,4 +186,11 @@ function theme_lyra_reset_caches(): void {
  */
 function theme_lyra_clean_a11y_preference($value, $preferencename): string {
     return json_encode(\theme_lyra\local\a11y::normalise($value));
+}
+
+/**
+ * After uploads to the font library: drop the request cache of the uploaded families.
+ */
+function theme_lyra_fonts_updated(): void {
+    \theme_lyra\local\fonts::reset();
 }

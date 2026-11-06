@@ -78,7 +78,8 @@ final class api {
             '',
             false,
             false,
-            $region
+            $region,
+            $pageid
         );
         return $renderer->render_document($published['document'], $context, $firstheadingh1);
     }

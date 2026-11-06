@@ -2767,3 +2767,331 @@ body.lyra-editorpage #region-main {
         display: none;
     }
 }
+
+/* Catalogue and course information page. */
+.lyra-catalogue__filters {
+    display: grid;
+    gap: 1rem;
+    margin-block-end: 1.25rem;
+}
+
+.lyra-catalogue__search {
+    display: flex;
+    gap: .5rem;
+}
+
+.lyra-catalogue__selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: flex-end;
+}
+
+.lyra-catalogue__selects > div {
+    flex: 1 1 12rem;
+}
+
+.lyra-catalogue__selects label {
+    display: block;
+    margin-block-end: .25rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.lyra-catalogue__count {
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}
+
+.lyra-catalogue__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); /* stylelint-disable-line csstree/validator */
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-catcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--lyra-card-border, var(--bs-border-color));
+    border-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+    background-color: var(--lyra-card-bg, var(--bs-body-bg));
+    box-shadow: var(--lyra-shadow-1, none);
+}
+
+.lyra-catcard--hidden {
+    opacity: .7;
+}
+
+.lyra-catcard__media {
+    aspect-ratio: 16 / 9;
+    background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));
+    background-size: cover;
+    background-position: center;
+}
+
+.lyra-catcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    flex: 1 1 auto;
+    padding: 1rem 1.15rem 1.15rem;
+}
+
+.lyra-catcard__category {
+    margin: 0;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--lyra-accent-deep, var(--bs-success-text-emphasis));
+}
+
+.lyra-catcard__title {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.lyra-catcard__title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.lyra-catcard__summary {
+    margin: 0;
+    font-size: .875rem;
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}
+
+.lyra-catcard__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    margin: 0;
+    font-size: .8125rem;
+}
+
+.lyra-catcard__fields div {
+    display: flex;
+    gap: .25rem;
+}
+
+.lyra-catcard__fields dt {
+    font-weight: 600;
+}
+
+.lyra-catcard__fields dd {
+    margin: 0;
+}
+
+.lyra-catcard__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .75rem;
+    align-items: center;
+    margin: auto 0 0;
+    padding-block-start: .5rem;
+    font-size: .8125rem;
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}
+
+.lyra-coursepage__hero {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+    margin-block-end: 2.5rem;
+}
+
+@media (min-width: 992px) {
+    .lyra-coursepage__hero {
+        grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+
+    .lyra-coursepage__grid {
+        grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+}
+
+.lyra-coursepage__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: .75rem;
+    margin: 1.5rem 0 0;
+}
+
+.lyra-coursepage__facts div {
+    padding: .75rem 1rem;
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));
+}
+
+.lyra-coursepage__facts dt {
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}
+
+.lyra-coursepage__facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.lyra-coursepage__box {
+    overflow: hidden;
+    border: 1px solid var(--lyra-card-border, var(--bs-border-color));
+    border-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+    background-color: var(--lyra-card-bg, var(--bs-body-bg));
+    box-shadow: var(--lyra-shadow-2, none);
+}
+
+.lyra-coursepage__image {
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+}
+
+.lyra-coursepage__boxbody {
+    padding: 1.25rem;
+}
+
+.lyra-coursepage__price {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.lyra-coursepage__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.lyra-coursepage__grid section {
+    margin-block-end: 2rem;
+}
+
+.lyra-coursepage__outline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lyra-outline;
+}
+
+.lyra-coursepage__outline li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem 0;
+    border-block-end: 1px solid var(--lyra-line, var(--bs-border-color));
+    counter-increment: lyra-outline;
+}
+
+.lyra-coursepage__outline li > span:first-child::before {
+    content: counter(lyra-outline) ". ";
+    font-weight: 700;
+}
+
+.lyra-coursepage__count {
+    flex: none;
+    font-size: .875rem;
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}
+
+.lyra-coursepage__teachers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-coursepage__teachers li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding-block: .5rem;
+}
+
+/* Form section. */
+.lyra-form__body {
+    max-inline-size: 44rem;
+}
+
+.lyra-align-center .lyra-form__body {
+    margin-inline: auto;
+}
+
+.lyra-variant--card .lyra-form__body {
+    padding: clamp(1.25rem, 1rem + 2vw, 2.25rem); /* stylelint-disable-line csstree/validator */
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    background-color: var(--ls-surface);
+    box-shadow: var(--ls-shadow);
+}
+
+@media (min-width: 992px) {
+    .lyra-form--split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 3rem;
+        align-items: start;
+    }
+}
+
+.lyra-form__field {
+    margin-block-end: 1rem;
+}
+
+.lyra-form__field .form-label {
+    font-weight: 600;
+}
+
+.lyra-form__req {
+    color: var(--bs-danger-text-emphasis);
+}
+
+.lyra-form__legend,
+.lyra-form__note {
+    font-size: .875rem;
+    color: var(--ls-muted);
+}
+
+/* Honeypot: off screen for people, still in the markup for bots. */
+.lyra-form__hp {
+    position: absolute;
+    inset-inline-start: -10000px;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+}
+
+/* AI writing assistant in the editor. */
+.lyra-editor__labelrow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.lyra-editor__labelrow label {
+    font-size: .875rem;
+    font-weight: 600;
+    margin-block-end: .25rem;
+}
+
+.lyra-editor__aibutton {
+    padding: 0;
+    font-size: .8125rem;
+}
+
+.lyra-editor__aipresets legend {
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.lyra-editor__airesult:not(:empty) {
+    margin-block: 1rem;
+    padding: 1rem;
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--le-surface-2);
+}

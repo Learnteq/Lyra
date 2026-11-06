@@ -46,4 +46,11 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/lyra:design',
     ],
+    'local_lyra_ai_generate' => [
+        'classname' => \local_lyra\external\ai_generate::class,
+        'description' => 'Generate or rewrite text in the visual editor through the Moodle AI subsystem.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/lyra:useaiassist',
+    ],
 ];

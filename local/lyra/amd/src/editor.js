@@ -29,6 +29,9 @@ import Ajax from 'core/ajax';
 import Notification from 'core/notification';
 import Pending from 'core/pending';
 import {getStrings} from 'core/str';
+import ModalEvents from 'core/modal_events';
+import Policy from 'core_ai/policy';
+import PolicyModal from 'core_ai/policymodal';
 
 const STRINGS = ['editor_saved', 'editor_unsaved', 'editor_saving', 'editor_savefailed', 'editor_published',
     'editor_moveup', 'editor_movedown', 'editor_duplicate', 'editor_delete', 'editor_hide', 'editor_show',
@@ -36,7 +39,8 @@ const STRINGS = ['editor_saved', 'editor_unsaved', 'editor_saving', 'editor_save
     'editor_chooseimage', 'editor_noimage', 'editor_publishconfirm', 'editor_all', 'editor_blank', 'editor_pattern',
     'editor_hidden', 'editor_dropped', 'editor_uploadfailed', 'editor_anchor', 'editor_hideon', 'editor_audience',
     'editor_roles', 'editor_cohorts', 'editor_langs', 'editor_from', 'editor_until', 'editor_visibilityhint',
-    'editor_idlist', 'editor_htmlhint', 'editor_none', 'editor_select', 'editor_untitled'];
+    'editor_idlist', 'editor_htmlhint', 'editor_none', 'editor_select', 'editor_untitled', 'ai_button', 'ai_working',
+    'ai_failed_short', 'ai_field'];
 
 const MAXHISTORY = 60;
 
@@ -300,6 +304,15 @@ class Editor {
                 break;
             case 'pickimage':
                 this.pickImage(button.dataset.url);
+                break;
+            case 'ai':
+                this.openAi(button);
+                break;
+            case 'aigenerate':
+                this.aiGenerate();
+                break;
+            case 'aiapply':
+                this.aiApply();
                 break;
             case 'clearimage':
                 this.setImage(button.closest('[data-image]').querySelector('input'), '');
@@ -612,7 +625,12 @@ class Editor {
         const id = 'lyra-f-' + path.replace(/[^a-z0-9]/gi, '-');
         const wrap = document.createElement('div');
         wrap.className = 'lyra-editor__field lyra-editor__field--' + property.type;
-        const label = `<label for="${id}">${this.esc(property.label)}</label>`;
+        const aitypes = ['string', 'text', 'html'];
+        const aibutton = this.data.ai && aitypes.includes(property.type) && path.startsWith('settings.')
+            ? `<button type="button" class="btn btn-link btn-sm lyra-editor__aibutton" data-action="ai" data-target="${id}"
+                aria-label="${this.esc(this.str.ai_button + ': ' + property.label)}">${this.esc(this.str.ai_button)}</button>` : '';
+        const label = `<span class="lyra-editor__labelrow"><label for="${id}">${this.esc(property.label)}</label>`
+            + `${aibutton}</span>`;
         const help = property.help ? `<p class="lyra-editor__help" id="${id}-help">${this.esc(property.help)}</p>` : '';
         const described = property.help ? `aria-describedby="${id}-help"` : '';
         const common = `id="${id}" data-path="${path}" data-type="${property.type}" ${described}`;
@@ -946,6 +964,99 @@ class Editor {
                 .finally(() => pending.resolve());
         };
         reader.readAsDataURL(file);
+    }
+
+    // AI writing assistant (core_ai).
+
+    /**
+     * Open the AI dialog for a field.
+     *
+     * @param {HTMLElement} button AI button of the field.
+     */
+    openAi(button) {
+        const dialog = this.root.querySelector('[data-region="ai"]');
+        this.aiTarget = document.getElementById(button.dataset.target);
+        const label = this.aiTarget.closest('.lyra-editor__field').querySelector('label').textContent;
+        this.aiField = label;
+        dialog.querySelector('[data-region="ai-field"]').textContent = this.str.ai_field + ' ' + label;
+        const presets = dialog.querySelector('[data-region="ai-presets"]');
+        const hastext = this.aiTarget.value.trim() !== '';
+        presets.innerHTML = this.data.ai.presets.map((p, i) => `<div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="lyra-ai-preset" id="lyra-ai-p${i}" value="${p.value}"
+            ${(hastext ? p.value === 'improve' : p.value === 'write') ? 'checked' : ''}>
+            <label class="form-check-label" for="lyra-ai-p${i}">${this.esc(p.label)}</label></div>`).join('');
+        dialog.querySelector('[data-region="ai-result"]').innerHTML = '';
+        dialog.querySelector('[data-region="ai-actions"]').hidden = true;
+        dialog.showModal();
+    }
+
+    /**
+     * Make sure the AI policy of the site is accepted (core_ai policy dialog).
+     *
+     * @return {Promise<Boolean>}
+     */
+    async aiPolicy() {
+        if (await Policy.getPolicyStatus(M.cfg.userId)) {
+            return true;
+        }
+        const modal = await PolicyModal.create({});
+        return new Promise((resolve) => {
+            modal.getRoot().on(ModalEvents.save, () => resolve(true));
+            modal.getRoot().on(ModalEvents.hidden, () => resolve(false));
+        });
+    }
+
+    /**
+     * Generate text for the field.
+     */
+    async aiGenerate() {
+        const dialog = this.root.querySelector('[data-region="ai"]');
+        const result = dialog.querySelector('[data-region="ai-result"]');
+        const pending = new Pending('local_lyra/editor:ai');
+        try {
+            if (!(await this.aiPolicy())) {
+                pending.resolve();
+                return;
+            }
+            result.textContent = this.str.ai_working;
+            const preset = dialog.querySelector('[name="lyra-ai-preset"]:checked');
+            const section = this.find(this.selected);
+            const response = await Ajax.call([{methodname: 'local_lyra_ai_generate', args: {
+                pageid: this.data.page.id,
+                preset: preset ? preset.value : 'write',
+                instruction: dialog.querySelector('[data-region="ai-instruction"]').value,
+                current: this.aiTarget.value,
+                field: this.aiField,
+                section: this.types[section.type].name,
+                html: this.aiTarget.dataset.type === 'html',
+            }}])[0];
+            this.aiText = response.text;
+            result.innerHTML = '';
+            const preview = document.createElement(this.aiTarget.dataset.type === 'html' ? 'div' : 'p');
+            preview.className = 'lyra-editor__aitext';
+            if (this.aiTarget.dataset.type === 'html') {
+                // Server side cleaned HTML.
+                preview.innerHTML = response.text;
+            } else {
+                preview.textContent = response.text;
+            }
+            result.appendChild(preview);
+            dialog.querySelector('[data-region="ai-actions"]').hidden = false;
+        } catch (e) {
+            result.textContent = this.str.ai_failed_short + ' ' + (e.message || '');
+        }
+        pending.resolve();
+    }
+
+    /**
+     * Put the generated text into the field.
+     */
+    aiApply() {
+        this.root.querySelector('[data-region="ai"]').close();
+        const max = Number(this.aiTarget.getAttribute('maxlength')) || 0;
+        this.aiTarget.value = max ? this.aiText.slice(0, max) : this.aiText;
+        this.fieldChanged(this.aiTarget);
+        this.aiTarget.focus();
     }
 
     // Library.

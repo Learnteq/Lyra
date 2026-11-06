@@ -61,6 +61,8 @@ $data = [
     'demoimages' => editor_data::demo_images(),
     'icons' => editor_data::icons($OUTPUT),
     'categories' => editor_data::categories(),
+    'ai' => \local_lyra\local\ai::available() ? ['presets' => array_map(static fn($p) => ['value' => $p,
+        'label' => get_string('ai_preset_' . $p, 'local_lyra')], \local_lyra\local\ai::PRESETS)] : null,
 ];
 
 $templatecontext = [

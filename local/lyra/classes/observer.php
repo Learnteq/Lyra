@@ -60,5 +60,6 @@ final class observer {
         global $DB;
         $DB->delete_records('local_lyra_activity', ['userid' => $event->objectid]);
         $DB->delete_records('local_lyra_eventresponse', ['userid' => $event->objectid]);
+        $DB->delete_records('local_lyra_formsub', ['userid' => $event->objectid]);
     }
 }

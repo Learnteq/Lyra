@@ -45,7 +45,7 @@ $PAGE->set_title(format_string($page->title));
 /** @var \local_lyra\output\renderer $renderer */
 $renderer = $PAGE->get_renderer('local_lyra');
 $document = document::normalise(page_manager::get_draft($id)->document);
-$html = $renderer->render_document($document, new render_context($context, 0, '', false, true, 'page'), true);
+$html = $renderer->render_document($document, new render_context($context, 0, '', false, true, 'page', (int) $page->id), true);
 
 echo $OUTPUT->header();
 echo html_writer::div($html, 'lyra-page', ['data-region' => 'lyra-page']);

@@ -119,4 +119,26 @@ final class hook_listener {
         }
         $hook->add_html(api::ticker_html());
     }
+
+    /**
+     * Optional: send visitors of the Moodle course index to the Lyra catalogue. People who manage
+     * categories or courses keep the Moodle page.
+     *
+     * @param \core\hook\output\before_http_headers $hook Hook.
+     */
+    public static function before_http_headers(\core\hook\output\before_http_headers $hook): void {
+        global $PAGE;
+        $indexpages = ['course-index', 'course-index-category'];
+        if (
+            during_initial_install() || CLI_SCRIPT || AJAX_SCRIPT || !in_array($PAGE->pagetype, $indexpages, true)
+                || !engagement\catalogue::enabled() || !get_config('local_lyra', 'cataloguereplace')
+        ) {
+            return;
+        }
+        if (has_capability('moodle/category:manage', \context_system::instance()) || $PAGE->user_is_editing()) {
+            return;
+        }
+        $categoryid = optional_param('categoryid', 0, PARAM_INT);
+        redirect(new \core\url('/local/lyra/catalogue.php', $categoryid ? ['category' => $categoryid] : []));
+    }
 }

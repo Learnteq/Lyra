@@ -76,6 +76,8 @@ for its tokens under `html:root[data-bs-theme=dark]`.
 | Core block_myoverview uses a literal white background for `.whitebutton .btn-secondary` (also in Boost dark mode). | White button in dark mode. | `_moodle.scss` points the core class `whitebutton` to the surface token. |
 | Boost anchors open drawers to the compiled content width (`$course-content-maxwidth`, rem based). | Changing the content width or the root font size at runtime makes drawers overlap the content. | Boxed only frames the content, full width widens it only without open drawers, and the text size option scales the Lyra type scale instead of the root font size. |
 | scssphp's `@extend` resolution emits "Array to string conversion" warnings for `:has()` selectors that contain attribute selectors. | PHP warnings during theme compilation. | Lyra uses the body class `lyra-has-hero` instead of `:has([data-lyra-hero])`. |
+| `core/usermenu` JavaScript (5.3+ build 20261030) throws "Cannot read properties of null (reading 'classList')" on window resize for visitors who are not logged in. | Console error only, no visible effect. Same in Boost. | None needed; to be reported to the Moodle tracker. |
+| Moodle 5.2 `theme/font.php` serves no files from subfolders of `fonts/` (5.3 does). | Fonts in `fonts/library/` return 404 on 5.2. | Library fonts are stored flat as `fonts/lib-*.woff2`; licences stay in `fonts/library/`. |
 | scssphp evaluates `clamp()`/`min()` arithmetic with mixed units. | Compilation error "Incompatible units". | Values with `clamp()`, `min()` or `max()` are interpolated as strings. |
 
 ## Core pages checked in this phase

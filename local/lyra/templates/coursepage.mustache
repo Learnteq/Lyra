@@ -1,0 +1,87 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/coursepage
+
+    Course information page: hero, enrolment box, description, outline, teachers and events.
+
+    Example context (json):
+    {
+        "name": "Course", "image": "", "category": "Cat", "summary": "", "price": "", "enrolled": false,
+        "description": "<p>Text</p>", "hasteachers": false, "teachers": [], "hasoutline": true,
+        "outline": [{"name": "Week 1", "count": 3}], "hasfacts": true, "facts": [{"name": "Start", "value": "1 Dec"}],
+        "hasactions": true, "actions": [{"label": "Enrol", "url": "#", "primary": true}], "noenrol": false,
+        "hasevents": false, "events": []
+    }
+}}
+<div class="lyra-coursepage">
+    <section class="lyra-coursepage__hero" aria-label="{{name}}">
+        <div class="lyra-coursepage__intro">
+            {{#category}}<p class="lyra-eyebrow">{{{category}}}</p>{{/category}}
+            {{^description}}{{#summary}}<p class="lyra-lead">{{summary}}</p>{{/summary}}{{/description}}
+            {{#hasfacts}}
+            <dl class="lyra-coursepage__facts">
+                {{#facts}}<div><dt>{{name}}</dt><dd>{{value}}</dd></div>{{/facts}}
+            </dl>
+            {{/hasfacts}}
+        </div>
+        <aside class="lyra-coursepage__box" aria-labelledby="lyra-coursepage-enrol">
+            <div class="lyra-coursepage__image" style="background-image: url('{{image}}')" aria-hidden="true"></div>
+            <div class="lyra-coursepage__boxbody">
+                <h2 id="lyra-coursepage-enrol" class="h5">{{#str}}coursepage_participate, local_lyra{{/str}}</h2>
+                {{#price}}<p class="lyra-coursepage__price">{{price}}</p>{{/price}}
+                {{#enrolled}}<p><span class="lyra-chip lyra-chip--yes">{{#str}}catalogue_enrolled, local_lyra{{/str}}</span></p>{{/enrolled}}
+                {{#actions}}<a class="btn {{#primary}}btn-primary{{/primary}}{{^primary}}btn-outline-secondary{{/primary}} btn-lg w-100 mb-2" href="{{url}}">{{label}}</a>{{/actions}}
+                {{#noenrol}}<p>{{#str}}coursepage_noenrol, local_lyra{{/str}}</p>{{/noenrol}}
+            </div>
+        </aside>
+    </section>
+    <div class="lyra-coursepage__grid">
+        <div>
+            {{#description}}
+            <section aria-labelledby="lyra-coursepage-about">
+                <h2 id="lyra-coursepage-about">{{#str}}coursepage_about, local_lyra{{/str}}</h2>
+                <div class="lyra-coursepage__description">{{{description}}}</div>
+            </section>
+            {{/description}}
+            {{#hasoutline}}
+            <section aria-labelledby="lyra-coursepage-outline">
+                <h2 id="lyra-coursepage-outline">{{#str}}coursepage_outline, local_lyra{{/str}}</h2>
+                <ol class="lyra-coursepage__outline">
+                    {{#outline}}<li><span>{{name}}</span><span class="lyra-coursepage__count">{{#str}}coursepage_activities, local_lyra, {{count}}{{/str}}</span></li>{{/outline}}
+                </ol>
+            </section>
+            {{/hasoutline}}
+        </div>
+        <div>
+            {{#hasteachers}}
+            <section aria-labelledby="lyra-coursepage-teachers">
+                <h2 id="lyra-coursepage-teachers">{{#str}}coursepage_teachers, local_lyra{{/str}}</h2>
+                <ul class="lyra-coursepage__teachers">
+                    {{#teachers}}<li>{{{picture}}}<span><strong>{{name}}</strong><br><span class="text-body-secondary">{{role}}</span></span></li>{{/teachers}}
+                </ul>
+            </section>
+            {{/hasteachers}}
+            {{#hasevents}}
+            <section aria-labelledby="lyra-coursepage-events">
+                <h2 id="lyra-coursepage-events">{{#str}}events_upcoming, local_lyra{{/str}}</h2>
+                {{> local_lyra/events_list }}
+            </section>
+            {{/hasevents}}
+        </div>
+    </div>
+</div>

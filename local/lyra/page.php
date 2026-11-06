@@ -71,11 +71,11 @@ if (!$preview) {
 $renderer = $PAGE->get_renderer('local_lyra');
 if ($preview) {
     $document = document::normalise(page_manager::get_draft($page->id)->document);
-    $html = $renderer->render_document($document, new render_context($context, 0, '', false, true, 'page'), true);
+    $html = $renderer->render_document($document, new render_context($context, 0, '', false, true, 'page', (int) $page->id), true);
 } else {
     $html = $renderer->render_document(
         $published['document'],
-        new render_context($context, $published['revisionid'], '', false, false, 'page'),
+        new render_context($context, $published['revisionid'], '', false, false, 'page', (int) $page->id),
         true
     );
 }

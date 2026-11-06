@@ -101,9 +101,24 @@ final class customizer {
                 ];
                 if ($setting instanceof \admin_setting_configselect) {
                     $setting->load_choices();
+                    $grouped = [];
+                    foreach ($setting->optgroups ?? [] as $options) {
+                        $grouped += $options;
+                    }
+                    $option = static fn($key, $label) => ['value' => (string) $key, 'label' => (string) $label,
+                        'selected' => (string) $key === $value];
                     foreach ($setting->choices as $key => $label) {
-                        $field['options'][] = ['value' => (string) $key, 'label' => (string) $label,
-                            'selected' => (string) $key === $value];
+                        if (!array_key_exists($key, $grouped)) {
+                            $field['options'][] = $option($key, $label);
+                        }
+                    }
+                    $field['groups'] = [];
+                    foreach ($setting->optgroups ?? [] as $grouplabel => $options) {
+                        $field['groups'][] = ['label' => $grouplabel, 'options' => array_map(
+                            $option,
+                            array_keys($options),
+                            $options
+                        )];
                     }
                 }
                 $fields[] = $field;
@@ -194,7 +209,7 @@ final class customizer {
         }
         $adjusted = strtolower($roles['lyra-primary']) !== strtolower($roles['lyra-brand']);
         return [
-            'css' => tokens::css($config),
+            'css' => fonts::fontface([$tokens['headingfont'], $tokens['bodyfont']]) . tokens::css($config),
             'attributes' => array_map(
                 static fn($name, $value) => ['name' => $name, 'value' => (string) $value],
                 array_keys($attributes),

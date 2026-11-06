@@ -39,5 +39,7 @@ class cleanup_activity extends \core\task\scheduled_task {
     public function execute() {
         global $DB;
         $DB->delete_records_select('local_lyra_activity', 'day < ?', [(int) date('Ymd', time() - 400 * DAYSECS)]);
+        // Form submissions after their retention period.
+        \local_lyra\engagement\forms::cleanup();
     }
 }

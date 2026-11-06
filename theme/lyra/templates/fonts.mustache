@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/fonts
+
+    Font library with live samples and buttons to use a font for headings or body text.
+
+    Example context (json):
+    {
+        "uploadurl": "#", "customizerurl": "#",
+        "categories": [{"key": "sans", "label": "Sans serif"}],
+        "fonts": [{"key": "lib-inter", "name": "Inter", "category": "Sans serif", "categorykey": "sans", "stack": "Inter, sans-serif",
+            "license": "#", "isdefault": false, "isheading": false, "isbody": true, "headingurl": "#", "bodyurl": "#"}]
+    }
+}}
+<div class="lyra-fontlib" data-region="lyra-fontlib">
+    <p class="lyra-lead">{{#str}}fonts_intro, theme_lyra{{/str}}</p>
+    <p class="lyra-sg-row">
+        <a class="btn btn-secondary" href="{{uploadurl}}">{{#str}}fonts_upload, theme_lyra{{/str}}</a>
+        <a class="btn btn-link" href="{{customizerurl}}">{{#str}}customizer, theme_lyra{{/str}}</a>
+    </p>
+    <div class="lyra-fontlib__tools">
+        <div>
+            <label for="lyra-fontlib-sample">{{#str}}fonts_sampletext, theme_lyra{{/str}}</label>
+            <input type="text" id="lyra-fontlib-sample" class="form-control" value="{{#str}}fonts_sample, theme_lyra{{/str}}" data-region="sample">
+        </div>
+        <div class="lyra-fontlib__filters" role="group" aria-label="{{#str}}fonts_filter, theme_lyra{{/str}}">
+            <button type="button" class="btn btn-sm btn-primary" data-category="" aria-pressed="true">{{#str}}all{{/str}}</button>
+            {{#categories}}<button type="button" class="btn btn-sm btn-secondary" data-category="{{key}}" aria-pressed="false">{{label}}</button>{{/categories}}
+        </div>
+    </div>
+    <ul class="lyra-fontlib__grid" role="list">
+        {{#fonts}}
+        <li class="lyra-fontcard{{#isheading}} is-active{{/isheading}}{{#isbody}} is-active{{/isbody}}" data-categorykey="{{categorykey}}">
+            <div class="lyra-fontcard__head">
+                <h2 class="lyra-fontcard__name">{{name}}</h2>
+                <span class="lyra-chip">{{category}}</span>
+            </div>
+            <p class="lyra-fontcard__glyphs" style="font-family: {{stack}}" aria-hidden="true">Aa Gg Ää ß 123</p>
+            <p class="lyra-fontcard__sample" style="font-family: {{stack}}" data-region="sampletext">{{#str}}fonts_sample, theme_lyra{{/str}}</p>
+            <p class="lyra-fontcard__weights" style="font-family: {{stack}}" aria-hidden="true"><span style="font-weight: 300">Light</span> <span style="font-weight: 400">Regular</span> <span style="font-weight: 600">Semibold</span> <span style="font-weight: 800">Bold</span></p>
+            <p class="lyra-fontcard__status">
+                {{#isdefault}}<span class="lyra-chip">{{#str}}fonts_default, theme_lyra{{/str}}</span>{{/isdefault}}
+                {{#isheading}}<span class="lyra-chip lyra-chip--yes">{{#str}}fonts_usedheading, theme_lyra{{/str}}</span>{{/isheading}}
+                {{#isbody}}<span class="lyra-chip lyra-chip--yes">{{#str}}fonts_usedbody, theme_lyra{{/str}}</span>{{/isbody}}
+            </p>
+            <div class="lyra-fontcard__actions">
+                {{^isheading}}<a class="btn btn-sm btn-outline-primary" href="{{headingurl}}">{{#str}}fonts_useheading, theme_lyra{{/str}}<span class="visually-hidden">: {{name}}</span></a>{{/isheading}}
+                {{^isbody}}<a class="btn btn-sm btn-outline-primary" href="{{bodyurl}}">{{#str}}fonts_usebody, theme_lyra{{/str}}<span class="visually-hidden">: {{name}}</span></a>{{/isbody}}
+                {{#license}}<a class="btn btn-sm btn-link" href="{{license}}">{{#str}}fonts_license, theme_lyra{{/str}}<span class="visually-hidden">: {{name}}</span></a>{{/license}}
+            </div>
+        </li>
+        {{/fonts}}
+    </ul>
+</div>
+{{#js}}
+(function() {
+    var root = document.querySelector('[data-region="lyra-fontlib"]');
+    root.querySelector('[data-region="sample"]').addEventListener('input', function(e) {
+        root.querySelectorAll('[data-region="sampletext"]').forEach(function(node) {
+            node.textContent = e.target.value;
+        });
+    });
+    root.querySelectorAll('[data-category]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            root.querySelectorAll('[data-category]').forEach(function(b) {
+                var active = b === button;
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                b.classList.toggle('btn-primary', active);
+                b.classList.toggle('btn-secondary', !active);
+            });
+            root.querySelectorAll('[data-categorykey]').forEach(function(card) {
+                card.hidden = button.dataset.category !== '' && card.dataset.categorykey !== button.dataset.category;
+            });
+        });
+    });
+})();
+{{/js}}

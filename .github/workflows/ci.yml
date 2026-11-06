@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [theme/lyra, local/lyra, blocks/lyra]
+        plugin: [theme/lyra, local/lyra, blocks/lyra, tiny/lyra]
         php: ['8.3', '8.4']
         moodle-branch: ['MOODLE_502_STABLE', 'MOODLE_503_STABLE']
         database: [pgsql, mariadb]

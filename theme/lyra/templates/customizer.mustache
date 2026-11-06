@@ -65,6 +65,7 @@
                     {{^colour}}
                     <select class="form-select" id="lyra-cz-{{name}}" name="{{name}}">
                         {{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}
+                        {{#groups}}<optgroup label="{{label}}">{{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}</optgroup>{{/groups}}
                     </select>
                     {{/colour}}
                 </div>

@@ -48,4 +48,11 @@ $definitions = [
         'simplekeys' => true,
         'ttl' => 900,
     ],
+    // Rate limit of form submissions (hashed network address and form, no personal data kept).
+    'ratelimit' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 600,
+    ],
 ];

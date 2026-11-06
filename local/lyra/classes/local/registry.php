@@ -48,6 +48,7 @@ final class registry {
         section\countdown::class,
         section\customhtml::class,
         section\divider::class,
+        section\form::class,
     ];
 
     /** @var array<string, string>|null type => class */

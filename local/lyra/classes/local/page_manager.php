@@ -393,6 +393,7 @@ final class page_manager {
     public static function delete(int $pageid): void {
         global $DB;
         $DB->delete_records('local_lyra_revision', ['pageid' => $pageid]);
+        $DB->delete_records('local_lyra_formsub', ['pageid' => $pageid]);
         $DB->delete_records('local_lyra_page', ['id' => $pageid]);
         if ((int) get_config('local_lyra', 'frontpageid') === $pageid) {
             set_config('frontpageid', 0, 'local_lyra');

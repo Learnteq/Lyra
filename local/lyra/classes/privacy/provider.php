@@ -75,6 +75,11 @@ class provider implements
             'invitedby' => 'privacy:metadata:local_lyra_eventresponse:invitedby',
             'timemodified' => 'privacy:metadata:local_lyra_eventresponse:timemodified',
         ], 'privacy:metadata:local_lyra_eventresponse');
+        $collection->add_database_table('local_lyra_formsub', [
+            'userid' => 'privacy:metadata:local_lyra_formsub:userid',
+            'data' => 'privacy:metadata:local_lyra_formsub:data',
+            'timecreated' => 'privacy:metadata:local_lyra_formsub:timecreated',
+        ], 'privacy:metadata:local_lyra_formsub');
         $collection->add_user_preference('local_lyra_popup_*', 'privacy:metadata:preference:popup');
         $collection->add_user_preference(\local_lyra\engagement\gamification::CELEBRATE, 'privacy:metadata:preference:celebrate');
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:message');
@@ -92,6 +97,9 @@ class provider implements
         $list->add_from_sql("SELECT DISTINCT p.contextid FROM {local_lyra_page} p
                               LEFT JOIN {local_lyra_revision} r ON r.pageid = p.id
                               WHERE p.usermodified = :u1 OR r.usercreated = :u2", ['u1' => $userid, 'u2' => $userid]);
+        $list->add_from_sql("SELECT p.contextid FROM {local_lyra_page} p
+                              JOIN {local_lyra_formsub} f ON f.pageid = p.id
+                             WHERE f.userid = :u", ['u' => $userid]);
         $list->add_from_sql("SELECT ctx.id FROM {context} ctx
                               JOIN {local_lyra_activity} a ON a.userid = ctx.instanceid
                              WHERE ctx.contextlevel = :level AND a.userid = :u", ['level' => CONTEXT_USER, 'u' => $userid]);
@@ -118,6 +126,8 @@ class provider implements
         $userlist->add_from_sql('usermodified', 'SELECT usermodified FROM {local_lyra_page} WHERE contextid = :contextid', $params);
         $userlist->add_from_sql('usercreated', 'SELECT r.usercreated FROM {local_lyra_revision} r
             JOIN {local_lyra_page} p ON p.id = r.pageid WHERE p.contextid = :contextid', $params);
+        $userlist->add_from_sql('userid', 'SELECT f.userid FROM {local_lyra_formsub} f
+            JOIN {local_lyra_page} p ON p.id = f.pageid WHERE p.contextid = :contextid AND f.userid > 0', $params);
         $context = $userlist->get_context();
         if ($context instanceof \context_user) {
             $userlist->add_from_sql(
@@ -183,6 +193,19 @@ class provider implements
      */
     private static function export_personal(\context $context, int $userid): void {
         global $DB;
+        $submissions = $DB->get_records_sql("SELECT f.id, p.title, f.data, f.timecreated
+              FROM {local_lyra_formsub} f JOIN {local_lyra_page} p ON p.id = f.pageid
+             WHERE p.contextid = :contextid AND f.userid = :userid", ['contextid' => $context->id, 'userid' => $userid]);
+        if ($submissions) {
+            writer::with_context($context)->export_data(
+                [get_string('privacy:path', 'local_lyra'), get_string('privacy:path:forms', 'local_lyra')],
+                (object) ['submissions' => array_map(static fn($f) => [
+                    'page' => format_string($f->title),
+                    'answers' => json_decode($f->data, true),
+                    'timecreated' => transform::datetime($f->timecreated),
+                ], array_values($submissions))]
+            );
+        }
         if ($context instanceof \context_user && (int) $context->instanceid === $userid) {
             $days = $DB->get_records('local_lyra_activity', ['userid' => $userid], 'day ASC', 'day, hits');
             if ($days) {
@@ -246,6 +269,8 @@ class provider implements
         global $DB;
         $pageids = $DB->get_fieldset_select('local_lyra_page', 'id', 'contextid = ?', [$context->id]);
         if ($pageids) {
+            [$fsql, $fparams] = $DB->get_in_or_equal($pageids);
+            $DB->delete_records_select('local_lyra_formsub', "pageid $fsql AND userid > 0", $fparams);
             $DB->set_field('local_lyra_page', 'usermodified', 0, ['contextid' => $context->id]);
             [$insql, $params] = $DB->get_in_or_equal($pageids);
             $DB->set_field_select('local_lyra_revision', 'usercreated', 0, "pageid $insql", $params);
@@ -333,6 +358,7 @@ class provider implements
         $pageids = $DB->get_fieldset_select('local_lyra_page', 'id', "contextid $csql", $cparams);
         if ($pageids) {
             [$psql, $pparams] = $DB->get_in_or_equal($pageids, SQL_PARAMS_NAMED, 'p');
+            $DB->delete_records_select('local_lyra_formsub', "userid $usql AND pageid $psql", $uparams + $pparams);
             $DB->execute(
                 "UPDATE {local_lyra_revision} SET usercreated = 0, note = '' WHERE usercreated $usql AND pageid $psql",
                 $uparams + $pparams

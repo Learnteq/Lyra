@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/form
+
+    Form with honeypot, signed timer, consent and server side validation. Variants: card, plain, split.
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Contact", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "",
+        "uid": "s-1", "hasfields": true, "action": "#", "pageid": 1, "sesskey": "x", "token": "1.a", "submitlabel": "Send",
+        "consent": "", "consenterror": "", "success": false, "successmessage": "Thanks", "failed": "", "haserrors": false,
+        "needslogin": false, "loginurl": "#", "disabled": false, "previewnote": false, "split": false,
+        "fields": [{"id": "s-1-f0", "name": "f[0]", "label": "Name", "type": "text", "inputtype": "text", "istextarea": false,
+            "isselect": false, "ischeckbox": false, "required": true, "placeholder": "", "value": "", "checked": false,
+            "options": [], "autocomplete": "", "error": ""}]
+    }
+}}
+<div class="lyra-form{{#split}} lyra-form--split{{/split}}">
+    {{#hasheading}}
+    <header class="lyra-sectionhead">
+        {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+        <{{headingtag}} id="{{headingid}}" class="lyra-sectionhead__title">{{{heading}}}</{{headingtag}}>
+        {{#intro}}<p class="lyra-lead">{{{intro}}}</p>{{/intro}}
+    </header>
+    {{/hasheading}}
+    <div class="lyra-form__body">
+        {{#success}}
+            <div class="alert alert-success" role="status" tabindex="-1" id="{{uid}}-done">{{{successmessage}}}</div>
+        {{/success}}
+        {{^success}}
+        {{#needslogin}}<p><a class="btn btn-primary" href="{{loginurl}}">{{#str}}form_loginfirst, local_lyra{{/str}}</a></p>{{/needslogin}}
+        {{^needslogin}}
+        {{#failed}}<div class="alert alert-danger" role="alert">{{failed}}</div>{{/failed}}
+        {{#haserrors}}<div class="alert alert-danger" role="alert" tabindex="-1" id="{{uid}}-errors">{{#str}}form_checkfields, local_lyra{{/str}}</div>{{/haserrors}}
+        {{#previewnote}}<p class="lyra-form__note">{{#str}}form_previewnote, local_lyra{{/str}}</p>{{/previewnote}}
+        {{#hasfields}}
+        <form method="post" action="{{action}}" class="lyra-form__form" novalidate>
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="pageid" value="{{pageid}}">
+            <input type="hidden" name="uid" value="{{uid}}">
+            <input type="hidden" name="t" value="{{token}}">
+            <div class="lyra-form__hp" aria-hidden="true">
+                <label for="{{uid}}-website">Website</label>
+                <input type="text" id="{{uid}}-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            {{#fields}}
+            <div class="lyra-form__field lyra-form__field--{{type}}">
+                {{#ischeckbox}}
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input{{#error}} is-invalid{{/error}}" id="{{id}}" name="{{name}}" value="1" {{#checked}}checked{{/checked}} {{#required}}required aria-required="true"{{/required}} {{#error}}aria-invalid="true" aria-describedby="{{id}}-err"{{/error}}>
+                    <label class="form-check-label" for="{{id}}">{{{label}}}{{#required}} <span class="lyra-form__req" aria-hidden="true">*</span>{{/required}}</label>
+                </div>
+                {{/ischeckbox}}
+                {{^ischeckbox}}
+                <label class="form-label" for="{{id}}">{{{label}}}{{#required}} <span class="lyra-form__req" aria-hidden="true">*</span>{{/required}}</label>
+                {{#istextarea}}<textarea class="form-control{{#error}} is-invalid{{/error}}" id="{{id}}" name="{{name}}" rows="5" placeholder="{{placeholder}}" {{#required}}required aria-required="true"{{/required}} {{#error}}aria-invalid="true" aria-describedby="{{id}}-err"{{/error}}>{{value}}</textarea>{{/istextarea}}
+                {{#isselect}}<select class="form-select{{#error}} is-invalid{{/error}}" id="{{id}}" name="{{name}}" {{#required}}required aria-required="true"{{/required}} {{#error}}aria-invalid="true" aria-describedby="{{id}}-err"{{/error}}><option value="">{{#str}}choosedots{{/str}}</option>{{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{{label}}}</option>{{/options}}</select>{{/isselect}}
+                {{#inputtype}}<input type="{{inputtype}}" class="form-control{{#error}} is-invalid{{/error}}" id="{{id}}" name="{{name}}" value="{{value}}" placeholder="{{placeholder}}" {{#autocomplete}}autocomplete="{{autocomplete}}"{{/autocomplete}} {{#required}}required aria-required="true"{{/required}} {{#error}}aria-invalid="true" aria-describedby="{{id}}-err"{{/error}}>{{/inputtype}}
+                {{/ischeckbox}}
+                {{#error}}<p class="invalid-feedback d-block" id="{{id}}-err">{{error}}</p>{{/error}}
+            </div>
+            {{/fields}}
+            {{#consent}}
+            <div class="lyra-form__field form-check">
+                <input type="checkbox" class="form-check-input{{#consenterror}} is-invalid{{/consenterror}}" id="{{uid}}-consent" name="consent" value="1" required aria-required="true" {{#consenterror}}aria-invalid="true" aria-describedby="{{uid}}-consent-err"{{/consenterror}}>
+                <label class="form-check-label" for="{{uid}}-consent">{{{consent}}} <span class="lyra-form__req" aria-hidden="true">*</span></label>
+                {{#consenterror}}<p class="invalid-feedback d-block" id="{{uid}}-consent-err">{{consenterror}}</p>{{/consenterror}}
+            </div>
+            {{/consent}}
+            <p class="lyra-form__legend"><span aria-hidden="true">*</span> {{#str}}form_requiredlegend, local_lyra{{/str}}</p>
+            <button type="submit" class="btn btn-primary btn-lg" {{#disabled}}disabled{{/disabled}}>{{submitlabel}}</button>
+        </form>
+        {{/hasfields}}
+        {{/needslogin}}
+        {{/success}}
+    </div>
+</div>

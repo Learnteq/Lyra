@@ -189,6 +189,32 @@ if ($hassiteconfig) {
     }
     $ADMIN->add('local_lyra', $page);
 
+    // Catalogue.
+    $page = new admin_settingpage('local_lyra_catalogue', $str('settings_catalogue'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('catalogue'));
+        $page->add($text('cataloguetitle', $str('catalogue')));
+        $page->add($select('catalogueperpage', array_combine([6, 9, 12, 18, 24, 36], [6, 9, 12, 18, 24, 36]), '12'));
+        $page->add($text('cataloguefields', '', PARAM_TEXT));
+        $page->add($check('courseinfopage', 1));
+        $page->add($check('cataloguereplace', 0));
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // Forms.
+    $page = new admin_settingpage('local_lyra_forms', $str('section_form'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('forms'));
+    }
+    $ADMIN->add('local_lyra', $page);
+
+    // AI writing assistant.
+    $page = new admin_settingpage('local_lyra_aiassist', $str('settings_aiassist'));
+    if ($ADMIN->fulltree) {
+        $page->add($enable('aiassist'));
+    }
+    $ADMIN->add('local_lyra', $page);
+
     // Events.
     $page = new admin_settingpage('local_lyra_events', $str('settings_events'));
     if ($ADMIN->fulltree) {

@@ -34,6 +34,9 @@ final class config {
         'gamification' => false,
         'progress' => true,
         'events' => false,
+        'catalogue' => true,
+        'forms' => true,
+        'aiassist' => false,
     ];
 
     /**

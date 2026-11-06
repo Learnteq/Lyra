@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/catalogue
+
+    Course catalogue with filter form (GET, works without JavaScript) and course cards.
+
+    Example context (json):
+    {
+        "actionurl": "#", "q": "", "categories": [{"value": 0, "label": "All", "selected": true}],
+        "access": [{"value": "", "label": "Any", "selected": true}], "sorts": [{"value": "newest", "label": "Newest", "selected": true}],
+        "fieldfilters": [], "total": 1, "hascourses": true, "hasfilters": false, "reseturl": "#", "paging": "",
+        "courses": [{"id": 2, "name": "Course", "url": "#", "image": "", "category": "Cat", "summary": "Text", "teachers": "",
+            "fields": [], "hasfields": false, "enrolled": false, "self": true, "guest": false, "price": "", "startdate": "", "hidden": false}]
+    }
+}}
+<div class="lyra-catalogue">
+    <form class="lyra-catalogue__filters" method="get" action="{{actionurl}}" role="search" aria-label="{{#str}}catalogue_filters, local_lyra{{/str}}">
+        <div class="lyra-catalogue__search">
+            <label for="lyra-cat-q" class="visually-hidden">{{#str}}catalogue_search, local_lyra{{/str}}</label>
+            <input type="search" id="lyra-cat-q" name="q" class="form-control form-control-lg" value="{{q}}" placeholder="{{#str}}catalogue_search, local_lyra{{/str}}">
+            <button type="submit" class="btn btn-primary btn-lg">{{#str}}search{{/str}}</button>
+        </div>
+        <div class="lyra-catalogue__selects">
+            <div>
+                <label for="lyra-cat-category">{{#str}}category{{/str}}</label>
+                <select id="lyra-cat-category" name="category" class="form-select" data-autosubmit="1">
+                    {{#categories}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/categories}}
+                </select>
+            </div>
+            <div>
+                <label for="lyra-cat-access">{{#str}}catalogue_access, local_lyra{{/str}}</label>
+                <select id="lyra-cat-access" name="access" class="form-select" data-autosubmit="1">
+                    {{#access}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/access}}
+                </select>
+            </div>
+            {{#fieldfilters}}
+            <div>
+                <label for="lyra-cat-{{name}}">{{label}}</label>
+                <select id="lyra-cat-{{name}}" name="{{name}}" class="form-select" data-autosubmit="1">
+                    {{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}
+                </select>
+            </div>
+            {{/fieldfilters}}
+            <div>
+                <label for="lyra-cat-sort">{{#str}}catalogue_sort, local_lyra{{/str}}</label>
+                <select id="lyra-cat-sort" name="sort" class="form-select" data-autosubmit="1">
+                    {{#sorts}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/sorts}}
+                </select>
+            </div>
+            <noscript><button type="submit" class="btn btn-secondary">{{#str}}catalogue_apply, local_lyra{{/str}}</button></noscript>
+        </div>
+    </form>
+    <p class="lyra-catalogue__count" role="status">
+        {{#str}}catalogue_count, local_lyra, {{total}}{{/str}}
+        {{#hasfilters}} <a href="{{reseturl}}">{{#str}}catalogue_reset, local_lyra{{/str}}</a>{{/hasfilters}}
+    </p>
+    {{#hascourses}}
+    <ul class="lyra-catalogue__grid" role="list">
+        {{#courses}}
+        <li class="lyra-catcard{{#hidden}} lyra-catcard--hidden{{/hidden}}">
+            <div class="lyra-catcard__media" style="background-image: url('{{image}}')" aria-hidden="true"></div>
+            <div class="lyra-catcard__body">
+                {{#category}}<p class="lyra-catcard__category">{{{category}}}</p>{{/category}}
+                <h2 class="lyra-catcard__title"><a href="{{url}}">{{{name}}}</a></h2>
+                {{#summary}}<p class="lyra-catcard__summary">{{summary}}</p>{{/summary}}
+                {{#hasfields}}<dl class="lyra-catcard__fields">{{#fields}}<div><dt>{{name}}</dt><dd>{{value}}</dd></div>{{/fields}}</dl>{{/hasfields}}
+                <p class="lyra-catcard__meta">
+                    {{#enrolled}}<span class="lyra-chip lyra-chip--yes">{{#str}}catalogue_enrolled, local_lyra{{/str}}</span>{{/enrolled}}
+                    {{^enrolled}}
+                        {{#price}}<span class="lyra-chip">{{price}}</span>{{/price}}
+                        {{#self}}<span class="lyra-chip">{{#str}}catalogue_access_self, local_lyra{{/str}}</span>{{/self}}
+                        {{#guest}}<span class="lyra-chip">{{#str}}catalogue_access_guest, local_lyra{{/str}}</span>{{/guest}}
+                    {{/enrolled}}
+                    {{#startdate}}<span>{{#str}}catalogue_starts, local_lyra, {{startdate}}{{/str}}</span>{{/startdate}}
+                    {{#teachers}}<span>{{teachers}}</span>{{/teachers}}
+                </p>
+            </div>
+        </li>
+        {{/courses}}
+    </ul>
+    {{{paging}}}
+    {{/hascourses}}
+    {{^hascourses}}<p class="lyra-catalogue__empty">{{#str}}catalogue_empty, local_lyra{{/str}}</p>{{/hascourses}}
+</div>
+{{#js}}
+document.querySelectorAll('.lyra-catalogue [data-autosubmit]').forEach(function(select) {
+    select.addEventListener('change', function() {
+        select.form.requestSubmit();
+    });
+});
+{{/js}}

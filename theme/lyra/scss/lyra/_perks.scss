@@ -442,3 +442,100 @@ body.lyra-editorpage #region-main {
     padding: 0;
     max-inline-size: none;
 }
+
+// Font library.
+.lyra-fontlib__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-block: 1.5rem;
+
+    > div:first-child {
+        flex: 1 1 20rem;
+    }
+}
+
+.lyra-fontlib__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.lyra-fontlib__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 20rem)"}, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-fontcard {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-card, var(--lyra-radius-l));
+    background-color: var(--lyra-surface);
+
+    &.is-active {
+        border-color: var(--lyra-primary);
+        box-shadow: inset 0 0 0 1px var(--lyra-primary);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.lyra-fontcard__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.lyra-fontcard__name {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.lyra-fontcard__glyphs {
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.2;
+}
+
+.lyra-fontcard__sample {
+    margin: 0;
+    font-size: 1.125rem;
+    flex: 1 1 auto;
+}
+
+.lyra-fontcard__weights {
+    margin: 0;
+    color: var(--lyra-ink-muted);
+}
+
+.lyra-fontcard__status {
+    display: flex;
+    gap: .35rem;
+    margin: 0;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.lyra-fontcard__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.lyra-fontcard .lyra-chip--yes {
+    background-color: var(--bs-success-bg-subtle);
+    color: var(--bs-success-text-emphasis);
+}

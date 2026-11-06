@@ -186,3 +186,22 @@ frame. Patterns are JSON files in `local/lyra/patterns/` (`category` + `section`
 `\theme_lyra\local\customizer` lists the settings (`GROUPS`), takes labels and choices from the
 admin settings and computes the preview with `tokens::css()`, so the preview equals the saved result.
 Web services: `theme_lyra_customizer_preview`, `theme_lyra_customizer_save` (`moodle/site:config`).
+
+## Font library (theme_lyra 0.6.0)
+
+`\theme_lyra\local\fonts` holds the shipped fonts (`LIBRARY`), detects uploaded families from file
+names (`parse_filename()`), returns stacks and the `@font-face` rules for the fonts in use
+(`fontface()`). Font keys: built in (`display`, `text`, `brand`, `system`), `lib-<key>`, `up-<slug>`.
+To add a font: put `lib-<key>-latin.woff2` and `lib-<key>-latin-ext.woff2` into `fonts/`, the licence
+into `fonts/library/OFL-<key>.txt` and an entry into `LIBRARY`.
+
+## Forms and AI (local_lyra 0.4.0)
+
+`\local_lyra\engagement\forms` validates, protects and stores submissions of the `form` section
+(endpoint `form.php`). `\local_lyra\local\ai` builds prompts and calls `core_ai` (action
+`generate_text`); web service `local_lyra_ai_generate`.
+
+## tiny_lyra
+
+TinyMCE plugin with dialog based components (`amd/src/commands.js`). Output is plain HTML with
+`lyra-*` classes; `styles.css` styles it on pages, `editor_styles.css` inside the editor.

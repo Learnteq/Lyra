@@ -184,7 +184,15 @@ function local_lyra_output_fragment_section(array $args): string {
     /** @var \local_lyra\output\renderer $renderer */
     $renderer = $PAGE->get_renderer('local_lyra');
     $first = !empty($args['first']);
-    $rendercontext = new \local_lyra\local\render_context($context, 0, $section['uid'], $first, true, 'page');
+    $rendercontext = new \local_lyra\local\render_context(
+        $context,
+        0,
+        $section['uid'],
+        $first,
+        true,
+        'page',
+        (int) $page->id
+    );
     $visible = \local_lyra\local\visibility::is_visible($section['visibility']);
     return $renderer->render_section($section, $rendercontext, !$visible, $first);
 }

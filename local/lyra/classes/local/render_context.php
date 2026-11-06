@@ -33,6 +33,7 @@ final class render_context {
      * @param bool $firstheading Whether this section carries the page's h1.
      * @param bool $preview Whether the page is rendered as preview (no cache, hidden sections marked).
      * @param string $region Where the page is rendered: page, frontpage, block.
+     * @param int $pageid Lyra page id (0 when unknown).
      */
     public function __construct(
         /** @var \context Moodle context */
@@ -47,6 +48,8 @@ final class render_context {
         public readonly bool $preview = false,
         /** @var string Region */
         public readonly string $region = 'page',
+        /** @var int Lyra page id */
+        public readonly int $pageid = 0,
     ) {
     }
 
@@ -58,6 +61,6 @@ final class render_context {
      * @return self
      */
     public function for_section(string $uid, bool $firstheading): self {
-        return new self($this->context, $this->revisionid, $uid, $firstheading, $this->preview, $this->region);
+        return new self($this->context, $this->revisionid, $uid, $firstheading, $this->preview, $this->region, $this->pageid);
     }
 }

@@ -37,6 +37,12 @@ $ADMIN->add('themes', new admin_externalpage(
     new moodle_url('/theme/lyra/customizer.php'),
     'moodle/site:config'
 ));
+$ADMIN->add('themes', new admin_externalpage(
+    'theme_lyra_fonts',
+    get_string('fonts', 'theme_lyra'),
+    new moodle_url('/theme/lyra/fonts.php'),
+    'moodle/site:config'
+));
 
 if ($ADMIN->fulltree) {
     $component = 'theme_lyra';
@@ -97,15 +103,19 @@ if ($ADMIN->fulltree) {
         $page->add(new \theme_lyra\admin\setting_colour($key));
     }
     $page->add(new admin_setting_heading('theme_lyra/typography', $str('typography'), ''));
-    $page->add($select('headingfont', $presetdefault + [
-        'display' => $str('font_display'), 'text' => $str('font_text'), 'brand' => $str('font_brand'),
-        'system' => $str('font_system'),
-        'custom' => $str('font_custom'),
-    ], ''));
-    $page->add($select('bodyfont', $presetdefault + [
-        'text' => $str('font_text'), 'brand' => $str('font_brand'), 'system' => $str('font_system'),
-        'custom' => $str('font_custom'),
-    ], ''));
+    $page->add(new admin_setting_description("$component/fontlibraryinfo", '', $str('fontlibraryinfo')));
+    $page->add($select('headingfont', $presetdefault + \theme_lyra\local\fonts::choices(true), ''));
+    $page->add($select('bodyfont', $presetdefault + \theme_lyra\local\fonts::choices(false), ''));
+    $setting = new admin_setting_configstoredfile(
+        "$component/fontlibrary",
+        $str('fontlibrary'),
+        $str('fontlibrary_desc'),
+        'fontlibrary',
+        0,
+        ['maxfiles' => 40, 'accepted_types' => ['.woff2', '.woff', '.ttf', '.otf']]
+    );
+    $setting->set_updatedcallback('theme_lyra_fonts_updated');
+    $page->add($setting);
     foreach (['fontheadingfile', 'fontbodyfile'] as $name) {
         $setting = new admin_setting_configstoredfile(
             "$component/$name",

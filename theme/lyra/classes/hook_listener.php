@@ -62,13 +62,15 @@ final class hook_listener {
 
         // Preload the text font: it is used above the fold on every page.
         $tokensmap = tokens::resolve($config);
-        $preload = ['text' => 'lyra-text.woff2', 'brand' => 'lyra-brand-400.woff2'][$tokensmap['bodyfont'] ?? 'text'] ?? null;
-        if ($preload) {
-            $html .= '<link rel="preload" href="' . s($theme->font_url($preload, 'theme')->out(false))
-                . '" as="font" type="font/woff2" crossorigin>' . "\n";
+        $bodyfont = $tokensmap['bodyfont'] ?? 'text';
+        $preload = ['text' => 'lyra-text.woff2', 'brand' => 'lyra-brand-400.woff2'][$bodyfont] ?? null;
+        $preloadurl = $preload ? $theme->font_url($preload, 'theme')->out(false) : local\fonts::preload_url($bodyfont);
+        if ($preloadurl) {
+            $html .= '<link rel="preload" href="' . s($preloadurl) . '" as="font" type="font/woff2" crossorigin>' . "\n";
         }
 
-        $fontface = '';
+        // Library and uploaded fonts: only the chosen families are declared.
+        $fontface = local\fonts::fontface([$tokensmap['headingfont'] ?? '', $bodyfont]);
         $hasheading = false;
         $hasbody = false;
         foreach (['fontheadingfile' => 'Lyra Custom Heading', 'fontbodyfile' => 'Lyra Custom Body'] as $setting => $family) {

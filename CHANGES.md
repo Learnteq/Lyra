@@ -1,5 +1,28 @@
 # Changes
 
+## Phase 4: local_lyra 0.4.0, theme_lyra 0.6.0, tiny_lyra 0.1.0 (2026-11-06)
+
+### Font library (theme_lyra)
+- 18 additional open source fonts (SIL Open Font License) ship with the theme, 21 in total: Inter, Source Sans 3, Open Sans, Noto Sans, IBM Plex Sans, DM Sans, Figtree, Nunito, Montserrat, Raleway, Outfit, Playfair Display, Lora, Merriweather, Literata, Lexend, Andika, JetBrains Mono, plus Lyra Brand (Poppins), Lyra Display (Fraunces) and Lyra Text (Atkinson Hyperlegible Next). Variable fonts, each split into Latin and Latin Extended, self hosted, no external requests.
+- Font library page (Appearance > Themes > Font library) with live samples, own sample text, style filter and one click choice for headings and body text; the live customizer offers all fonts too.
+- Own fonts: upload any number of WOFF2, WOFF, TTF or OTF files; family, weight, style and variable fonts are detected from the file name.
+- Only the fonts in use are loaded (and the body font is preloaded). The Learnteq skin keeps Poppins as default for headings and body text.
+
+### Catalogue and course information page (local_lyra)
+- Catalogue with search, category, access (self enrolment, guest, free, with fee) and course custom field filters, sorting, paging; works without JavaScript. Optionally replaces the Moodle course list for visitors.
+- Course information page for people who are not enrolled: description, key facts, outline, teachers, upcoming events and the fitting enrolment action.
+
+### Forms (local_lyra)
+- New section type "Form" with eight field types, required fields, consent text, success message, optional email notification and storage with retention period (deleted automatically).
+- Spam protection without external services: honeypot, signed minimum fill time, rate limit; accessible error messages that keep the input.
+- Submissions page with table, download (CSV and other formats) and deletion; capability local/lyra:viewsubmissions; Privacy API export and deletion.
+
+### AI writing assistant (local_lyra, off by default)
+- "AI" button at text fields of the visual editor: write, improve, shorten, plain language, more inviting, translate. Uses only the Moodle AI subsystem (provider, policy acceptance and logging of the site); capability local/lyra:useaiassist.
+
+### tiny_lyra 0.1.0
+- TinyMCE menu "Lyra components": callout boxes (information, tip, caution, important, learning goals), highlight box, two or three columns, expandable sections, numbered steps and button links. Class based HTML that passes the Moodle HTML filter and is styled in every theme.
+
 ## Phase 3: local_lyra 0.3.0, theme_lyra 0.5.0 (2026-11-06)
 
 ### Visual editor (local_lyra)

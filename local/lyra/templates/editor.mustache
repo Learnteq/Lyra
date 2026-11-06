@@ -113,6 +113,27 @@
         <div class="lyra-editor__mediagrid" data-region="media-grid"></div>
     </dialog>
 
+    <dialog class="lyra-editor__dialog lyra-editor__ai" data-region="ai" aria-labelledby="lyra-ai-title">
+        <div class="lyra-editor__dialoghead">
+            <h2 id="lyra-ai-title">{{#str}}ai_title, local_lyra{{/str}}</h2>
+            <form method="dialog"><button class="btn-close" aria-label="{{#str}}closebuttontitle{{/str}}"></button></form>
+        </div>
+        <p class="lyra-editor__hint" data-region="ai-field"></p>
+        <fieldset class="lyra-editor__aipresets">
+            <legend>{{#str}}ai_what, local_lyra{{/str}}</legend>
+            <div data-region="ai-presets"></div>
+        </fieldset>
+        <label for="lyra-ai-instruction">{{#str}}ai_instruction, local_lyra{{/str}}</label>
+        <input type="text" id="lyra-ai-instruction" class="form-control" data-region="ai-instruction" placeholder="{{#str}}ai_instruction_placeholder, local_lyra{{/str}}">
+        <p class="mt-3"><button type="button" class="btn btn-primary" data-action="aigenerate">{{#str}}ai_generate, local_lyra{{/str}}</button></p>
+        <div class="lyra-editor__airesult" data-region="ai-result" role="status" aria-live="polite"></div>
+        <p class="lyra-editor__aiactions" data-region="ai-actions" hidden>
+            <button type="button" class="btn btn-primary" data-action="aiapply">{{#str}}ai_apply, local_lyra{{/str}}</button>
+            <button type="button" class="btn btn-secondary" data-action="aigenerate">{{#str}}ai_again, local_lyra{{/str}}</button>
+        </p>
+        <p class="lyra-editor__hint">{{#str}}ai_notice, local_lyra{{/str}}</p>
+    </dialog>
+
     <script type="application/json" data-region="editor-data">{{{data}}}</script>
 </div>
 {{#js}}

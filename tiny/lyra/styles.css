@@ -1,0 +1,122 @@
+/* Lyra components inserted with tiny_lyra. They use the Lyra tokens when the Lyra theme is
+   active and Bootstrap variables in every other theme. Logical properties for right to left. */
+.lyra-callout,
+.lyra-box {
+    margin-block: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--lyra-radius-card, var(--bs-border-radius-lg, .5rem));
+}
+
+.lyra-callout {
+    --lyra-callout-accent: var(--bs-info, #0dcaf0);
+    border-inline-start: 5px solid var(--lyra-callout-accent);
+    background-color: var(--bs-info-bg-subtle, #cff4fc);
+    color: var(--lyra-ink, var(--bs-body-color));
+}
+
+.lyra-callout > :last-child,
+.lyra-box > :last-child,
+.lyra-cols__col > :last-child {
+    margin-block-end: 0;
+}
+
+.lyra-callout__title,
+.lyra-box__title {
+    margin-block-end: .35rem;
+    font-weight: 700;
+}
+
+.lyra-callout--tip {
+    --lyra-callout-accent: var(--bs-success, #198754);
+    background-color: var(--bs-success-bg-subtle, #d1e7dd);
+}
+
+.lyra-callout--warning {
+    --lyra-callout-accent: var(--bs-warning, #ffc107);
+    background-color: var(--bs-warning-bg-subtle, #fff3cd);
+}
+
+.lyra-callout--important {
+    --lyra-callout-accent: var(--bs-danger, #dc3545);
+    background-color: var(--bs-danger-bg-subtle, #f8d7da);
+}
+
+.lyra-callout--goals {
+    --lyra-callout-accent: var(--lyra-primary, var(--bs-primary, #0d6efd));
+    background-color: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle, #cfe2ff));
+}
+
+.lyra-box {
+    border: 1px solid var(--lyra-line, var(--bs-border-color, #dee2e6));
+    background-color: var(--lyra-surface-2, var(--bs-tertiary-bg, #f8f9fa));
+    box-shadow: var(--lyra-shadow-1, none);
+}
+
+.lyra-cols {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .lyra-cols--2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lyra-cols--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.lyra-details {
+    margin-block: .5rem;
+    border: 1px solid var(--lyra-line, var(--bs-border-color, #dee2e6));
+    border-radius: var(--lyra-radius-s, var(--bs-border-radius, .375rem));
+    background-color: var(--lyra-surface, var(--bs-body-bg, #fff));
+}
+
+.lyra-details > summary {
+    padding: .75rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lyra-details > :not(summary) {
+    margin-inline: 1rem;
+}
+
+.lyra-details[open] > summary {
+    border-block-end: 1px solid var(--lyra-line, var(--bs-border-color, #dee2e6));
+    margin-block-end: .75rem;
+}
+
+.lyra-stepslist {
+    margin-block: 1.25rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: lyra-step;
+}
+
+.lyra-stepslist > li {
+    position: relative;
+    min-block-size: 2.25rem;
+    margin-block-end: .75rem;
+    padding-inline-start: 3rem;
+    padding-block-start: .3rem;
+    counter-increment: lyra-step;
+}
+
+.lyra-stepslist > li::before {
+    content: counter(lyra-step);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    border-radius: 50%;
+    background: var(--lyra-gradient-strong, var(--bs-primary, #0d6efd));
+    color: #fff;
+    font-weight: 700;
+}

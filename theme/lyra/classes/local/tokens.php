@@ -85,9 +85,13 @@ final class tokens {
                 $tokens[$key] = $value;
             }
         }
+        foreach (['headingfont', 'bodyfont'] as $key) {
+            // Built in, library (lib-*) and uploaded (up-*) fonts; unknown values keep the preset font.
+            if (isset($config->{$key}) && $config->{$key} !== '' && fonts::exists((string) $config->{$key})) {
+                $tokens[$key] = (string) $config->{$key};
+            }
+        }
         $allowed = [
-            'headingfont' => ['display', 'text', 'brand', 'system', 'custom'],
-            'bodyfont' => ['text', 'brand', 'system', 'custom'],
             'density' => array_keys(self::DENSITY),
             'shadow' => ['none', 'soft', 'lifted'],
             'typescale' => self::TYPESCALES,
@@ -298,8 +302,8 @@ final class tokens {
         $heading = $tokens['headingfont'] === 'custom' && $hascustomheading ? 'customheading' : $tokens['headingfont'];
         $body = $tokens['bodyfont'] === 'custom' && $hascustombody ? 'custombody' : $tokens['bodyfont'];
         return [
-            'heading' => $families[$heading] ?? $families['display'],
-            'body' => $families[$body] ?? $families['text'],
+            'heading' => fonts::stack($heading) ?? $families[$heading] ?? $families['display'],
+            'body' => fonts::stack($body) ?? $families[$body] ?? $families['text'],
         ];
     }
 

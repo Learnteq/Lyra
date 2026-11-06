@@ -1,0 +1,30 @@
+{
+    "type": "form",
+    "category": "action",
+    "variants": ["card", "plain", "split"],
+    "properties": {
+        "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
+        "heading": {"type": "string", "maxLength": 160, "default": ""},
+        "intro": {"type": "text", "maxLength": 600, "default": ""},
+        "items": {
+            "type": "items",
+            "maxItems": 20,
+            "items": {
+                "properties": {
+                    "label": {"type": "string", "maxLength": 120, "default": ""},
+                    "type": {"type": "enum", "enum": ["text", "email", "textarea", "select", "checkbox", "date", "tel", "number"]},
+                    "required": {"type": "boolean", "default": false},
+                    "options": {"type": "text", "maxLength": 1000, "default": ""},
+                    "placeholder": {"type": "string", "maxLength": 120, "default": ""}
+                }
+            }
+        },
+        "submitlabel": {"type": "string", "maxLength": 60, "default": ""},
+        "successmessage": {"type": "text", "maxLength": 600, "default": ""},
+        "consent": {"type": "text", "maxLength": 600, "default": ""},
+        "notify": {"type": "string", "maxLength": 120, "default": ""},
+        "store": {"type": "boolean", "default": true},
+        "retention": {"type": "integer", "minimum": 1, "maximum": 3650, "default": 180},
+        "requirelogin": {"type": "boolean", "default": false}
+    }
+}
