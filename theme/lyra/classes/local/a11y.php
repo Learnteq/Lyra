@@ -89,7 +89,7 @@ final class a11y {
     /**
      * Html attributes for the non default preferences.
      *
-     * @param array<string, string> $prefs Normalised preferences.
+     * @param array $prefs Normalised preferences.
      * @return array<string, string> Attribute name => value.
      */
     public static function attributes(array $prefs): array {
