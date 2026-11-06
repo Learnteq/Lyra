@@ -16,6 +16,8 @@ Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL
 
 Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
 
+Für Moodle 5.0 und 5.1 gibt es den Zweig [`MOODLE_500_STABLE`](https://github.com/Learnteq/Lyra/tree/MOODLE_500_STABLE) mit eigenen Releases (Zusatz `+moodle50`).
+
 ## Voraussetzungen
 
 * Moodle 5.2 oder 5.3 (ab 5.1 liegt der Web-Code unter `public/`)

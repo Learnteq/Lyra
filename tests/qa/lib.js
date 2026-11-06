@@ -52,6 +52,18 @@ const dismissPopups = async(page) => {
 };
 
 /**
+ * Open a page and wait for it to settle. Development servers sometimes keep a connection
+ * open, so network quiet is awaited for at most 10 seconds.
+ *
+ * @param {Object} page Playwright page.
+ * @param {String} url Address.
+ */
+const goto = async(page, url) => {
+    await page.goto(url, {waitUntil: 'load'});
+    await page.waitForLoadState('networkidle', {timeout: 10000}).catch(() => null);
+};
+
+/**
  * Log a configured user in. Passwords come from environment variables only.
  *
  * @param {Object} page Playwright page.
@@ -74,4 +86,4 @@ const login = async(page, cfg, user) => {
     await Promise.all([page.waitForNavigation(), page.evaluate(() => document.querySelector('#login').submit())]);
 };
 
-module.exports = {config, dismissPopups, login};
+module.exports = {config, dismissPopups, goto, login};
