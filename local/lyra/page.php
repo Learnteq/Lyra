@@ -34,9 +34,27 @@ use local_lyra\local\render_context;
 $slug = required_param('slug', PARAM_ALPHANUMEXT);
 $preview = optional_param('preview', 0, PARAM_BOOL);
 
+// Friendly "not found" page with status 404 (no error trace, a way back, not indexed).
+$notfound = static function (): void {
+    global $OUTPUT, $PAGE, $SITE;
+    http_response_code(404);
+    $PAGE->set_url(new moodle_url('/local/lyra/page.php'));
+    $PAGE->set_context(context_system::instance());
+    $PAGE->set_pagelayout('standard');
+    $PAGE->set_title(get_string('pagenotfound_title', 'local_lyra'));
+    $PAGE->set_heading(format_string($SITE->fullname));
+    \local_lyra\api::set_noindex();
+    echo $OUTPUT->header();
+    echo $OUTPUT->heading(get_string('pagenotfound_title', 'local_lyra'));
+    echo html_writer::tag('p', get_string('pagenotfound', 'local_lyra'));
+    echo html_writer::link(new moodle_url('/'), get_string('pagenotfound_home', 'local_lyra'), ['class' => 'btn btn-primary']);
+    echo $OUTPUT->footer();
+    die();
+};
+
 $page = page_manager::get_by_slug($slug);
 if (!$page) {
-    throw new moodle_exception('pagenotfound', 'local_lyra');
+    $notfound();
 }
 $context = context::instance_by_id($page->contextid);
 $url = new moodle_url('/local/lyra/page.php', ['slug' => $page->slug]);
@@ -53,7 +71,7 @@ if (!$preview && (!$published || !$page->visible)) {
     if ($candesign) {
         redirect(new moodle_url($url, ['preview' => 1]));
     }
-    throw new moodle_exception('pagenotfound', 'local_lyra');
+    $notfound();
 }
 
 $PAGE->set_url($url);

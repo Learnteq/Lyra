@@ -1,5 +1,24 @@
 # Changes
 
+## 1.0.0-beta.1 (2026-11-06), Phase 5: quality assurance
+
+- Accessibility audit with axe-core (WCAG 2.0 to 2.2 A and AA) on 18 pages in light and dark mode,
+  desktop and mobile, with two skins: 0 violations after the fixes.
+  - Text colours now also reach 4.5:1 on tinted section backgrounds.
+  - Bootstrap badges `text-bg-primary` take their label colour from the contrast engine (affected all Moodle badges in dark mode).
+  - Category labels in the catalogue meet AA in dark mode.
+  - Links in muted and lead text are underlined (WCAG 1.4.1).
+  - Ticker pause button and links reach the minimum target size (WCAG 2.5.8).
+- Lighthouse: accessibility 100 and SEO 100 on all public pages; performance on the level of Boost.
+  - Meta descriptions for catalogue and course pages.
+  - Descriptive text for the announcement link.
+  - Own favicon (core looks only in the child theme for `favicon.ico`).
+- Performance budget met: theme CSS +9.3 KB gzip over Boost (+1.9 KB inline tokens, about 22 KB with all plugins; budget 40 KB); JavaScript on public pages at most about 9.5 KB gzip (budget 30 KB).
+- Behat: 10 new scenarios for pages, catalogue, course information page, forms, events and ticker, plus a data generator `local_lyra > pages`; all 17 non JavaScript scenarios pass.
+- Unpublished or unknown pages show a friendly page with status 404 and noindex instead of an error.
+- Security review of all entry points, templates and SQL. Names of uploaded fonts are restricted to letters, digits and spaces before they reach CSS.
+- MariaDB: all PHPUnit suites pass.
+
 ## Phase 4: local_lyra 0.4.0, theme_lyra 0.6.0, tiny_lyra 0.1.0 (2026-11-06)
 
 ### Font library (theme_lyra)

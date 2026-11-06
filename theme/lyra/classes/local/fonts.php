@@ -182,7 +182,9 @@ final class fonts {
             ' ',
             $base
         ))));
-        $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($family)), '-');
+        // The name ends up in CSS: letters, digits and spaces only.
+        $family = trim(preg_replace('/\s+/', ' ', preg_replace('/[^\p{L}\p{N} ]+/u', '', $family)));
+        $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(\core_text::specialtoascii($family))), '-');
         if ($slug === '') {
             return null;
         }
@@ -266,7 +268,8 @@ final class fonts {
                 }
             } else {
                 foreach (self::uploaded()[$key]['files'] as $file) {
-                    $css .= '@font-face{font-family:"' . $family . '";src:url("' . $file['url'] . '") format("'
+                    $url = str_replace(['"', '\\', "\n", "\r", ')'], ['%22', '%5C', '', '', '%29'], $file['url']);
+                    $css .= '@font-face{font-family:"' . $family . '";src:url("' . $url . '") format("'
                         . $file['format'] . '");font-weight:' . $file['weight'] . ';font-style:' . $file['style']
                         . ';font-display:swap}';
                 }

@@ -73,6 +73,12 @@ final class hook_listener {
      */
     public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
         if (!self::builder_page_active()) {
+            if (api::is_noindex()) {
+                $hook->add_html('<meta name="robots" content="noindex">' . "\n");
+            }
+            if (api::get_meta_description() !== '') {
+                $hook->add_html('<meta name="description" content="' . s(api::get_meta_description()) . '">' . "\n");
+            }
             return;
         }
         $seo = json_decode((string) (api::get_current()['page']->seo ?? ''), true) ?: [];

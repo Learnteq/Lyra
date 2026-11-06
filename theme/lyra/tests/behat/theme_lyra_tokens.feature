@@ -28,7 +28,7 @@ Feature: Lyra design tokens and dark mode
   Scenario: The setup wizard applies a preset
     Given I log in as "admin"
     When I visit "/theme/lyra/setup.php"
-    And I click on "University" "text"
+    And I set the field with xpath "//input[@name='preset'][@value='university']" to "1"
     And I press "Apply and finish"
     Then I should see "Lyra is set up."
     And the "class" attribute of "body" "css_element" should contain "lyra-preset-university"

@@ -1,19 +1,28 @@
 # Compatibility
 
-Status: Phase 1 (theme_lyra 0.1.0, 2026-11-05).
+Status: 1.0.0-beta.1 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-06.
 
-## Supported platforms
+## Supported platforms and test matrix
 
-| Component | Supported | Tested in this phase |
+| Platform | Supported | Tested |
 |---|---|---|
-| Moodle | 5.2, 5.3 (LTS) | 5.3+ (build 20261030): full; 5.2.4+ (build 20261030): install and smoke test |
-| Moodle `main` (6.0dev) | CI only, allowed to fail | not yet |
-| PHP | 8.3, 8.4 | 8.3.6 |
-| PostgreSQL | 17 (5.3 minimum), 16 for 5.2 | 16.15 (see note) |
-| MariaDB | 11.4 (5.3 minimum) | not yet |
+| Moodle 5.3 LTS | yes (primary) | 5.3+ build 20261030: PHPUnit (80 tests), Behat without JavaScript (17 scenarios), Playwright browser tests, axe, Lighthouse |
+| Moodle 5.2 | yes | 5.2.4+ build 20261030: install, upgrade, browser smoke tests of all pages, editor, customizer, Tiny components, font library |
+| Moodle `main` (6.0dev) | CI only, allowed to fail | not run locally |
+| PHP 8.3 | yes | 8.3.6 |
+| PHP 8.4 | yes | not available in the build container; CI matrix covers it |
+| PostgreSQL | 17 (5.3 minimum), 16 for 5.2 | 16.15 (environment check relaxed in the local test copy only) |
+| MariaDB | 11.4 (5.3 minimum) | 10.11.14: all PHPUnit suites and privacy compliance tests pass (environment check relaxed in the local test copy only) |
+| MySQL 8.4 | expected (no MySQL specific SQL) | not tested |
+| Browsers | current Chrome, Edge, Firefox, Safari | Chromium 1243 (Playwright); other engines not tested |
 
-Note: the build container offered PostgreSQL 16 only. The local test site relaxed the
-PostgreSQL check in `admin/environment.xml` of the test copy. CI must run on PostgreSQL 17.
+Notes:
+- PostgreSQL 17 and MariaDB 11.4 were not installable in the build container. Lyra uses only the
+  Moodle DML API with parameters and no database specific SQL. CI must run on the official minimums.
+- Upgrade path: both test sites were upgraded step by step through every Lyra version since 0.1.0;
+  `admin/cli/check_database_schema.php` reports "Database structure is ok" on 5.3 and 5.2.
+- Behat with JavaScript needs ChromeDriver, which could not be downloaded in the build container.
+  The JavaScript scenarios (`@javascript`) run in CI; the same flows were tested with Playwright.
 
 ## Overrides and copies of core code
 

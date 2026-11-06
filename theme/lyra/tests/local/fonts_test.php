@@ -46,6 +46,9 @@ final class fonts_test extends \advanced_testcase {
             );
         }
         $this->assertNull(fonts::parse_filename('notes.txt'));
+        // Names end up in CSS: no quotes, braces or semicolons.
+        $this->assertSame('Evilbodyx', fonts::parse_filename('Evil"};body{x-Bold.woff2')['family']);
+        $this->assertSame('grosse', fonts::parse_filename('Größe-Regular.woff2')['slug']);
     }
 
     /**

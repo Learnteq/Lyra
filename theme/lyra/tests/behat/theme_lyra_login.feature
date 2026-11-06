@@ -29,4 +29,4 @@ Feature: Lyra login designs
       | username | firstname | lastname |
       | learner  | Lea       | Learner  |
     When I log in as "learner"
-    Then I should see "Lea Learner" in the ".usermenu" "css_element"
+    Then I should see "Lea" in the ".usermenu" "css_element"

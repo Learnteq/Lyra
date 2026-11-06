@@ -189,4 +189,44 @@ final class api {
         $context = engagement\events::list_context($scope, $scope === 'course' ? $courseid : 0, max(1, min(24, $limit)), $variant);
         return $OUTPUT->render_from_template('local_lyra/events_list', $context);
     }
+
+    /** @var string Meta description of the current non builder Lyra page (catalogue, course page). */
+    private static string $metadescription = '';
+
+    /**
+     * Set the meta description of the current page (printed by the head hook).
+     *
+     * @param string $text Plain text.
+     */
+    public static function set_meta_description(string $text): void {
+        self::$metadescription = shorten_text(trim(preg_replace('/\s+/u', ' ', $text)), 160);
+    }
+
+    /**
+     * Meta description of the current page.
+     *
+     * @return string
+     */
+    public static function get_meta_description(): string {
+        return self::$metadescription;
+    }
+
+    /** @var bool Whether the current page must not be indexed. */
+    private static bool $noindex = false;
+
+    /**
+     * Mark the current page as not to be indexed by search engines.
+     */
+    public static function set_noindex(): void {
+        self::$noindex = true;
+    }
+
+    /**
+     * Whether the current page must not be indexed.
+     *
+     * @return bool
+     */
+    public static function is_noindex(): bool {
+        return self::$noindex;
+    }
 }

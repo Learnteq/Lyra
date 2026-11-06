@@ -27,7 +27,7 @@
         "hasurl": true,
         "url": "#",
         "linktext": "Learn more",
-        "dismissible": true
+        "linkcontext": "Enrolment is open", "dismissible": true
     }
 }}
 <div class="lyra-announcement lyra-announcement--{{style}} d-print-none" role="region"
@@ -35,7 +35,7 @@
     <div class="lyra-announcement__inner">
         <span class="lyra-announcement__icon">{{#pix}}ui/announce, theme_lyra{{/pix}}</span>
         <div class="lyra-announcement__text">{{{text}}}</div>
-        {{#hasurl}}<a class="lyra-announcement__link" href="{{url}}">{{linktext}}</a>{{/hasurl}}
+        {{#hasurl}}<a class="lyra-announcement__link" href="{{url}}">{{linktext}}{{#linkcontext}}<span class="visually-hidden">: {{linkcontext}}</span>{{/linkcontext}}</a>{{/hasurl}}
         {{#dismissible}}
             <button type="button" class="btn btn-icon lyra-announcement__close" data-action="lyra-announcement-dismiss">
                 {{#pix}}ui/close, theme_lyra{{/pix}}

@@ -56,6 +56,11 @@ if (catalogue::enabled()) {
     $PAGE->navbar->add(get_string('catalogue', 'local_lyra'), new moodle_url('/local/lyra/catalogue.php'));
 }
 $PAGE->navbar->add($element->get_formatted_name());
+\local_lyra\api::set_meta_description(html_to_text(format_text(
+    $course->summary,
+    $course->summaryformat,
+    ['context' => $context]
+), 0, false));
 
 $card = catalogue::card($element, $PAGE->get_renderer('core'));
 $teachers = [];

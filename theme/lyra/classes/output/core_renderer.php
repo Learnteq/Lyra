@@ -242,6 +242,12 @@ class core_renderer extends \theme_boost\output\core_renderer {
             'id' => $id,
             'style' => $style,
             'text' => format_text($text, FORMAT_HTML, ['context' => $context, 'para' => false]),
+            // Context for the link, so that "Learn more" is understandable on its own (WCAG 2.4.4).
+            'linkcontext' => shorten_text(trim(html_to_text(
+                format_text($text, FORMAT_HTML, ['context' => $context]),
+                0,
+                false
+            )), 80),
             'hasurl' => $url !== null,
             'url' => $url,
             'linktext' => format_string(

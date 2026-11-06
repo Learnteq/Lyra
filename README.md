@@ -9,10 +9,10 @@ Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL
 
 | Komponente | Verzeichnis im Repository | Installationsort in Moodle | Status |
 |---|---|---|---|
-| `theme_lyra` | `theme/lyra` | `public/theme/lyra` | 0.3.0 |
-| `local_lyra` | `local/lyra` | `public/local/lyra` | 0.4.0 (Phase 4: Katalog, Kursinfoseite, Formulare, KI-Assistent; visueller Editor, 21 Sections) |
-| `block_lyra` | `blocks/lyra` | `public/blocks/lyra` | 0.1.0 |
-| `tiny_lyra` | `tiny/lyra` | `public/lib/editor/tiny/plugins/lyra` | 0.1.0 (Phase 4: Bausteine für TinyMCE) |
+| `theme_lyra` | `theme/lyra` | `public/theme/lyra` | 1.0.0-beta.1 |
+| `local_lyra` | `local/lyra` | `public/local/lyra` | 1.0.0-beta.1 |
+| `block_lyra` | `blocks/lyra` | `public/blocks/lyra` | 1.0.0-beta.1 |
+| `tiny_lyra` | `tiny/lyra` | `public/lib/editor/tiny/plugins/lyra` | 1.0.0-beta.1 |
 
 Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
 
@@ -49,6 +49,10 @@ Ausführliche Anleitung für Administrator:innen: [docs/ADMIN-GUIDE.de.md](docs/
 | `scripts/build-zips.sh` | Erzeugt installierbare ZIPs je Komponente in `dist/` |
 | `scripts/cleanroom-audit.sh` | Volltextsuche nach fremden Marken, Gedankenstrichen und unerlaubten externen URLs |
 | `scripts/rename-prefix.sh` | Benennt alle Komponenten auf das Präfix `ltlyra` um, falls die Namen im Plugin-Verzeichnis vergeben sind |
+
+## Qualität
+
+Tests, Barrierefreiheits-Audit, Lighthouse, Performance-Budget und Sicherheitsprüfung: siehe [docs/QA-REPORT.de.md](docs/QA-REPORT.de.md). Unterstützte Plattformen: [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Datenschutz
 

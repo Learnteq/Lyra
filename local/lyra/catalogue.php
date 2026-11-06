@@ -55,6 +55,11 @@ $title = format_string((string) \local_lyra\engagement\config::get('cataloguetit
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 $PAGE->navbar->add($title, new moodle_url('/local/lyra/catalogue.php'));
+\local_lyra\api::set_meta_description(get_string(
+    'catalogue_metadescription',
+    'local_lyra',
+    format_string($SITE->fullname, true, ['context' => context_system::instance()])
+));
 
 $courses = catalogue::search($filters);
 $total = count($courses);
