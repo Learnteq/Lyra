@@ -113,10 +113,18 @@ Danach: axe 0 Verstöße (Desktop und Handy, hell und dunkel), Tastaturtest ohne
 
 Hinweis zur Startseite: Mit mehreren tausend Kursen wird Moodles eigene Kursliste der Startseite langsam (rund 960 Datenbankabfragen, in Boost identisch). Empfehlung: auf der Startseite statt "Liste aller Kurse" den Lyra-Katalog oder eine Builder-Seite verwenden.
 
+## KI-Schreibassistent
+
+Getestet mit Moodles echtem Ollama-Anbieter gegen einen lokal simulierten Ollama-Dienst: Der ganze Weg durch Moodles KI-Subsystem läuft, nur das Sprachmodell ist ersetzt.
+
+Geprüft: KI-Schaltflächen an Textfeldern, Bestätigung der KI-Richtlinie beim ersten Mal, Vorschlag, Übernahme ins Feld und in die Vorschau, keine zweite Richtlinie, Fehler des Anbieters (HTTP 500) mit verständlicher Meldung, keine JavaScript-Fehler. Die Anfrage enthält Seite, Section, Feld, Sprache und die Systemanweisung von Moodle.
+
+Gefunden und behoben: Die KI-Richtlinie von Moodle öffnete sich hinter dem Dialog des Assistenten und war nicht erreichbar. Ohne die Korrektur hätte niemand den Assistenten zum ersten Mal benutzen können. Derselbe Fehler betraf Fehlermeldungen in der Medienbibliothek.
+
 ## Nicht geprüft oder offen
 
 - Safari (Firefox läuft in der CI).
-- KI-Schreibassistent mit echtem KI-Anbieter (keiner in der Testumgebung).
+- KI-Schreibassistent mit einem echten Sprachmodell (Qualität der Vorschläge, Antwortzeiten); der technische Weg ist geprüft.
 - Katalog mit deutlich mehr als 10.000 Kursen (getestet bis 3000).
 - Prüfung mit Screenreader (NVDA, VoiceOver) und durch Menschen mit Behinderung (BITV-Test).
 

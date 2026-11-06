@@ -32,6 +32,7 @@ import {getStrings} from 'core/str';
 import ModalEvents from 'core/modal_events';
 import Policy from 'core_ai/policy';
 import PolicyModal from 'core_ai/policymodal';
+import {getPolicyStatus as fetchPolicyStatus} from 'core_ai/repository';
 
 const STRINGS = ['editor_saved', 'editor_unsaved', 'editor_saving', 'editor_savefailed', 'editor_published',
     'editor_moveup', 'editor_movedown', 'editor_duplicate', 'editor_delete', 'editor_hide', 'editor_show',
@@ -889,8 +890,22 @@ class Editor {
     openMedia(button) {
         this.mediaTarget = button.closest('[data-image]').querySelector('input');
         const dialog = this.root.querySelector('[data-region="media"]');
+        this.mediaError('');
         dialog.showModal();
         this.loadMedia();
+    }
+
+    /**
+     * Show or clear an error inside the media dialog.
+     *
+     * Core notifications would open behind the modal dialog, so errors are shown in it.
+     *
+     * @param {String} message Message, empty to clear.
+     */
+    mediaError(message) {
+        const status = this.root.querySelector('[data-region="media-status"]');
+        status.textContent = message;
+        status.hidden = message === '';
     }
 
     /**
@@ -906,7 +921,7 @@ class Editor {
                 data-action="pickimage" data-url="${this.esc(m.url)}"><img src="${this.esc(m.previewurl)}" alt="">
                 <span>${this.esc(m.filename)}</span></button>`).join('');
             return media;
-        }).catch(Notification.exception);
+        }).catch((e) => this.mediaError(e.message || this.str.editor_uploadfailed));
     }
 
     /**
@@ -945,15 +960,17 @@ class Editor {
         }
         const reader = new FileReader();
         const pending = new Pending('local_lyra/editor:upload');
+        this.mediaError('');
         reader.onload = () => {
             const content = String(reader.result).split(',')[1];
-            Ajax.call([{methodname: 'local_lyra_upload_media', args: {filename: file.name, content}}])[0]
+            // Native promise: the jQuery promise of Ajax.call() has no finally().
+            Promise.resolve(Ajax.call([{methodname: 'local_lyra_upload_media', args: {filename: file.name, content}}])[0])
                 .then((media) => {
                     input.value = '';
                     return Promise.all([media, this.loadMedia()]);
                 })
                 .then(([media]) => this.pickImage(media.url))
-                .catch(() => Notification.alert('', this.str.editor_uploadfailed))
+                .catch((e) => this.mediaError(this.str.editor_uploadfailed + (e && e.message ? ' ' + e.message : '')))
                 .finally(() => pending.resolve());
         };
         reader.readAsDataURL(file);
@@ -992,11 +1009,28 @@ class Editor {
         if (await Policy.getPolicyStatus(M.cfg.userId)) {
             return true;
         }
+        // The AI dialog is a modal <dialog> in the top layer: core modals would open behind it and could
+        // not be reached. Close it while the policy is shown and open it again afterwards.
+        const dialog = this.root.querySelector('[data-region="ai"]');
+        dialog.close();
         const modal = await PolicyModal.create({});
-        return new Promise((resolve) => {
+        const accepted = await new Promise((resolve) => {
             modal.getRoot().on(ModalEvents.save, () => resolve(true));
             modal.getRoot().on(ModalEvents.hidden, () => resolve(false));
         });
+        dialog.showModal();
+        // Core stores the acceptance in the background: wait until the server knows it,
+        // otherwise the first request is refused.
+        if (accepted) {
+            for (let i = 0; i < 20; i++) {
+                const status = await fetchPolicyStatus(M.cfg.userId);
+                if (status.status) {
+                    break;
+                }
+                await new Promise((resolve) => setTimeout(resolve, 250));
+            }
+        }
+        return accepted;
     }
 
     /**
