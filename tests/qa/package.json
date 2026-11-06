@@ -1,0 +1,15 @@
+{
+  "name": "lyra-qa",
+  "private": true,
+  "description": "Browser based quality checks for Lyra: accessibility (axe), keyboard and load.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "axe": "node axe.js",
+    "keyboard": "node keyboard.js",
+    "load": "node load.js"
+  },
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.63.0"
+  }
+}

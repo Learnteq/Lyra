@@ -1,0 +1,29 @@
+{
+  "base": "http://localhost:8000",
+  "users": {
+    "admin": {"username": "admin", "passwordenv": "LYRA_QA_ADMIN_PASSWORD"},
+    "student": {"username": "student1", "passwordenv": "LYRA_QA_STUDENT_PASSWORD"}
+  },
+  "pages": [
+    {"name": "Startseite", "path": "/?redirect=0", "user": null},
+    {"name": "Anmeldung", "path": "/login/index.php", "user": null},
+    {"name": "Katalog", "path": "/local/lyra/catalogue.php", "user": null},
+    {"name": "Kursinfoseite", "path": "/local/lyra/course.php?id=2", "user": null},
+    {"name": "Landingpage", "path": "/local/lyra/page.php?slug=kursstart", "user": null},
+    {"name": "Dashboard", "path": "/my/", "user": "student"},
+    {"name": "Events", "path": "/local/lyra/events.php", "user": "student"},
+    {"name": "Kurs", "path": "/course/view.php?id=2", "user": "student"},
+    {"name": "Customizer", "path": "/theme/lyra/customizer.php", "user": "admin"},
+    {"name": "Editor", "path": "/local/lyra/edit.php?id=1", "user": "admin"}
+  ],
+  "widgets": {
+    "palette": "/",
+    "landingpage": "/local/lyra/page.php?slug=kursstart",
+    "editor": "/local/lyra/edit.php?id=1"
+  },
+  "load": {
+    "requests": 200,
+    "concurrency": 8,
+    "pages": ["/", "/local/lyra/page.php?slug=kursstart", "/local/lyra/catalogue.php", "/login/index.php"]
+  }
+}

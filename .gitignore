@@ -2,3 +2,6 @@ dist/
 node_modules/
 *.log
 .DS_Store
+tests/qa/config.json
+tests/qa/*-results.json
+tests/qa/package-lock.json
