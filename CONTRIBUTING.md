@@ -41,6 +41,16 @@ match the release suffix.
 `scripts/check-versions.sh [tag]` verifies all of this and runs in the
 release workflow.
 
+## Continuous integration
+
+Pull requests and pushes to `main` run a lean matrix: every component on
+Moodle 5.3, PHP 8.3 and PostgreSQL, including Behat with Chrome. The full
+matrix (Moodle 5.2 and 5.3, PHP 8.3 and 8.4, PostgreSQL and MariaDB, Behat
+with Firefox, Moodle main as early warning) runs every Monday night, for
+release tags and on demand via "Run workflow". Changes that touch only
+Markdown or `docs/` do not start a run. Start a full run before merging
+changes to `db/`, SQL or platform specific code.
+
 ## Release process
 
 1. Bump `release`, `version` and `maturity` in all four `version.php` files
