@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Theme: announcement and footer texts are formatted once and cached (new cache definition `theme_lyra/output`), footer logos are cached until the setting is saved. Building the page layout data takes about 3.6 ms instead of 6.4 ms. Version 2026110901 for all components (new cache definition).
 - Catalogue: the access and custom field filters load enrolment methods and field values in batches instead of one query per course. With 3000 courses and both filters: 153 instead of 4340 database queries, 0.29 s instead of 0.82 s.
 - Fix: tabs, countdown and video sections lost their JavaScript when the page came from the section cache (every view after the first). Sections now declare their modules and the renderer requires them on every render.
 - Keyboard audit of 9 pages and 9 widgets:

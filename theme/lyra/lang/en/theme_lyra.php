@@ -101,6 +101,7 @@ $string['buttontransform_none'] = 'As written';
 $string['buttontransform_uppercase'] = 'Uppercase';
 $string['buttonweight'] = 'Font weight';
 $string['buttonweight_desc'] = 'Font weight of button labels.';
+$string['cachedef_output'] = 'Lyra: formatted texts and file lists of every page';
 $string['capslockon'] = 'Caps lock is on.';
 $string['cardhover'] = 'Card effect';
 $string['cardhover_border'] = 'Coloured border';

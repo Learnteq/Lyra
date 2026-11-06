@@ -238,16 +238,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $url = !empty($config->announcementlinkurl) ? \theme_lyra\local\linklist::clean_url($config->announcementlinkurl) : null;
         $style = in_array($config->announcementstyle ?? 'brand', ['info', 'brand', 'warning', 'success'], true)
             ? $config->announcementstyle : 'brand';
+        $formatted = \theme_lyra\local\outputcache::format_text($text, ['para' => false]);
         return [
             'id' => $id,
             'style' => $style,
-            'text' => format_text($text, FORMAT_HTML, ['context' => $context, 'para' => false]),
+            'text' => $formatted,
             // Context for the link, so that "Learn more" is understandable on its own (WCAG 2.4.4).
-            'linkcontext' => shorten_text(trim(html_to_text(
-                format_text($text, FORMAT_HTML, ['context' => $context]),
-                0,
-                false
-            )), 80),
+            'linkcontext' => shorten_text(trim(html_to_text($formatted, 0, false)), 80),
             'hasurl' => $url !== null,
             'url' => $url,
             'linktext' => format_string(
@@ -362,22 +359,10 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $columns = linklist::parse_groups($config->footercolumns ?? '', $context, 4);
         $about = '';
         if (!empty($config->footerabout)) {
-            $about = format_text($config->footerabout, FORMAT_HTML, ['context' => $context, 'noclean' => false]);
+            $about = \theme_lyra\local\outputcache::format_text((string) $config->footerabout);
         }
 
-        $logos = [];
-        $files = get_file_storage()->get_area_files($context->id, 'theme_lyra', 'footerlogos', 0, 'sortorder, filename', false);
-        foreach ($files as $file) {
-            if (!$file->is_valid_image()) {
-                continue;
-            }
-            $alt = preg_replace('/[-_]+/', ' ', pathinfo($file->get_filename(), PATHINFO_FILENAME));
-            $logos[] = [
-                'url' => \core\url::make_pluginfile_url($context->id, 'theme_lyra', 'footerlogos', 0, '/', $file->get_filename())
-                    ->out(false),
-                'alt' => format_string($alt),
-            ];
-        }
+        $logos = \theme_lyra\local\outputcache::footer_logos();
 
         $copyright = trim((string) ($config->footercopyright ?? ''));
         $sitename = format_string(get_site()->fullname, true, ['context' => $context]);
