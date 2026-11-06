@@ -119,4 +119,31 @@ final class renderer_test extends \advanced_testcase {
         $this->setUser(0);
         $this->assertSame('', \local_lyra\api::render_page($id));
     }
+
+    /**
+     * Interactive sections get their JavaScript also when the HTML comes from the cache.
+     */
+    public function test_cached_sections_keep_their_javascript(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $id = page_manager::create((object) ['title' => 'P', 'slug' => 'p', 'document' => ['sections' => [
+            ['type' => 'tabs', 'settings' => ['items' => [['title' => 'A', 'content' => '<p>a</p>'],
+                ['title' => 'B', 'content' => '<p>b</p>']]]],
+            ['type' => 'countdown', 'settings' => ['target' => time() + DAYSECS]],
+        ]]]);
+        page_manager::publish($id);
+
+        // First render fills the section cache.
+        \local_lyra\api::render_page($id);
+        // Second render on a fresh page comes from the cache and must still require the modules.
+        $PAGE = new \moodle_page();
+        $PAGE->set_url('/');
+        $PAGE->set_context(\context_system::instance());
+        $html = \local_lyra\api::render_page($id);
+        $this->assertStringContainsString('data-region="lyra-tabs"', $html);
+        $code = $PAGE->requires->get_end_code();
+        $this->assertStringContainsString('local_lyra/tabs', $code);
+        $this->assertStringContainsString('local_lyra/countdown', $code);
+    }
 }

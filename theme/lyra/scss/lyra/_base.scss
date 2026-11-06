@@ -139,6 +139,12 @@ html[data-bs-theme="dark"] body.lyra {
     box-shadow: none;
 }
 
+// Course index tree: core only changes the text colour of the focused item.
+.lyra .courseindex [role="treeitem"]:focus-visible {
+    outline: 3px solid var(--lyra-focus);
+    outline-offset: -3px;
+}
+
 // Core skip links: make them a proper visible pill when focused.
 a.sr-only-focusable:focus,
 a.visually-hidden-focusable:focus {

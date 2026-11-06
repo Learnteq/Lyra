@@ -55,4 +55,13 @@ class countdown extends base {
             'button' => $this->button('buttonlabel', 'buttonurl'),
         ];
     }
+
+    /**
+     * Interactive behaviour of the section.
+     *
+     * @return string[]
+     */
+    public function get_amd_modules(): array {
+        return ['local_lyra/countdown'];
+    }
 }

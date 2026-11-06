@@ -63,6 +63,16 @@ const passwords = (perks) => {
                 input.focus();
             });
             wrap.appendChild(button);
+            // Core may add its own reveal button after this script ran (login page): then withdraw ours.
+            const observer = new MutationObserver(() => {
+                if (wrap.querySelector('.toggle-sensitive-btn')) {
+                    observer.disconnect();
+                    button.remove();
+                    wrap.classList.add('lyra-pw--core');
+                }
+            });
+            observer.observe(wrap, {childList: true, subtree: true});
+            setTimeout(() => observer.disconnect(), 10000);
         }
         if (perks.capslock) {
             const hint = document.createElement('p');

@@ -61,4 +61,13 @@ class video extends base {
             'uid' => $this->context->uid,
         ];
     }
+
+    /**
+     * Interactive behaviour of the section.
+     *
+     * @return string[]
+     */
+    public function get_amd_modules(): array {
+        return ['local_lyra/video'];
+    }
 }

@@ -45,9 +45,4 @@
     {{/embed}}
     {{#transcript}}<details class="lyra-video__transcript"><summary>{{#str}}video_transcript, local_lyra{{/str}}</summary>{{{transcript}}}</details>{{/transcript}}
 </div>
-{{#js}}
-require(['local_lyra/video'], function(Video) {
-    Video.init();
-});
-{{/js}}
 {{/hasvideo}}

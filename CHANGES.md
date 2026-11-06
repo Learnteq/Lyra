@@ -1,5 +1,14 @@
 # Changes
 
+## Unreleased
+
+- Fix: tabs, countdown and video sections lost their JavaScript when the page came from the section cache (every view after the first). Sections now declare their modules and the renderer requires them on every render.
+- Keyboard audit of 9 pages and 9 widgets:
+  - The news ticker stops and scrolls like a list while a link in it has keyboard focus, so the focused link is never hidden behind the label (WCAG 2.4.11).
+  - The password reveal of Lyra withdraws when Moodle adds its own reveal button later (login page showed two buttons).
+  - The course index shows a visible focus outline (core only changes the text colour).
+- CI: lean matrix for pull requests, full matrix weekly and for releases; fixes for the PHPDoc, Mustache, Grunt and Moodle 5.2 Behat findings of the first GitHub run.
+
 ## 1.0.0-beta.1 (2026-11-06), Phase 5: quality assurance
 
 - Accessibility audit with axe-core (WCAG 2.0 to 2.2 A and AA) on 18 pages in light and dark mode,
