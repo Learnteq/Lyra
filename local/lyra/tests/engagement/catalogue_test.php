@@ -113,4 +113,43 @@ final class catalogue_test extends \advanced_testcase {
         set_config('aiassistenabled', 1, 'local_lyra');
         $this->assertFalse(\local_lyra\local\ai::available(), 'No AI provider configured');
     }
+
+    /**
+     * The batch lookups of the filters give the same answers as the per course lookups.
+     */
+    public function test_filters_batch_matches_single(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $gen = $this->getDataGenerator();
+        $cf = $gen->get_plugin_generator('core_customfield');
+        $cat = $cf->create_category(['component' => 'core_course', 'area' => 'course']);
+        $cf->create_field(['categoryid' => $cat->get('id'), 'type' => 'text', 'shortname' => 'level']);
+        set_config('cataloguefields', 'level', 'local_lyra');
+        $ids = [];
+        for ($i = 0; $i < 6; $i++) {
+            $course = $gen->create_course(['customfield_level' => $i % 2 ? 'Basis' : 'Profi']);
+            $ids[] = (int) $course->id;
+            if ($i < 3) {
+                $DB->set_field('enrol', 'status', ENROL_INSTANCE_ENABLED, ['courseid' => $course->id, 'enrol' => 'self']);
+                $DB->set_field('enrol', 'customint6', 1, ['courseid' => $course->id, 'enrol' => 'self']);
+            }
+            if ($i === 4) {
+                $DB->set_field('enrol', 'status', ENROL_INSTANCE_ENABLED, ['courseid' => $course->id, 'enrol' => 'guest']);
+            }
+        }
+        $this->setUser($gen->create_user());
+        $map = catalogue::access_map($ids);
+        $fields = catalogue::field_map($ids, ['level']);
+        foreach ($ids as $id) {
+            $single = catalogue::access($id);
+            unset($single['enrolled']);
+            $this->assertSame($single, $map[$id]);
+            $this->assertSame(catalogue::field_values($id)['level']['raw'] ?? '', $fields[$id]['level'] ?? '');
+        }
+        $this->assertCount(3, catalogue::search(['access' => 'self']));
+        $this->assertCount(1, catalogue::search(['access' => 'guest']));
+        $this->assertCount(4, catalogue::search(['access' => 'free']));
+        $this->assertCount(3, catalogue::search(['field_level' => 'Basis']));
+        $this->assertCount(2, catalogue::search(['field_level' => 'Profi', 'access' => 'self']));
+    }
 }

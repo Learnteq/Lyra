@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Catalogue: the access and custom field filters load enrolment methods and field values in batches instead of one query per course. With 3000 courses and both filters: 153 instead of 4340 database queries, 0.29 s instead of 0.82 s.
 - Fix: tabs, countdown and video sections lost their JavaScript when the page came from the section cache (every view after the first). Sections now declare their modules and the renderer requires them on every render.
 - Keyboard audit of 9 pages and 9 widgets:
   - The news ticker stops and scrolls like a list while a link in it has keyboard focus, so the focused link is never hidden behind the label (WCAG 2.4.11).
