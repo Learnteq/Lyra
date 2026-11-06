@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+- QA scripts wait at most 10 seconds for network quiet, so a development server that keeps a connection open does not stop the run.
+- Release workflow: release notes are matched as plain text and exactly, so release names with `+` work and `1.0.0` does not pick up the notes of `1.0.0+moodle50`.
+- The maintenance branch `MOODLE_500_STABLE` supports Moodle 5.0 and 5.1 (releases `+moodle50`).
+
 ## 1.0.0-beta.3 (2026-11-06)
 
 - Fix: the AI writing assistant could not be used by anyone who had not yet accepted the AI policy of the site. The policy dialog of Moodle opened behind the assistant dialog and could not be reached. The assistant now steps aside for the policy and waits until the acceptance is stored.

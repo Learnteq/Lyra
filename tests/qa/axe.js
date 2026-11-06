@@ -21,7 +21,7 @@
 
 const fs = require('fs');
 const {chromium} = require('playwright');
-const {config, dismissPopups, login} = require('./lib');
+const {config, dismissPopups, goto, login} = require('./lib');
 
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const mobile = process.argv.includes('--mobile');
@@ -45,7 +45,7 @@ const out = process.argv.slice(2).find((a) => a.endsWith('.json')) || 'axe-resul
                 await p.close();
             }
             const page = await contexts[key].newPage();
-            await page.goto(cfg.base + target.path, {waitUntil: 'networkidle'});
+            await goto(page, cfg.base + target.path);
             await dismissPopups(page);
             await page.addScriptTag({content: AXE});
             const r = await page.evaluate(async() => await window.axe.run(document, {
