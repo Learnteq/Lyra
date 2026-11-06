@@ -1,0 +1,17 @@
+{
+    "category": "action",
+    "section": {
+        "type": "cta",
+        "variant": "band",
+        "settings": {
+            "heading": "Ready to start?",
+            "text": "Create your account in one minute.",
+            "primarylabel": "Sign up",
+            "primaryurl": "/login/signup.php"
+        },
+        "style": {
+            "spacing": "l",
+            "background": "brand"
+        }
+    }
+}

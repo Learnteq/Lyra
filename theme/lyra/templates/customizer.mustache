@@ -1,0 +1,91 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/customizer
+
+    Live customizer: settings panel and preview of real pages in a frame.
+
+    Example context (json):
+    {
+        "backurl": "#", "firsturl": "#",
+        "targets": [{"label": "Site home", "url": "#"}],
+        "groups": [{"key": "colours", "label": "Colours", "open": true, "fields": [
+            {"name": "primary", "label": "Primary", "value": "", "colour": true, "placeholder": "#1077cb", "options": []}
+        ]}]
+    }
+}}
+<div class="lyra-cz" data-region="lyra-customizer">
+    <header class="lyra-cz__bar">
+        <a class="btn btn-icon" href="{{backurl}}" title="{{#str}}customizer_back, theme_lyra{{/str}}">{{#pix}}i/previous, core{{/pix}}<span class="visually-hidden">{{#str}}customizer_back, theme_lyra{{/str}}</span></a>
+        <h1 class="lyra-cz__title">{{#str}}customizer, theme_lyra{{/str}}</h1>
+        <label class="visually-hidden" for="lyra-cz-target">{{#str}}customizer_target, theme_lyra{{/str}}</label>
+        <select id="lyra-cz-target" class="form-select lyra-cz__target" data-region="target">
+            {{#targets}}<option value="{{url}}">{{label}}</option>{{/targets}}
+        </select>
+        <div class="lyra-cz__devices" role="group" aria-label="{{#str}}customizer_device, theme_lyra{{/str}}">
+            <button type="button" class="btn btn-sm" data-device="desktop" aria-pressed="true">{{#str}}customizer_desktop, theme_lyra{{/str}}</button>
+            <button type="button" class="btn btn-sm" data-device="mobile" aria-pressed="false">{{#str}}customizer_mobile, theme_lyra{{/str}}</button>
+        </div>
+        <div class="lyra-cz__devices" role="group" aria-label="{{#str}}customizer_scheme, theme_lyra{{/str}}">
+            <button type="button" class="btn btn-sm" data-scheme="light" aria-pressed="true">{{#str}}customizer_light, theme_lyra{{/str}}</button>
+            <button type="button" class="btn btn-sm" data-scheme="dark" aria-pressed="false">{{#str}}customizer_dark, theme_lyra{{/str}}</button>
+        </div>
+        <p class="lyra-cz__status" data-region="status" role="status" aria-live="polite"></p>
+        <button type="button" class="btn btn-secondary" data-action="reset">{{#str}}customizer_reset, theme_lyra{{/str}}</button>
+        <button type="button" class="btn btn-primary" data-action="save">{{#str}}savechanges{{/str}}</button>
+    </header>
+    <div class="lyra-cz__body">
+        <form class="lyra-cz__panel" data-region="form" aria-label="{{#str}}customizer, theme_lyra{{/str}}">
+            {{#groups}}
+            <details class="lyra-cz__group" {{#open}}open{{/open}}>
+                <summary>{{label}}</summary>
+                {{#fields}}
+                <div class="lyra-cz__field">
+                    <label for="lyra-cz-{{name}}">{{label}}</label>
+                    {{#colour}}
+                    <div class="lyra-cz__colour">
+                        <input type="color" aria-hidden="true" tabindex="-1" data-picker="{{name}}" value="{{#value}}{{value}}{{/value}}{{^value}}{{placeholder}}{{/value}}">
+                        <input type="text" class="form-control" id="lyra-cz-{{name}}" name="{{name}}" value="{{value}}" placeholder="{{placeholder}}" maxlength="7" pattern="#[0-9a-fA-F]{6}" spellcheck="false">
+                    </div>
+                    {{/colour}}
+                    {{^colour}}
+                    <select class="form-select" id="lyra-cz-{{name}}" name="{{name}}">
+                        {{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}
+                    </select>
+                    {{/colour}}
+                </div>
+                {{/fields}}
+            </details>
+            {{/groups}}
+            <section class="lyra-cz__report" aria-labelledby="lyra-cz-report">
+                <h2 id="lyra-cz-report">{{#str}}customizer_report, theme_lyra{{/str}}</h2>
+                <ul data-region="report"></ul>
+                <p class="lyra-cz__note" data-region="note"></p>
+            </section>
+        </form>
+        <main class="lyra-cz__canvas">
+            <div class="lyra-cz__frame" data-region="frame" data-device="desktop">
+                <iframe src="{{firsturl}}" title="{{#str}}customizer_preview, theme_lyra{{/str}}" data-region="preview"></iframe>
+            </div>
+        </main>
+    </div>
+</div>
+{{#js}}
+require(['theme_lyra/customizer'], function(Customizer) {
+    Customizer.init('[data-region="lyra-customizer"]');
+});
+{{/js}}

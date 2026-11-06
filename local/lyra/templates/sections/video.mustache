@@ -1,0 +1,53 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/video
+
+    Video with two click privacy for external platforms: nothing is loaded from the platform before the visitor agrees. Variants: default, wide.
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "embed": "#", "file": "", "hasvideo": true, "title": "Video", "poster": "", "platform": "YouTube", "transcript": "", "uid": "s-1"
+    }
+}}
+{{#hasheading}}
+    <header class="lyra-sectionhead">
+        {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+        <{{headingtag}} id="{{headingid}}" class="lyra-sectionhead__title">{{{heading}}}</{{headingtag}}>
+        {{#intro}}<p class="lyra-lead">{{{intro}}}</p>{{/intro}}
+    </header>
+{{/hasheading}}
+{{#hasvideo}}
+<div class="lyra-video">
+    {{#file}}<video class="lyra-video__frame" controls preload="metadata" {{#poster}}poster="{{poster}}"{{/poster}} title="{{title}}"><source src="{{file}}"></video>{{/file}}
+    {{#embed}}
+    <div class="lyra-video__frame lyra-video__consent" data-region="lyra-video" data-embed="{{embed}}" data-title="{{title}}" {{#poster}}style="background-image: url('{{poster}}')"{{/poster}}>
+        <div class="lyra-video__notice">
+            <p><strong>{{title}}</strong></p>
+            <p>{{#str}}video_consent, local_lyra, {{platform}}{{/str}}</p>
+            <button type="button" class="btn btn-primary" data-action="lyra-video-load">{{#str}}video_load, local_lyra, {{platform}}{{/str}}</button>
+        </div>
+    </div>
+    {{/embed}}
+    {{#transcript}}<details class="lyra-video__transcript"><summary>{{#str}}video_transcript, local_lyra{{/str}}</summary>{{{transcript}}}</details>{{/transcript}}
+</div>
+{{#js}}
+require(['local_lyra/video'], function(Video) {
+    Video.init();
+});
+{{/js}}
+{{/hasvideo}}

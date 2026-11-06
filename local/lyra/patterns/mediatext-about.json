@@ -1,0 +1,18 @@
+{
+    "category": "media",
+    "section": {
+        "type": "mediatext",
+        "variant": "imageleft",
+        "settings": {
+            "eyebrow": "About us",
+            "heading": "Learning that fits into real life",
+            "text": "<p>We combine short online units with live sessions and personal support.</p><p>Every course follows clear goals and ends with a certificate.</p>",
+            "image": "pix:demo/cta",
+            "primarylabel": "Browse the courses",
+            "primaryurl": "/course/index.php"
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

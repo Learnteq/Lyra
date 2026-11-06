@@ -1,5 +1,6 @@
 {
     "type": "richtext",
+    "category": "text",
     "variants": ["narrow", "wide", "twocolumn"],
     "properties": {
         "heading": {"type": "string", "maxLength": 160, "default": ""},

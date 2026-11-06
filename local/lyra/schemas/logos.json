@@ -1,0 +1,50 @@
+{
+    "type": "logos",
+    "category": "trust",
+    "variants": [
+        "row",
+        "grid"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "grayscale": {
+            "type": "boolean",
+            "default": true
+        },
+        "items": {
+            "type": "items",
+            "maxItems": 18,
+            "items": {
+                "properties": {
+                    "image": {
+                        "type": "image",
+                        "default": ""
+                    },
+                    "alt": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "default": ""
+                    },
+                    "url": {
+                        "type": "url",
+                        "default": ""
+                    }
+                }
+            }
+        }
+    }
+}

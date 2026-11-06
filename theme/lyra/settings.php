@@ -30,6 +30,14 @@ defined('MOODLE_INTERNAL') || die();
 
 use theme_lyra\local\presets;
 
+// Live customizer (own page next to the settings).
+$ADMIN->add('themes', new admin_externalpage(
+    'theme_lyra_customizer',
+    get_string('customizer', 'theme_lyra'),
+    new moodle_url('/theme/lyra/customizer.php'),
+    'moodle/site:config'
+));
+
 if ($ADMIN->fulltree) {
     $component = 'theme_lyra';
     $settings = new theme_boost_admin_settingspage_tabs('themesettinglyra', get_string('configtitle', $component));

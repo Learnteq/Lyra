@@ -48,7 +48,7 @@ class renderer extends \plugin_renderer_base {
         $first = true;
         foreach ($document['sections'] as $index => $section) {
             $visible = visibility::is_visible($section['visibility']);
-            if (!$visible && !$context->preview) {
+            if ((!$visible || !empty($section['hidden'])) && !$context->preview) {
                 continue;
             }
             $html .= $this->render_section(
@@ -106,6 +106,7 @@ class renderer extends \plugin_renderer_base {
             'herofirst' => $isfirst && $section['type'] === 'hero',
             'content' => $content,
             'hidden' => $hidden,
+            'disabled' => !empty($section['hidden']),
             'preview' => $context->preview,
         ]);
         if ($cacheable && $key !== null) {

@@ -1,0 +1,70 @@
+{
+    "type": "pricing",
+    "category": "action",
+    "variants": [
+        "cards"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "items": {
+            "type": "items",
+            "maxItems": 4,
+            "items": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "default": ""
+                    },
+                    "price": {
+                        "type": "string",
+                        "maxLength": 24,
+                        "default": ""
+                    },
+                    "period": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "default": ""
+                    },
+                    "description": {
+                        "type": "text",
+                        "maxLength": 300,
+                        "default": ""
+                    },
+                    "features": {
+                        "type": "text",
+                        "maxLength": 1200,
+                        "default": ""
+                    },
+                    "buttonlabel": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "default": ""
+                    },
+                    "buttonurl": {
+                        "type": "url",
+                        "default": ""
+                    },
+                    "highlight": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            }
+        }
+    }
+}

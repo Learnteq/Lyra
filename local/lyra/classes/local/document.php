@@ -79,6 +79,7 @@ final class document {
                 'settings' => $class::normalise_settings($section['settings'] ?? []),
                 'style' => style::normalise($section['style'] ?? []),
                 'visibility' => visibility::normalise($section['visibility'] ?? []),
+                'hidden' => !empty($section['hidden']),
             ];
         }
         return ['schemaversion' => self::SCHEMAVERSION, 'sections' => $sections];

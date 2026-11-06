@@ -1,0 +1,27 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "team",
+        "variant": "grid",
+        "settings": {
+            "heading": "Your tutors",
+            "items": [
+                {
+                    "name": "Ana Weber",
+                    "role": "Digital teaching"
+                },
+                {
+                    "name": "Tom Becker",
+                    "role": "Data literacy"
+                },
+                {
+                    "name": "Sara Kaya",
+                    "role": "Accessibility"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

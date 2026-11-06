@@ -1,5 +1,6 @@
 {
     "type": "stats",
+    "category": "trust",
     "variants": ["band", "cards"],
     "properties": {
         "heading": {"type": "string", "maxLength": 160, "default": ""},

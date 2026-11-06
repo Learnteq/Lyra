@@ -1,0 +1,52 @@
+{
+    "type": "testimonials",
+    "category": "trust",
+    "variants": [
+        "cards",
+        "quote"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "items": {
+            "type": "items",
+            "maxItems": 9,
+            "items": {
+                "properties": {
+                    "quote": {
+                        "type": "text",
+                        "maxLength": 600,
+                        "default": ""
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "default": ""
+                    },
+                    "role": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "default": ""
+                    },
+                    "image": {
+                        "type": "image",
+                        "default": ""
+                    }
+                }
+            }
+        }
+    }
+}

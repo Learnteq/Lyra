@@ -1,5 +1,6 @@
 {
     "type": "faq",
+    "category": "text",
     "variants": ["accordion", "twocolumn"],
     "properties": {
         "eyebrow": {"type": "string", "maxLength": 80, "default": ""},

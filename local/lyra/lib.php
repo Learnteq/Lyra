@@ -51,6 +51,11 @@ function local_lyra_get_fontawesome_icon_map(): array {
         'local_lyra:ui/invite' => 'fa-envelope-open-text',
         'local_lyra:ui/progress' => 'fa-chart-pie',
         'local_lyra:ui/pause' => 'fa-pause',
+        'local_lyra:ui/desktop' => 'fa-desktop',
+        'local_lyra:ui/tablet' => 'fa-tablet-screen-button',
+        'local_lyra:ui/mobile' => 'fa-mobile-screen-button',
+        'local_lyra:ui/undo' => 'fa-rotate-left',
+        'local_lyra:ui/redo' => 'fa-rotate-right',
         'local_lyra:ui/play' => 'fa-play',
     ];
 }
@@ -154,4 +159,58 @@ function local_lyra_sync_usermenu(): void {
         array_unshift($lines, $line);
     }
     set_config('customusermenuitems', implode("\n", $lines));
+}
+
+/**
+ * Fragment for the visual editor: render one section of an unsaved document (live preview).
+ *
+ * @param array $args 'context', 'pageid', 'section' (JSON), 'first' (bool)
+ * @return string HTML
+ */
+function local_lyra_output_fragment_section(array $args): string {
+    global $PAGE;
+    $context = $args['context'];
+    require_capability('local/lyra:design', $context);
+    $page = \local_lyra\local\page_manager::get((int) $args['pageid']);
+    if ((int) $page->contextid !== (int) $context->id) {
+        throw new moodle_exception('invalidcontext');
+    }
+    $raw = json_decode((string) $args['section'], true);
+    $document = \local_lyra\local\document::normalise(['sections' => [is_array($raw) ? $raw : []]]);
+    if (!$document['sections']) {
+        return '';
+    }
+    $section = $document['sections'][0];
+    /** @var \local_lyra\output\renderer $renderer */
+    $renderer = $PAGE->get_renderer('local_lyra');
+    $first = !empty($args['first']);
+    $rendercontext = new \local_lyra\local\render_context($context, 0, $section['uid'], $first, true, 'page');
+    $visible = \local_lyra\local\visibility::is_visible($section['visibility']);
+    return $renderer->render_section($section, $rendercontext, !$visible, $first);
+}
+
+/**
+ * Serve files of the builder media library (public, like theme files).
+ *
+ * @param stdClass $course Course.
+ * @param stdClass $cm Course module.
+ * @param context $context Context.
+ * @param string $filearea File area.
+ * @param array $args Arguments.
+ * @param bool $forcedownload Force download.
+ * @param array $options Options.
+ * @return bool False if not found.
+ */
+function local_lyra_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    if ($context->contextlevel !== CONTEXT_SYSTEM || $filearea !== 'media') {
+        return false;
+    }
+    $filename = array_pop($args);
+    $itemid = (int) array_shift($args);
+    $filepath = $args ? '/' . implode('/', $args) . '/' : '/';
+    $file = get_file_storage()->get_file($context->id, 'local_lyra', 'media', $itemid, $filepath, $filename);
+    if (!$file || $file->is_directory()) {
+        return false;
+    }
+    send_stored_file($file, DAYSECS, 0, $forcedownload, $options + ['dontdie' => false]);
 }

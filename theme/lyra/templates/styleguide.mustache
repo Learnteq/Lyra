@@ -1,0 +1,102 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_lyra/styleguide
+
+    Styleguide with all common components in the current design.
+
+    Example context (json):
+    {
+        "swatches": [{"token": "--lyra-primary"}], "steps": [{"step": "1"}], "customizerurl": "#", "progress": [{"value": 50}]
+    }
+}}
+<div class="lyra-styleguide">
+    <p class="lyra-lead">{{#str}}styleguide_intro, theme_lyra{{/str}} <a href="{{customizerurl}}">{{#str}}customizer, theme_lyra{{/str}}</a></p>
+
+    <section aria-labelledby="sg-colours">
+        <h2 id="sg-colours">{{#str}}styleguide_colours, theme_lyra{{/str}}</h2>
+        <ul class="lyra-sg-swatches">
+            {{#swatches}}<li><span class="lyra-sg-swatch" style="background: var({{token}})"></span><code>{{token}}</code></li>{{/swatches}}
+        </ul>
+    </section>
+
+    <section aria-labelledby="sg-type">
+        <h2 id="sg-type">{{#str}}styleguide_typography, theme_lyra{{/str}}</h2>
+        {{#steps}}<p class="lyra-sg-step" style="font-size: var(--lyra-step-{{step}})">step-{{step}}: {{#str}}styleguide_sample, theme_lyra{{/str}}</p>{{/steps}}
+        <p>{{#str}}styleguide_paragraph, theme_lyra{{/str}} <a href="#sg-type">{{#str}}styleguide_link, theme_lyra{{/str}}</a>.</p>
+    </section>
+
+    <section aria-labelledby="sg-buttons">
+        <h2 id="sg-buttons">{{#str}}styleguide_buttons, theme_lyra{{/str}}</h2>
+        <p class="lyra-sg-row">
+            <button type="button" class="btn btn-primary">Primary</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-outline-primary">Outline</button>
+            <button type="button" class="btn btn-success">Success</button>
+            <button type="button" class="btn btn-danger">Danger</button>
+            <button type="button" class="btn btn-link">Link</button>
+            <button type="button" class="btn btn-primary" disabled>Disabled</button>
+        </p>
+        <p class="lyra-sg-row">
+            <button type="button" class="btn btn-primary btn-sm">Small</button>
+            <button type="button" class="btn btn-primary">Regular</button>
+            <button type="button" class="btn btn-primary btn-lg">Large</button>
+        </p>
+    </section>
+
+    <section aria-labelledby="sg-forms">
+        <h2 id="sg-forms">{{#str}}styleguide_forms, theme_lyra{{/str}}</h2>
+        <form class="lyra-sg-form" action="#">
+            <div class="mb-3"><label class="form-label" for="sg-text">Text</label><input class="form-control" id="sg-text" type="text" placeholder="Placeholder"></div>
+            <div class="mb-3"><label class="form-label" for="sg-select">Select</label><select class="form-select" id="sg-select"><option>One</option><option>Two</option></select></div>
+            <div class="mb-3"><label class="form-label" for="sg-area">Textarea</label><textarea class="form-control" id="sg-area" rows="2"></textarea></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="sg-check" checked><label class="form-check-label" for="sg-check">Checkbox</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="sg-radio" id="sg-radio" checked><label class="form-check-label" for="sg-radio">Radio</label></div>
+            <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" role="switch" id="sg-switch"><label class="form-check-label" for="sg-switch">Switch</label></div>
+        </form>
+    </section>
+
+    <section aria-labelledby="sg-feedback">
+        <h2 id="sg-feedback">{{#str}}styleguide_feedback, theme_lyra{{/str}}</h2>
+        <div class="alert alert-info">Info</div>
+        <div class="alert alert-success">Success</div>
+        <div class="alert alert-warning">Warning</div>
+        <div class="alert alert-danger">Danger</div>
+        <p class="lyra-sg-row"><span class="badge text-bg-primary">Primary</span> <span class="badge text-bg-secondary">Secondary</span> <span class="badge text-bg-success">Success</span> <span class="badge text-bg-warning">Warning</span></p>
+        {{#progress}}<div class="progress mb-2" role="progressbar" aria-label="{{value}} %" aria-valuenow="{{value}}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{value}}%"></div></div>{{/progress}}
+    </section>
+
+    <section aria-labelledby="sg-cards">
+        <h2 id="sg-cards">{{#str}}styleguide_cards, theme_lyra{{/str}}</h2>
+        <div class="lyra-sg-cards">
+            <div class="card"><div class="card-body"><h3 class="card-title h5">Card</h3><p class="card-text">{{#str}}styleguide_sample, theme_lyra{{/str}}</p><a href="#sg-cards" class="btn btn-primary btn-sm">Action</a></div></div>
+            <div class="card"><div class="card-body"><h3 class="card-title h5">Card</h3><p class="card-text">{{#str}}styleguide_sample, theme_lyra{{/str}}</p><a href="#sg-cards" class="card-link">Link</a></div></div>
+            <div class="card lyra-surface"><div class="card-body"><h3 class="card-title h5">Surface</h3><p class="card-text">{{#str}}styleguide_sample, theme_lyra{{/str}}</p></div></div>
+        </div>
+    </section>
+
+    <section aria-labelledby="sg-nav">
+        <h2 id="sg-nav">{{#str}}styleguide_navigation, theme_lyra{{/str}}</h2>
+        <ul class="nav nav-tabs mb-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#sg-nav">Active</a></li><li class="nav-item"><a class="nav-link" href="#sg-nav">Link</a></li></ul>
+        <nav aria-label="Pagination"><ul class="pagination"><li class="page-item"><a class="page-link" href="#sg-nav">1</a></li><li class="page-item active" aria-current="page"><a class="page-link" href="#sg-nav">2</a></li><li class="page-item"><a class="page-link" href="#sg-nav">3</a></li></ul></nav>
+        <table class="table">
+            <caption>{{#str}}styleguide_table, theme_lyra{{/str}}</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+            <tbody><tr><td>A</td><td>1</td></tr><tr><td>B</td><td>2</td></tr></tbody>
+        </table>
+    </section>
+</div>

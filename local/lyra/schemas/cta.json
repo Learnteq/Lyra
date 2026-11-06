@@ -1,5 +1,6 @@
 {
     "type": "cta",
+    "category": "action",
     "variants": ["band", "card", "split"],
     "properties": {
         "heading": {"type": "string", "maxLength": 160, "default": ""},

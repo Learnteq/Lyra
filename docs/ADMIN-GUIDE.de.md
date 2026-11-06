@@ -199,6 +199,30 @@ Nach dem Aktivieren:
 - **Als Block**: Block "Lyra-Inhalt" hinzufügen, Inhalt "Anstehende Events" wählen (Automatisch, Website-Events, Website und eigene Kurse, aktueller Kurs).
 - **Auf Builder-Seiten**: Section-Typ "Events".
 
+## 3e. Neu in Phase 3: Visueller Editor, Section-Bibliothek, Live-Customizer
+
+### Seiten visuell bearbeiten
+Website-Administration > Darstellung > Lyra Builder > Seiten > **Bearbeiten** öffnet den visuellen Editor:
+- **Links** die Sections der Seite. Reihenfolge per Drag and Drop am Griff oder mit den Pfeil-Schaltflächen ändern. Weitere Schaltflächen: ausblenden (bleibt erhalten, erscheint aber nicht auf der veröffentlichten Seite), duplizieren, löschen.
+- **Klick auf eine Section** (in der Liste oder in der Vorschau) öffnet ihre Einstellungen mit den Reitern **Inhalt**, **Gestaltung** (Abstand, Hintergrund, Breite, Ausrichtung, Anker, auf Geräten ausblenden) und **Sichtbarkeit** (Zielgruppe, Rollen, globale Gruppen, Sprachen, Zeitraum).
+- **Rechts** die Live-Vorschau; oben zwischen Desktop, Tablet und Mobil umschalten.
+- **Hinzufügen** öffnet die Section-Bibliothek: fertige Bausteine (mit Beispielinhalt) und leere Sections, mit Suche und Kategorien. Neue Sections werden hinter der ausgewählten eingefügt.
+- **Bilder**: in Bildfeldern "Auswählen" öffnet die Mediathek mit Upload. Hochgeladene Bilder sind öffentlich abrufbar (damit sie auch auf öffentlichen Landingpages funktionieren); bitte keine vertraulichen Bilder hochladen und immer einen Alternativtext ergänzen.
+- **Tastenkürzel**: Strg+S speichert den Entwurf, Strg+Z macht rückgängig, Strg+Y stellt wieder her.
+- **Veröffentlichen** macht den Entwurf sichtbar. Ältere Fassungen bleiben unter "Revisionen".
+- Der bisherige JSON-Editor ist im Menü "Mehr" als **Experten-Editor** erreichbar.
+
+### Neue Section-Typen
+Bild und Text, Stimmen, Logos, Schritte, Team, Angebote und Preise, Video, Tabs, Countdown, Eigenes HTML, Trenner.
+- **Video**: Bei YouTube und Vimeo wird nichts vom Anbieter geladen, bis Besucher:innen auf "Video laden" klicken (Zwei-Klick-Lösung, DSGVO). Für Barrierefreiheit ein Transkript ergänzen.
+- **Eigenes HTML** braucht die Berechtigung `local/lyra:managecustomhtml` (Risiko: XSS). Sie ist standardmäßig keiner Rolle zugewiesen.
+
+### Live-Customizer (Darstellung > Designs > Live-Customizer)
+Skin, Farben (hell und dunkel), Schriften, Formen, Buttons und Effekte ändern und sofort auf echten Seiten sehen: Startseite, Dashboard, Kurskatalog, ein Kurs und der Styleguide. Umschalter für Hell/Dunkel und Mobil. Die **Kontrastprüfung** zeigt live, ob Texte, Links und Buttons WCAG 2.2 AA erreichen; ist eine Markenfarbe für Button-Texte zu hell oder zu dunkel, nutzt Lyra automatisch eine zugängliche Variante und erklärt das. **Änderungen verwerfen** setzt auf den gespeicherten Stand zurück, **Änderungen speichern** übernimmt sie sofort (ohne Neuaufbau des Theme-Caches).
+
+### Styleguide
+`/theme/lyra/styleguide.php` zeigt alle gängigen Komponenten (Farben, Schriftgrößen, Buttons, Formulare, Hinweise, Karten, Navigation, Tabellen) im aktuellen Design.
+
 ## 4. Dark Mode
 
 Lyra verwendet die Farbmodus-Funktion von Moodle:

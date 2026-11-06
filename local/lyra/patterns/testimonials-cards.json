@@ -1,0 +1,30 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "testimonials",
+        "variant": "cards",
+        "settings": {
+            "heading": "What learners say",
+            "items": [
+                {
+                    "quote": "The short units fit perfectly into my work week.",
+                    "name": "Mira A.",
+                    "role": "Project manager"
+                },
+                {
+                    "quote": "Clear structure, friendly tutors and a certificate my employer recognises.",
+                    "name": "Jonas O.",
+                    "role": "Nurse"
+                },
+                {
+                    "quote": "I finally finished a course instead of just starting it.",
+                    "name": "Lea S.",
+                    "role": "Student"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

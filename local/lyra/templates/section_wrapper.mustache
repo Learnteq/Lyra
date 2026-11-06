@@ -25,10 +25,11 @@
         "anchor": "", "labelledby": "s-1a2b3c-h", "content": "<p>Section</p>", "hidden": false, "preview": false
     }
 }}
-<section {{#anchor}}id="{{anchor}}"{{/anchor}} class="lyra-section lyra-section--{{type}} lyra-variant--{{variant}} {{classes}}"
+<section {{#anchor}}id="{{anchor}}"{{/anchor}} class="lyra-section lyra-section--{{type}}{{#disabled}} lyra-section--disabled{{/disabled}} lyra-variant--{{variant}} {{classes}}"
          data-lyra-section="{{uid}}" data-lyra-type="{{type}}" {{#labelledby}}aria-labelledby="{{labelledby}}"{{/labelledby}}
          {{#herofirst}}data-lyra-hero="1"{{/herofirst}}>
     {{#preview}}{{#hidden}}<p class="lyra-section__badge">{{#str}}previewhidden, local_lyra{{/str}}</p>{{/hidden}}{{/preview}}
+    {{#preview}}{{#disabled}}<p class="lyra-section__badge">{{#str}}sectiondisabled, local_lyra{{/str}}</p>{{/disabled}}{{/preview}}
     <div class="lyra-section__inner">
         {{{content}}}
     </div>

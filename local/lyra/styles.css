@@ -784,6 +784,532 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     gap: .75rem;
 }
 
+/* Phase 3 sections. */
+.lyra-sectionhead + * {
+    margin-block-start: 0;
+}
+
+/* Media and text. */
+.lyra-mediatext {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem); /* stylelint-disable-line csstree/validator */
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .lyra-mediatext {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lyra-variant--imageright .lyra-mediatext__media {
+        order: 2;
+    }
+}
+
+.lyra-mediatext__media img {
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--ls-radius-image);
+    box-shadow: var(--ls-shadow);
+}
+
+.lyra-variant--overlap .lyra-mediatext__body {
+    position: relative;
+    padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); /* stylelint-disable-line csstree/validator */
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--lyra-shadow-2, var(--ls-shadow));
+}
+
+@media (min-width: 768px) {
+    .lyra-variant--overlap .lyra-mediatext__body {
+        margin-inline-start: -6rem;
+    }
+}
+
+.lyra-mediatext__text > :last-child {
+    margin-block-end: 0;
+}
+
+.lyra-mediatext .lyra-actions {
+    margin-block-start: 1.5rem;
+}
+
+/* Testimonials. */
+.lyra-testimonials,
+.lyra-team,
+.lyra-pricing,
+.lyra-logos,
+.lyra-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lyra-testimonials,
+.lyra-team,
+.lyra-pricing {
+    display: grid;
+    gap: clamp(1rem, .5rem + 1.5vw, 1.75rem); /* stylelint-disable-line csstree/validator */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-testimonial figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    block-size: 100%;
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--ls-shadow);
+    color: var(--ls-ink);
+}
+
+.lyra-testimonial__quote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.lyra-testimonial__quote p::before {
+    content: open-quote;
+}
+
+.lyra-testimonial__quote p::after {
+    content: close-quote;
+}
+
+.lyra-testimonial__person {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.lyra-testimonial__person img,
+.lyra-testimonial__initial {
+    flex: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.lyra-testimonial__initial,
+.lyra-member__initial {
+    display: grid;
+    place-items: center;
+    background: var(--lyra-gradient-strong, var(--bs-primary));
+    color: #fff;
+    font-weight: 700;
+}
+
+.lyra-testimonial__role,
+.lyra-member__role {
+    font-size: .875rem;
+    color: var(--ls-muted);
+}
+
+.lyra-variant--quote .lyra-testimonials {
+    grid-template-columns: 1fr;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+}
+
+.lyra-variant--quote .lyra-testimonial figure {
+    border: 0;
+    box-shadow: none;
+    background: none;
+    text-align: center;
+    align-items: center;
+}
+
+.lyra-variant--quote .lyra-testimonial__quote {
+    font-family: var(--lyra-font-heading, inherit);
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.875rem); /* stylelint-disable-line csstree/validator */
+    line-height: 1.35;
+}
+
+/* Logos. */
+.lyra-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+}
+
+.lyra-variant--grid .lyra-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    justify-items: center;
+}
+
+.lyra-logos img {
+    inline-size: 10rem;
+    block-size: 3.5rem;
+    object-fit: contain;
+}
+
+.lyra-logos--grayscale img {
+    filter: grayscale(1);
+    opacity: .75;
+    transition: filter .2s ease, opacity .2s ease;
+}
+
+.lyra-logos--grayscale a:hover img,
+.lyra-logos--grayscale a:focus-visible img {
+    filter: none;
+    opacity: 1;
+}
+
+/* Steps. */
+.lyra-steps {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); /* stylelint-disable-line csstree/validator */
+    counter-reset: none;
+}
+
+.lyra-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.lyra-step__number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    background: var(--lyra-gradient-strong, var(--bs-primary));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.lyra-step__title {
+    margin: .35rem 0 .25rem;
+    font-size: 1.125rem;
+}
+
+.lyra-step__text {
+    margin: 0;
+    color: var(--ls-muted);
+}
+
+.lyra-variant--timeline .lyra-steps {
+    grid-template-columns: 1fr;
+    max-inline-size: 44rem;
+    gap: 0;
+}
+
+.lyra-variant--timeline .lyra-step {
+    position: relative;
+    padding-block-end: 1.75rem;
+}
+
+.lyra-variant--timeline .lyra-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: 2.75rem 0;
+    inset-inline-start: 1.35rem;
+    border-inline-start: 2px solid var(--ls-line);
+}
+
+/* Team. */
+.lyra-member {
+    text-align: center;
+}
+
+.lyra-member__image {
+    inline-size: 8rem;
+    block-size: 8rem;
+    margin-inline: auto;
+    margin-block-end: .75rem;
+    border-radius: 50%;
+    object-fit: cover;
+    font-size: 2.5rem;
+}
+
+.lyra-member__name {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.lyra-member__role {
+    margin: .15rem 0 .5rem;
+}
+
+.lyra-member__text {
+    margin: 0;
+    font-size: .9375rem;
+}
+
+.lyra-variant--list .lyra-team {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
+.lyra-variant--list .lyra-member {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    text-align: start;
+}
+
+.lyra-variant--list .lyra-member__image {
+    flex: none;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* Pricing. */
+.lyra-plan {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1.75rem 1.5rem;
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--ls-shadow);
+    color: var(--ls-ink);
+}
+
+.lyra-plan--highlight {
+    border: 2px solid var(--lyra-primary, var(--bs-primary));
+    box-shadow: var(--lyra-shadow-2, var(--ls-shadow));
+}
+
+.lyra-plan__name {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.lyra-plan__price {
+    margin: 0;
+}
+
+.lyra-plan__price strong {
+    font-size: 2.25rem;
+    line-height: 1.1;
+}
+
+.lyra-plan__price span,
+.lyra-plan__desc {
+    color: var(--ls-muted);
+}
+
+.lyra-plan__features {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-plan__features li {
+    position: relative;
+    padding-block: .3rem;
+    padding-inline-start: 1.6rem;
+}
+
+.lyra-plan__features li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: .2rem;
+    inset-block-start: .65rem;
+    inline-size: .7rem;
+    block-size: .4rem;
+    border-inline-start: 2px solid var(--lyra-accent-deep, var(--bs-success));
+    border-block-end: 2px solid var(--lyra-accent-deep, var(--bs-success));
+    transform: rotate(-45deg);
+}
+
+.lyra-plan__button {
+    align-self: stretch;
+}
+
+/* Video. */
+.lyra-video {
+    max-inline-size: 60rem;
+    margin-inline: auto;
+}
+
+.lyra-variant--wide .lyra-video {
+    max-inline-size: none;
+}
+
+.lyra-video__frame {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--ls-radius-image);
+    overflow: hidden;
+    background-color: #0f1720;
+}
+
+.lyra-video__consent {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.lyra-video__notice {
+    max-inline-size: 30rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--ls-radius);
+    background-color: rgba(15, 23, 32, .88);
+    color: #fff;
+    text-align: center;
+}
+
+.lyra-video__notice p {
+    margin-block-end: .75rem;
+}
+
+.lyra-video__iframe {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+}
+
+.lyra-video__transcript {
+    margin-block-start: 1rem;
+}
+
+/* Tabs. */
+.lyra-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin-block-end: 1.25rem;
+    border-block-end: 1px solid var(--ls-line);
+}
+
+.lyra-tabs__list [role="tab"] {
+    padding: .6rem 1rem;
+    border: 0;
+    border-block-end: 3px solid transparent;
+    background: none;
+    color: var(--ls-muted);
+    font-weight: 600;
+}
+
+.lyra-tabs__list [aria-selected="true"] {
+    border-block-end-color: var(--lyra-primary, var(--bs-primary));
+    color: var(--ls-ink);
+}
+
+.lyra-tabs.is-enhanced .lyra-tabs__fallback {
+    display: none;
+}
+
+.lyra-tabs__panel + .lyra-tabs__panel {
+    margin-block-start: 1.5rem;
+}
+
+.lyra-tabs.is-enhanced .lyra-tabs__panel + .lyra-tabs__panel {
+    margin-block-start: 0;
+}
+
+/* Countdown. */
+.lyra-countdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+}
+
+.lyra-variant--card .lyra-countdown {
+    flex-direction: column;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius);
+    box-shadow: var(--ls-shadow);
+}
+
+.lyra-countdown__date {
+    margin: .25rem 0 0;
+    color: var(--ls-muted);
+}
+
+.lyra-countdown__clock {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+}
+
+.lyra-countdown__clock span {
+    display: grid;
+    justify-items: center;
+    min-inline-size: 5rem;
+    padding: .75rem;
+    border-radius: var(--ls-radius);
+    background-color: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    font-size: .8125rem;
+    color: var(--ls-muted);
+}
+
+.lyra-countdown__clock strong {
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--ls-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Divider. */
+.lyra-section--divider {
+    padding-block: 0;
+}
+
+.lyra-divider--s {
+    block-size: 1.5rem;
+}
+
+.lyra-divider--m {
+    block-size: 3rem;
+}
+
+.lyra-divider--l {
+    block-size: 6rem;
+}
+
+.lyra-divider {
+    display: grid;
+    align-items: center;
+}
+
+.lyra-divider hr {
+    margin: 0;
+    border-color: var(--ls-line);
+    opacity: 1;
+}
+
+.lyra-divider svg {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle));
+}
+
 /* Engagement: ticker, dialogs, level chip, progress overview and events.
    Same token approach as the sections: Lyra tokens with Bootstrap fallbacks. */
 .lyra-ticker,
@@ -1787,4 +2313,457 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
     border: 0;
     padding-inline: 0;
     background: none;
+}
+
+/* Visual editor (edit.php, embedded layout). */
+body.lyra-editorpage #page,
+body.lyra-editorpage #page-content,
+body.lyra-editorpage #region-main-box,
+body.lyra-editorpage #region-main {
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+}
+
+.lyra-editor {
+    --le-ink: var(--lyra-ink, var(--bs-body-color));
+    --le-muted: var(--lyra-ink-muted, var(--bs-secondary-color));
+    --le-line: var(--lyra-line, var(--bs-border-color));
+    --le-surface: var(--lyra-surface, var(--bs-body-bg));
+    --le-surface-2: var(--lyra-surface-2, var(--bs-tertiary-bg));
+    --le-primary: var(--lyra-primary, var(--bs-primary));
+    --le-primary-subtle: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle));
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background-color: var(--le-surface-2);
+    color: var(--le-ink);
+}
+
+.lyra-editor__bar {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border-block-end: 1px solid var(--le-line);
+    background-color: var(--le-surface);
+}
+
+.lyra-editor__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: 22rem;
+}
+
+.lyra-editor__devices {
+    display: flex;
+    gap: .15rem;
+    margin-inline-start: auto;
+    padding: .15rem;
+    border-radius: 999px;
+    background-color: var(--le-surface-2);
+}
+
+.lyra-editor__devices [aria-pressed="true"] {
+    background-color: var(--le-surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+
+.lyra-editor__history {
+    display: flex;
+}
+
+.lyra-editor__status {
+    margin: 0 .5rem 0 auto;
+    font-size: .875rem;
+    color: var(--le-muted);
+    white-space: nowrap;
+}
+
+.lyra-editor__status.is-dirty {
+    color: var(--bs-warning-text-emphasis);
+    font-weight: 600;
+}
+
+.lyra-editor__body {
+    display: grid;
+    grid-template-columns: 26rem 1fr;
+    min-block-size: 0;
+}
+
+.lyra-editor__panel {
+    overflow-y: auto;
+    padding: 1rem;
+    border-inline-end: 1px solid var(--le-line);
+    background-color: var(--le-surface);
+}
+
+.lyra-editor__panelhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-block-end: .75rem;
+}
+
+.lyra-editor__panelhead h2,
+.lyra-editor__inspectortitle {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.lyra-editor__inspectortitle {
+    margin-block-end: .75rem;
+}
+
+.lyra-editor__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lyra-editor__item {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-block-end: .4rem;
+    padding: .35rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--le-surface);
+}
+
+.lyra-editor__item.is-selected {
+    border-color: var(--le-primary);
+    box-shadow: inset 3px 0 0 var(--le-primary);
+}
+
+.lyra-editor__item.is-hidden .lyra-editor__itemmain {
+    opacity: .6;
+}
+
+.lyra-editor__item.sortable-list-is-dragged {
+    opacity: .5;
+}
+
+.lyra-editor__drag {
+    cursor: grab;
+    padding: .25rem;
+    color: var(--le-muted);
+}
+
+.lyra-editor__itemmain {
+    display: grid;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding: .2rem .35rem;
+    border: 0;
+    background: none;
+    text-align: start;
+    color: inherit;
+}
+
+.lyra-editor__itemtype {
+    font-weight: 600;
+    font-size: .875rem;
+}
+
+.lyra-editor__itemtext {
+    font-size: .8125rem;
+    color: var(--le-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lyra-editor__itemactions {
+    display: flex;
+    flex: none;
+}
+
+.lyra-editor__itemactions .btn {
+    padding: .1rem;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+}
+
+.lyra-editor__item:not(:hover, :focus-within, .is-selected) .lyra-editor__itemactions .btn:not([data-action="togglehidden"]) {
+    opacity: .35;
+}
+
+.lyra-editor__badge {
+    display: inline-block;
+    margin-inline-start: .25rem;
+    padding: 0 .35rem;
+    border-radius: 999px;
+    font-size: .6875rem;
+    font-weight: 600;
+    background-color: var(--bs-warning-bg-subtle);
+    color: var(--bs-warning-text-emphasis);
+}
+
+.lyra-editor__hint,
+.lyra-editor__help,
+.lyra-editor__empty {
+    font-size: .8125rem;
+    color: var(--le-muted);
+}
+
+.lyra-editor__help {
+    margin: .25rem 0 0;
+}
+
+.lyra-editor__tabs {
+    display: flex;
+    gap: .25rem;
+    margin-block-end: 1rem;
+    border-block-end: 1px solid var(--le-line);
+}
+
+.lyra-editor__tabs [role="tab"] {
+    padding: .45rem .7rem;
+    border: 0;
+    border-block-end: 3px solid transparent;
+    background: none;
+    color: var(--le-muted);
+    font-weight: 600;
+    font-size: .875rem;
+}
+
+.lyra-editor__tabs [aria-selected="true"] {
+    border-block-end-color: var(--le-primary);
+    color: var(--le-ink);
+}
+
+.lyra-editor__field {
+    margin-block-end: .9rem;
+}
+
+.lyra-editor__field > label,
+.lyra-editor__field > legend,
+.lyra-editor__repeater > legend {
+    display: block;
+    margin-block-end: .25rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.lyra-editor__repeater {
+    margin-block-end: 1rem;
+}
+
+.lyra-editor__repeateritem {
+    position: relative;
+    margin-block-end: .6rem;
+    padding: .75rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--le-surface-2);
+}
+
+.lyra-editor__repeateritem > legend {
+    float: none;
+    inline-size: auto;
+    margin: 0;
+    font-size: .8125rem;
+    font-weight: 700;
+}
+
+.lyra-editor__repeaterbar {
+    position: absolute;
+    inset-block-start: .35rem;
+    inset-inline-end: .35rem;
+    display: flex;
+}
+
+.lyra-editor__image {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: .5rem;
+    align-items: center;
+}
+
+.lyra-editor__imagebuttons {
+    grid-column: 2;
+}
+
+.lyra-editor__thumb {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--le-surface-2);
+    overflow: hidden;
+    font-size: .6875rem;
+    text-align: center;
+    color: var(--le-muted);
+}
+
+.lyra-editor__thumb img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.lyra-editor__canvas {
+    overflow: auto;
+    padding: 1rem;
+}
+
+.lyra-editor__frame {
+    margin-inline: auto;
+    block-size: 100%;
+    inline-size: 100%;
+    border-radius: .75rem;
+    background-color: #fff;
+    box-shadow: 0 .25rem 1.5rem rgba(0, 0, 0, .12);
+    overflow: hidden;
+    transition: inline-size .25s ease;
+}
+
+.lyra-editor__frame[data-device="tablet"] {
+    inline-size: 820px;
+}
+
+.lyra-editor__frame[data-device="mobile"] {
+    inline-size: 390px;
+}
+
+.lyra-editor__frame iframe {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+}
+
+.lyra-editor__dialog {
+    inline-size: min(56rem, calc(100vw - 2rem)); /* stylelint-disable-line csstree/validator */
+    max-block-size: calc(100vh - 4rem);
+    padding: 1.25rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--lyra-radius-l, 1rem);
+    background-color: var(--le-surface);
+    color: var(--le-ink);
+}
+
+.lyra-editor__dialog::backdrop {
+    background-color: rgba(10, 14, 20, .5);
+}
+
+.lyra-editor__dialoghead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: .75rem;
+}
+
+.lyra-editor__dialoghead h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.lyra-editor__librarytabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-block: .75rem;
+}
+
+.lyra-editor__librarygrid,
+.lyra-editor__mediagrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: .75rem;
+}
+
+.lyra-editor__card {
+    display: grid;
+    align-content: start;
+    gap: .25rem;
+    padding: .85rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--le-surface);
+    color: inherit;
+    text-align: start;
+}
+
+.lyra-editor__card:hover,
+.lyra-editor__card:focus-visible {
+    border-color: var(--le-primary);
+    background-color: var(--le-primary-subtle);
+}
+
+.lyra-editor__card[hidden] {
+    display: none;
+}
+
+.lyra-editor__cardbadge {
+    font-size: .6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--le-muted);
+}
+
+.lyra-editor__cardname {
+    font-weight: 700;
+}
+
+.lyra-editor__carddesc {
+    font-size: .8125rem;
+    color: var(--le-muted);
+}
+
+.lyra-editor__mediaitem {
+    display: grid;
+    gap: .25rem;
+    padding: .4rem;
+    border: 1px solid var(--le-line);
+    border-radius: var(--lyra-radius-s, .5rem);
+    background-color: var(--le-surface);
+    font-size: .75rem;
+    color: inherit;
+}
+
+.lyra-editor__mediaitem img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: .35rem;
+    background-color: var(--le-surface-2);
+}
+
+.lyra-editor__mediaitem:hover,
+.lyra-editor__mediaitem:focus-visible {
+    border-color: var(--le-primary);
+}
+
+.lyra-editor__upload {
+    position: relative;
+    cursor: pointer;
+}
+
+.lyra-section--disabled {
+    opacity: .55;
+}
+
+@media (max-width: 767.98px) {
+    .lyra-editor__body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 45vh 1fr;
+    }
+
+    .lyra-editor__devices,
+    .lyra-editor__status {
+        display: none;
+    }
 }

@@ -1,0 +1,20 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "testimonials",
+        "variant": "quote",
+        "settings": {
+            "items": [
+                {
+                    "quote": "Since we use the learning platform, onboarding takes half the time.",
+                    "name": "Dr. Ana Weber",
+                    "role": "Head of training"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle"
+        }
+    }
+}

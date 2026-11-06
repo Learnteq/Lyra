@@ -1,0 +1,14 @@
+{
+    "type": "customhtml",
+    "category": "text",
+    "variants": [
+        "default"
+    ],
+    "properties": {
+        "html": {
+            "type": "html",
+            "maxLength": 50000,
+            "default": ""
+        }
+    }
+}

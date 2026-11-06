@@ -207,3 +207,238 @@
         opacity: .6;
     }
 }
+
+// Styleguide.
+.lyra-styleguide section {
+    margin-block: 2.5rem;
+}
+
+.lyra-sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+    }
+}
+
+.lyra-sg-swatch {
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--lyra-radius-s);
+    border: 1px solid var(--lyra-line);
+}
+
+.lyra-sg-step {
+    margin-block: .25rem;
+    line-height: 1.2;
+}
+
+.lyra-sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.lyra-sg-form {
+    max-inline-size: 32rem;
+}
+
+.lyra-sg-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+// Live customizer (theme/lyra/customizer.php, embedded layout).
+.lyra-cz {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background-color: var(--lyra-surface-2);
+    color: var(--lyra-ink);
+}
+
+.lyra-cz__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border-block-end: 1px solid var(--lyra-line);
+    background-color: var(--lyra-surface);
+}
+
+.lyra-cz__title {
+    margin: 0 1rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.lyra-cz__target {
+    inline-size: auto;
+    margin-inline-end: auto;
+}
+
+.lyra-cz__devices {
+    display: flex;
+    padding: .15rem;
+    border-radius: 999px;
+    background-color: var(--lyra-surface-2);
+
+    [aria-pressed="true"] {
+        background-color: var(--lyra-surface);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    }
+}
+
+.lyra-cz__status {
+    margin: 0;
+    font-size: .875rem;
+    color: var(--lyra-ink-muted);
+}
+
+.lyra-cz__body {
+    display: grid;
+    grid-template-columns: 22rem 1fr;
+    min-block-size: 0;
+}
+
+.lyra-cz__panel {
+    overflow-y: auto;
+    padding: 1rem;
+    border-inline-end: 1px solid var(--lyra-line);
+    background-color: var(--lyra-surface);
+}
+
+.lyra-cz__group {
+    border-block-end: 1px solid var(--lyra-line);
+    padding-block: .5rem;
+
+    summary {
+        padding-block: .35rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+}
+
+.lyra-cz__field {
+    margin-block: .6rem;
+
+    label {
+        display: block;
+        margin-block-end: .25rem;
+        font-size: .875rem;
+        font-weight: 600;
+    }
+}
+
+.lyra-cz__colour {
+    display: flex;
+    gap: .5rem;
+
+    input[type="color"] {
+        flex: none;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        padding: .15rem;
+        border: 1px solid var(--lyra-line-strong);
+        border-radius: var(--lyra-radius-s);
+        background: none;
+    }
+}
+
+.lyra-cz__report {
+    margin-block-start: 1rem;
+
+    h2 {
+        font-size: 1rem;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding-block: .35rem;
+        font-size: .875rem;
+    }
+
+    .is-fail .lyra-cz__ratio {
+        color: var(--bs-danger-text-emphasis);
+    }
+}
+
+.lyra-cz__swatch {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 4px;
+    border-radius: 50%;
+}
+
+.lyra-cz__reportlabel {
+    flex: 1 1 auto;
+}
+
+.lyra-cz__note {
+    font-size: .8125rem;
+    color: var(--lyra-ink-muted);
+}
+
+.lyra-cz__canvas {
+    overflow: auto;
+    padding: 1rem;
+}
+
+.lyra-cz__frame {
+    inline-size: 100%;
+    block-size: 100%;
+    margin-inline: auto;
+    border-radius: .75rem;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 .25rem 1.5rem rgba(0, 0, 0, .12);
+
+    &[data-device="mobile"] {
+        inline-size: 390px;
+    }
+
+    iframe {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        border: 0;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .lyra-cz__body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 45vh 1fr;
+    }
+}
+
+body.lyra-editorpage #page,
+body.lyra-editorpage #page-content,
+body.lyra-editorpage #region-main-box,
+body.lyra-editorpage #region-main {
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+}

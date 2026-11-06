@@ -1,5 +1,6 @@
 {
     "type": "events",
+    "category": "courses",
     "variants": ["list", "cards", "compact"],
     "properties": {
         "eyebrow": {"type": "string", "maxLength": 80, "default": ""},

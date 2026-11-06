@@ -1,0 +1,56 @@
+{
+    "type": "team",
+    "category": "trust",
+    "variants": [
+        "grid",
+        "list"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "items": {
+            "type": "items",
+            "maxItems": 16,
+            "items": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "default": ""
+                    },
+                    "role": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "default": ""
+                    },
+                    "text": {
+                        "type": "text",
+                        "maxLength": 400,
+                        "default": ""
+                    },
+                    "image": {
+                        "type": "image",
+                        "default": ""
+                    },
+                    "url": {
+                        "type": "url",
+                        "default": ""
+                    }
+                }
+            }
+        }
+    }
+}

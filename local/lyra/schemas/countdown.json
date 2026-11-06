@@ -1,0 +1,43 @@
+{
+    "type": "countdown",
+    "category": "action",
+    "variants": [
+        "band",
+        "card"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "target": {
+            "type": "datetime",
+            "default": 0
+        },
+        "endedtext": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "buttonlabel": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+        },
+        "buttonurl": {
+            "type": "url",
+            "default": ""
+        }
+    }
+}

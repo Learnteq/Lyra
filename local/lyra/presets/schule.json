@@ -1,0 +1,121 @@
+{
+    "lyra": 1,
+    "title": "Schule: Startseite",
+    "description": "Startseite für Schulen: freundlicher Hero, Neuigkeiten, Termine, Fächer, Lernplattform-Hilfe und Kontakt.",
+    "slug": "schule",
+    "pagetype": "frontpage",
+    "seo": {
+        "description": "Lernplattform der Schule: Kurse, Termine und Hilfe."
+    },
+    "document": {
+        "schemaversion": 1,
+        "sections": [
+            {
+                "uid": "s-schero",
+                "type": "hero",
+                "variant": "centered",
+                "settings": {
+                    "eyebrow": "Lernplattform",
+                    "heading": "Willkommen in unserer digitalen Schule",
+                    "lead": "Hier finden Schülerinnen, Schüler, Eltern und Lehrkräfte alle Kurse, Termine und Materialien.",
+                    "showsearch": true,
+                    "searchplaceholder": "Kurs oder Fach suchen"
+                },
+                "style": {
+                    "spacing": "xl",
+                    "background": "subtle",
+                    "align": "center"
+                }
+            },
+            {
+                "uid": "s-scevents",
+                "type": "events",
+                "variant": "cards",
+                "settings": {
+                    "heading": "Nächste Termine",
+                    "scope": "site",
+                    "limit": 3
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-sccats",
+                "type": "categories",
+                "variant": "tiles",
+                "settings": {
+                    "heading": "Fächer und Jahrgänge",
+                    "parentid": 0,
+                    "limit": 8,
+                    "showcount": true
+                },
+                "style": {
+                    "spacing": "l",
+                    "background": "surface"
+                }
+            },
+            {
+                "uid": "s-scsteps",
+                "type": "steps",
+                "variant": "numbered",
+                "settings": {
+                    "heading": "Erste Schritte",
+                    "items": [
+                        {
+                            "title": "Anmelden",
+                            "text": "Mit den Zugangsdaten aus dem Sekretariat."
+                        },
+                        {
+                            "title": "Kurs öffnen",
+                            "text": "Ihre Kurse finden Sie im Dashboard."
+                        },
+                        {
+                            "title": "Aufgaben abgeben",
+                            "text": "Datei hochladen oder Text schreiben, fertig."
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-scfaq",
+                "type": "faq",
+                "variant": "twocolumn",
+                "settings": {
+                    "heading": "Hilfe",
+                    "items": [
+                        {
+                            "question": "Passwort vergessen?",
+                            "answer": "<p>Auf der Anmeldeseite <strong>Passwort vergessen</strong> wählen.</p>"
+                        },
+                        {
+                            "question": "Wen frage ich bei Problemen?",
+                            "answer": "<p>Die Klassenleitung oder das Medienteam der Schule.</p>"
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l",
+                    "background": "subtle"
+                }
+            },
+            {
+                "uid": "s-sccta",
+                "type": "cta",
+                "variant": "card",
+                "settings": {
+                    "heading": "Fragen an das Medienteam?",
+                    "text": "Wir helfen montags bis freitags in der zweiten großen Pause.",
+                    "primarylabel": "E-Mail schreiben",
+                    "primaryurl": "mailto:medien@example.org"
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            }
+        ]
+    }
+}

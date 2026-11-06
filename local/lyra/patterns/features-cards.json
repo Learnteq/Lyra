@@ -1,0 +1,32 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "features",
+        "variant": "cards",
+        "settings": {
+            "heading": "Why learn with us",
+            "columns": "3",
+            "items": [
+                {
+                    "icon": "clock",
+                    "title": "Short units",
+                    "text": "Lessons of 10 to 20 minutes that fit into any day."
+                },
+                {
+                    "icon": "certificate",
+                    "title": "Certificates",
+                    "text": "Proof of learning that you can share."
+                },
+                {
+                    "icon": "users",
+                    "title": "Learn together",
+                    "text": "Forums, groups and feedback from tutors."
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "background": "surface"
+        }
+    }
+}

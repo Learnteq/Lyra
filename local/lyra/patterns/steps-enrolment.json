@@ -1,0 +1,31 @@
+{
+    "category": "text",
+    "section": {
+        "type": "steps",
+        "variant": "numbered",
+        "settings": {
+            "heading": "How it works",
+            "items": [
+                {
+                    "title": "Choose a course",
+                    "text": "Browse the catalogue and read the course page."
+                },
+                {
+                    "title": "Enrol",
+                    "text": "One click, or with an enrolment key from your organisation."
+                },
+                {
+                    "title": "Learn",
+                    "text": "At your own pace, on any device."
+                },
+                {
+                    "title": "Get your certificate",
+                    "text": "Download it as soon as you complete the course."
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

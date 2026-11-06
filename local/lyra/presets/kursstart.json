@@ -1,0 +1,200 @@
+{
+    "lyra": 1,
+    "title": "Kursstart: Landingpage",
+    "description": "Landingpage für einen neuen Kurs: Hero, Countdown zum Start, Inhalte in Tabs, Ablauf, Dozierende, Stimmen, Preise und FAQ.",
+    "slug": "kursstart",
+    "pagetype": "landing",
+    "seo": {
+        "description": "Neuer Online-Kurs: Inhalte, Ablauf, Termine und Anmeldung."
+    },
+    "document": {
+        "schemaversion": 1,
+        "sections": [
+            {
+                "uid": "s-kshero",
+                "type": "hero",
+                "variant": "split",
+                "settings": {
+                    "eyebrow": "Neuer Kurs",
+                    "heading": "Barrierefreie Kurse gestalten",
+                    "lead": "In sechs Wochen lernen Sie, digitale Lernangebote für alle zugänglich zu machen. Online, praxisnah und mit Zertifikat.",
+                    "primarylabel": "Platz sichern",
+                    "primaryurl": "#preise",
+                    "secondarylabel": "Inhalte ansehen",
+                    "secondaryurl": "#inhalte",
+                    "image": "pix:demo/hero"
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-kscount",
+                "type": "countdown",
+                "variant": "band",
+                "settings": {
+                    "heading": "Kursstart",
+                    "target": 1795738516,
+                    "endedtext": "Der Kurs hat begonnen. Ein Einstieg ist noch möglich.",
+                    "buttonlabel": "Jetzt anmelden",
+                    "buttonurl": "#preise"
+                },
+                "style": {
+                    "spacing": "m",
+                    "background": "subtle"
+                }
+            },
+            {
+                "uid": "s-kstabs",
+                "type": "tabs",
+                "variant": "tabs",
+                "settings": {
+                    "eyebrow": "Inhalte",
+                    "heading": "Was Sie lernen",
+                    "items": [
+                        {
+                            "title": "Woche 1 und 2",
+                            "content": "<p>Grundlagen der Barrierefreiheit: WCAG 2.2, BITV 2.0 und die Bedürfnisse unterschiedlicher Lernender.</p>"
+                        },
+                        {
+                            "title": "Woche 3 und 4",
+                            "content": "<p>Barrierefreie Dokumente, Videos mit Untertiteln und verständliche Sprache.</p>"
+                        },
+                        {
+                            "title": "Woche 5 und 6",
+                            "content": "<p>Prüfen mit Werkzeugen und Menschen, eigenes Abschlussprojekt, Zertifikat.</p>"
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l",
+                    "anchor": "inhalte"
+                }
+            },
+            {
+                "uid": "s-kssteps",
+                "type": "steps",
+                "variant": "numbered",
+                "settings": {
+                    "heading": "So läuft der Kurs ab",
+                    "items": [
+                        {
+                            "title": "Anmelden",
+                            "text": "Platz sichern und Zugangsdaten erhalten."
+                        },
+                        {
+                            "title": "Lernen",
+                            "text": "Wöchentliche Einheiten, wann es Ihnen passt."
+                        },
+                        {
+                            "title": "Austauschen",
+                            "text": "Live-Sitzung jeden Donnerstag, 17 Uhr."
+                        },
+                        {
+                            "title": "Abschließen",
+                            "text": "Projekt einreichen, Zertifikat erhalten."
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l",
+                    "background": "surface"
+                }
+            },
+            {
+                "uid": "s-ksteam",
+                "type": "team",
+                "variant": "list",
+                "settings": {
+                    "heading": "Ihre Dozierenden",
+                    "items": [
+                        {
+                            "name": "Sara Kaya",
+                            "role": "Expertin für digitale Barrierefreiheit",
+                            "text": "Berät Hochschulen und Verwaltungen seit zehn Jahren."
+                        },
+                        {
+                            "name": "Tom Becker",
+                            "role": "Mediendidaktiker",
+                            "text": "Entwickelt Online-Kurse für Weiterbildung und Studium."
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-ksquote",
+                "type": "testimonials",
+                "variant": "quote",
+                "settings": {
+                    "items": [
+                        {
+                            "quote": "Der Kurs hat unseren Blick auf die eigenen Materialien komplett verändert.",
+                            "name": "Mira Albers",
+                            "role": "Bildungsreferentin"
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l",
+                    "background": "subtle"
+                }
+            },
+            {
+                "uid": "s-ksprice",
+                "type": "pricing",
+                "variant": "cards",
+                "settings": {
+                    "heading": "Teilnahme",
+                    "items": [
+                        {
+                            "name": "Einzelplatz",
+                            "price": "290 EUR",
+                            "period": "einmalig",
+                            "features": "Alle Kursinhalte\nLive-Sitzungen\nZertifikat",
+                            "buttonlabel": "Anmelden",
+                            "buttonurl": "/login/signup.php",
+                            "highlight": true
+                        },
+                        {
+                            "name": "Team",
+                            "price": "auf Anfrage",
+                            "features": "Ab fünf Personen\nEigener Termin möglich\nTeam-Auswertung",
+                            "buttonlabel": "Kontakt",
+                            "buttonurl": "mailto:info@example.org"
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l",
+                    "align": "center",
+                    "anchor": "preise"
+                }
+            },
+            {
+                "uid": "s-ksfaq",
+                "type": "faq",
+                "variant": "accordion",
+                "settings": {
+                    "heading": "Fragen zum Kurs",
+                    "items": [
+                        {
+                            "question": "Wie viel Zeit brauche ich pro Woche?",
+                            "answer": "<p>Rund drei Stunden, frei einteilbar.</p>"
+                        },
+                        {
+                            "question": "Brauche ich Vorkenntnisse?",
+                            "answer": "<p>Nein. Grundkenntnisse im Umgang mit Moodle reichen.</p>"
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "l",
+                    "width": "narrow"
+                }
+            }
+        ]
+    }
+}

@@ -45,6 +45,8 @@ Mustache loads partials lazily, so a partial that only exists in 5.3 is never re
 
 ## Notes on core behaviour
 
+- The visual editor uses `core/sortable_list`, `core/fragment`, `core/ajax` and native `<dialog>`; all are available unchanged in 5.2 and 5.3 (tested on both).
+
 - Moodle 5.3 brings its own password reveal button on the login form (`toggle-sensitive`); the Lyra perk skips fields that already have one and only adds the caps lock warning there.
 - `block_instances.defaultregion` is limited to 16 characters; the Lyra region names respect this.
 

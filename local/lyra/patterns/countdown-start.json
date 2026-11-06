@@ -1,0 +1,17 @@
+{
+    "category": "action",
+    "section": {
+        "type": "countdown",
+        "variant": "band",
+        "settings": {
+            "heading": "The next course starts soon",
+            "endedtext": "The course has started. You can still join.",
+            "buttonlabel": "Reserve your place",
+            "buttonurl": "/course/index.php"
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle"
+        }
+    }
+}

@@ -27,6 +27,7 @@ namespace local_lyra\local;
  * * html     rich text, cleaned with the Moodle HTML purifier on output
  * * url      absolute http(s) URL, site relative path, mailto: or #anchor
  * * image    like url, plus "pix:" references to images shipped with a plugin
+ * * datetime timestamp (0 = not set)
  * * boolean, integer (minimum, maximum), enum (enum: [...])
  * * intlist  list of positive integers (course or category ids)
  * * items    list of objects ("items": {"properties": ...}, maxItems)
@@ -109,6 +110,8 @@ final class schema {
                     : $default;
             case 'boolean':
                 return is_bool($value) ? $value : in_array($value, [1, '1', 'true', 'yes'], true);
+            case 'datetime':
+                return is_numeric($value) ? max(0, (int) $value) : $default;
             case 'integer':
                 if (!is_numeric($value)) {
                     return $default;

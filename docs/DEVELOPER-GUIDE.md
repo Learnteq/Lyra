@@ -167,3 +167,22 @@ Themes other than Lyra can show the ticker and event lists with `\local_lyra\api
 `\local_lyra\api::events_html($scope, $limit, $courseid)`.
 
 Note: `SITEID` is a string in Moodle; compare with `(int) SITEID`.
+
+## Visual editor (local_lyra 0.3.0)
+
+The editor (`amd/src/editor.js`) builds its forms from the section schemas. Labels come from the
+language pack of the section's component: `prop_<property>`, `prop_<property>_help`,
+`opt_<property>_<value>` or `opt_<value>`, `variant_<variant>`, `section_<type>_desc`. Add a
+`"category"` to the schema (`header`, `text`, `media`, `courses`, `trust`, `action`) to place a
+third party section in the library. Schema types: string, text, html, url, image, boolean, integer,
+datetime, enum, intlist, items.
+
+Live preview: the fragment `local_lyra/section` renders one unsaved section (capability
+`local/lyra:design` in the page context). Template JavaScript of a section runs inside the preview
+frame. Patterns are JSON files in `local/lyra/patterns/` (`category` + `section`).
+
+## Live customizer (theme_lyra 0.5.0)
+
+`\theme_lyra\local\customizer` lists the settings (`GROUPS`), takes labels and choices from the
+admin settings and computes the preview with `tokens::css()`, so the preview equals the saved result.
+Web services: `theme_lyra_customizer_preview`, `theme_lyra_customizer_save` (`moodle/site:config`).

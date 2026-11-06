@@ -1,0 +1,16 @@
+{
+    "category": "media",
+    "section": {
+        "type": "video",
+        "variant": "default",
+        "settings": {
+            "heading": "A short introduction",
+            "provider": "youtube",
+            "title": "Introduction video"
+        },
+        "style": {
+            "spacing": "l",
+            "align": "center"
+        }
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "type": "tabs",
+    "category": "text",
+    "variants": [
+        "tabs",
+        "accordion"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "items": {
+            "type": "items",
+            "maxItems": 8,
+            "items": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "default": ""
+                    },
+                    "content": {
+                        "type": "html",
+                        "maxLength": 8000,
+                        "default": ""
+                    }
+                }
+            }
+        }
+    }
+}

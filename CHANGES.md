@@ -1,5 +1,24 @@
 # Changes
 
+## Phase 3: local_lyra 0.3.0, theme_lyra 0.5.0 (2026-11-06)
+
+### Visual editor (local_lyra)
+- New default editor `/local/lyra/edit.php`: section list with drag and drop (`core/sortable_list`) plus keyboard buttons, settings panel generated from the section schemas (content, design, visibility), live preview in a device frame (desktop, tablet, mobile) through the fragment API (`local_lyra_output_fragment_section`), click a section in the preview to edit it.
+- Undo and redo (Ctrl+Z, Ctrl+Y), save with Ctrl+S, publish with confirmation, warning before leaving with unsaved changes.
+- Sections can be hidden on the published page without deleting them.
+- Media library: upload images (JPEG, PNG, WebP, GIF, SVG without scripts, up to 3 MB) and pick them in image fields.
+- Section library with search and categories: every section type plus 20 ready made patterns.
+- The JSON editor stays available as expert editor (`expert.php`).
+- Web services `local_lyra_save_draft`, `local_lyra_upload_media`, `local_lyra_list_media`. Sections that need a capability (custom HTML) cannot be added or changed without it, also not through the web service.
+
+### New sections (20 in total)
+- Image and text (left, right, overlapping), testimonials (cards, large quote), logos, steps (numbered, timeline), team, plans and prices, video (own file or YouTube and Vimeo with two click privacy and transcript), tabs (accessible tabs or accordion), countdown, custom HTML (own capability), divider (line, space, wave).
+- New page presets: course launch landing page and school home page.
+
+### Theme
+- Live customizer (Site administration > Appearance > Themes > Live customizer): skin, colours for light and dark mode, fonts, shape, buttons and effects with instant preview of real pages (site home, dashboard, catalogue, a course, styleguide), light and dark preview, mobile preview and live contrast check. Values use the same contrast engine as the settings pages; saving needs no theme recompilation.
+- Styleguide page (`/theme/lyra/styleguide.php`) with all common components in the current design.
+
 ## theme_lyra 0.4.0, local_lyra 0.2.0, block_lyra 0.2.0 (2026-11-06)
 
 ### Engagement (local_lyra, every feature with its own switch and settings page)

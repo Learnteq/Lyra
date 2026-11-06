@@ -26,7 +26,7 @@ use local_lyra\local\section\base;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class registry {
-    /** @var string[] Built in section classes (Phase 2 set). */
+    /** @var string[] Built in section classes. */
     public const BUILTIN = [
         section\hero::class,
         section\richtext::class,
@@ -37,6 +37,17 @@ final class registry {
         section\cta::class,
         section\faq::class,
         section\events::class,
+        section\mediatext::class,
+        section\testimonials::class,
+        section\logos::class,
+        section\steps::class,
+        section\team::class,
+        section\pricing::class,
+        section\video::class,
+        section\tabs::class,
+        section\countdown::class,
+        section\customhtml::class,
+        section\divider::class,
     ];
 
     /** @var array<string, string>|null type => class */

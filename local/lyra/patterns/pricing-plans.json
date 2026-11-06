@@ -1,0 +1,41 @@
+{
+    "category": "action",
+    "section": {
+        "type": "pricing",
+        "variant": "cards",
+        "settings": {
+            "heading": "Plans",
+            "items": [
+                {
+                    "name": "Single course",
+                    "price": "89 EUR",
+                    "period": "once",
+                    "features": "Lifetime access\nCertificate\nForum support",
+                    "buttonlabel": "Choose",
+                    "buttonurl": "/course/index.php"
+                },
+                {
+                    "name": "Team",
+                    "price": "49 EUR",
+                    "period": "per person and month",
+                    "features": "All courses\nTeam reports\nPersonal onboarding",
+                    "buttonlabel": "Talk to us",
+                    "buttonurl": "/course/index.php",
+                    "highlight": true
+                },
+                {
+                    "name": "Organisation",
+                    "price": "On request",
+                    "features": "Own learning paths\nSingle sign on\nDedicated support",
+                    "buttonlabel": "Contact",
+                    "buttonurl": "/course/index.php"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle",
+            "align": "center"
+        }
+    }
+}

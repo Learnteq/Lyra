@@ -219,6 +219,7 @@ final class page_manager {
         $document = document::normalise($document, $dropped);
         $now = time();
         $draft = $DB->get_record('local_lyra_revision', ['pageid' => $pageid, 'status' => self::DRAFT]);
+        $document = self::enforce_capabilities($pageid, $document, $draft ? $draft->document : null, $dropped);
         if ($draft) {
             $draft->document = document::encode($document);
             $draft->note = \core_text::substr($note, 0, 255) ?: $draft->note;
@@ -239,6 +240,40 @@ final class page_manager {
         }
         $DB->set_field('local_lyra_page', 'timemodified', $now, ['id' => $pageid]);
         return $dropped;
+    }
+
+    /**
+     * Sections that need a capability (for example custom HTML) can only be added or changed by
+     * people who have it. Others keep the stored version of such a section unchanged.
+     *
+     * @param int $pageid Page.
+     * @param array $document Normalised new document.
+     * @param string|null $previous Previous draft (JSON).
+     * @param array $dropped Receives dropped types.
+     * @return array Document.
+     */
+    private static function enforce_capabilities(int $pageid, array $document, ?string $previous, array &$dropped): array {
+        global $DB;
+        $contextid = (int) $DB->get_field('local_lyra_page', 'contextid', ['id' => $pageid]);
+        $context = $contextid ? \context::instance_by_id($contextid, IGNORE_MISSING) : null;
+        $context = $context ?: \context_system::instance();
+        $old = [];
+        foreach ((document::normalise($previous ?? '[]'))['sections'] as $section) {
+            $old[$section['uid']] = $section;
+        }
+        $sections = [];
+        foreach ($document['sections'] as $section) {
+            $capability = registry::get_class($section['type'])::get_required_capability();
+            if ($capability === null || has_capability($capability, $context)) {
+                $sections[] = $section;
+            } else if (isset($old[$section['uid']]) && $old[$section['uid']]['type'] === $section['type']) {
+                $sections[] = $old[$section['uid']];
+            } else {
+                $dropped[] = $section['type'];
+            }
+        }
+        $document['sections'] = $sections;
+        return $document;
     }
 
     /**

@@ -1,0 +1,19 @@
+{
+    "type": "divider",
+    "category": "text",
+    "variants": [
+        "line",
+        "space",
+        "wave"
+    ],
+    "properties": {
+        "size": {
+            "type": "enum",
+            "enum": [
+                "m",
+                "s",
+                "l"
+            ]
+        }
+    }
+}

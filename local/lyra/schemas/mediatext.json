@@ -1,0 +1,58 @@
+{
+    "type": "mediatext",
+    "category": "media",
+    "variants": [
+        "imageleft",
+        "imageright",
+        "overlap"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "text": {
+            "type": "html",
+            "maxLength": 6000,
+            "default": ""
+        },
+        "image": {
+            "type": "image",
+            "default": "pix:demo/cta"
+        },
+        "imagealt": {
+            "type": "string",
+            "maxLength": 200,
+            "default": ""
+        },
+        "primarylabel": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+        },
+        "primaryurl": {
+            "type": "url",
+            "default": ""
+        },
+        "secondarylabel": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+        },
+        "secondaryurl": {
+            "type": "url",
+            "default": ""
+        }
+    }
+}

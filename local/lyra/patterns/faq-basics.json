@@ -1,0 +1,24 @@
+{
+    "category": "text",
+    "section": {
+        "type": "faq",
+        "variant": "accordion",
+        "settings": {
+            "heading": "Frequently asked questions",
+            "items": [
+                {
+                    "question": "How do I enrol?",
+                    "answer": "<p>Open a course and choose <strong>Enrol me</strong>.</p>"
+                },
+                {
+                    "question": "Do I get a certificate?",
+                    "answer": "<p>Yes, after completing all required activities.</p>"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "width": "narrow"
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/sections/tabs
+
+    Content in tabs or as an accordion. Variants: tabs, accordion.
+
+    Example context (json):
+    {
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "hasitems": true, "accordion": false, "items": [{"id": "s-1-t0", "title": "Tab", "content": "<p>Text</p>", "first": true}]
+    }
+}}
+{{#hasheading}}
+    <header class="lyra-sectionhead">
+        {{#eyebrow}}<p class="lyra-eyebrow">{{{eyebrow}}}</p>{{/eyebrow}}
+        <{{headingtag}} id="{{headingid}}" class="lyra-sectionhead__title">{{{heading}}}</{{headingtag}}>
+        {{#intro}}<p class="lyra-lead">{{{intro}}}</p>{{/intro}}
+    </header>
+{{/hasheading}}
+{{#hasitems}}
+{{#accordion}}
+<div class="lyra-faq__items lyra-tabs--accordion">
+    {{#items}}<details class="lyra-faq__item" id="{{id}}" {{#first}}open{{/first}}><summary class="lyra-faq__question">{{{title}}}</summary><div class="lyra-faq__answer">{{{content}}}</div></details>{{/items}}
+</div>
+{{/accordion}}
+{{^accordion}}
+<div class="lyra-tabs" data-region="lyra-tabs">
+    <div class="lyra-tabs__list" role="tablist" hidden>
+        {{#items}}<button type="button" role="tab" id="{{id}}-tab" aria-controls="{{id}}" aria-selected="{{#first}}true{{/first}}{{^first}}false{{/first}}" {{^first}}tabindex="-1"{{/first}}>{{{title}}}</button>{{/items}}
+    </div>
+    {{#items}}
+    <div class="lyra-tabs__panel" id="{{id}}" role="tabpanel" aria-labelledby="{{id}}-tab" tabindex="0">
+        <h3 class="lyra-tabs__fallback">{{{title}}}</h3>
+        {{{content}}}
+    </div>
+    {{/items}}
+</div>
+{{#js}}
+require(['local_lyra/tabs'], function(Tabs) {
+    Tabs.init();
+});
+{{/js}}
+{{/accordion}}
+{{/hasitems}}

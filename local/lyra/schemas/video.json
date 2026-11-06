@@ -1,0 +1,52 @@
+{
+    "type": "video",
+    "category": "media",
+    "variants": [
+        "default",
+        "wide"
+    ],
+    "properties": {
+        "eyebrow": {
+            "type": "string",
+            "maxLength": 80,
+            "default": ""
+        },
+        "heading": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "intro": {
+            "type": "text",
+            "maxLength": 400,
+            "default": ""
+        },
+        "provider": {
+            "type": "enum",
+            "enum": [
+                "youtube",
+                "vimeo",
+                "file"
+            ]
+        },
+        "videoid": {
+            "type": "string",
+            "maxLength": 300,
+            "default": ""
+        },
+        "title": {
+            "type": "string",
+            "maxLength": 160,
+            "default": ""
+        },
+        "poster": {
+            "type": "image",
+            "default": ""
+        },
+        "transcript": {
+            "type": "html",
+            "maxLength": 20000,
+            "default": ""
+        }
+    }
+}

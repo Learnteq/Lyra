@@ -1,0 +1,122 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_lyra/editor
+
+    Visual editor: top bar, section list and settings panel, live preview in a device frame,
+    section library and media dialogs. The data for the editor is passed as JSON.
+
+    Example context (json):
+    {
+        "title": "Home", "backurl": "#", "previewurl": "#", "pageurl": "#", "experturl": "#", "metaurl": "#",
+        "revisionsurl": "#", "canpublish": true, "data": "{}"
+    }
+}}
+<div class="lyra-editor" data-region="lyra-editor">
+    <header class="lyra-editor__bar">
+        <a class="btn btn-icon lyra-editor__back" href="{{backurl}}" title="{{#str}}editor_back, local_lyra{{/str}}">
+            {{#pix}}i/previous, core{{/pix}}<span class="visually-hidden">{{#str}}editor_back, local_lyra{{/str}}</span>
+        </a>
+        <h1 class="lyra-editor__title">{{title}}</h1>
+        <div class="lyra-editor__devices" role="group" aria-label="{{#str}}editor_device, local_lyra{{/str}}">
+            <button type="button" class="btn btn-icon" data-device="desktop" aria-pressed="true" title="{{#str}}editor_desktop, local_lyra{{/str}}">{{#pix}}ui/desktop, local_lyra{{/pix}}<span class="visually-hidden">{{#str}}editor_desktop, local_lyra{{/str}}</span></button>
+            <button type="button" class="btn btn-icon" data-device="tablet" aria-pressed="false" title="{{#str}}editor_tablet, local_lyra{{/str}}">{{#pix}}ui/tablet, local_lyra{{/pix}}<span class="visually-hidden">{{#str}}editor_tablet, local_lyra{{/str}}</span></button>
+            <button type="button" class="btn btn-icon" data-device="mobile" aria-pressed="false" title="{{#str}}editor_mobile, local_lyra{{/str}}">{{#pix}}ui/mobile, local_lyra{{/pix}}<span class="visually-hidden">{{#str}}editor_mobile, local_lyra{{/str}}</span></button>
+        </div>
+        <div class="lyra-editor__history">
+            <button type="button" class="btn btn-icon" data-action="undo" disabled title="{{#str}}editor_undo, local_lyra{{/str}} (Ctrl+Z)">{{#pix}}ui/undo, local_lyra{{/pix}}<span class="visually-hidden">{{#str}}editor_undo, local_lyra{{/str}}</span></button>
+            <button type="button" class="btn btn-icon" data-action="redo" disabled title="{{#str}}editor_redo, local_lyra{{/str}} (Ctrl+Y)">{{#pix}}ui/redo, local_lyra{{/pix}}<span class="visually-hidden">{{#str}}editor_redo, local_lyra{{/str}}</span></button>
+        </div>
+        <p class="lyra-editor__status" data-region="status" role="status" aria-live="polite">{{#str}}editor_saved, local_lyra{{/str}}</p>
+        <div class="dropdown">
+            <button type="button" class="btn btn-icon" data-bs-toggle="dropdown" aria-expanded="false" title="{{#str}}editor_more, local_lyra{{/str}}">{{#pix}}i/moremenu, core{{/pix}}<span class="visually-hidden">{{#str}}editor_more, local_lyra{{/str}}</span></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{{pageurl}}" target="_blank">{{#str}}previewdraft, local_lyra{{/str}}</a></li>
+                <li><a class="dropdown-item" href="{{metaurl}}">{{#str}}editpagemeta, local_lyra{{/str}}</a></li>
+                <li><a class="dropdown-item" href="{{revisionsurl}}">{{#str}}revisions, local_lyra{{/str}}</a></li>
+                <li><a class="dropdown-item" href="{{experturl}}">{{#str}}experteditor, local_lyra{{/str}}</a></li>
+            </ul>
+        </div>
+        <button type="button" class="btn btn-secondary" data-action="save">{{#str}}savedraft, local_lyra{{/str}}</button>
+        {{#canpublish}}<button type="button" class="btn btn-primary" data-action="publish">{{#str}}publish, local_lyra{{/str}}</button>{{/canpublish}}
+    </header>
+    <div class="lyra-editor__body">
+        <aside class="lyra-editor__panel" aria-label="{{#str}}editor_panel, local_lyra{{/str}}">
+            <div class="lyra-editor__view" data-region="list-view">
+                <div class="lyra-editor__panelhead">
+                    <h2>{{#str}}editor_sections, local_lyra{{/str}}</h2>
+                    <button type="button" class="btn btn-primary btn-sm" data-action="library">{{#pix}}t/add, core{{/pix}} {{#str}}editor_addsection, local_lyra{{/str}}</button>
+                </div>
+                <ul class="lyra-editor__list" data-region="sections"></ul>
+                <p class="lyra-editor__empty" data-region="empty" hidden>{{#str}}editor_empty, local_lyra{{/str}}</p>
+                <p class="lyra-editor__hint">{{#str}}editor_hint, local_lyra{{/str}}</p>
+            </div>
+            <div class="lyra-editor__view" data-region="inspector" hidden>
+                <div class="lyra-editor__panelhead">
+                    <button type="button" class="btn btn-link px-0" data-action="closeinspector">{{#pix}}i/previous, core{{/pix}} {{#str}}editor_allsections, local_lyra{{/str}}</button>
+                </div>
+                <h2 class="lyra-editor__inspectortitle" data-region="inspector-title"></h2>
+                <div class="lyra-editor__tabs" role="tablist" aria-label="{{#str}}editor_settings, local_lyra{{/str}}">
+                    <button type="button" role="tab" id="lyra-tab-content" aria-controls="lyra-panel-content" aria-selected="true" data-tab="content">{{#str}}editor_tabcontent, local_lyra{{/str}}</button>
+                    <button type="button" role="tab" id="lyra-tab-style" aria-controls="lyra-panel-style" aria-selected="false" tabindex="-1" data-tab="style">{{#str}}editor_tabstyle, local_lyra{{/str}}</button>
+                    <button type="button" role="tab" id="lyra-tab-visibility" aria-controls="lyra-panel-visibility" aria-selected="false" tabindex="-1" data-tab="visibility">{{#str}}editor_tabvisibility, local_lyra{{/str}}</button>
+                </div>
+                <form class="lyra-editor__form" data-region="form" novalidate>
+                    <div role="tabpanel" id="lyra-panel-content" aria-labelledby="lyra-tab-content" data-panel="content"></div>
+                    <div role="tabpanel" id="lyra-panel-style" aria-labelledby="lyra-tab-style" data-panel="style" hidden></div>
+                    <div role="tabpanel" id="lyra-panel-visibility" aria-labelledby="lyra-tab-visibility" data-panel="visibility" hidden></div>
+                </form>
+            </div>
+        </aside>
+        <main class="lyra-editor__canvas">
+            <div class="lyra-editor__frame" data-region="frame" data-device="desktop">
+                <iframe src="{{previewurl}}" title="{{#str}}editor_preview, local_lyra{{/str}}" data-region="preview"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="lyra-editor__dialog lyra-editor__library" data-region="library" aria-labelledby="lyra-library-title">
+        <div class="lyra-editor__dialoghead">
+            <h2 id="lyra-library-title">{{#str}}editor_library, local_lyra{{/str}}</h2>
+            <form method="dialog"><button class="btn-close" aria-label="{{#str}}closebuttontitle{{/str}}"></button></form>
+        </div>
+        <label class="visually-hidden" for="lyra-library-search">{{#str}}editor_librarysearch, local_lyra{{/str}}</label>
+        <input id="lyra-library-search" type="search" class="form-control" data-region="library-search" placeholder="{{#str}}editor_librarysearch, local_lyra{{/str}}">
+        <div class="lyra-editor__librarytabs" role="group" aria-label="{{#str}}editor_librarycategory, local_lyra{{/str}}" data-region="library-categories"></div>
+        <div class="lyra-editor__librarygrid" data-region="library-grid"></div>
+    </dialog>
+
+    <dialog class="lyra-editor__dialog lyra-editor__media" data-region="media" aria-labelledby="lyra-media-title">
+        <div class="lyra-editor__dialoghead">
+            <h2 id="lyra-media-title">{{#str}}editor_media, local_lyra{{/str}}</h2>
+            <form method="dialog"><button class="btn-close" aria-label="{{#str}}closebuttontitle{{/str}}"></button></form>
+        </div>
+        <label class="btn btn-secondary lyra-editor__upload">
+            {{#pix}}i/upload, core{{/pix}} {{#str}}editor_upload, local_lyra{{/str}}
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" class="visually-hidden" data-region="media-upload">
+        </label>
+        <p class="lyra-editor__hint">{{#str}}editor_uploadhint, local_lyra{{/str}}</p>
+        <div class="lyra-editor__mediagrid" data-region="media-grid"></div>
+    </dialog>
+
+    <script type="application/json" data-region="editor-data">{{{data}}}</script>
+</div>
+{{#js}}
+require(['local_lyra/editor'], function(Editor) {
+    Editor.init('[data-region="lyra-editor"]');
+});
+{{/js}}

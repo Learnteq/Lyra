@@ -1,0 +1,13 @@
+{
+    "category": "text",
+    "section": {
+        "type": "divider",
+        "variant": "wave",
+        "settings": {
+            "size": "m"
+        },
+        "style": {
+            "spacing": "none"
+        }
+    }
+}

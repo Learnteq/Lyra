@@ -1,0 +1,19 @@
+{
+    "category": "header",
+    "section": {
+        "type": "hero",
+        "variant": "split",
+        "settings": {
+            "eyebrow": "Online learning",
+            "heading": "Learn what moves you forward.",
+            "lead": "Practical courses, clear learning paths and certificates that count.",
+            "primarylabel": "Browse courses",
+            "primaryurl": "/course/index.php",
+            "showsearch": true,
+            "image": "pix:demo/hero"
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}
