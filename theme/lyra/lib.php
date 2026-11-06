@@ -194,3 +194,11 @@ function theme_lyra_clean_a11y_preference($value, $preferencename): string {
 function theme_lyra_fonts_updated(): void {
     \theme_lyra\local\fonts::reset();
 }
+
+/**
+ * Setting callback for the footer logos: drop the cached logo list and reset the theme caches.
+ */
+function theme_lyra_footerlogos_updated(): void {
+    \theme_lyra\local\outputcache::reset();
+    theme_reset_all_caches();
+}

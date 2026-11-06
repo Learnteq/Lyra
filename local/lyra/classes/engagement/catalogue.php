@@ -23,7 +23,8 @@ use core_course_list_element;
  * course card and course info page data.
  *
  * Courses are read through core_course_category, which respects visibility and is cached by
- * Moodle. Filtering happens in PHP, which is fast for catalogues up to a few thousand courses.
+ * Moodle. Access and custom field filters load their data in batches (one query per 1000 courses),
+ * so the catalogue stays fast with several thousand courses.
  *
  * @package    local_lyra
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -72,9 +73,46 @@ final class catalogue {
      */
     public static function access(int $courseid): array {
         global $USER;
-        $out = ['self' => false, 'guest' => false, 'paid' => false, 'price' => '', 'enrolled' => false];
-        foreach (enrol_get_instances($courseid, true) as $instance) {
-            $now = time();
+        $out = self::access_flags(enrol_get_instances($courseid, true)) + ['enrolled' => false];
+        if (isloggedin() && !isguestuser()) {
+            $out['enrolled'] = is_enrolled(\context_course::instance($courseid), $USER, '', true);
+        }
+        return $out;
+    }
+
+    /**
+     * Enrolment flags of many courses with one query per 1000 courses (used by the access filter).
+     *
+     * @param int[] $courseids Courses.
+     * @return array courseid => ['self', 'guest', 'paid', 'price']
+     */
+    public static function access_map(array $courseids): array {
+        global $DB;
+        $bycourse = array_fill_keys($courseids, []);
+        $enabled = array_keys(enrol_get_plugins(true));
+        foreach (array_chunk($courseids, 1000) as $chunk) {
+            [$insql, $params] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED);
+            $params['status'] = ENROL_INSTANCE_ENABLED;
+            $records = $DB->get_records_select('enrol', "courseid $insql AND status = :status", $params, 'sortorder, id');
+            foreach ($records as $instance) {
+                if (in_array($instance->enrol, $enabled, true)) {
+                    $bycourse[$instance->courseid][] = $instance;
+                }
+            }
+        }
+        return array_map([self::class, 'access_flags'], $bycourse);
+    }
+
+    /**
+     * Access flags from the enabled enrolment instances of one course.
+     *
+     * @param \stdClass[] $instances Enrolment instances.
+     * @return array ['self' => bool, 'guest' => bool, 'paid' => bool, 'price' => string]
+     */
+    private static function access_flags(array $instances): array {
+        $out = ['self' => false, 'guest' => false, 'paid' => false, 'price' => ''];
+        $now = time();
+        foreach ($instances as $instance) {
             if (
                 ($instance->enrolstartdate && $instance->enrolstartdate > $now)
                     || ($instance->enrolenddate && $instance->enrolenddate < $now)
@@ -90,8 +128,28 @@ final class catalogue {
                 $out['price'] = format_float((float) $instance->cost, 2, true) . ' ' . $instance->currency;
             }
         }
-        if (isloggedin() && !isguestuser()) {
-            $out['enrolled'] = is_enrolled(\context_course::instance($courseid), $USER, '', true);
+        return $out;
+    }
+
+    /**
+     * Raw custom field values of many courses, only for the given fields (used by the field filters).
+     *
+     * @param int[] $courseids Courses.
+     * @param string[] $shortnames Field short names.
+     * @return array courseid => [shortname => raw value]
+     */
+    public static function field_map(array $courseids, array $shortnames): array {
+        $out = array_fill_keys($courseids, []);
+        $handler = \core_course\customfield\course_handler::create();
+        foreach (array_chunk($courseids, 1000) as $chunk) {
+            foreach ($handler->get_instances_data($chunk) as $courseid => $datas) {
+                foreach ($datas as $data) {
+                    $shortname = $data->get_field()->get('shortname');
+                    if (in_array($shortname, $shortnames, true) && $data->get_value() !== null) {
+                        $out[$courseid][$shortname] = (string) $data->get_value();
+                    }
+                }
+            }
         }
         return $out;
     }
@@ -127,13 +185,14 @@ final class catalogue {
                 $fieldfilters[$shortname] = $value;
             }
         }
+        $courses = array_filter($courses, static fn($c) => (int) $c->id !== (int) SITEID);
+        $ids = array_map(static fn($c) => (int) $c->id, array_values($courses));
+        $accessmap = $access !== '' ? self::access_map($ids) : [];
+        $fieldmap = $fieldfilters ? self::field_map($ids, array_keys($fieldfilters)) : [];
         $result = [];
         foreach ($courses as $course) {
-            if ((int) $course->id === (int) SITEID) {
-                continue;
-            }
             if ($access !== '') {
-                $info = self::access((int) $course->id);
+                $info = $accessmap[(int) $course->id];
                 $match = match ($access) {
                     'self' => $info['self'],
                     'guest' => $info['guest'],
@@ -145,12 +204,9 @@ final class catalogue {
                     continue;
                 }
             }
-            if ($fieldfilters) {
-                $values = self::field_values((int) $course->id);
-                foreach ($fieldfilters as $shortname => $value) {
-                    if ((string) ($values[$shortname]['raw'] ?? '') !== $value) {
-                        continue 2;
-                    }
+            foreach ($fieldfilters as $shortname => $value) {
+                if (($fieldmap[(int) $course->id][$shortname] ?? '') !== $value) {
+                    continue 2;
                 }
             }
             $result[] = $course;

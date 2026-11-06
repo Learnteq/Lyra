@@ -294,6 +294,7 @@ if ($ADMIN->fulltree) {
         0,
         ['maxfiles' => 8, 'accepted_types' => ['web_image']]
     );
+    $setting->set_updatedcallback('theme_lyra_footerlogos_updated');
     $page->add($setting);
     $settings->add($page);
 

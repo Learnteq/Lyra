@@ -101,6 +101,7 @@ $string['buttontransform_none'] = 'Wie geschrieben';
 $string['buttontransform_uppercase'] = 'Großbuchstaben';
 $string['buttonweight'] = 'Schriftstärke';
 $string['buttonweight_desc'] = 'Schriftstärke der Button-Beschriftung.';
+$string['cachedef_output'] = 'Lyra: formatierte Texte und Dateilisten jeder Seite';
 $string['capslockon'] = 'Die Feststelltaste ist aktiv.';
 $string['cardhover'] = 'Karten-Effekt';
 $string['cardhover_border'] = 'Farbiger Rahmen';

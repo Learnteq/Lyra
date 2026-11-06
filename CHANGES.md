@@ -1,12 +1,15 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.2 (2026-11-06)
 
+- Theme: announcement and footer texts are formatted once and cached (new cache definition `theme_lyra/output`), footer logos are cached until the setting is saved. Building the page layout data takes about 3.6 ms instead of 6.4 ms. Version 2026110901 for all components (new cache definition).
+- Catalogue: the access and custom field filters load enrolment methods and field values in batches instead of one query per course. With 3000 courses and both filters: 153 instead of 4340 database queries, 0.29 s instead of 0.82 s.
 - Fix: tabs, countdown and video sections lost their JavaScript when the page came from the section cache (every view after the first). Sections now declare their modules and the renderer requires them on every render.
 - Keyboard audit of 9 pages and 9 widgets:
   - The news ticker stops and scrolls like a list while a link in it has keyboard focus, so the focused link is never hidden behind the label (WCAG 2.4.11).
   - The password reveal of Lyra withdraws when Moodle adds its own reveal button later (login page showed two buttons).
   - The course index shows a visible focus outline (core only changes the text colour).
+- CI: MySQL 8.4 jobs for builder and theme in the full matrix. First full GitHub run: 37 of 37 jobs green (PHP 8.3 and 8.4, Moodle 5.2, 5.3 and main, PostgreSQL 17, MariaDB 11.4, Behat with Chrome and Firefox).
 - CI: lean matrix for pull requests, full matrix weekly and for releases; fixes for the PHPDoc, Mustache, Grunt and Moodle 5.2 Behat findings of the first GitHub run.
 
 ## 1.0.0-beta.1 (2026-11-06), Phase 5: quality assurance

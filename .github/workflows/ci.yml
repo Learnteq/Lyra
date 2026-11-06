@@ -38,7 +38,7 @@ jobs:
           case "${{ github.ref }}" in refs/tags/*) full=true;; esac
           plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
           if [ $full = true ]; then
-            m="{\"plugin\":$plugins,\"php\":[\"8.3\",\"8.4\"],\"moodle-branch\":[\"MOODLE_502_STABLE\",\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"}]}"
+            m="{\"plugin\":$plugins,\"php\":[\"8.3\",\"8.4\"],\"moodle-branch\":[\"MOODLE_502_STABLE\",\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"local/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"}]}"
           else
             m="{\"plugin\":$plugins,\"php\":[\"8.3\"],\"moodle-branch\":[\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\"],\"browser\":[\"chrome\"]}"
           fi
@@ -94,12 +94,20 @@ jobs:
           sudo locale-gen en_AU.UTF-8
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
+      - name: Start MySQL
+        # MySQL runs only in its own jobs of the full matrix, so it is started here and not as a service.
+        if: ${{ matrix.database == 'mysqli' }}
+        run: |
+          docker run -d --name mysql -p 3307:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.4 \
+            --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+          for i in $(seq 1 60); do docker exec mysql mysqladmin ping -h 127.0.0.1 --silent && break; sleep 2; done
+
       - name: Install moodle-plugin-ci
         run: |
           # block_lyra depends on local_lyra: install the builder as extra plugin for the other components.
           mkdir -p extra
           if [ "${{ matrix.plugin }}" != "local/lyra" ]; then cp -r ./plugin/local/lyra ./extra/local_lyra; fi
-          moodle-plugin-ci install --plugin ./plugin/${{ matrix.plugin }} --extra-plugins ./extra --db-host=127.0.0.1
+          moodle-plugin-ci install --plugin ./plugin/${{ matrix.plugin }} --extra-plugins ./extra --db-host=127.0.0.1 ${{ matrix.database == 'mysqli' && '--db-port=3307' || '' }}
         env:
           DB: ${{ matrix.database }}
           MOODLE_BRANCH: ${{ matrix.moodle-branch }}
