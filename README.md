@@ -53,6 +53,7 @@ Ausführliche Anleitung für Administrator:innen: [docs/ADMIN-GUIDE.de.md](docs/
 ## Qualität
 
 Tests, Barrierefreiheits-Audit, Lighthouse, Performance-Budget und Sicherheitsprüfung: siehe [docs/QA-REPORT.de.md](docs/QA-REPORT.de.md). Unterstützte Plattformen: [COMPATIBILITY.md](COMPATIBILITY.md).
+Vor dem Echtbetrieb: Prüfung auf einer Kopie der eigenen Site nach [docs/STAGING-TEST.de.md](docs/STAGING-TEST.de.md).
 
 ## Datenschutz
 
