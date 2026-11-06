@@ -51,6 +51,10 @@ release tags and on demand via "Run workflow". Changes that touch only
 Markdown or `docs/` do not start a run. Start a full run before merging
 changes to `db/`, SQL or platform specific code.
 
+## Browser checks
+
+`tests/qa` holds accessibility (axe), keyboard and load checks that run against any Moodle site with Lyra. See `tests/qa/README.md`. Run them before a release on a test site with realistic content.
+
 ## Release process
 
 1. Bump `release`, `version` and `maturity` in all four `version.php` files

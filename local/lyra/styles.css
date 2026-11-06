@@ -1372,7 +1372,8 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     font-size: .8125rem;
     text-transform: uppercase;
     letter-spacing: .04em;
-    background-color: rgba(255, 255, 255, .18);
+    /* A frame instead of a light fill: the text stays on the ticker colour, whose contrast is guaranteed. */
+    border: 1px solid currentColor;
 }
 
 .lyra-ticker--subtle .lyra-ticker__label {

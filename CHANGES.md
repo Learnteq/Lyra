@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+- Accessibility: the label of the news ticker had too little contrast on light brand colours (3.5:1); it is now framed instead of filled and keeps the contrast of the ticker colour.
+- Accessibility: event links in the calendar blocks reach the minimum target size at phone width (WCAG 2.5.8).
+- QA scripts in `tests/qa`: accessibility (axe), keyboard and load checks against any Moodle site, configured by a JSON file, passwords from environment variables, exit code 1 on findings.
+
 ## 1.0.0-beta.2 (2026-11-06)
 
 - Theme: announcement and footer texts are formatted once and cached (new cache definition `theme_lyra/output`), footer logos are cached until the setting is saved. Building the page layout data takes about 3.6 ms instead of 6.4 ms. Version 2026110901 for all components (new cache definition).

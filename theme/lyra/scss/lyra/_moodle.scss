@@ -153,3 +153,12 @@ body.lyra,
 .lyra .moremenu .nav-link[aria-current="true"] {
     border-bottom-color: var(--lyra-primary);
 }
+
+// Event links in the calendar blocks: Lyra's type scale set them closer than 24 px (WCAG 2.5.8).
+.lyra .block_calendar_upcoming [data-action="view-event"],
+.lyra .block_calendar_month [data-action="view-event"] {
+    display: inline-block;
+    max-inline-size: 100%;
+    padding-block: .2rem;
+    vertical-align: bottom;
+}

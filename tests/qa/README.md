@@ -1,0 +1,46 @@
+# Qualitätsprüfungen im Browser
+
+Drei Skripte prüfen eine laufende Moodle-Site mit Lyra im echten Browser (Playwright, Chromium). Sie ergänzen PHPUnit und Behat und wurden für den QA-Bericht (`docs/QA-REPORT.de.md`) verwendet.
+
+| Skript | Prüft | Fehlercode 1 bei |
+|---|---|---|
+| `axe.js` | Barrierefreiheit nach WCAG 2.0 bis 2.2 (A und AA) mit axe-core, hell und dunkel, mit `--mobile` in Handybreite | jedem Verstoß |
+| `keyboard.js` | Tab-Reihenfolge, sichtbarer und nicht verdeckter Fokus, Fokusfallen, Skip-Link, Befehlspalette, Tabs, FAQ, Ticker, Editor-Bibliothek | jedem Befund |
+| `load.js` | Aufrufe pro Sekunde und Antwortzeiten öffentlicher Seiten | fehlerhaften Antworten |
+
+## Einrichtung
+
+```bash
+cd tests/qa
+npm install
+npx playwright install chromium
+cp config.example.json config.json
+```
+
+In `config.json` die Adresse der Site, die Benutzernamen und die zu prüfenden Seiten eintragen (Seiten-IDs und Kurs-IDs der eigenen Testsite). Passwörter stehen nie in der Datei, sondern in Umgebungsvariablen:
+
+```bash
+export LYRA_QA_ADMIN_PASSWORD='...'
+export LYRA_QA_STUDENT_PASSWORD='...'
+```
+
+`config.json` und die Ergebnisdateien sind von Git ausgeschlossen.
+
+## Ausführen
+
+```bash
+node axe.js
+node axe.js --mobile
+node keyboard.js
+node load.js
+```
+
+Jedes Skript schreibt seine Ergebnisse zusätzlich als JSON-Datei. Eine andere Konfiguration lässt sich mit `LYRA_QA_CONFIG=/pfad/config.json`, eine andere Adresse mit `LYRA_QA_BASE=https://...` wählen.
+
+## Hinweise
+
+- Nur gegen Test- oder Staging-Sites ausführen, nie gegen den Echtbetrieb: Der Lasttest erzeugt viele Aufrufe; die anderen Prüfungen ändern keine Daten.
+- Engagement-Popups werden vor jeder Prüfung mit Escape geschlossen.
+- Wechselt der Fokus in die Vorschau von Editor oder Customizer (iframe), sieht der Tastaturtest nur den Rahmen; das fokussierte Element in der Vorschau hat seinen eigenen Fokusring.
+- Der Lasttest misst relativ: Werte nur auf demselben Server vergleichen, zum Beispiel Lyra gegen Boost.
+- Automatische Prüfungen finden nur einen Teil der Barrieren. Sie ersetzen keinen Test mit Screenreader und keinen BITV-Test.

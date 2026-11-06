@@ -56,7 +56,7 @@ Volle Matrix auf `main`: **37 von 37 Jobs grün.**
 
 - PHPUnit, Behat mit Chrome und Firefox (inklusive JavaScript-Szenarien), PHPDoc-, Template- und JavaScript-Prüfung, Clean-Room-Audit.
 - PHP 8.3 und 8.4, Moodle 5.2 und 5.3, PostgreSQL 17 und MariaDB 11.4, dazu Moodle main als Frühwarnung.
-- MySQL 8.4 ist ab beta.2 in der vollen Matrix; das erste Ergebnis kommt mit dem Release-Lauf.
+- Release-Lauf von beta.2: **39 von 39 Jobs grün**, darunter MySQL 8.4 für Baukasten und Theme.
 
 Der erste Lauf hatte Befunde gefunden, die lokal nicht geprüft wurden: 7 PHPDoc-Angaben, 9 JavaScript-Warnungen, 4 ungültige Template-Beispiele und 2 Behat-Szenarien, die auf Moodle 5.2 Funktionen von 5.3 voraussetzten. Alle sind behoben.
 
@@ -103,9 +103,18 @@ Ohne Filter: 84 Abfragen, 0,17 s. Die Ergebnisse beider Versionen sind für alle
 
 Gemessen mit Excimer auf der Landingpage, je 60 Aufrufe. Lyra braucht rund 10 ms mehr pro Seite als Boost (82 gegenüber 72 ms). Davon entfallen in beta.2 3,6 ms auf die Layoutdaten (beta.1: 6,4 ms; Ankündigung und Footer werden jetzt zwischengespeichert). Der Rest entsteht beim Darstellen der zusätzlichen Bereiche (Mega-Menü, Footer, Barrierefreiheits-Panel, Ticker). Lyra stellt pro Seite eine Datenbankabfrage mehr als Boost.
 
+## Wiederholbare Prüfungen
+
+Die Skripte für Barrierefreiheit (axe), Tastatur und Last liegen in `tests/qa` und lassen sich gegen jede Testsite ausführen (Anleitung in `tests/qa/README.md`). Ein Lauf nach beta.2 auf 10 Seiten fand zwei weitere Punkte, beide behoben:
+- Das Label "News" im Ticker hatte auf hellen Markenfarben zu wenig Kontrast (3,5:1).
+- Termin-Links im Kalenderblock lagen in Handybreite zu dicht (23 statt 24 px Abstand).
+
+Danach: axe 0 Verstöße (Desktop und Handy, hell und dunkel), Tastaturtest ohne Befund, Lasttest ohne Fehler.
+
+Hinweis zur Startseite: Mit mehreren tausend Kursen wird Moodles eigene Kursliste der Startseite langsam (rund 960 Datenbankabfragen, in Boost identisch). Empfehlung: auf der Startseite statt "Liste aller Kurse" den Lyra-Katalog oder eine Builder-Seite verwenden.
+
 ## Nicht geprüft oder offen
 
-- MySQL: ab beta.2 in der vollen CI-Matrix, Ergebnis steht aus.
 - Safari (Firefox läuft in der CI).
 - KI-Schreibassistent mit echtem KI-Anbieter (keiner in der Testumgebung).
 - Katalog mit deutlich mehr als 10.000 Kursen (getestet bis 3000).
