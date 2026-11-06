@@ -1,6 +1,6 @@
-# Qualitätsbericht Lyra 1.0.0-beta.2
+# Qualitätsbericht Lyra 1.0.0-beta.3
 
-Stand: 6. November 2026 (1.0.0-beta.2). Gegenüber beta.1 ergänzt: GitHub-CI, Tastatur-, Last- und Skalierungstest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 6. November 2026 (1.0.0-beta.3). Gegenüber beta.1 ergänzt: GitHub-CI, Tastatur-, Last- und Skalierungstest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
 
 ## Zusammenfassung
 
