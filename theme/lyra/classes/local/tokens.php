@@ -159,27 +159,32 @@ final class tokens {
                 $primary = colour::ensure_contrast($brand, $onprimary, colour::AA_TEXT);
             }
         }
+        // Tinted backgrounds (sections with "subtle" background, chips): text roles must reach AA there too.
+        $isdarkcanvas = colour::luminance($canvas) < 0.2;
+        $subtle = colour::mix($isdarkcanvas ? $surface : '#ffffff', $primary, $isdarkcanvas ? 0.22 : 0.09);
         // Body text: WCAG AAA (7:1) on page background and on surfaces.
         $ink = colour::satisfy($ink, [[$canvas, colour::AAA_TEXT], [$surface, colour::AAA_TEXT]]) ?? $ink;
         // Links: AA on both backgrounds and, so that underlines are not needed, 3:1 against body
         // text (WCAG technique G183). If no variant of the brand colour can do both, links keep
         // their underline (--lyra-link-decoration).
         $linkcolour = colour::satisfy($primary, [
-            [$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT], [$ink, colour::LINK_TO_TEXT],
+            [$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT], [$subtle, colour::AA_TEXT], [$ink, colour::LINK_TO_TEXT],
         ]);
         // Prefer an underline over a link colour that drifted far from the brand (ratio > 1.8).
         $linkunderline = $linkcolour === null || colour::contrast($linkcolour, $primary) > 1.8;
         if ($linkunderline) {
-            $linkcolour = colour::satisfy($primary, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT]]) ?? $ink;
+            $linkcolour = colour::satisfy($primary, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT],
+                [$subtle, colour::AA_TEXT]]) ?? $ink;
         }
         $linkhover = colour::mix($linkcolour, $ink, 0.35);
         $muted = colour::satisfy(colour::mix($ink, $canvas, 0.32), [
-            [$canvas, colour::MUTED_TEXT], [$surface, colour::MUTED_TEXT],
+            [$canvas, colour::MUTED_TEXT], [$surface, colour::MUTED_TEXT], [$subtle, colour::AA_TEXT],
         ]) ?? $ink;
         $line = colour::mix($ink, $canvas, 0.86);
         $linestrong = colour::satisfy(colour::mix($ink, $canvas, 0.6), [[$canvas, colour::AA_UI], [$surface, colour::AA_UI]])
             ?? $ink;
-        $accentstrong = colour::satisfy($accent, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT]]) ?? $ink;
+        $accentstrong = colour::satisfy($accent, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT],
+            [$subtle, colour::AA_TEXT]]) ?? $ink;
         $isdark = colour::luminance($canvas) < 0.2;
         $tintbase = $isdark ? $surface : '#ffffff';
         $focus = colour::satisfy($isdark ? colour::mix($primary, '#ffffff', 0.3) : $linkcolour, [

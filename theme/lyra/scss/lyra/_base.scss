@@ -74,6 +74,20 @@ a {
     }
 }
 
+// Inside muted or lead text the G183 contrast to the surrounding text is not guaranteed:
+// links there are always underlined (WCAG 1.4.1).
+body.lyra {
+    .lyra-lead,
+    .text-muted,
+    .text-body-secondary,
+    .dimmed_text,
+    .form-text {
+        a:not(.btn) {
+            text-decoration-line: underline;
+        }
+    }
+}
+
 .btn,
 .nav-link,
 .dropdown-item,

@@ -225,6 +225,14 @@
         --bs-badge-border-radius: var(--lyra-radius-chip);
     }
 
+    // Bootstrap pairs the primary colour with a fixed white label; with light brand colours
+    // (and in dark mode) the label must come from the contrast engine.
+    .text-bg-primary,
+    .badge.bg-primary {
+        color: var(--lyra-on-primary) !important; // stylelint-disable-line declaration-no-important
+        background-color: var(--lyra-primary) !important; // stylelint-disable-line declaration-no-important
+    }
+
     .input-group > .form-control,
     .input-group > .form-select,
     .input-group > .btn {

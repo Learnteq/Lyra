@@ -1357,6 +1357,8 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
 }
 
 .lyra-ticker a {
+    display: inline-block;
+    padding-block: .25rem;
     color: inherit;
     text-decoration: underline;
     text-underline-offset: .2em;
@@ -1412,8 +1414,11 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
 }
 
 .lyra-ticker__toggle {
+    position: relative;
+    z-index: 1;
     flex: none;
     color: inherit;
+    background-color: inherit;
 }
 
 .lyra-ticker__toggle .icon {
@@ -1427,6 +1432,11 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
 
 .lyra-ticker.is-paused .lyra-ticker__play {
     display: inline;
+}
+
+/* Keep the pause button clear of the floating drawer toggles of Boost based themes (WCAG 2.5.8). */
+#page.drawers .lyra-ticker {
+    padding-inline-end: 3.5rem;
 }
 
 @keyframes lyra-ticker {
@@ -2847,7 +2857,7 @@ body.lyra-editorpage #region-main {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .04em;
-    color: var(--lyra-accent-deep, var(--bs-success-text-emphasis));
+    color: var(--lyra-accent-strong, var(--bs-success-text-emphasis));
 }
 
 .lyra-catcard__title {
