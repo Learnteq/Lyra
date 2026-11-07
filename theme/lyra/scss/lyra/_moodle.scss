@@ -206,3 +206,36 @@ html[data-bs-theme="dark"] .lyra {
 html[data-bs-theme="dark"] .pagelayout-login #page {
     background: var(--lyra-canvas);
 }
+
+// Tertiary navigation on phones: the page selector (a heading sized dropdown on Moodle 5.0
+// and 5.1) and the action buttons wrap instead of running off the screen.
+@media (max-width: 575.98px) {
+    .lyra .tertiary-navigation {
+        .d-flex,
+        .row {
+            flex-wrap: wrap;
+            row-gap: .5rem;
+        }
+
+        .navitem,
+        .tertiary-navigation-selector {
+            min-inline-size: 0;
+            max-inline-size: 100%;
+        }
+
+        .tertiary-navigation-selector .dropdown-toggle {
+            max-inline-size: 100%;
+            white-space: normal;
+            text-align: start;
+            hyphens: auto;
+        }
+    }
+
+    // Filter actions (participants and other report filters) and the "Collapse all" link
+    // of the course page: Lyra's larger touch targets need a second line on narrow phones.
+    .lyra .filter-group > .d-flex,
+    .lyra .course-section-header {
+        flex-wrap: wrap;
+        row-gap: .5rem;
+    }
+}
