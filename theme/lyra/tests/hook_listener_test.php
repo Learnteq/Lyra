@@ -39,8 +39,11 @@ final class hook_listener_test extends \advanced_testcase {
             $this->assertSame('dark', hook_listener::dark_mode_fallback((object) ['darkmodefallback' => 'dark']));
             $this->assertSame('off', hook_listener::dark_mode_fallback((object) ['darkmodefallback' => 'purple']));
             $CFG->branch = '503';
-            $this->assertSame('off', hook_listener::dark_mode_fallback((object) ['darkmodefallback' => 'dark']),
-                'Core colour modes win from Moodle 5.3');
+            $this->assertSame(
+                'off',
+                hook_listener::dark_mode_fallback((object) ['darkmodefallback' => 'dark']),
+                'Core colour modes win from Moodle 5.3'
+            );
         } finally {
             $CFG->branch = $branch;
         }

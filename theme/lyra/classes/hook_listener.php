@@ -94,8 +94,9 @@ final class hook_listener {
         if (self::dark_mode_fallback($config) === 'system') {
             // Runs before the first paint, so pages do not flash light first. No request, no storage.
             $html .= '<script>(function(){var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");'
-                . 'if(!m){return;}var d=document.documentElement,a=function(){if(m.matches){d.setAttribute("data-bs-theme","dark");}'
-                . 'else{d.removeAttribute("data-bs-theme");}};a();m.addEventListener("change",a);})();</script>' . "\n";
+                . 'if(!m){return;}var d=document.documentElement,a=function(){'
+                . 'if(m.matches){d.setAttribute("data-bs-theme","dark");}else{d.removeAttribute("data-bs-theme");}};'
+                . 'a();m.addEventListener("change",a);})();</script>' . "\n";
         }
         $hook->add_html($html);
     }
