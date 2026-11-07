@@ -20,8 +20,7 @@
 // Exit code 1 when violations are found.
 
 const fs = require('fs');
-const {chromium} = require('playwright');
-const {config, dismissPopups, goto, login} = require('./lib');
+const {browserType, config, dismissPopups, goto, login} = require('./lib');
 
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const mobile = process.argv.includes('--mobile');
@@ -29,7 +28,7 @@ const out = process.argv.slice(2).find((a) => a.endsWith('.json')) || 'axe-resul
 
 (async() => {
     const cfg = config();
-    const browser = await chromium.launch();
+    const browser = await browserType().launch();
     const results = [];
     for (const scheme of ['light', 'dark']) {
         const contexts = {};
