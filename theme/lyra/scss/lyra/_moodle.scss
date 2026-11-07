@@ -229,6 +229,13 @@ html[data-bs-theme="dark"] .lyra {
         color: var(--lyra-ink);
     }
 
+    // Footer help button (bg-secondary is a fixed light grey on Moodle 5.0 to 5.2).
+    .btn-footer-popover {
+        background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
+        border: 1px solid var(--lyra-line);
+        color: var(--lyra-ink);
+    }
+
     // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
     .text-dark:not([class*="bg-"]) {
         color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix (found on the live site): when links must be underlined (dark mode with some brand colours, or the setting "always underline"), buttons, the main menu and the logo were underlined too. Controls stay without underline now.
+- Fix: the footer help button was light grey with a light icon in dark mode on Moodle 5.0 to 5.2.
 - Accessibility: the show and hide icons in table headers (participants list) are at least 24 px high (WCAG 2.5.8).
 - Live site checked with beta.6 in light and dark mode on 20 pages: no contrast findings.
 - Phones: the bulk action menus of the participants list and the user list, and the assignment grading table, no longer widen the page (0 px overflow at 320 and 375 px). The gradebook overview scrolls sideways like in Boost.
