@@ -1,6 +1,6 @@
 # Compatibility
 
-Status: 1.0.0-beta.3+moodle50 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-06.
+Status: 1.0.0-beta.4+moodle50 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-06.
 
 This is the maintenance branch `MOODLE_500_STABLE` for Moodle 5.0 and 5.1. Moodle 5.2 and 5.3
 are supported by `main`.

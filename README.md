@@ -5,7 +5,7 @@ Live-Customizer und Editor-Erweiterung.
 
 > **Dies ist der Zweig `MOODLE_500_STABLE` für Moodle 5.0 und 5.1.** Für Moodle 5.2 und 5.3
 > gilt der Hauptzweig `main`. Releases dieses Zweigs tragen den Zusatz `+moodle50`
-> (zum Beispiel `1.0.0-beta.3+moodle50`). Funktionen und Korrekturen entstehen zuerst in
+> (zum Beispiel `1.0.0-beta.4+moodle50`). Funktionen und Korrekturen entstehen zuerst in
 > `main` und werden hierher übernommen.
 
 Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL v3 oder später.
@@ -14,10 +14,10 @@ Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL
 
 | Komponente | Verzeichnis im Repository | Installationsort in Moodle | Status |
 |---|---|---|---|
-| `theme_lyra` | `theme/lyra` | `theme/lyra` | 1.0.0-beta.3+moodle50 |
-| `local_lyra` | `local/lyra` | `local/lyra` | 1.0.0-beta.3+moodle50 |
-| `block_lyra` | `blocks/lyra` | `blocks/lyra` | 1.0.0-beta.3+moodle50 |
-| `tiny_lyra` | `tiny/lyra` | `lib/editor/tiny/plugins/lyra` | 1.0.0-beta.3+moodle50 |
+| `theme_lyra` | `theme/lyra` | `theme/lyra` | 1.0.0-beta.4+moodle50 |
+| `local_lyra` | `local/lyra` | `local/lyra` | 1.0.0-beta.4+moodle50 |
+| `block_lyra` | `blocks/lyra` | `blocks/lyra` | 1.0.0-beta.4+moodle50 |
+| `tiny_lyra` | `tiny/lyra` | `lib/editor/tiny/plugins/lyra` | 1.0.0-beta.4+moodle50 |
 
 Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
 
