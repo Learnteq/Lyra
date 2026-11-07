@@ -32,7 +32,7 @@ Notes:
 | Platform | Tested |
 |---|---|
 | Moodle 5.0.11 (build 20261005), PHP 8.3, PostgreSQL 16 | install, upgrade, PHPUnit (84 tests), browser check of 20 pages as visitor, learner and admin without PHP or JavaScript errors, axe on 10 pages light and dark, desktop and phone (0 violations), keyboard check (no findings) |
-| Moodle 5.1, PHP 8.2 and 8.4, PostgreSQL 14, MariaDB 10.11, MySQL 8.4 | CI matrix of this branch |
+| Moodle 5.0 and 5.1, PHP 8.2 and 8.4, PostgreSQL 15 (5.1 minimum, 5.0 needs 14), MariaDB 10.11, MySQL 8.4 | CI matrix of this branch |
 
 ## Differences between Moodle 5.0/5.1 and 5.2 handled by this branch
 
@@ -41,7 +41,7 @@ Notes:
 | Course index drawer heading | no `theme_boost/courseindexdrawerheading` | partial exists | rendered only with `lyra.compat.moodle52` |
 | Drawer toggle icons | `t/index_drawer`, `t/blocks_drawer` | `e/sidebar_left`, `e/sidebar_right` | chosen by `lyra.compat.moodle52` |
 | Tertiary navigation | overflow menu is a `url_select` (`core/url_select`) | `select_menu` (`core/tertiary_navigation_selector`) | detected by type in `layout/drawers.php` |
-| Code location | no `public/` folder | web code under `public/` | install paths without `public/` |
+| Code location | 5.0: no `public/` folder; 5.1: web code under `public/` | web code under `public/` | install path depends on the Moodle version |
 
 ## Overrides and copies of core code
 
