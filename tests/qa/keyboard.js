@@ -24,8 +24,7 @@
 // sees the iframe element; the focused element inside the preview has its own focus ring.
 
 const fs = require('fs');
-const {chromium} = require('playwright');
-const {config, dismissPopups, goto, login} = require('./lib');
+const {browserType, config, dismissPopups, goto, login} = require('./lib');
 
 const MAXTABS = 80;
 
@@ -167,7 +166,7 @@ const widgets = async(page, cfg) => {
 
 (async() => {
     const cfg = config();
-    const browser = await chromium.launch();
+    const browser = await browserType().launch();
     const report = [];
     for (const target of cfg.pages) {
         const ctx = await browser.newContext({viewport: {width: 1280, height: 800}});
