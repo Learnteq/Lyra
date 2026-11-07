@@ -44,9 +44,38 @@ Bei jeder Änderung an der Oberfläche werden die Bilder neu erzeugt, damit die 
 
 ```bash
 node docs-screenshots.js
+node docs-screenshots.js docs-shots.admin.json ../../docs/images/admin
+node docs-screenshots.js docs-shots.builder.json ../../docs/images/builder
+node docs-screenshots.js docs-shots.lehrende.json ../../docs/images/lehrende
 ```
 
-Welche Bilder entstehen, steht in `docs-shots.lernende.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker).
+Für die Bilder der Lehrenden braucht die Konfiguration einen Benutzer `teacher` (Lehrende:r im Kurs mit der ID 2).
+
+Das Bild zum Dark Mode auf Moodle 5.0 bis 5.2 entsteht gegen eine 5.0-Testsite (eigene Konfiguration in `LYRA_QA_CONFIG`):
+
+```bash
+node docs-screenshots.js docs-shots.admin50.json ../../docs/images/admin
+```
+
+Welche Bilder entstehen, steht in den Dateien `docs-shots.*.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`, `scroll`, `hide` zum Ausblenden von Ticker und Ankündigung) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker).
+
+## In Firefox und Safari (WebKit) prüfen
+
+Alle Prüfungen laufen standardmäßig mit Chromium. Mit `LYRA_QA_BROWSER` wählen Sie eine andere Browser-Engine:
+
+```bash
+npx playwright install firefox webkit
+```
+
+```bash
+LYRA_QA_BROWSER=firefox node axe.js axe-firefox.json
+```
+
+```bash
+LYRA_QA_BROWSER=webkit node keyboard.js keyboard-webkit.json
+```
+
+`webkit` ist die Engine von Safari. Sie zeigt Darstellungsfehler zuverlässig, ersetzt aber nicht den kurzen Test von Hand in Safari auf Mac und iPhone (siehe `docs/STAGING-TEST.de.md`, Abschnitt 6). Unter Windows läuft `webkit` ebenfalls, Safari selbst nicht.
 
 ## Hinweise
 

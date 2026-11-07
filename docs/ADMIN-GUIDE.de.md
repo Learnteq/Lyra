@@ -1,6 +1,8 @@
 # Lyra: Leitfaden für Administrator:innen
 
-Stand: Version 0.1.0 (Theme). Der Page Builder folgt in späteren Versionen.
+Stand: Version 1.0.0-beta.5. Diese Anleitung beschreibt das Design (theme_lyra) und die Einstellungen. Seiten gestalten, Formulare, Events, den Inhaltsblock und die Texteditor-Bausteine erklärt die **[Builder-Anleitung](BUILDER-GUIDE.de.md)**. Was Lernende sehen, steht in der **[Anleitung für Lernende](LEARNER-GUIDE.de.md)**.
+
+Orange Rahmen mit Nummern in den Bildern markieren die Stellen, auf die sich die nummerierten Schritte beziehen.
 
 ## 1. Grundidee
 
@@ -13,17 +15,26 @@ Seitenaufruf direkt ausgegeben, daher gilt:
 
 ## 2. Einrichtungsassistent
 
-Nach dem Aktivieren erscheint für Administrator:innen unten rechts ein Hinweis. Der Assistent
-(`/theme/lyra/setup.php`) fragt vier Dinge ab:
+Nach dem Aktivieren erscheint für Administrator:innen unten rechts ein Hinweis "Geben Sie Ihrer Website mit dem Lyra-Einrichtungsassistenten einen eigenen Auftritt".
 
-1. **Logo**: wird in der Moodle-Logo-Einstellung gespeichert (gilt auch für App und E-Mails).
-2. **Skin**: Learnteq, Hochschule, Unternehmensakademie, Schule oder Kursmarktplatz.
-3. **Markenfarbe**: optional; leer bedeutet "Farbe des Skins".
-4. **Header- und Login-Design**.
+![Einrichtungsassistent mit dem ersten Schritt Logo](images/admin/01-assistent.png)
 
-"Später" blendet den Hinweis dauerhaft aus.
+1. Klicken Sie im Hinweis auf **Einrichtung starten**. Alternativ: *Darstellung > Lyra > Marke > Einrichtungsassistent* oder `/theme/lyra/setup.php`.
+2. **Logo** (1): Datei hochladen, am besten SVG oder PNG mit transparentem Hintergrund. Lyra speichert es in der Logo-Einstellung von Moodle, so erscheint es auch in der App und in E-Mails.
+3. **Skin**: Learnteq, Hochschule, Unternehmensakademie, Schule oder Kursmarktplatz. Ein Skin setzt Farben, Schriften, Radius, Dichte und Schatten auf einmal.
+4. **Markenfarbe**: optional; leer bedeutet "Farbe des Skins".
+5. **Header- und Login-Design** wählen und speichern.
+
+Alles lässt sich später ändern. **Später** im Hinweis blendet ihn dauerhaft aus.
 
 ## 3. Einstellungen (Website-Administration > Darstellung > Lyra)
+
+![Lyra-Einstellungen mit Reitern, Skin-Auswahl und Speichern](images/admin/02-einstellungen.png)
+
+1. Öffnen Sie *Website-Administration > Darstellung > Designs > Lyra*. Die Einstellungen sind auf **Reiter** (1) verteilt (Übersicht in der Tabelle unten).
+2. Im Reiter **Marke** wählen Sie den **Skin** (2).
+3. Jeder Reiter hat unten **Änderungen speichern** (3). Speichern Sie, bevor Sie den Reiter wechseln.
+4. Farben, Schriften und Layout wirken sofort, ohne Caches zu leeren. Wer lieber direkt auf der Seite gestaltet, nutzt den Live-Customizer (Abschnitt 3e).
 
 | Tab | Inhalt |
 |---|---|
@@ -34,7 +45,8 @@ Nach dem Aktivieren erscheint für Administrator:innen unten rechts ein Hinweis.
 | Footer | Layout, Über-uns-Text, Linkspalten, Social Media, rechtliche Links, Copyright, Sprachauswahl, Partnerlogos |
 | Login | Design (geteilt, zentriert, Vollbild), Bild, Überschrift, Text |
 | Kursseiten | Kurs-Header (Bild, Fortschritt, Lehrende), Fokus-Modus |
-| Katalog, Builder | Hinweise; die Funktionen kommen mit dem Lyra Builder (local_lyra) |
+| Katalog, Builder | Hinweise und Links zu den Einstellungen des Lyra Builders |
+| Elemente, Buttons & Effekte, Barrierefreiheit, Block-Regionen, Komfort | siehe Abschnitte 3a, 3b und 3d |
 | Erweitert | Eigenes CSS (sofort wirksam), eigenes SCSS (mit Neukompilierung) |
 
 Leere Felder bedeuten immer "Wert aus dem Skin". So können Sie einen Skin wählen und nur
@@ -129,35 +141,9 @@ Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterst
 
 ## 3c. Lyra Builder (local_lyra) und Lyra-Inhaltsblock (block_lyra)
 
-**Seiten verwalten**: *Website-Administration > Darstellung > Lyra Builder > Seiten*.
+Seiten anlegen, der visuelle Editor, Sections, Veröffentlichen und Revisionen, die eigene Startseite, Landingpages, der Block "Lyra-Inhalt" und die Lyra-Bausteine im Texteditor sind Schritt für Schritt mit Bildern in der **[Builder-Anleitung](BUILDER-GUIDE.de.md)** beschrieben.
 
-1. **Neue Seite**: Titel, Adresse (Slug), Seitentyp und optional eine Startvorlage wählen
-   (z. B. "Learnteq: Startseite").
-2. **Bearbeiten**: In dieser Version mit dem Experten-Editor (JSON). Jede Eingabe wird gegen das
-   Schema des Section-Typs geprüft; unsichere Links und Skripte werden entfernt. Der visuelle Editor
-   mit Drag and Drop folgt in der nächsten Version.
-3. **Entwurf ansehen** zeigt die Seite, wie sie nach dem Veröffentlichen aussieht; Sections, die für
-   Sie aufgrund von Sichtbarkeitsregeln verborgen wären, sind markiert.
-4. **Veröffentlichen**: Erst dann sehen Besucher:innen die Änderungen. Frühere Fassungen bleiben unter
-   *Revisionen* erhalten (die letzten 30) und lassen sich als Entwurf wiederherstellen.
-5. **Export/Import**: Seiten als JSON-Datei sichern oder auf eine andere Website übertragen.
-
-**Startseite**: *Lyra Builder > Einstellungen > Startseite* wählt die veröffentlichte Seite. Im Modus
-"Ersetzen" werden die Standardinhalte der Moodle-Startseite ausgeblendet. Hinweis: In Moodle 5.3 muss
-die Startseite aktiviert sein (*Darstellung > Navigation*, "Startseite aktivieren"), sonst leitet
-Moodle nicht angemeldete Personen zur Anmeldung um.
-
-**Landingpages**: Jede veröffentlichte Seite ist unter `/local/lyra/page.php?slug=...` erreichbar
-(optional nur für angemeldete Personen, mit Meta-Beschreibung und "noindex").
-
-**Inhaltsblock**: Den Block "Lyra-Inhalt" im Bearbeitungsmodus auf Dashboard, Kurs- oder
-Kategorieseiten hinzufügen und in den Blockeinstellungen eine Seite (z. B. vom Typ "Blockinhalt")
-wählen.
-
-**Sections (Version 0.1.0)**: Hero (mit Kurssuche), Text, Vorteile, Kurs-Grid (echte Kurse, auch als
-Karussell), Kategorie-Kacheln, Kennzahlen (manuell oder live gezählt), Call to Action, FAQ.
-Pro Section: Abstand, Hintergrund (u. a. Markenverlauf), Breite, Ausrichtung, Anker, Ausblenden pro
-Bildschirmgröße und Sichtbarkeitsregeln (angemeldet/Gäste, Rollen, Kohorten, Sprachen, Zeitraum).
+Hier nur, wo die Einstellungen liegen: *Website-Administration > Darstellung > Lyra Builder* mit den Seiten **Seiten**, **Einstellungen** (Startseite), **News-Ticker**, **Pop-ups und Ankündigungen**, **Kurs-Begrüßung**, **Gamification**, **Lernerfolg**, **Kurskatalog**, **Formular**, **KI-Schreibassistent** und **Events**.
 
 ## 3d. Neu ab theme_lyra 0.4.0 und local_lyra 0.2.0
 
@@ -175,6 +161,15 @@ Lyra ergänzt die gewählten Layouts um vier Regionen: **Band unter dem Header**
 Meldungen je Zeile, optional mit Link (`Text|URL`), getrennt für Gäste und angemeldete Personen. Optional werden Website-Ankündigungen ergänzt. Der Ticker hält bei Maus und Tastaturfokus an und hat eine Pause-Taste; bei reduzierter Bewegung läuft er nicht.
 
 ### Lyra Builder > Pop-ups und Ankündigungen
+
+![Einstellungen Pop-ups und Ankündigungen](images/admin/04-popups.png)
+
+1. Öffnen Sie *Lyra Builder > Pop-ups und Ankündigungen*.
+2. Setzen Sie den Haken bei **Pop-up vor der Anmeldung aktivieren** (1).
+3. Tragen Sie **Titel** (2) und Text ein, optional eine Schaltfläche mit Link.
+4. Speichern. Zum Abschalten den Haken wieder entfernen.
+
+Optionen im Überblick:
 - **Pop-up vor der Anmeldung**: auf Anmeldeseite und Startseite.
 - **Ankündigung nach der Anmeldung**: auf Dashboard und Startseite oder auf jeder Seite.
 - Häufigkeit: einmal, einmal pro Sitzung, einmal am Tag, bei jedem Aufruf. Ein geänderter Text erscheint erneut. Zeitfenster mit "Anzeigen ab" und "Anzeigen bis" (z. B. `2026-12-01 08:00`).
@@ -202,15 +197,7 @@ Nach dem Aktivieren:
 ## 3e. Neu in Phase 3: Visueller Editor, Section-Bibliothek, Live-Customizer
 
 ### Seiten visuell bearbeiten
-Website-Administration > Darstellung > Lyra Builder > Seiten > **Bearbeiten** öffnet den visuellen Editor:
-- **Links** die Sections der Seite. Reihenfolge per Drag and Drop am Griff oder mit den Pfeil-Schaltflächen ändern. Weitere Schaltflächen: ausblenden (bleibt erhalten, erscheint aber nicht auf der veröffentlichten Seite), duplizieren, löschen.
-- **Klick auf eine Section** (in der Liste oder in der Vorschau) öffnet ihre Einstellungen mit den Reitern **Inhalt**, **Gestaltung** (Abstand, Hintergrund, Breite, Ausrichtung, Anker, auf Geräten ausblenden) und **Sichtbarkeit** (Zielgruppe, Rollen, globale Gruppen, Sprachen, Zeitraum).
-- **Rechts** die Live-Vorschau; oben zwischen Desktop, Tablet und Mobil umschalten.
-- **Hinzufügen** öffnet die Section-Bibliothek: fertige Bausteine (mit Beispielinhalt) und leere Sections, mit Suche und Kategorien. Neue Sections werden hinter der ausgewählten eingefügt.
-- **Bilder**: in Bildfeldern "Auswählen" öffnet die Mediathek mit Upload. Hochgeladene Bilder sind öffentlich abrufbar (damit sie auch auf öffentlichen Landingpages funktionieren); bitte keine vertraulichen Bilder hochladen und immer einen Alternativtext ergänzen.
-- **Tastenkürzel**: Strg+S speichert den Entwurf, Strg+Z macht rückgängig, Strg+Y stellt wieder her.
-- **Veröffentlichen** macht den Entwurf sichtbar. Ältere Fassungen bleiben unter "Revisionen".
-- Der bisherige JSON-Editor ist im Menü "Mehr" als **Experten-Editor** erreichbar.
+Siehe [Builder-Anleitung](BUILDER-GUIDE.de.md), Abschnitte 2 bis 6.
 
 ### Neue Section-Typen
 Bild und Text, Stimmen, Logos, Schritte, Team, Angebote und Preise, Video, Tabs, Countdown, Eigenes HTML, Trenner.
@@ -218,6 +205,15 @@ Bild und Text, Stimmen, Logos, Schritte, Team, Angebote und Preise, Video, Tabs,
 - **Eigenes HTML** braucht die Berechtigung `local/lyra:managecustomhtml` (Risiko: XSS). Sie ist standardmäßig keiner Rolle zugewiesen.
 
 ### Live-Customizer (Darstellung > Designs > Live-Customizer)
+
+![Live-Customizer mit Geräte- und Farbmodus-Umschaltern](images/admin/03-customizer.png)
+
+1. Öffnen Sie *Darstellung > Designs > Live-Customizer*. Links die Einstellungen, rechts eine echte Seite Ihrer Website. Oben wählen Sie, welche Seite angezeigt wird.
+2. Mit **Desktop / Mobil** (1) prüfen Sie die Handy-Ansicht.
+3. Mit **Hell / Dunkel** (2) prüfen Sie den Dark Mode.
+4. Ändern Sie Skin, Farben, Schriften und Formen. Die Vorschau zeigt alles sofort, noch ohne Wirkung für Besucher:innen.
+5. **Änderungen speichern** (3) übernimmt sie für alle. **Änderungen verwerfen** setzt auf den gespeicherten Stand zurück.
+
 Skin, Farben (hell und dunkel), Schriften, Formen, Buttons und Effekte ändern und sofort auf echten Seiten sehen: Startseite, Dashboard, Kurskatalog, ein Kurs und der Styleguide. Umschalter für Hell/Dunkel und Mobil. Die **Kontrastprüfung** zeigt live, ob Texte, Links und Buttons WCAG 2.2 AA erreichen; ist eine Markenfarbe für Button-Texte zu hell oder zu dunkel, nutzt Lyra automatisch eine zugängliche Variante und erklärt das. **Änderungen verwerfen** setzt auf den gespeicherten Stand zurück, **Änderungen speichern** übernimmt sie sofort (ohne Neuaufbau des Theme-Caches).
 
 ### Styleguide
@@ -226,6 +222,14 @@ Skin, Farben (hell und dunkel), Schriften, Formen, Buttons und Effekte ändern u
 ## 3f. Neu in Phase 4
 
 ### Schriftenbibliothek (Darstellung > Designs > Schriftenbibliothek)
+
+![Schriftenbibliothek mit Schriftkarten](images/admin/07-schriften.png)
+
+1. Öffnen Sie *Darstellung > Designs > Schriftenbibliothek*.
+2. Tippen Sie einen eigenen **Beispieltext** ein und filtern Sie nach Art (geometrisch, mit Serifen, leicht lesbar ...).
+3. Wählen Sie auf einer Schriftkarte **Für Überschriften** oder **Für Fließtext**.
+4. Eigene Schriften laden Sie über **Eigene Schriften hochladen** (1).
+
 - **Standard**: Der Learnteq-Skin nutzt die Hausschrift Poppins für Überschriften und Fließtext. Solange unter "Farben und Schriften" bei Überschrift und Fließtext "Aus dem Skin" gewählt ist, bleibt das so.
 - **21 mitgelieferte Schriften** (alle unter SIL Open Font License, auf Ihrer Website gespeichert, keine Anfragen an Google Fonts oder andere Dienste): serifenlose, geometrische, Serifen-, besonders gut lesbare (Lexend, Andika, Atkinson) und eine Festbreitenschrift.
 - Auf der Seite **Schriftenbibliothek** sehen Sie jede Schrift mit eigenem Beispieltext und wählen sie mit einem Klick für Überschriften oder Fließtext. Auch der Live-Customizer bietet alle Schriften an.
@@ -233,12 +237,20 @@ Skin, Farben (hell und dunkel), Schriften, Formen, Buttons und Effekte ändern u
 - Geladen werden nur die gewählten Schriften, aufgeteilt in Latein und Latein erweitert.
 
 ### Kurskatalog (Lyra Builder > Kurskatalog)
+
+![Einstellungen Kurskatalog](images/admin/05-katalog.png)
+
+1. Öffnen Sie *Lyra Builder > Kurskatalog*. **Kurskatalog aktivieren** (1) ist standardmäßig an.
+2. Optional: **Kursfelder auf Karten und als Filter** (2) mit den Kurznamen eigener Kursfelder, zum Beispiel `dauer,niveau`.
+3. Speichern. Der Katalog ist unter `/local/lyra/catalogue.php` erreichbar.
+
 - Aufruf unter `/local/lyra/catalogue.php` mit Suche, Kategorie, Zugang (Selbsteinschreibung, Gastzugang, kostenfrei, kostenpflichtig), Sortierung und Seitenblättern. Funktioniert auch ohne JavaScript.
 - **Kursfelder**: Kurznamen benutzerdefinierter Kursfelder eintragen (zum Beispiel `dauer,niveau`). Sie erscheinen auf den Karten, Auswahlmenü-Felder zusätzlich als Filter.
 - **Kursinfoseite**: Nicht eingeschriebene Personen landen auf einer Infoseite mit Beschreibung, Eckdaten, Gliederung, Lehrenden, Terminen und dem passenden Button (Einschreiben, Gastzugang, Anmelden).
 - **Statt der Moodle-Kursliste**: Optional führt `/course/index.php` zum Katalog (nicht für Personen, die Kursbereiche verwalten).
 
 ### Formulare (Section "Formular" im visuellen Editor)
+Schritt für Schritt: [Builder-Anleitung](BUILDER-GUIDE.de.md), Abschnitt 8.
 - Fertiger Baustein "Kontaktformular" in der Bibliothek. Feldtypen: Text, E-Mail, langer Text, Auswahlmenü, Kontrollkästchen, Datum, Telefon, Zahl.
 - **Einwilligung**: Text für die Einwilligungs-Checkbox eintragen (Zweck und Löschfrist nennen). Ohne Text wird keine Checkbox gezeigt.
 - **Speicherung**: Einsendungen werden nach der eingestellten Frist (Standard 180 Tage) automatisch gelöscht. Optional geht jede Einsendung zusätzlich per E-Mail an eine Adresse.
@@ -246,11 +258,19 @@ Skin, Farben (hell und dunkel), Schriften, Formen, Buttons und Effekte ändern u
 - **Einsendungen** ansehen, herunterladen (CSV, Excel, ODS, JSON, HTML, PDF) und löschen: Seiten-Liste > "Einsendungen" (Berechtigung `local/lyra:viewsubmissions`, Standard: Manager:innen).
 
 ### KI-Schreibassistent (Lyra Builder > KI-Schreibassistent, standardmäßig aus)
+
+![Einstellung KI-Schreibassistent](images/admin/06-ki.png)
+
+1. Richten Sie zuerst einen KI-Anbieter ein: *Website-Administration > Allgemein > KI > KI-Anbieter*, zum Beispiel Anthropic, mit API-Schlüssel und der Aktion "Text erzeugen".
+2. Öffnen Sie *Lyra Builder > KI-Schreibassistent* und setzen Sie den Haken bei **KI-Schreibassistent aktivieren** (1). Speichern.
+3. Geben Sie `local/lyra:useaiassist` nur den Rollen, die den Assistenten nutzen sollen (Standard: Manager:in).
+
 - Voraussetzung: ein KI-Anbieter unter Website-Administration > Allgemein > KI mit aktivierter Aktion "Text erzeugen".
 - Im visuellen Editor erscheint an Textfeldern "KI": neu schreiben, verbessern, kürzen, einfache Sprache, einladender, übersetzen, optional mit eigener Anweisung. Der Vorschlag wird erst nach "Text übernehmen" eingesetzt.
 - Datenschutz: Lyra nutzt ausschließlich das Moodle-KI-Subsystem; es gelten dessen Anbieter, Protokollierung und die KI-Richtlinie, die jede Person einmal bestätigt.
 
 ### Lyra-Bausteine im Texteditor (tiny_lyra)
+Schritt für Schritt mit Bild: [Builder-Anleitung](BUILDER-GUIDE.de.md), Abschnitt 11.
 Im TinyMCE-Editor gibt es die Schaltfläche **Lyra-Bausteine** (und im Menü Einfügen): Hinweisboxen (Information, Tipp, Achtung, Wichtig, Lernziele), Hervorhebungsbox, zwei oder drei Spalten, aufklappbare Abschnitte, nummerierte Schritte und Button-Links. Die Bausteine sehen auch in anderen Themes ordentlich aus. Freigabe über die Berechtigung `tiny/lyra:use`.
 
 ## 4. Dark Mode
@@ -259,14 +279,19 @@ Die Dark-Mode-Farben stellen Sie im Tab *Farben & Schrift* unter "Dark Mode" ein
 
 **Moodle 5.3 und neuer:** Lyra verwendet die Farbmodus-Funktion von Moodle.
 
-1. *Website-Administration > Darstellung > Boost > Farbmodi aktivieren* einschalten.
-2. Standardmodus wählen: Hell, Dunkel oder System (folgt dem Gerät).
-3. Personen wählen ihren Modus im Header.
+![Boost-Einstellungen, Reiter Experimentelle Einstellungen, Farbmodus](images/admin/08-farbmodi-53.png)
+
+1. Öffnen Sie *Website-Administration > Darstellung > Designs > Boost*, Reiter **Experimentelle Einstellungen**.
+2. Setzen Sie den Haken bei **Farbmodus aktivieren** (1).
+3. Wählen Sie den **Standardmäßigen Farbmodus** (2): Hell, Dunkel oder System (folgt dem Gerät). Speichern.
+4. Personen wählen ihren Modus im Header über das Symbol mit dem halben Kreis.
 
 **Moodle 5.0, 5.1 und 5.2:** Diese Versionen haben keine eigenen Farbmodi. Lyra bringt sie mit, standardmäßig sind sie aus.
 
+![Lyra-Einstellung Dark Mode auf dieser Moodle-Version](images/admin/09-darkmode-50.png)
+
 1. *Website-Administration > Darstellung > Lyra*, Tab *Farben & Schrift*, Abschnitt "Dark Mode".
-2. Einstellung **Dark Mode auf dieser Moodle-Version** wählen:
+2. Einstellung **Dark Mode auf dieser Moodle-Version** (1) wählen:
    - **Aus (immer hell):** wie bisher.
    - **Dem Gerät folgen:** dunkel, wenn Betriebssystem oder Browser der Besuchenden auf dunkel stehen. Ein Wechsel am Gerät wirkt sofort, ohne neues Laden der Seite.
    - **Immer dunkel:** alle Seiten dunkel.

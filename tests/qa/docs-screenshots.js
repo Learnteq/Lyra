@@ -19,11 +19,11 @@
 // refers to. Run against a test site with demo content after every change, so that the guides
 // always show the current version. Usage: node docs-screenshots.js [shots.json] [outdir]
 // Default shots: docs-shots.lernende.json, default outdir: ../../docs/images/lernende.
+// Admin guide: node docs-screenshots.js docs-shots.admin.json ../../docs/images/admin
 
 const fs = require('fs');
 const path = require('path');
-const {chromium} = require('playwright');
-const {config, dismissPopups, goto, login} = require('./lib');
+const {browserType, config, dismissPopups, goto, login} = require('./lib');
 
 const shotsfile = process.argv[2] || path.join(__dirname, 'docs-shots.lernende.json');
 const outdir = process.argv[3] || path.join(__dirname, '..', '..', 'docs', 'images', 'lernende');
@@ -80,7 +80,7 @@ const mark = async(page, marks) => {
  * Run the steps of a shot.
  *
  * @param {Object} page Playwright page.
- * @param {Array} steps List of {click}, {press}, {type}, {wait}, {scroll}.
+ * @param {Array} steps List of {click}, {press}, {type}, {wait}, {scroll}, {hide}.
  */
 const run = async(page, steps) => {
     for (const step of steps || []) {
@@ -91,7 +91,15 @@ const run = async(page, steps) => {
         } else if (step.type) {
             await page.keyboard.type(step.type);
         } else if (step.scroll) {
-            await page.locator(step.scroll).first().scrollIntoViewIfNeeded();
+            await page.locator(step.scroll).first().evaluate((el) => {
+                el.scrollIntoView({block: 'start', behavior: 'instant'});
+                window.scrollBy({top: -150, behavior: 'instant'}); // Room for the fixed header and the heading.
+            });
+        } else if (step.hide) {
+            // Leave out page furniture that does not belong to the step (ticker, announcement).
+            await page.evaluate((sel) => document.querySelectorAll(sel).forEach((el) => {
+                el.style.display = 'none';
+            }), step.hide);
         }
         await page.waitForTimeout(step.wait || 400);
     }
@@ -101,7 +109,7 @@ const run = async(page, steps) => {
     const cfg = config();
     const shots = JSON.parse(fs.readFileSync(shotsfile, 'utf8'));
     fs.mkdirSync(outdir, {recursive: true});
-    const browser = await chromium.launch();
+    const browser = await browserType().launch();
     let failed = 0;
     for (const shot of shots) {
         const viewport = shot.mobile ? {width: 390, height: 844} : {width: 1280, height: shot.height || 800};

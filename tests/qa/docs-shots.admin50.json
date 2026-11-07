@@ -1,0 +1,25 @@
+[
+  {
+    "file": "09-darkmode-50.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=themesettinglyra",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "click": "a[href=\"#theme_lyra_colours\"]",
+        "wait": 1000
+      },
+      {
+        "scroll": "#admin-darkmodefallback"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#admin-darkmodefallback",
+        "n": 1
+      }
+    ]
+  }
+]

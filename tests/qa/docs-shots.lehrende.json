@@ -1,0 +1,105 @@
+[
+  {
+    "file": "01-kursmenue.png",
+    "user": "teacher",
+    "path": "/course/view.php?id=2",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "click": ".secondary-navigation .dropdown-toggle",
+        "wait": 700
+      }
+    ],
+    "marks": [
+      {
+        "selector": ".secondary-navigation .dropdown-menu a[href*=\"welcome.php\"]",
+        "n": 1
+      },
+      {
+        "selector": ".secondary-navigation .dropdown-menu a[href*=\"events.php\"]",
+        "n": 2
+      }
+    ]
+  },
+  {
+    "file": "02-begruessung.png",
+    "user": "teacher",
+    "path": "/local/lyra/welcome.php?id=2",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main h2",
+        "wait": 2500
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#fitem_id_enabled, #region-main input[name=\"enabled\"][type=\"checkbox\"]",
+        "n": 1
+      },
+      {
+        "selector": "#fitem_id_title",
+        "n": 2
+      },
+      {
+        "selector": "#fitem_id_content_editor",
+        "n": 3
+      },
+      {
+        "selector": "#fitem_id_frequency",
+        "n": 4
+      }
+    ]
+  },
+  {
+    "file": "03-kurs-events.png",
+    "user": "teacher",
+    "path": "/local/lyra/events.php?courseid=2",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#region-main .btn-primary",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "04-bausteine.png",
+    "user": "teacher",
+    "path": "/local/lyra/event_edit.php?courseid=2",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#fitem_id_description_editor",
+        "wait": 4000
+      },
+      {
+        "click": "button[aria-label=\"Lyra-Bausteine\"]",
+        "wait": 800
+      }
+    ],
+    "marks": [
+      {
+        "selector": "button[aria-label=\"Lyra-Bausteine\"]",
+        "n": 1
+      },
+      {
+        "selector": ".tox-menu",
+        "n": 2
+      }
+    ]
+  }
+]

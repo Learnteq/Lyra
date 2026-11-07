@@ -115,6 +115,8 @@ Mit NVDA und Firefox unter Windows sowie VoiceOver und Safari auf Mac oder iPhon
 
 Auf einem Mac und einem iPhone: Startseite, Landingpage, Katalog, Kurs, Login, Editor und Customizer einmal durchklicken, Dark Mode einmal einschalten.
 
+Vorher automatisch: die Skripte aus Abschnitt 5 mit `LYRA_QA_BROWSER=webkit` und `LYRA_QA_BROWSER=firefox` ausführen (Installation siehe `tests/qa/README.md`). Sie finden Kontrast-, Tastatur- und Darstellungsfehler in der Safari- und Firefox-Engine, bevor jemand von Hand testet.
+
 ### BITV-Test
 
 Für eine verlässliche Aussage zur Barrierefreiheit einen BITV-Test bei einer Prüfstelle beauftragen. Der QA-Bericht (`docs/QA-REPORT.de.md`) und die Ergebnisse aus Abschnitt 5 dienen als Grundlage.
