@@ -83,6 +83,8 @@ changes to `db/`, SQL or platform specific code.
 * Clean room: no code, assets, names or texts taken from other themes.
 * GPL v3 or later, header `@copyright 2026 Learnteq UG (haftungsbeschränkt)`.
 * Code and comments in English, admin documentation in German, strings in EN and DE.
+* User guides have guided steps with screenshots. Every change to the interface updates the guides and
+  regenerates the screenshots with `tests/qa/docs-screenshots.js`.
 * Do not use the en dash character in texts, strings or docs.
 * No core hacks: hooks and overrides only, each override listed in `COMPATIBILITY.md`.
 * Every new feature can be enabled, configured and disabled.
