@@ -45,6 +45,24 @@
     }
 }
 
+// Moodle 5.0 and 5.1 style the login box as a card of its own (padding, shadow, fixed 500px width
+// from md). Inside the Lyra card that gave a double frame and overflowed narrow screens.
+.pagelayout-login .lyra-login .login-container {
+    inline-size: auto !important; // stylelint-disable-line declaration-no-important
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+
+    // Language menu and cookie notice share a row: let them wrap on narrow screens.
+    .d-flex {
+        flex-wrap: wrap;
+        row-gap: .5rem;
+    }
+}
+
 .lyra-login .login-container .login-form .login-input-wrapper .form-control {
     background-color: var(--lyra-surface-2);
 
