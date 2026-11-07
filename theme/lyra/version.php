@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_lyra';
-$plugin->version = 2026110903;
+$plugin->version = 2026110904;
 $plugin->requires = 2025041400;
 $plugin->supported = [500, 501];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '1.0.0-beta.4+moodle50';
+$plugin->release = '1.0.0-beta.5+moodle50';
 $plugin->dependencies = [
     'theme_boost' => 2025041400,
 ];
