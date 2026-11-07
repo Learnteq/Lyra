@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.5 (2026-11-07)
 
 - Dark mode on Moodle 5.0 to 5.2: new setting "Dark mode on this Moodle version" (off, follow the device, always dark; off by default). Moodle 5.3 keeps using its own colour modes. Navigation, course tabs, section titles, quotes and the login background are readable in dark mode on these versions (axe: 0 findings in light and dark on 5.0 and 5.3).
 - Fix (staging test): region names in editing mode showed `[[region-...]]` instead of the name.
