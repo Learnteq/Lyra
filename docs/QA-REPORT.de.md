@@ -135,6 +135,35 @@ Geprüft am 7. November 2026 mit beta.6 und der Einstellung "Dark Mode auf diese
 
 Ergebnis: keine Kontrastfehler. Gefunden und behoben: Die Symbole zum Ein- und Ausblenden von Tabellenspalten waren 23 px hoch (jetzt 24 px). Übrig bleibt ein Hinweis aus dem Moodle-Kern in den Nachrichten (in Boost identisch).
 
+## Staging-Prüfliste auf der Live-Site (M1, 7. November 2026)
+
+Durchgeführt mit dem Testkonto (Admin-Rolle) auf learnteq.de/lms, Moodle 5.0, Lyra beta.6, Dark Mode "Dem Gerät folgen". Testinhalte waren als solche benannt und wurden danach gelöscht (Seiten, Einsendung, Event, Block). Es wurden keine Einladungen verschickt.
+
+| Nr. | Ergebnis |
+|---|---|
+| D1 | ok: Startseite, Dashboard, Meine Kurse, Kurs, Forum, Katalog, Landingpage, Lernerfolg, Events. Befund: Auf Landingpages ist im Hauptmenü "Startseite" markiert (offen, gering) |
+| D2 | ok für Forum (einzige Aktivität auf der Live-Site); weitere Aktivitäten auf der 5.0-Testsite geprüft |
+| D3 | nicht zutreffend: außer Lyra keine Fremd-Plugins installiert |
+| D4 | ok nach Korrektur: Buttons, Menü und Logo waren im Dark Mode unterstrichen, der Hilfe-Knopf war hell auf hell (behoben, kommt mit dem nächsten Release); axe 20 Seiten hell und dunkel ohne Kontrastfehler |
+| D5 | ok in der Handy-Emulation (390 px), kein Überlauf; echtes Gerät steht aus (M4) |
+| D6 | ok nach Korrektur: Buttons druckten fast unsichtbar, Hilfe-Knopf wurde mitgedruckt (behoben) |
+| D7 | ok: Live-Customizer lädt mit Vorschau (nichts gespeichert) |
+| B1 | ok: Seite aus Vorlage angelegt, veröffentlicht, 8 Sections angezeigt |
+| B2 | ok: Suche mit und ohne Treffer, Kursinfoseite mit Anmelde-Button |
+| B3 | ok nach Korrektur: Einsendung gespeichert, Spam-Falle unsichtbar und nicht erreichbar. Befunde: Bausteine der Bibliothek nur mit englischen Beispieltexten (jetzt auch auf Deutsch), "1 Einsendungen" (behoben) |
+| B4 | ok nach Korrektur: Event angelegt, Zusage gezählt (4 von 5 frei). Befund: Kalender-Export (.ics) brach mit einem Fehler ab (behoben) |
+| B5 | ok: Lyra-Bausteine im Editor mit allen sechs Bausteinen |
+| B6 | ok: Block "Lyra-Inhalt" auf dem eigenen Dashboard, Inhalt "Anstehende Events" zeigt das Event |
+| B7 | ok: Ticker anhalten per Knopf; Ein- und Ausschalten wurde nicht geprüft, um Besuchende nicht zu stören |
+| R1 | ok: Trainer:in nur Begrüßung und Block, Teilnehmer:in keine Lyra-Rechte, Manager:in alle Builder-Rechte |
+| R2 | ok: unveröffentlichte Seite liefert für Gäste "Seite nicht gefunden" |
+| R3 | ok: alle vier Plugins im Datenschutz-Register; Export und Löschung durch die automatischen Datenschutz-Tests abgedeckt |
+| R4 | Befund außerhalb von Lyra: jede Seite lädt MathJax von cdn.jsdelivr.net (Moodle-Filter, Entscheidung M7). Sonst keine fremden Server |
+| L1 | ok: Serverantwort 430 bis 660 ms, Seiten nach 0,5 bis 1,1 s geladen; Gast-Startseite 3,3 s wegen 1,5 MB Bildern |
+| L2 | ok: Tastatur (Skip-Link zuerst, keine Fokusfalle, Befehlspalette, FAQ, Ticker, Editor). Der Lasttest läuft absichtlich nicht gegen die Live-Site |
+
+Hinweis für weitere Tests: Der Hoster begrenzt die Zahl der Anfragen ("Too Many Requests"). Automatische Prüfungen brauchen Pausen zwischen den Seiten; normale Besuche sind nicht betroffen (frischer Besuch: 0 von 44 Anfragen abgelehnt).
+
 ## Nicht geprüft oder offen
 
 - Safari (Firefox läuft in der CI; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in der Safari-Engine).
