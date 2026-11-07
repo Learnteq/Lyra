@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Dark mode on Moodle 5.0 to 5.2: new setting "Dark mode on this Moodle version" (off, follow the device, always dark; off by default). Moodle 5.3 keeps using its own colour modes. Navigation, course tabs, section titles, quotes and the login background are readable in dark mode on these versions (axe: 0 findings in light and dark on 5.0 and 5.3).
+- Fix (staging test): region names in editing mode showed `[[region-...]]` instead of the name.
+- Fix (staging test): on phones the level chip and focus button pushed the user menu off the screen; they are hidden below 576 px, the edit switch below 360 px.
+- Fix: "Mein Lernerfolg" overflowed phone screens on Moodle 5.0 (progress ring); the tertiary navigation selector of Moodle 5.0 and 5.1, filter actions and the "Collapse all" link wrap on phones.
+- Fix: past events were dimmed below the required text contrast; only the date badge turns grey now.
+- Docs: MathJax filter loads from a CDN (Moodle core, how to avoid it); sample figures in the "Learnteq Startseite" preset must be replaced.
 - GitHub: actions pinned to commits, read-only token by default, no persisted checkout credentials, job time limits, Composer and npm cache, one release run per release with SHA256 checksums, release notes filled from `CHANGES.md`, grouped monthly Dependabot updates, `SECURITY.md`, `.gitattributes` and a guide for the repository settings (`docs/GITHUB-SETTINGS.de.md`).
 - CI uses fewer Actions minutes: no runs on merges, release tags run the lean matrix, the full matrix runs only on demand before a release.
 - Guide for learners with guided steps and 12 screenshots; `tests/qa/docs-screenshots.js` regenerates them with numbered markers.

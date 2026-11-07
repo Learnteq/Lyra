@@ -6,7 +6,7 @@ Dauer: etwa ein Arbeitstag für die Einrichtung und die Prüfliste, dazu die Pr�
 
 ## 1. Staging-Site vorbereiten
 
-1. **Kopie anlegen:** Datenbank und `moodledata` der Live-Site auf einen eigenen Server kopieren. Gleiche Moodle-Version wie live (5.2 oder 5.3), gleiche PHP-Version.
+1. **Kopie anlegen:** Datenbank und `moodledata` der Live-Site auf einen eigenen Server kopieren. Gleiche Moodle-Version wie live (5.0 bis 5.3; für 5.0 und 5.1 die Releases mit `+moodle50`), gleiche PHP-Version.
 2. **`config.php` der Kopie anpassen:**
    - `$CFG->wwwroot` auf die Staging-Adresse setzen.
    - `$CFG->noemailever = true;` damit keine E-Mails an echte Personen gehen.
@@ -34,7 +34,7 @@ Jeden Punkt als Admin und, wo angegeben, als Lehrende und Lernende prüfen. Erge
 | D1 | Startseite, Dashboard, Kursübersicht, ein großer Kurs, ein Kurs mit vielen Aktivitäten sehen ordentlich aus | alle | |
 | D2 | Alle auf der Site genutzten Aktivitätstypen (Test, Aufgabe, Forum, H5P, Fremd-Plugins) sind lesbar und bedienbar | Lernende | |
 | D3 | Fremd-Plugins mit eigenem Layout (zum Beispiel Kursformate, Blöcke, Berichte) | Admin | |
-| D4 | Dark Mode: dieselben Seiten, keine unlesbaren Texte | alle | |
+| D4 | Dark Mode: dieselben Seiten, keine unlesbaren Texte. Moodle 5.0 bis 5.2: vorher Lyra-Einstellung "Dark Mode auf dieser Moodle-Version" auf "Dem Gerät folgen" stellen (Admin-Anleitung, Abschnitt 4) | alle | |
 | D5 | Handy (echtes Gerät): Navigation, Kurs, Aktivität, Login | Lernende | |
 | D6 | Druckansicht einer Textseite | Lernende | |
 | D7 | Eigene Logos, Farben und Schriften im Live-Customizer setzen und speichern | Admin | |
@@ -43,7 +43,7 @@ Jeden Punkt als Admin und, wo angegeben, als Lehrende und Lernende prüfen. Erge
 
 | Nr. | Prüfung | Rolle | Ergebnis |
 |---|---|---|---|
-| B1 | Landingpage aus einer Vorlage anlegen, mit echten Texten und Bildern füllen, veröffentlichen | Admin | |
+| B1 | Landingpage aus einer Vorlage anlegen, mit echten Texten und Bildern füllen, Beispielzahlen der Section "Kennzahlen" ersetzen, veröffentlichen | Admin | |
 | B2 | Kurskatalog mit allen echten Kursen: Suche, Filter, Sortierung, Kursinfoseite | Besuchende | |
 | B3 | Kontaktformular: absenden, Einsendung ansehen, Benachrichtigung (in den Logs, da E-Mail aus) | Admin | |
 | B4 | Event anlegen, Einladung verschicken, Anmeldung als Lernende, Kalenderexport | Lehrende, Lernende | |
@@ -58,7 +58,7 @@ Jeden Punkt als Admin und, wo angegeben, als Lehrende und Lernende prüfen. Erge
 | R1 | Lehrende ohne Admin-Rechte sehen den Builder nur, wenn ihnen die Berechtigung gegeben wurde | Lehrende | |
 | R2 | Nicht veröffentlichte Seiten sind für Lernende nicht sichtbar | Lernende | |
 | R3 | Datenexport und Löschung (Datenschutz-Anfragen) für eine Testperson mit Formular- und Event-Daten | Admin | |
-| R4 | Netzwerk-Tab im Browser: keine Anfragen an fremde Server beim Seitenaufruf | Admin | |
+| R4 | Netzwerk-Tab im Browser: keine Anfragen an fremde Server beim Seitenaufruf. Anfragen an `cdn.jsdelivr.net` kommen vom Moodle-Filter MathJax, nicht von Lyra (Admin-Anleitung, Abschnitt 7) | Admin | |
 
 ### Leistung
 

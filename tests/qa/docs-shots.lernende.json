@@ -208,6 +208,16 @@
     "file": "12-handy.png",
     "user": "student",
     "path": "/my/",
-    "mobile": true
+    "mobile": true,
+    "marks": [
+      {
+        "selector": ".lyra-header__toggler",
+        "n": 1
+      },
+      {
+        "selector": "[data-region=\"usermenu\"]",
+        "n": 2
+      }
+    ]
   }
 ]
