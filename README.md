@@ -42,6 +42,7 @@ von Lyra wird empfohlen.
 5. Optional: Dark Mode unter *Darstellung > Boost > Farbmodi* aktivieren. Lyra nutzt den Moodle-Mechanismus.
 
 Ausführliche Anleitung für Administrator:innen: [docs/ADMIN-GUIDE.de.md](docs/ADMIN-GUIDE.de.md).
+Anleitung für Lernende, zum Weitergeben an Teilnehmende: [docs/LEARNER-GUIDE.de.md](docs/LEARNER-GUIDE.de.md).
 
 ## Für Entwickler:innen
 
