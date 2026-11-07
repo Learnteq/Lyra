@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Phones: the bulk action menus of the participants list and the user list, and the assignment grading table, no longer widen the page (0 px overflow at 320 and 375 px). The gradebook overview scrolls sideways like in Boost.
+- Docs: English short guide for administrators (`docs/ADMIN-GUIDE.en.md`).
 - Update path checked on Moodle 5.0: beta.3 to beta.6 step by step with real content, no data loss.
 
 ## 1.0.0-beta.6 (2026-11-07)
