@@ -49,11 +49,12 @@ GitHub Actions minutes are paid for this private repository, so CI is kept lean:
 | Trigger | Matrix |
 |---|---|
 | Pull request | lean: every component on Moodle 5.0, PHP 8.2, PostgreSQL, Behat with Chrome (4 jobs) |
-| Merge into `MOODLE_500_STABLE` | none, the pull request already tested that state |
-| Release tag | lean (4 jobs) plus the release build |
+| Merge into `MOODLE_500_STABLE`, push of a branch | none, the pull request already tested that state |
+| Release tag | none; publishing the release runs one short build job (ZIPs, checksums, version check) |
 | "Run workflow" | full matrix of the chosen branch; run it once before each release |
 
 Work is tested locally first. Pull requests are opened in batches, when a release is planned.
+Repository settings and release steps: `docs/GITHUB-SETTINGS.de.md`.
 
 ## Browser checks
 

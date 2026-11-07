@@ -1,6 +1,14 @@
 version: 2
 updates:
+  # Keeps the pinned action commits current. One grouped pull request per month at most,
+  # so updates cost one CI run.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

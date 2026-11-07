@@ -2,8 +2,11 @@
 
 ## Unreleased
 
-- CI uses fewer Actions minutes: no runs on merges, release tags run the lean matrix, the full matrix runs only on demand before a release.
+- GitHub: actions pinned to commits, read-only token by default, no persisted checkout credentials, job time limits, Composer and npm cache, one release run per release with SHA256 checksums, release notes filled from `CHANGES.md`, grouped monthly Dependabot updates, `SECURITY.md`, `.gitattributes` and a guide for the repository settings (`docs/GITHUB-SETTINGS.de.md`).
+- CI uses fewer Actions minutes: no runs on merges or release tags, the full matrix runs only on demand before a release.
 - Guide for learners with guided steps and 12 screenshots; `tests/qa/docs-screenshots.js` regenerates them with numbered markers.
+
+## 1.0.0-beta.4+moodle50 (2026-11-07)
 
 - Fix (found on a Moodle 5.0 site): the login box was framed twice and overflowed narrow screens, because Moodle 5.0 and 5.1 style it as a card of its own with a fixed width.
 - Fix: on phones the framed content card ("boxed" layout) touched the screen edges and its text touched the card edge.
