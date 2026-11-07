@@ -25,7 +25,7 @@ Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
 
 * Moodle 5.0 oder 5.1
 * PHP 8.2, 8.3 oder 8.4
-* PostgreSQL ab 14, MariaDB ab 10.11 oder MySQL ab 8.4 (Mindestversionen von Moodle 5.0)
+* PostgreSQL ab 14 (Moodle 5.0) oder ab 15 (Moodle 5.1), MariaDB ab 10.11 oder MySQL ab 8.4
 
 Hinweis: Moodle 5.0 und 5.1 sind keine Langzeit-Releases und erhalten nur begrenzt Sicherheitsupdates
 (siehe https://moodledev.io/general/releases). Ein Update auf Moodle 5.2 oder 5.3 mit dem Hauptzweig
@@ -34,7 +34,7 @@ von Lyra wird empfohlen.
 ## Installation
 
 1. ZIP `theme_lyra-<version>.zip` unter *Website-Administration > Plugins > Plugin installieren* hochladen
-   oder den Ordner `theme/lyra` nach `theme/lyra` in Moodle kopieren (Moodle 5.0 hat noch keinen Ordner `public/`).
+   oder den Ordner `theme/lyra` in Moodle kopieren: bei Moodle 5.0 nach `theme/lyra`, bei Moodle 5.1 nach `public/theme/lyra`.
 2. Upgrade bestätigen (oder `php admin/cli/upgrade.php`).
 3. Unter *Darstellung > Themes* das Theme **Lyra** auswählen.
 4. Der **Einrichtungsassistent** erscheint als Hinweis unten rechts: Logo, Skin, Markenfarbe,
