@@ -19,6 +19,7 @@
 // refers to. Run against a test site with demo content after every change, so that the guides
 // always show the current version. Usage: node docs-screenshots.js [shots.json] [outdir]
 // Default shots: docs-shots.lernende.json, default outdir: ../../docs/images/lernende.
+// Admin guide: node docs-screenshots.js docs-shots.admin.json ../../docs/images/admin
 
 const fs = require('fs');
 const path = require('path');
@@ -80,7 +81,7 @@ const mark = async(page, marks) => {
  * Run the steps of a shot.
  *
  * @param {Object} page Playwright page.
- * @param {Array} steps List of {click}, {press}, {type}, {wait}, {scroll}.
+ * @param {Array} steps List of {click}, {press}, {type}, {wait}, {scroll}, {hide}.
  */
 const run = async(page, steps) => {
     for (const step of steps || []) {
@@ -91,7 +92,15 @@ const run = async(page, steps) => {
         } else if (step.type) {
             await page.keyboard.type(step.type);
         } else if (step.scroll) {
-            await page.locator(step.scroll).first().scrollIntoViewIfNeeded();
+            await page.locator(step.scroll).first().evaluate((el) => {
+                el.scrollIntoView({block: 'start'});
+                window.scrollBy(0, -96); // Room for the fixed header.
+            });
+        } else if (step.hide) {
+            // Leave out page furniture that does not belong to the step (ticker, announcement).
+            await page.evaluate((sel) => document.querySelectorAll(sel).forEach((el) => {
+                el.style.display = 'none';
+            }), step.hide);
         }
         await page.waitForTimeout(step.wait || 400);
     }

@@ -1,0 +1,111 @@
+[
+  {
+    "file": "01-assistent.png",
+    "user": "admin",
+    "path": "/theme/lyra/setup.php",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}],
+    "marks": [
+      {"selector": "#region-main form fieldset:first-of-type legend, #region-main form .ftoggler", "n": 1}
+    ]
+  },
+  {
+    "file": "02-einstellungen.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=themesettinglyra",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#region-main h2"}],
+    "marks": [
+      {"selector": "#region-main .nav-tabs", "n": 1},
+      {"selector": "#id_s_theme_lyra_preset", "n": 2},
+      {"selector": "#region-main .form-buttons .btn-primary, #region-main button[type=\"submit\"].btn-primary", "n": 3}
+    ]
+  },
+  {
+    "file": "03-customizer.png",
+    "user": "admin",
+    "path": "/theme/lyra/customizer.php",
+    "marks": [
+      {"selector": ".lyra-cz__devices:first-of-type", "n": 1},
+      {"selector": ".lyra-cz__devices + .lyra-cz__devices", "n": 2},
+      {"selector": "[data-action=\"save\"], .lyra-cz .btn-primary", "n": 3}
+    ]
+  },
+  {
+    "file": "04-seiten.png",
+    "user": "admin",
+    "path": "/local/lyra/manage.php",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#region-main"}],
+    "marks": [
+      {"selector": "#region-main a.btn-primary", "n": 1},
+      {"selector": "#region-main table tbody tr:first-child td:last-child", "n": 2}
+    ]
+  },
+  {
+    "file": "05-editor.png",
+    "user": "admin",
+    "path": "/local/lyra/edit.php?id=7",
+    "marks": [
+      {"selector": "[data-region=\"sections\"]", "n": 1},
+      {"selector": "[data-action=\"library\"]", "n": 2},
+      {"selector": "[data-action=\"publish\"]", "n": 3}
+    ]
+  },
+  {
+    "file": "06-bibliothek.png",
+    "user": "admin",
+    "path": "/local/lyra/edit.php?id=7",
+    "steps": [{"click": "[data-action=\"library\"]", "wait": 800}],
+    "marks": [
+      {"selector": "[data-region=\"library-search\"]", "n": 1},
+      {"selector": "[data-region=\"library-categories\"]", "n": 2},
+      {"selector": "[data-region=\"library-grid\"] > *:first-child", "n": 3}
+    ]
+  },
+  {
+    "file": "07-popups.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=local_lyra_popups",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#region-main h2"}],
+    "marks": [
+      {"selector": "#admin-loginpopupenabled", "n": 1},
+      {"selector": "#admin-loginpopuptitle", "n": 2}
+    ]
+  },
+  {
+    "file": "08-katalog.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=local_lyra_catalogue",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#region-main h2"}],
+    "marks": [
+      {"selector": "#admin-catalogueenabled", "n": 1},
+      {"selector": "#admin-cataloguefields", "n": 2}
+    ]
+  },
+  {
+    "file": "09-ki.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=local_lyra_aiassist",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#region-main h2"}],
+    "marks": [
+      {"selector": "#admin-aiassistenabled", "n": 1}
+    ]
+  },
+  {
+    "file": "10-schriften.png",
+    "user": "admin",
+    "path": "/theme/lyra/fonts.php",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#region-main"}],
+    "marks": [
+      {"selector": "#region-main a.btn-secondary, #region-main .btn-secondary", "n": 1}
+    ]
+  },
+  {
+    "file": "11-farbmodi-53.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=themesettingboost",
+    "steps": [{"hide": ".lyra-ticker, .lyra-announcement"}, {"scroll": "#admin-enablecolourmodes, #admin-colourmodes"}],
+    "marks": [
+      {"selector": "#admin-enablecolourmodes, #admin-colourmodes", "n": 1},
+      {"selector": "#admin-defaultcolourmode", "n": 2}
+    ]
+  }
+]
