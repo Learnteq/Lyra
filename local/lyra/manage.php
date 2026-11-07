@@ -57,6 +57,7 @@ switch ($action) {
     case 'export':
         require_sesskey();
         $page = page_manager::get($id);
+        require_once($CFG->libdir . '/filelib.php');
         send_file(page_manager::export($id), 'lyra-' . $page->slug . '.json', 0, 0, true, true, 'application/json');
         break;
     case 'delete':

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Builder (found on the live site): the ready-made blocks of the section library inserted English sample texts on German sites. German versions of 20 blocks (`local/lyra/patterns/lang/de`); other languages keep English. Language variants such as `de_du` use German.
+- Fix (found on the live site): the calendar export of events (.ics) failed with "Call to undefined function send_file()"; the page export could fail the same way.
 - Fix: "1 submissions" on the submissions page; singular text for one submission.
 - Fix: the visibility options of the editor could fail when the cohort library was not loaded yet.
 - Print: buttons print as framed black text (browsers leave out background colours); help button, news ticker and announcement bar are not printed.
