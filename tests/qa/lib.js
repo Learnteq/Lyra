@@ -86,4 +86,18 @@ const login = async(page, cfg, user) => {
     await Promise.all([page.waitForNavigation(), page.evaluate(() => document.querySelector('#login').submit())]);
 };
 
-module.exports = {config, dismissPopups, goto, login};
+/**
+ * Browser engine from LYRA_QA_BROWSER: chromium (default), firefox or webkit (the engine of Safari).
+ * Install the other engines once with: npx playwright install firefox webkit
+ *
+ * @returns {Object} Playwright browser type.
+ */
+const browserType = () => {
+    const name = (process.env.LYRA_QA_BROWSER || 'chromium').toLowerCase();
+    if (!['chromium', 'firefox', 'webkit'].includes(name)) {
+        throw new Error('LYRA_QA_BROWSER must be chromium, firefox or webkit.');
+    }
+    return require('playwright')[name];
+};
+
+module.exports = {browserType, config, dismissPopups, goto, login};

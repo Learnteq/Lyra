@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased
+
+- Docs: new guide for the Lyra Builder, the content block and the text editor building blocks (`docs/BUILDER-GUIDE.de.md`) with 10 screenshots; the admin guide has guided steps with 9 screenshots and no longer describes the JSON editor as the main editor.
+- Docs: short guide for teachers (`docs/TEACHER-GUIDE.de.md`, two pages with 4 screenshots): course welcome, events, Lyra building blocks.
+- QA scripts: `LYRA_QA_BROWSER=firefox` or `webkit` (Safari engine) runs the accessibility, keyboard and screenshot checks in other engines.
+- `tests/qa/docs-screenshots.js`: `hide` step for page furniture, instant scrolling below the fixed header; shot lists for the admin and builder guides.
+
 ## 1.0.0-beta.5+moodle50 (2026-11-07)
 
 - Dark mode on Moodle 5.0 to 5.2: new setting "Dark mode on this Moodle version" (off, follow the device, always dark; off by default). Moodle 5.3 keeps using its own colour modes. Navigation, course tabs, section titles, quotes and the login background are readable in dark mode on these versions (axe: 0 findings in light and dark on 5.0 and 5.3).
