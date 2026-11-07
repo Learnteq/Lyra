@@ -168,13 +168,23 @@ Die Optionen im Überblick:
 
 **Auf Standard zurücksetzen** stellt alles wieder her.
 
-**Dunkle Darstellung:** Bietet Ihre Plattform einen Dunkelmodus an (ab Moodle 5.3), wählen Sie ihn im Personenmenü. Lyra passt alle Farben so an, dass Texte gut lesbar bleiben.
+**Dunkle Darstellung:** Je nach Einrichtung Ihrer Plattform gibt es zwei Wege:
+- Im Personenmenü gibt es einen Umschalter für den Farbmodus: dort Hell, Dunkel oder System wählen.
+- Es gibt keinen Umschalter, aber die Plattform folgt Ihrem Gerät: Stellen Sie Ihr Gerät oder Ihren Browser auf dunkle Darstellung, dann wird auch die Plattform dunkel.
+
+Lyra passt alle Farben so an, dass Texte gut lesbar bleiben.
 
 Die Plattform ist für Bildschirmlesegeräte und reine Tastaturbedienung ausgelegt. Mit der Tabulatortaste erscheint als Erstes **Zum Hauptinhalt springen**; damit überspringen Sie die Navigation.
 
 ### Auf dem Handy
 
-Auf dem Handy sind Navigation und Menüs hinter dem Menü-Symbol oben links zusammengefasst. Alle Funktionen dieser Anleitung stehen auch dort zur Verfügung.
+Auf dem Handy ist die Kopfzeile kürzer, damit alles auf den Bildschirm passt:
+
+1. Das **Menü-Symbol** (1) oben links öffnet die Navigation (Startseite, Dashboard, Meine Kurse).
+2. Ihr **Personenmenü** (2, Ihre Initialen oder Ihr Bild) oben rechts bleibt immer erreichbar.
+3. **Level** und die Schaltfläche **Fokus-Modus** sind auf dem Handy ausgeblendet. Ihr Level sehen Sie unter **Mein Lernerfolg** im Personenmenü. Auf sehr schmalen Bildschirmen ist auch der Schalter **Bearbeiten** ausgeblendet; er ist nur für Lehrende wichtig.
+
+Alle anderen Funktionen dieser Anleitung stehen auch auf dem Handy zur Verfügung.
 
 ![Dashboard auf dem Handy](images/lernende/12-handy.png)
 
