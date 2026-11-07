@@ -29,7 +29,7 @@ Stand: 7. November 2026, nach 1.0.0-beta.5. Ziel: eine Version, die Learnteq ohn
 |---|---|---|---|
 | S1 | KI-Schreibassistent mit echtem Anbieter (Anthropic) testen: Qualität auf Deutsch, Antwortzeit, Fehlermeldungen. Schlüssel nur in Moodle eintragen, nie in den Chat | Learnteq richtet ein, Entwicklung prüft | 1 Std. |
 | S2 | Logo und Farben von Learnteq im Live-Customizer endgültig setzen, Beispielzahlen der Startseiten-Vorlage ersetzen | Learnteq | 1 Std. |
-| S3 | Englische Kurzfassung der Admin-Anleitung (für Kund:innen außerhalb Deutschlands) | Entwicklung | 2 Std. |
+| S3 | Englische Kurzfassung der Admin-Anleitung (für Kund:innen außerhalb Deutschlands) | Entwicklung | erledigt: `docs/ADMIN-GUIDE.en.md` |
 | S4 | Aufräumen auf GitHub: etwa 20 alte, bereits gemergte Zweige löschen | Learnteq | 10 Min. |
 | S5 | Teilnehmerliste von Moodle auf dem Handy: Die Tabelle ist breiter als der Bildschirm (Moodle-Kern, in Boost noch breiter). Erledigt: Mehrfachaktionen und Bewertungstabelle passen jetzt auf den Bildschirm, die Tabelle scrollt in ihrem Rahmen | Entwicklung | erledigt |
 | S6 | Cron auf der Live-Site: Der Moodle-Cron läuft nicht automatisch, und eine Kerndatei fehlt (`admin/tool/installaddon/classes/task/post_install.php`), wodurch jeder Cron-Lauf am Ende abbricht. Moodle-Code vollständig neu hochladen und einen Cron-Job beim Hoster einrichten (jede Minute) | Learnteq | 30 Min. |
