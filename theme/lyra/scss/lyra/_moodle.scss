@@ -57,6 +57,20 @@ body.lyra,
         font-size: var(--lyra-step-4);
         font-weight: 640;
         letter-spacing: -.018em;
+        hyphens: auto;
+    }
+
+    // Phones: the heading moves below picture and buttons instead of breaking inside a word.
+    @media (max-width: 575.98px) {
+        .page-context-header {
+            flex-wrap: wrap;
+            row-gap: .5rem;
+        }
+
+        .page-header-headings {
+            flex: 1 1 12rem;
+            min-inline-size: 0;
+        }
     }
 }
 

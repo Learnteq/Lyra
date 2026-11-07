@@ -18,6 +18,15 @@ html[data-lyra-layout="boxed"] {
         box-shadow: var(--lyra-shadow-1);
         padding-block: 1.5rem 2rem;
     }
+
+    // Phones: keep the framed card off the screen edges and its content off the card edge.
+    @media (max-width: 767.98px) {
+        #page.drawers .main-inner {
+            inline-size: auto;
+            margin-inline: .75rem;
+            padding-inline: 1rem;
+        }
+    }
 }
 
 html[data-lyra-layout="full"] {

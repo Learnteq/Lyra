@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix (found on a Moodle 5.0 site): the login box was framed twice and overflowed narrow screens, because Moodle 5.0 and 5.1 style it as a card of its own with a fixed width.
+- Fix: on phones the framed content card ("boxed" layout) touched the screen edges and its text touched the card edge.
+- Fix: "Mein Lernerfolg" was wider than phone screens, and long page headings broke inside a word next to the picture and buttons.
 - QA scripts wait at most 10 seconds for network quiet, so a development server that keeps a connection open does not stop the run.
 - Release workflow: release notes are matched as plain text and exactly, so release names with `+` work and `1.0.0` does not pick up the notes of `1.0.0+moodle50`.
 - The maintenance branch `MOODLE_500_STABLE` supports Moodle 5.0 and 5.1 (releases `+moodle50`).
