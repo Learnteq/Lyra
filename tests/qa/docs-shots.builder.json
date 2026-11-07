@@ -1,0 +1,245 @@
+[
+  {
+    "file": "01-seiten.png",
+    "user": "admin",
+    "path": "/local/lyra/manage.php",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#region-main a.btn-primary",
+        "n": 1
+      },
+      {
+        "selector": "#region-main table tbody tr:first-child td:last-child",
+        "n": 2
+      }
+    ]
+  },
+  {
+    "file": "02-neue-seite.png",
+    "user": "admin",
+    "path": "/local/lyra/manage.php?action=new",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main form"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#fitem_id_title",
+        "n": 1
+      },
+      {
+        "selector": "#fitem_id_slug",
+        "n": 2
+      },
+      {
+        "selector": "#fitem_id_pagetype",
+        "n": 3
+      },
+      {
+        "selector": "#fitem_id_preset",
+        "n": 4
+      }
+    ]
+  },
+  {
+    "file": "03-editor.png",
+    "user": "admin",
+    "path": "/local/lyra/edit.php?id=7",
+    "marks": [
+      {
+        "selector": "[data-region=\"sections\"]",
+        "n": 1
+      },
+      {
+        "selector": "[data-action=\"library\"]",
+        "n": 2
+      },
+      {
+        "selector": "[data-action=\"publish\"]",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "file": "04-bibliothek.png",
+    "user": "admin",
+    "path": "/local/lyra/edit.php?id=7",
+    "steps": [
+      {
+        "click": "[data-action=\"library\"]",
+        "wait": 800
+      }
+    ],
+    "marks": [
+      {
+        "selector": "[data-region=\"library-search\"]",
+        "n": 1
+      },
+      {
+        "selector": "[data-region=\"library-categories\"]",
+        "n": 2
+      },
+      {
+        "selector": "[data-region=\"library-grid\"] > *:first-child",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "file": "05-section-bearbeiten.png",
+    "user": "admin",
+    "path": "/local/lyra/edit.php?id=7",
+    "steps": [
+      {
+        "click": "[data-region=\"sections\"] li:nth-child(2)",
+        "wait": 800
+      }
+    ],
+    "marks": [
+      {
+        "selector": ".lyra-editor__panel [role=\"tablist\"], .lyra-editor__panel .nav-tabs",
+        "n": 1
+      },
+      {
+        "selector": ".lyra-editor__panel form, .lyra-editor__panel .lyra-editor__fields",
+        "n": 2
+      },
+      {
+        "selector": "[data-device], .lyra-editor__devices",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "file": "06-revisionen.png",
+    "user": "admin",
+    "path": "/local/lyra/revisions.php?id=7",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main h2"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#region-main table tbody td a",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "07-einsendungen.png",
+    "user": "admin",
+    "path": "/local/lyra/submissions.php?id=9",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#region-main .dataformatselector, #region-main form[action*=\"download\"], #region-main select[name=\"download\"]",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "08-event-anlegen.png",
+    "user": "admin",
+    "path": "/local/lyra/event_edit.php",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#region-main form"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#fitem_id_name",
+        "n": 1
+      },
+      {
+        "selector": "#fitem_id_timestart",
+        "n": 2
+      },
+      {
+        "selector": "#fitem_id_capacity",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "file": "09-block-hinzufuegen.png",
+    "user": "admin",
+    "path": "/my/",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "click": ".editmode-switch-form .mds-switch",
+        "wait": 3000
+      },
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "click": "[data-key=\"addblock\"][data-blockregion=\"content\"]",
+        "wait": 2000
+      }
+    ],
+    "marks": [
+      {
+        "selector": ".modal.show [data-blockname=\"lyra\"]",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "10-texteditor-bausteine.png",
+    "user": "admin",
+    "path": "/local/lyra/event_edit.php",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#fitem_id_description_editor",
+        "wait": 4000
+      },
+      {
+        "click": "button[aria-label=\"Lyra-Bausteine\"]",
+        "wait": 800
+      }
+    ],
+    "marks": [
+      {
+        "selector": "button[aria-label=\"Lyra-Bausteine\"]",
+        "n": 1
+      },
+      {
+        "selector": ".tox-menu",
+        "n": 2
+      }
+    ]
+  }
+]

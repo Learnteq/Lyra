@@ -93,8 +93,8 @@ const run = async(page, steps) => {
             await page.keyboard.type(step.type);
         } else if (step.scroll) {
             await page.locator(step.scroll).first().evaluate((el) => {
-                el.scrollIntoView({block: 'start'});
-                window.scrollBy(0, -96); // Room for the fixed header.
+                el.scrollIntoView({block: 'start', behavior: 'instant'});
+                window.scrollBy({top: -150, behavior: 'instant'}); // Room for the fixed header and the heading.
             });
         } else if (step.hide) {
             // Leave out page furniture that does not belong to the step (ticker, announcement).
