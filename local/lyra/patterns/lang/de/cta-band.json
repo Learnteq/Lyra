@@ -1,0 +1,17 @@
+{
+    "category": "action",
+    "section": {
+        "type": "cta",
+        "variant": "band",
+        "settings": {
+            "heading": "Bereit für den Start?",
+            "text": "Legen Sie Ihr Konto in einer Minute an.",
+            "primarylabel": "Registrieren",
+            "primaryurl": "/login/signup.php"
+        },
+        "style": {
+            "spacing": "l",
+            "background": "brand"
+        }
+    }
+}

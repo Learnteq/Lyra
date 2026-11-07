@@ -1,0 +1,27 @@
+{
+    "category": "text",
+    "section": {
+        "type": "tabs",
+        "variant": "tabs",
+        "settings": {
+            "heading": "Das Programm",
+            "items": [
+                {
+                    "title": "Modul 1",
+                    "content": "<p>Grundlagen und Ziele.</p>"
+                },
+                {
+                    "title": "Modul 2",
+                    "content": "<p>Methoden und Praxis.</p>"
+                },
+                {
+                    "title": "Modul 3",
+                    "content": "<p>Projekt und Zertifikat.</p>"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

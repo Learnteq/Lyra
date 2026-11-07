@@ -1,0 +1,15 @@
+{
+    "category": "courses",
+    "section": {
+        "type": "events",
+        "variant": "cards",
+        "settings": {
+            "heading": "Anstehende Events",
+            "scope": "site",
+            "limit": 3
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "logos",
+        "variant": "row",
+        "settings": {
+            "heading": "Sie vertrauen uns",
+            "grayscale": true,
+            "items": [
+                {
+                    "image": "pix:demo/logo1",
+                    "alt": "Partner 1"
+                },
+                {
+                    "image": "pix:demo/logo2",
+                    "alt": "Partner 2"
+                },
+                {
+                    "image": "pix:demo/logo3",
+                    "alt": "Partner 3"
+                },
+                {
+                    "image": "pix:demo/logo4",
+                    "alt": "Partner 4"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "m",
+            "align": "center"
+        }
+    }
+}

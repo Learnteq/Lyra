@@ -1,0 +1,42 @@
+{
+    "category": "action",
+    "section": {
+        "type": "form",
+        "variant": "card",
+        "settings": {
+            "heading": "Kontakt",
+            "intro": "Wir antworten innerhalb eines Werktags.",
+            "items": [
+                {
+                    "label": "Name",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "label": "E-Mail",
+                    "type": "email",
+                    "required": true
+                },
+                {
+                    "label": "Thema",
+                    "type": "select",
+                    "options": "Kurse\nTeams und Organisationen\nTechnische Hilfe"
+                },
+                {
+                    "label": "Nachricht",
+                    "type": "textarea",
+                    "required": true
+                }
+            ],
+            "submitlabel": "Nachricht senden",
+            "successmessage": "Vielen Dank, wir melden uns in Kürze.",
+            "consent": "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. Sie werden nach 180 Tagen gelöscht.",
+            "store": true,
+            "retention": 180
+        },
+        "style": {
+            "spacing": "l",
+            "align": "center"
+        }
+    }
+}

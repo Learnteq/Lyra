@@ -1,0 +1,28 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "stats",
+        "variant": "band",
+        "settings": {
+            "items": [
+                {
+                    "source": "courses",
+                    "label": "Kurse"
+                },
+                {
+                    "source": "users",
+                    "suffix": "+",
+                    "label": "Lernende"
+                },
+                {
+                    "source": "activities",
+                    "label": "Lernaktivitäten"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "m",
+            "background": "brand"
+        }
+    }
+}

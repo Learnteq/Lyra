@@ -1,0 +1,41 @@
+{
+    "category": "action",
+    "section": {
+        "type": "pricing",
+        "variant": "cards",
+        "settings": {
+            "heading": "Angebote",
+            "items": [
+                {
+                    "name": "Einzelkurs",
+                    "price": "89 EUR",
+                    "period": "einmalig",
+                    "features": "Unbegrenzter Zugang\nZertifikat\nBetreuung im Forum",
+                    "buttonlabel": "Auswählen",
+                    "buttonurl": "/course/index.php"
+                },
+                {
+                    "name": "Team",
+                    "price": "49 EUR",
+                    "period": "pro Person und Monat",
+                    "features": "Alle Kurse\nTeam-Berichte\nPersönlicher Einstieg",
+                    "buttonlabel": "Sprechen Sie uns an",
+                    "buttonurl": "/course/index.php",
+                    "highlight": true
+                },
+                {
+                    "name": "Organisation",
+                    "price": "Auf Anfrage",
+                    "features": "Eigene Lernpfade\nSingle Sign-on\nPersönliche Betreuung",
+                    "buttonlabel": "Kontakt",
+                    "buttonurl": "/course/index.php"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle",
+            "align": "center"
+        }
+    }
+}

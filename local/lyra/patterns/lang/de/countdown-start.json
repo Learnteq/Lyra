@@ -1,0 +1,17 @@
+{
+    "category": "action",
+    "section": {
+        "type": "countdown",
+        "variant": "band",
+        "settings": {
+            "heading": "Der nächste Kurs startet bald",
+            "endedtext": "Der Kurs hat begonnen. Ein Einstieg ist noch möglich.",
+            "buttonlabel": "Platz sichern",
+            "buttonurl": "/course/index.php"
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle"
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "category": "text",
+    "section": {
+        "type": "faq",
+        "variant": "accordion",
+        "settings": {
+            "heading": "Häufige Fragen",
+            "items": [
+                {
+                    "question": "Wie melde ich mich für einen Kurs an?",
+                    "answer": "<p>Öffnen Sie einen Kurs und wählen Sie <strong>Einschreiben</strong>.</p>"
+                },
+                {
+                    "question": "Erhalte ich ein Zertifikat?",
+                    "answer": "<p>Ja, sobald Sie alle Pflichtaktivitäten abgeschlossen haben.</p>"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "width": "narrow"
+        }
+    }
+}

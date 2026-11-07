@@ -1,0 +1,30 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "testimonials",
+        "variant": "cards",
+        "settings": {
+            "heading": "Das sagen Lernende",
+            "items": [
+                {
+                    "quote": "Die kurzen Einheiten passen perfekt in meine Arbeitswoche.",
+                    "name": "Mira A.",
+                    "role": "Projektleiterin"
+                },
+                {
+                    "quote": "Klare Struktur, freundliche Lehrende und ein Zertifikat, das mein Arbeitgeber anerkennt.",
+                    "name": "Jonas O.",
+                    "role": "Pflegefachmann"
+                },
+                {
+                    "quote": "Endlich habe ich einen Kurs abgeschlossen, statt ihn nur anzufangen.",
+                    "name": "Lea S.",
+                    "role": "Studentin"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

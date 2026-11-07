@@ -1,0 +1,18 @@
+{
+    "category": "media",
+    "section": {
+        "type": "mediatext",
+        "variant": "imageleft",
+        "settings": {
+            "eyebrow": "Über uns",
+            "heading": "Lernen, das ins Leben passt",
+            "text": "<p>Wir verbinden kurze Online-Einheiten mit Live-Terminen und persönlicher Begleitung.</p><p>Jeder Kurs folgt klaren Zielen und endet mit einem Zertifikat.</p>",
+            "image": "pix:demo/cta",
+            "primarylabel": "Zu den Kursen",
+            "primaryurl": "/course/index.php"
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}
