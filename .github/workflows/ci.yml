@@ -1,13 +1,14 @@
 name: Moodle Plugin CI
 
-# Lean on every pull request and push to main (4 jobs), full matrix weekly,
-# on demand and for release tags (32 jobs plus Firefox and Moodle main).
-# Keeps a private repository within the free Actions minutes.
+# Minutes saving plan (private repository, paid minutes):
+# - pull requests and release tags: lean matrix (4 jobs); merges do not run again,
+#   the pull request already tested that state;
+# - weekly full matrix, alternating: even calendar weeks main, odd weeks the Moodle 5.0
+#   branch MOODLE_500_STABLE (started here, because schedules only run on the default branch);
+# - "Run workflow" with full matrix on demand.
 on:
   push:
-    branches: [main]
     tags: ['v*']
-    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
   pull_request:
     paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
   schedule:
@@ -26,16 +27,31 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       full: ${{ steps.m.outputs.full }}
+      skip: ${{ steps.m.outputs.skip }}
     steps:
       - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           full=false
-          case "${{ github.event_name }}" in schedule) full=true;; esac
+          skip=false
+          if [ "${{ github.event_name }}" = schedule ]; then
+            if [ $(( 10#$(date -u +%V) % 2 )) -eq 1 ]; then
+              # Odd week: full matrix of the Moodle 5.0 branch instead of main.
+              gh workflow run ci.yml --repo "${{ github.repository }}" --ref MOODLE_500_STABLE -f full=true
+              skip=true
+            else
+              full=true
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
           [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ] && full=true
-          case "${{ github.ref }}" in refs/tags/*) full=true;; esac
           plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
           if [ $full = true ]; then
             m="{\"plugin\":$plugins,\"php\":[\"8.3\",\"8.4\"],\"moodle-branch\":[\"MOODLE_502_STABLE\",\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"local/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"}]}"
@@ -48,6 +64,7 @@ jobs:
 
   test:
     needs: plan
+    if: ${{ needs.plan.outputs.skip != 'true' }}
     name: ${{ matrix.plugin }} php${{ matrix.php }} ${{ matrix.moodle-branch }} ${{ matrix.database }} ${{ matrix.browser }}
     runs-on: ubuntu-24.04
     services:
@@ -146,7 +163,7 @@ jobs:
   main:
     # Early warning against the next Moodle version. Allowed to fail.
     needs: plan
-    if: ${{ needs.plan.outputs.full == 'true' }}
+    if: ${{ needs.plan.outputs.full == 'true' && needs.plan.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     services:
@@ -178,6 +195,8 @@ jobs:
       - run: moodle-plugin-ci behat --profile chrome
 
   cleanroom:
+    needs: plan
+    if: ${{ needs.plan.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

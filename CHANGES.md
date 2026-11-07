@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- CI uses fewer Actions minutes: no runs on merges, release tags run the lean matrix, the weekly full matrix alternates between `main` and `MOODLE_500_STABLE`.
+
 ## 1.0.0-beta.4 (2026-11-07)
 
 - Fix (found on a Moodle 5.0 site): the login box was framed twice and overflowed narrow screens, because Moodle 5.0 and 5.1 style it as a card of its own with a fixed width.
