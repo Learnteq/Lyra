@@ -2133,8 +2133,9 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
     inset: 0;
 }
 
-.lyra-event--past {
-    opacity: .8;
+/* Past events: the date badge loses its colour; text keeps full contrast (WCAG 1.4.3). */
+.lyra-event--past .lyra-event__date {
+    filter: grayscale(1);
 }
 
 .lyra-event__date {
