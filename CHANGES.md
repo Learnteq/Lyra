@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- GitHub: actions pinned to commits, read-only token by default, no persisted checkout credentials, job time limits, Composer and npm cache, one release run per release with SHA256 checksums, release notes filled from `CHANGES.md`, grouped monthly Dependabot updates, `SECURITY.md`, `.gitattributes` and a guide for the repository settings (`docs/GITHUB-SETTINGS.de.md`).
 - CI uses fewer Actions minutes: no runs on merges, release tags run the lean matrix, the full matrix runs only on demand before a release.
 - Guide for learners with guided steps and 12 screenshots; `tests/qa/docs-screenshots.js` regenerates them with numbered markers.
 

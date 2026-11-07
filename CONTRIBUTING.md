@@ -49,8 +49,8 @@ GitHub Actions minutes are paid for this private repository, so CI is kept lean:
 | Trigger | Matrix |
 |---|---|
 | Pull request | lean: every component on the newest Moodle of the branch, one PHP, PostgreSQL, Behat with Chrome (4 jobs) |
-| Merge into `main` or `MOODLE_500_STABLE` | none, the pull request already tested that state |
-| Release tag | lean (4 jobs) plus the release build |
+| Merge into `main` or `MOODLE_500_STABLE`, push of a branch | none, the pull request already tested that state |
+| Release tag | none; publishing the release runs one short build job (ZIPs, checksums, version check) |
 | "Run workflow" | full matrix of the chosen branch; run it once before each release |
 
 Work is tested locally first (PHPUnit, the QA scripts in `tests/qa`, local test sites).
@@ -68,6 +68,16 @@ changes to `db/`, SQL or platform specific code.
 1. Bump `release`, `version` and `maturity` in all four `version.php` files
    and the block_lyra dependency.
 2. Add a section `## <release> (<date>)` at the top of `CHANGES.md`. List
+   upgrade notes in `UPGRADING.md` when admins must act.
+3. Run `scripts/check-versions.sh`, the test suites, the QA scripts and `scripts/cleanroom-audit.sh` locally,
+   and regenerate the guide screenshots.
+4. Open one pull request per branch, start the full matrix once ("Run workflow"), then merge.
+5. Publish the release in the web interface: new tag `v<release>` on publish, target the branch
+   (`main` or `MOODLE_500_STABLE`), pre-release for alpha, beta and rc. The release workflow
+   checks the versions and attaches the ZIPs and `SHA256SUMS.txt`; empty notes are filled from
+   `CHANGES.md`. Repository settings: `docs/GITHUB-SETTINGS.de.md`.
+
+## <release> (<date>)` at the top of `CHANGES.md`. List
    upgrade notes in `UPGRADING.md` when admins must act.
 3. Run `scripts/check-versions.sh`, the test suites and `scripts/cleanroom-audit.sh`.
 4. Merge to `main`, then tag and push:
