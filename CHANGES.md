@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- Phones: the bulk action menus of the participants list and the user list, and the assignment grading table, no longer widen the page (0 px overflow at 320 and 375 px). The gradebook overview scrolls sideways like in Boost.
+- Update path checked on Moodle 5.0: beta.3 to beta.6 step by step with real content, no data loss.
+
 ## 1.0.0-beta.6 (2026-11-07)
 
 - Dark mode: light boxes (filters, messages, activity header), tables, `text-dark` and the status cells and grading table of assignments are readable in dark mode. Checked with axe on 20 pages of Moodle 5.0 (activities, calendar, grades, messages, admin pages): no contrast findings left. The assignment colours come from mod_assign itself and also affect Moodle 5.3.
