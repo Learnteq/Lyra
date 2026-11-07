@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- CI uses fewer Actions minutes: no runs on merges, release tags run the lean matrix, the full matrix runs every other week.
+- CI uses fewer Actions minutes: no runs on merges, release tags run the lean matrix, the full matrix runs only on demand before a release.
 
 ## 1.0.0-beta.4+moodle50 (2026-11-07)
 

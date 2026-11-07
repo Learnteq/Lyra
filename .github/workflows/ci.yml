@@ -2,7 +2,7 @@ name: Moodle Plugin CI
 
 # Branch MOODLE_500_STABLE: Moodle 5.0 and 5.1 with PHP 8.2 to 8.4 and the lowest database versions both accept (PostgreSQL 15, MariaDB 10.11).
 # Minutes saving plan: pull requests and release tags run the lean matrix (4 jobs), merges do not
-# run again. The full matrix runs every other week, started by the schedule of main, and on demand.
+# run again. The full matrix runs only on demand ("Run workflow"), once before a release.
 on:
   push:
     tags: ['v*']
