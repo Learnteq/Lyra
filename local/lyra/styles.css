@@ -1767,8 +1767,10 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 
 .lyra-ring {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1.25rem;
+    max-inline-size: 100%;
     margin: 0;
     position: relative;
 }
@@ -1821,6 +1823,8 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 }
 
 .lyra-ring__caption {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
     max-inline-size: 16rem;
     color: var(--le-muted);
 }
