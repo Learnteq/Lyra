@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Print: buttons print as framed black text (browsers leave out background colours); help button, news ticker and announcement bar are not printed.
 - Fix (found on the live site): when links must be underlined (dark mode with some brand colours, or the setting "always underline"), buttons, the main menu and the logo were underlined too. Controls stay without underline now.
 - Fix: the footer help button was light grey with a light icon in dark mode on Moodle 5.0 to 5.2.
 - Accessibility: the show and hide icons in table headers (participants list) are at least 24 px high (WCAG 2.5.8).
