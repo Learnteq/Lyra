@@ -4,7 +4,6 @@
 
 - Accessibility: the show and hide icons in table headers (participants list) are at least 24 px high (WCAG 2.5.8).
 - Live site checked with beta.6 in light and dark mode on 20 pages: no contrast findings.
-
 - Phones: the bulk action menus of the participants list and the user list, and the assignment grading table, no longer widen the page (0 px overflow at 320 and 375 px). The gradebook overview scrolls sideways like in Boost.
 - Docs: English short guide for administrators (`docs/ADMIN-GUIDE.en.md`).
 - Update path checked on Moodle 5.0: beta.3 to beta.6 step by step with real content, no data loss.
