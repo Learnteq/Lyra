@@ -57,6 +57,7 @@ $canmanage = events::can_manage($courseid);
 
 if ($action === 'ics') {
     \core\session\manager::write_close();
+    require_once($CFG->libdir . '/filelib.php');
     send_file(events::ics($event), clean_filename($name ?: 'event') . '.ics', 0, 0, true, true, 'text/calendar');
 }
 
