@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dark mode: light boxes (filters, messages, activity header), tables, `text-dark` and the status cells and grading table of assignments are readable in dark mode. Checked with axe on 20 pages of Moodle 5.0 (activities, calendar, grades, messages, admin pages): no contrast findings left. The assignment colours come from mod_assign itself and also affect Moodle 5.3.
+- Accessibility: the letter filter of the participants list (and other reports) keeps targets of at least 24 by 24 px (WCAG 2.5.8).
 - Docs: new guide for the Lyra Builder, the content block and the text editor building blocks (`docs/BUILDER-GUIDE.de.md`) with 10 screenshots; the admin guide has guided steps with 9 screenshots and no longer describes the JSON editor as the main editor.
 - Docs: short guide for teachers (`docs/TEACHER-GUIDE.de.md`, two pages with 4 screenshots): course welcome, events, Lyra building blocks.
 - QA scripts: `LYRA_QA_BROWSER=firefox` or `webkit` (Safari engine) runs the accessibility, keyboard and screenshot checks in other engines.
