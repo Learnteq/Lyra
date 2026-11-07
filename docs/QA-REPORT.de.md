@@ -121,9 +121,17 @@ Geprüft: KI-Schaltflächen an Textfeldern, Bestätigung der KI-Richtlinie beim 
 
 Gefunden und behoben: Die KI-Richtlinie von Moodle öffnete sich hinter dem Dialog des Assistenten und war nicht erreichbar. Ohne die Korrektur hätte niemand den Assistenten zum ersten Mal benutzen können. Derselbe Fehler betraf Fehlermeldungen in der Medienbibliothek.
 
+## Update-Weg (Moodle 5.0)
+
+Frische Moodle-5.0.11-Site mit 1.0.0-beta.3+moodle50 und echten Inhalten: Lyra als Design, alle vier Vorlagen als veröffentlichte Seiten (eine mit zwei Fassungen), Startseite aus dem Builder, ein Event mit Zusage, eine Formular-Einsendung, geänderte Farben und Header-Stil. Danach schrittweise Update auf beta.4, beta.5 und beta.6 mit `admin/cli/upgrade.php`.
+
+Ergebnis nach jedem Schritt: Update ohne Fehler, alle Seiten, Fassungen, Events, Zusagen, Einsendungen und Einstellungen unverändert, acht Seiten (Startseite, Dashboard, Kurs, zwei Landingpages, Katalog, Events, Lernerfolg) ohne Fehler und ohne JavaScript-Fehler. Mit beta.5 erscheint die neue Einstellung zum Dark Mode, voreingestellt auf "Aus".
+
+Nebenbefund: Der Git-Tag `v1.0.0-beta.3+moodle50` zeigt auf einen Stand von `main` (für Moodle 5.2), nicht auf den Wartungszweig. Die ZIPs dieses Releases sind richtig (für Moodle 5.0 gebaut). Wer aus dem Quellcode installiert, nimmt den Commit `4d519c8` aus `MOODLE_500_STABLE`.
+
 ## Nicht geprüft oder offen
 
-- Safari (Firefox läuft in der CI).
+- Safari (Firefox läuft in der CI; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in der Safari-Engine).
 - KI-Schreibassistent mit einem echten Sprachmodell (Qualität der Vorschläge, Antwortzeiten); der technische Weg ist geprüft.
 - Katalog mit deutlich mehr als 10.000 Kursen (getestet bis 3000).
 - Prüfung mit Screenreader (NVDA, VoiceOver) und durch Menschen mit Behinderung (BITV-Test).
