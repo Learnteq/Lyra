@@ -129,6 +129,12 @@ Ergebnis nach jedem Schritt: Update ohne Fehler, alle Seiten, Fassungen, Events,
 
 Nebenbefund: Der Git-Tag `v1.0.0-beta.3+moodle50` zeigt auf einen Stand von `main` (für Moodle 5.2), nicht auf den Wartungszweig. Die ZIPs dieses Releases sind richtig (für Moodle 5.0 gebaut). Wer aus dem Quellcode installiert, nimmt den Commit `4d519c8` aus `MOODLE_500_STABLE`.
 
+## Live-Site learnteq.de/lms (Moodle 5.0, beta.6)
+
+Geprüft am 7. November 2026 mit beta.6 und der Einstellung "Dark Mode auf dieser Moodle-Version: Dem Gerät folgen", mit dem Testkonto (Admin-Rolle): axe auf 20 Seiten (Startseite, Anmeldung, Katalog, Landingpage, Dashboard, Meine Kurse, Kurs, Forum, Kursinfoseite, Lernerfolg, Events, Kalender, Profil, Profil bearbeiten, Nachrichten, Teilnehmer, Bewertungen, Lyra-Einstellungen, Seiten, Editor), jeweils hell und dunkel.
+
+Ergebnis: keine Kontrastfehler. Gefunden und behoben: Die Symbole zum Ein- und Ausblenden von Tabellenspalten waren 23 px hoch (jetzt 24 px). Übrig bleibt ein Hinweis aus dem Moodle-Kern in den Nachrichten (in Boost identisch).
+
 ## Nicht geprüft oder offen
 
 - Safari (Firefox läuft in der CI; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in der Safari-Engine).
