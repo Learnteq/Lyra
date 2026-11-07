@@ -154,6 +154,8 @@ final class regions {
             $columns = self::columns($key);
             $context[$key] = [
                 'region' => $region,
+                // Resolved here: {{#str}} in Mustache does not expand variables inside the string key.
+                'label' => get_string('region-' . $region, 'theme_lyra'),
                 'columns' => $columns,
                 'html' => $output->blocks($region, ['lyra-region', 'lyra-region--' . $key, 'lyra-cols-' . $columns], 'section'),
                 'addblockbutton' => $editing ? $output->addblockbutton($region) : '',
