@@ -168,6 +168,17 @@ body.lyra,
     border-bottom-color: var(--lyra-primary);
 }
 
+// Initial letter filters (participants, reports): narrow letters such as I and L keep a target of
+// at least 24 by 24 px (WCAG 2.5.8).
+.lyra .initialbar .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    // 28 px: neighbouring page links overlap by their 1 px border.
+    min-inline-size: 28px;
+    min-block-size: 28px;
+}
+
 // Event links in the calendar blocks: Lyra's type scale set them closer than 24 px (WCAG 2.5.8).
 .lyra .block_calendar_upcoming [data-action="view-event"],
 .lyra .block_calendar_month [data-action="view-event"] {
@@ -200,6 +211,32 @@ html[data-bs-theme="dark"] .lyra {
     blockquote {
         color: var(--lyra-ink-muted);
         border-inline-start-color: var(--lyra-line);
+    }
+
+    // Light boxes: filters, message drawer, activity header with the description.
+    .bg-light,
+    &.path-mod .activity-header:not(:empty) {
+        background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
+        color: var(--lyra-ink);
+    }
+
+    // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
+    .text-dark:not([class*="bg-"]) {
+        color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    // Tables (grading, participants, reports) keep white cells from the compiled table colours.
+    .table,
+    .generaltable {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--lyra-ink);
+        --bs-table-striped-bg: rgba(var(--lyra-ink-rgb), .04);
+        --bs-table-striped-color: var(--lyra-ink);
+        --bs-table-hover-bg: rgba(var(--lyra-ink-rgb), .07);
+        --bs-table-hover-color: var(--lyra-ink);
+        --bs-table-border-color: var(--lyra-line);
+        background-color: transparent;
+        color: var(--lyra-ink);
     }
 }
 
@@ -237,5 +274,52 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
     .lyra .course-section-header {
         flex-wrap: wrap;
         row-gap: .5rem;
+    }
+}
+
+// mod_assign sets fixed light colours for its status cells and grading table (Moodle 5.0 to 5.3).
+// In dark mode they become tinted surfaces with readable text.
+html[data-bs-theme="dark"] .lyra.path-mod-assign {
+    .gradingtable thead th,
+    tr.unselectedrow td {
+        background-color: var(--lyra-surface);
+    }
+
+    tr.selectedrow td {
+        background-color: var(--lyra-primary-subtle);
+    }
+
+    td,
+    div,
+    a:link {
+        &.submissionstatus,
+        &.submissionstatusdraft,
+        &.submissionnotgraded {
+            background-color: var(--lyra-surface-2);
+            color: var(--lyra-ink);
+        }
+
+        &.submissionstatussubmitted,
+        &.submissiongraded,
+        &.earlysubmission {
+            background-color: color-mix(in srgb, #2fbf71 18%, var(--lyra-surface));
+            color: var(--lyra-ink);
+        }
+
+        &.submissionlocked,
+        &.submissionreopened,
+        &.latesubmission,
+        &.gradingreminder {
+            background-color: color-mix(in srgb, #e5484d 20%, var(--lyra-surface));
+            color: var(--lyra-ink);
+        }
+    }
+
+    [data-region="grade-panel"] {
+        td.submissionnotgraded,
+        div.submissionnotgraded {
+            background-color: transparent;
+            color: #ff8a80;
+        }
     }
 }

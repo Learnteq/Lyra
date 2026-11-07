@@ -36,6 +36,7 @@ entry on every Moodle upgrade (see `UPGRADING.md`).
 | `theme/lyra/templates/header.mustache` | `theme/boost/templates/navbar.mustache` | 5.3+ build 20261030 | Header variants, mega menu slot, focus mode toggle. Reuses `core/primarymoremenu`, `core/user_menu`, `theme_boost/language_menu`, `theme_boost/primary-drawer-mobile` unchanged. | `diff theme/boost/templates/navbar.mustache theme/lyra/templates/header.mustache` |
 | `theme/lyra/layout/login.php` + `templates/login.mustache` | `theme/boost/layout/login.php`, `theme/boost/templates/login.mustache`, `core/login_layout` | 5.3+ build 20261030 | Three login designs. Keeps the ids `page`, `page-content`, `region-main`, `region-main-box` and the `.login-container` wrapper that core and Behat rely on. Honours `auth_instructions` like Boost. | Compare structure with `theme/boost/templates/core/login_layout.mustache`. |
 | `theme/lyra/classes/local/regions.php` (`$THEME->layouts`) | `theme/boost/config.php` layouts | 5.2 and 5.3 (identical) | Lyra declares the layouts to add its block regions. Files are still taken from Boost where Lyra ships none. | `diff` the layout keys, files, regions and options against `theme/boost/config.php`; `regions_test` checks the structure. |
+| `theme/lyra/scss/lyra/_moodle.scss` (mod_assign block) | `mod/assign/styles.css` | 5.0 to 5.3 | mod_assign sets fixed light colours for status cells and grading table rows (`white`, `black`, `#efefef`). In dark mode only, Lyra replaces them with tinted surfaces. | `grep -n "white\|black\|#ef" mod/assign/styles.css` and compare the class names with the block in `_moodle.scss`. |
 | `theme/lyra/classes/output/core_renderer.php` | extends `theme_boost\output\core_renderer` | 5.3 | `body_attributes()` adds classes and calls the parent; `full_header()` wraps the unchanged parent output. | Check that both parent methods still exist with the same signature. |
 
 No core activity, course format, form or block template is overridden.
@@ -47,7 +48,7 @@ No core activity, course format, form or block template is overridden.
 | Primary navigation partial | `core/moremenu` | `core/primarymoremenu` (React) | `lyra.compat.moodle53` switch in `header.mustache` |
 | Secondary navigation partial | `core/moremenu` | `core/secondarymoremenu` | switch in `drawers.mustache` |
 | Course index drawer controls block | `drawerheadercontent` | `drawercontrols` | both blocks supplied; the parent template uses the one it knows |
-| Colour modes (dark mode) | not available | core feature | dark tokens are used from 5.3 on; on 5.2 the site stays light |
+| Colour modes (dark mode) | not available | core feature | from 5.3 the core colour modes apply; on 5.0 to 5.2 the Lyra setting "Dark mode on this Moodle version" (off, follow the device, always dark) sets `data-bs-theme`, and `_moodle.scss` re-points colours that Boost compiles as fixed values (navigation, tabs, section titles, light boxes, tables, `text-dark`) |
 | Main region | white card | transparent | made transparent on both |
 
 Mustache loads partials lazily, so a partial that only exists in 5.3 is never requested on 5.2.
