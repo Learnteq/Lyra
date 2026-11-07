@@ -179,6 +179,15 @@ body.lyra,
     min-block-size: 28px;
 }
 
+// Show and hide icons in table headers (participants and other flexible tables): at least
+// 24 px high (WCAG 2.5.8).
+.lyra th .commands a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+    min-inline-size: 24px;
+}
+
 // Event links in the calendar blocks: Lyra's type scale set them closer than 24 px (WCAG 2.5.8).
 .lyra .block_calendar_upcoming [data-action="view-event"],
 .lyra .block_calendar_month [data-action="view-event"] {
