@@ -44,13 +44,17 @@ release workflow.
 
 ## Continuous integration
 
-Pull requests and pushes to `main` run a lean matrix: every component on
-Moodle 5.3, PHP 8.3 and PostgreSQL, including Behat with Chrome. The full
-matrix (Moodle 5.2 and 5.3, PHP 8.3 and 8.4, PostgreSQL and MariaDB, MySQL 8.4
-for builder and theme, Behat with Firefox, Moodle main as early warning) runs every Monday night, for
-release tags and on demand via "Run workflow". Changes that touch only
-Markdown or `docs/` do not start a run. Start a full run before merging
-changes to `db/`, SQL or platform specific code.
+GitHub Actions minutes are paid for this private repository, so CI is kept lean:
+
+| Trigger | Matrix |
+|---|---|
+| Pull request | lean: every component on Moodle 5.0, PHP 8.2, PostgreSQL, Behat with Chrome (4 jobs) |
+| Merge into `MOODLE_500_STABLE`, push of a branch | none, the pull request already tested that state |
+| Release tag | none; publishing the release runs one short build job (ZIPs, checksums, version check) |
+| "Run workflow" | full matrix of the chosen branch; run it once before each release |
+
+Work is tested locally first. Pull requests are opened in batches, when a release is planned.
+Repository settings and release steps: `docs/GITHUB-SETTINGS.de.md`.
 
 ## Browser checks
 
@@ -76,6 +80,8 @@ changes to `db/`, SQL or platform specific code.
 * Clean room: no code, assets, names or texts taken from other themes.
 * GPL v3 or later, header `@copyright 2026 Learnteq UG (haftungsbeschränkt)`.
 * Code and comments in English, admin documentation in German, strings in EN and DE.
+* User guides have guided steps with screenshots. Every change to the interface updates the guides and
+  regenerates the screenshots with `tests/qa/docs-screenshots.js`.
 * Do not use the en dash character in texts, strings or docs.
 * No core hacks: hooks and overrides only, each override listed in `COMPATIBILITY.md`.
 * Every new feature can be enabled, configured and disabled.

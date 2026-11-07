@@ -110,3 +110,35 @@ html[data-lyra-header="transparent"][data-lyra-hero] #page {
 html.lyra-header-hidden .lyra-header[data-sticky="smart"] {
     transform: translateY(-100%);
 }
+
+// Phones: the tools of the header must fit next to each other, otherwise the user menu
+// is pushed off the screen. Level and points stay reachable via "Mein Lernerfolg" in the
+// user menu; focus mode is not needed while the drawers are folded away.
+@media (max-width: 575.98px) {
+    .lyra-header__tools {
+        min-inline-size: 0;
+
+        > .divider,
+        .lyra-levelchip,
+        .lyra-focus {
+            display: none !important; // stylelint-disable-line declaration-no-important
+        }
+
+        // Narrower buttons without the small dropdown arrows.
+        .colourmodemenu .btn,
+        .usermenu .dropdown-toggle {
+            padding-inline: .375rem;
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+}
+
+// Very small phones: editing the dashboard is not done on such screens.
+@media (max-width: 359.98px) {
+    .lyra-header__tools .editmode-switch-form {
+        display: none !important; // stylelint-disable-line declaration-no-important
+    }
+}

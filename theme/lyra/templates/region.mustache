@@ -21,11 +21,11 @@
 
     Example context (json):
     {
-        "region": "lyra-top", "columns": "auto", "html": "<section class=\"block-region\"></section>", "addblockbutton": "", "editing": false
+        "region": "lyra-top", "label": "Band below the header", "columns": "auto", "html": "<section class=\"block-region\"></section>", "addblockbutton": "", "editing": false
     }
 }}
 <div class="lyra-regionwrap lyra-regionwrap--{{region}}{{#editing}} lyra-regionwrap--editing{{/editing}} d-print-none" data-lyra-region="{{region}}">
-    {{#editing}}<p class="lyra-regionwrap__label">{{#str}}region-{{region}}, theme_lyra{{/str}}</p>{{/editing}}
+    {{#editing}}<p class="lyra-regionwrap__label">{{label}}</p>{{/editing}}
     {{{addblockbutton}}}
     {{{html}}}
 </div>
