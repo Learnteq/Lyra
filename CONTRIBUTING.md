@@ -44,13 +44,15 @@ release workflow.
 
 ## Continuous integration
 
-Pull requests and pushes to `main` run a lean matrix: every component on
-Moodle 5.3, PHP 8.3 and PostgreSQL, including Behat with Chrome. The full
-matrix (Moodle 5.2 and 5.3, PHP 8.3 and 8.4, PostgreSQL and MariaDB, MySQL 8.4
-for builder and theme, Behat with Firefox, Moodle main as early warning) runs every Monday night, for
-release tags and on demand via "Run workflow". Changes that touch only
-Markdown or `docs/` do not start a run. Start a full run before merging
-changes to `db/`, SQL or platform specific code.
+GitHub Actions minutes are paid for this private repository, so CI is kept lean:
+
+| Trigger | Matrix |
+|---|---|
+| Pull request | lean: every component on Moodle 5.0, PHP 8.2, PostgreSQL, Behat with Chrome (4 jobs) |
+| Merge into `MOODLE_500_STABLE` | none, the pull request already tested that state |
+| Release tag | lean (4 jobs) plus the release build |
+| Every other week | full matrix (Moodle 5.0 and 5.1), started by the weekly schedule of `main` in odd calendar weeks |
+| "Run workflow" | full matrix of the chosen branch |
 
 ## Browser checks
 

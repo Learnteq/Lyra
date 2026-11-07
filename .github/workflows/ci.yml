@@ -1,18 +1,13 @@
 name: Moodle Plugin CI
 
 # Branch MOODLE_500_STABLE: Moodle 5.0 and 5.1 with PHP 8.2 to 8.4 and the lowest database versions both accept (PostgreSQL 15, MariaDB 10.11).
-# Lean on every pull request and push to main (4 jobs), full matrix weekly,
-# on demand and for release tags (32 jobs plus Firefox and Moodle main).
-# Keeps a private repository within the free Actions minutes.
+# Minutes saving plan: pull requests and release tags run the lean matrix (4 jobs), merges do not
+# run again. The full matrix runs every other week, started by the schedule of main, and on demand.
 on:
   push:
-    branches: [main, MOODLE_500_STABLE]
     tags: ['v*']
-    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
   pull_request:
     paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
-  schedule:
-    - cron: '17 3 * * 1'
   workflow_dispatch:
     inputs:
       full:
@@ -36,7 +31,6 @@ jobs:
           full=false
           case "${{ github.event_name }}" in schedule) full=true;; esac
           [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ] && full=true
-          case "${{ github.ref }}" in refs/tags/*) full=true;; esac
           plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
           if [ $full = true ]; then
             m="{\"plugin\":$plugins,\"php\":[\"8.2\",\"8.4\"],\"moodle-branch\":[\"MOODLE_500_STABLE\",\"MOODLE_501_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.2\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.2\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"local/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_500_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"}]}"
