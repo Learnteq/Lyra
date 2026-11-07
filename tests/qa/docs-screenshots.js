@@ -23,8 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const {chromium} = require('playwright');
-const {config, dismissPopups, goto, login} = require('./lib');
+const {browserType, config, dismissPopups, goto, login} = require('./lib');
 
 const shotsfile = process.argv[2] || path.join(__dirname, 'docs-shots.lernende.json');
 const outdir = process.argv[3] || path.join(__dirname, '..', '..', 'docs', 'images', 'lernende');
@@ -110,7 +109,7 @@ const run = async(page, steps) => {
     const cfg = config();
     const shots = JSON.parse(fs.readFileSync(shotsfile, 'utf8'));
     fs.mkdirSync(outdir, {recursive: true});
-    const browser = await chromium.launch();
+    const browser = await browserType().launch();
     let failed = 0;
     for (const shot of shots) {
         const viewport = shot.mobile ? {width: 390, height: 844} : {width: 1280, height: shot.height || 800};
