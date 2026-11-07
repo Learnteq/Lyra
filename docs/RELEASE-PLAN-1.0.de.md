@@ -11,7 +11,7 @@ Stand: 7. November 2026, nach 1.0.0-beta.5. Ziel: eine Version, die Learnteq ohn
 
 | Nr. | Aufgabe | Bei wem | Aufwand | Stand |
 |---|---|---|---|---|
-| M1 | Staging-Test nach `STAGING-TEST.de.md` auf learnteq.de/lms vollständig durchgehen, jede Zeile mit ok oder Befund | Learnteq | 1 Tag | teilweise (Befunde aus dem ersten Test sind in beta.5 behoben) |
+| M1 | Staging-Test nach `STAGING-TEST.de.md` auf learnteq.de/lms vollständig durchgehen, jede Zeile mit ok oder Befund | Learnteq | 1 Tag | erledigt: Live-Site, Ergebnisse im QA-Bericht; Befunde behoben |
 | M2 | Testkonten für Lehrende und Lernende auf der Live-Site anlegen, damit Rechte und Ansichten jeder Rolle geprüft werden können | Learnteq (Admin-Zugang nötig) | 15 Min. | offen |
 | M3 | Rechte aus der Builder-Anleitung mit diesen Konten prüfen: Lehrende sehen den Builder nicht, Begrüßung und Events schon | Entwicklung (mit den Konten aus M2) | 1 Std. | offen |
 | M4 | Safari von Hand auf Mac und iPhone (Abschnitt 6 im Staging-Test) | Learnteq | 1 Std. | offen |
