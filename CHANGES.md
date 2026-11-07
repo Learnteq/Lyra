@@ -1,12 +1,12 @@
 # Changes
 
-## 1.0.0-beta.3+moodle50 (2026-11-06), branch MOODLE_500_STABLE
-
 ## Unreleased
 
 - Fix (found on a Moodle 5.0 site): the login box was framed twice and overflowed narrow screens, because Moodle 5.0 and 5.1 style it as a card of its own with a fixed width.
 - Fix: on phones the framed content card ("boxed" layout) touched the screen edges and its text touched the card edge.
 - Fix: "Mein Lernerfolg" was wider than phone screens, and long page headings broke inside a word next to the picture and buttons.
+
+## 1.0.0-beta.3+moodle50 (2026-11-06), branch MOODLE_500_STABLE
 
 First release of the maintenance branch for Moodle 5.0 and 5.1, with the features of 1.0.0-beta.3.
 
