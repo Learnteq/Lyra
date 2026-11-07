@@ -176,3 +176,33 @@ body.lyra,
     padding-block: .2rem;
     vertical-align: bottom;
 }
+
+// Moodle 5.0 to 5.2 compile some Boost colours as fixed values instead of CSS variables,
+// so they stay light-mode colours when dark mode is active. Moodle 5.3 uses variables;
+// these rules match what it does there.
+html[data-bs-theme="dark"] .lyra {
+    .primary-navigation .navigation .nav-link,
+    .sectionname > a {
+        color: var(--lyra-ink);
+    }
+
+    .secondary-navigation .navigation,
+    .secondary-navigation .nav-tabs {
+        background-color: transparent;
+    }
+
+    .moremenu .nav-link.active,
+    .moremenu .nav-link.active:hover,
+    .moremenu .nav-link.active:focus {
+        background-color: transparent;
+    }
+
+    blockquote {
+        color: var(--lyra-ink-muted);
+        border-inline-start-color: var(--lyra-line);
+    }
+}
+
+html[data-bs-theme="dark"] .pagelayout-login #page {
+    background: var(--lyra-canvas);
+}
