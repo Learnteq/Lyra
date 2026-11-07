@@ -1683,6 +1683,7 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 /* Progress overview. */
 .lyra-profile {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
 }
 
@@ -1830,7 +1831,7 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 
 .lyra-kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); /* stylelint-disable-line csstree/validator */
     gap: 1rem;
     margin: 0;
     padding: 0;
