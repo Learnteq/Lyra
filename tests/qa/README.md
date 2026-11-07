@@ -44,9 +44,17 @@ Bei jeder Änderung an der Oberfläche werden die Bilder neu erzeugt, damit die 
 
 ```bash
 node docs-screenshots.js
+node docs-screenshots.js docs-shots.admin.json ../../docs/images/admin
+node docs-screenshots.js docs-shots.builder.json ../../docs/images/builder
 ```
 
-Welche Bilder entstehen, steht in `docs-shots.lernende.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker).
+Das Bild zum Dark Mode auf Moodle 5.0 bis 5.2 entsteht gegen eine 5.0-Testsite (eigene Konfiguration in `LYRA_QA_CONFIG`):
+
+```bash
+node docs-screenshots.js docs-shots.admin50.json ../../docs/images/admin
+```
+
+Welche Bilder entstehen, steht in den Dateien `docs-shots.*.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`, `scroll`, `hide` zum Ausblenden von Ticker und Ankündigung) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker).
 
 ## Hinweise
 
