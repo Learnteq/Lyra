@@ -7,6 +7,7 @@ Drei Skripte prüfen eine laufende Moodle-Site mit Lyra im echten Browser (Playw
 | `axe.js` | Barrierefreiheit nach WCAG 2.0 bis 2.2 (A und AA) mit axe-core, hell und dunkel, mit `--mobile` in Handybreite | jedem Verstoß |
 | `keyboard.js` | Tab-Reihenfolge, sichtbarer und nicht verdeckter Fokus, Fokusfallen, Skip-Link, Befehlspalette, Tabs, FAQ, Ticker, Editor-Bibliothek | jedem Befund |
 | `load.js` | Aufrufe pro Sekunde und Antwortzeiten öffentlicher Seiten | fehlerhaften Antworten |
+| `docs-screenshots.js` | erzeugt die Bilder der Anleitungen neu (deutsche Oberfläche, nummerierte Markierungen) | fehlgeschlagenen Bildern |
 
 ## Einrichtung
 
@@ -36,6 +37,16 @@ node load.js
 ```
 
 Jedes Skript schreibt seine Ergebnisse zusätzlich als JSON-Datei. Eine andere Konfiguration lässt sich mit `LYRA_QA_CONFIG=/pfad/config.json`, eine andere Adresse mit `LYRA_QA_BASE=https://...` wählen.
+
+## Bilder der Anleitungen aktualisieren
+
+Bei jeder Änderung an der Oberfläche werden die Bilder neu erzeugt, damit die Anleitungen immer die aktuelle Version zeigen:
+
+```bash
+node docs-screenshots.js
+```
+
+Welche Bilder entstehen, steht in `docs-shots.lernende.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker).
 
 ## Hinweise
 

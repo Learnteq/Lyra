@@ -1,0 +1,213 @@
+[
+  {
+    "file": "01-anmelden.png",
+    "path": "/login/index.php",
+    "clip": "#region-main-box",
+    "marks": [
+      {
+        "selector": "#username",
+        "n": 1
+      },
+      {
+        "selector": "#password",
+        "n": 2
+      },
+      {
+        "selector": ".toggle-sensitive-btn, .lyra-pw__toggle",
+        "n": 3
+      },
+      {
+        "selector": "#loginbtn",
+        "n": 4
+      }
+    ]
+  },
+  {
+    "file": "02-kopfzeile.png",
+    "user": "student",
+    "path": "/my/",
+    "clip": "header, .lyra-header",
+    "pad": 22,
+    "marks": [
+      {
+        "selector": ".lyra-header__brand, .navbar-brand",
+        "n": 1
+      },
+      {
+        "selector": ".primary-navigation, .lyra-header__nav",
+        "n": 2
+      },
+      {
+        "selector": "[data-action=\"lyra-palette-open\"]",
+        "n": 3
+      },
+      {
+        "selector": ".lyra-a11y__toggle",
+        "n": 4
+      },
+      {
+        "selector": "#user-menu-toggle",
+        "n": 5
+      }
+    ]
+  },
+  {
+    "file": "03-schnellzugriff.png",
+    "user": "student",
+    "path": "/my/",
+    "clip": "dialog.lyra-palette",
+    "steps": [
+      {
+        "press": "Control+k",
+        "wait": 500
+      },
+      {
+        "type": "data",
+        "wait": 600
+      },
+      {
+        "press": "ArrowDown",
+        "wait": 300
+      }
+    ],
+    "marks": [
+      {
+        "selector": ".lyra-palette [aria-selected=\"true\"], .lyra-palette .is-active",
+        "n": 1
+      }
+    ],
+    "pad": 30
+  },
+  {
+    "file": "04-dashboard.png",
+    "user": "student",
+    "path": "/my/",
+    "height": 700,
+    "marks": [
+      {
+        "selector": ".lyra-greeting",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "05-news.png",
+    "user": "student",
+    "path": "/my/",
+    "clip": ".lyra-ticker",
+    "pad": 8,
+    "marks": [
+      {
+        "selector": ".lyra-ticker__toggle",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "06-katalog.png",
+    "path": "/local/lyra/catalogue.php",
+    "height": 900,
+    "marks": [
+      {
+        "selector": ".lyra-catalogue__search",
+        "n": 1
+      },
+      {
+        "selector": ".lyra-catalogue__selects",
+        "n": 2
+      },
+      {
+        "selector": ".lyra-catalogue__grid > *",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "file": "07-kursseite.png",
+    "user": "student",
+    "path": "/course/view.php?id=2",
+    "height": 760,
+    "marks": [
+      {
+        "selector": ".lyra-coursehero__actions a, .lyra-coursehero__actions .btn",
+        "n": 1
+      },
+      {
+        "selector": ".drawer-left-toggle button, [data-target=\"theme_boost-drawers-courseindex\"]",
+        "n": 2
+      },
+      {
+        "selector": ".lyra-focus__toggle",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "file": "08-fokusmodus.png",
+    "user": "student",
+    "path": "/course/view.php?id=2",
+    "height": 640,
+    "steps": [
+      {
+        "click": ".lyra-focus__toggle",
+        "wait": 700
+      }
+    ],
+    "marks": [
+      {
+        "selector": ".lyra-focus__toggle",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "file": "09-lernerfolg.png",
+    "user": "student",
+    "path": "/local/lyra/profile.php",
+    "height": 900
+  },
+  {
+    "file": "10-event.png",
+    "user": "student",
+    "path": "/local/lyra/event.php?id=7",
+    "height": 960,
+    "marks": [
+      {
+        "selector": ".lyra-rsvp__options",
+        "n": 1
+      },
+      {
+        "selector": ".lyra-eventdetail__links a[href*=\"ics\"], .lyra-eventdetail__links a",
+        "n": 2
+      }
+    ]
+  },
+  {
+    "file": "11-darstellung.png",
+    "user": "student",
+    "path": "/my/",
+    "height": 700,
+    "steps": [
+      {
+        "click": ".lyra-a11y__toggle",
+        "wait": 600
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#lyra-a11y-panel [data-lyra-option=\"textsize\"], #lyra-a11y-panel fieldset",
+        "n": 1
+      },
+      {
+        "selector": "#lyra-a11y-panel [data-lyra-option=\"contrast\"]",
+        "n": 2
+      }
+    ]
+  },
+  {
+    "file": "12-handy.png",
+    "user": "student",
+    "path": "/my/",
+    "mobile": true
+  }
+]
