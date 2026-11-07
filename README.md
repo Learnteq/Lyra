@@ -44,6 +44,7 @@ von Lyra wird empfohlen.
 Ausführliche Anleitung für Administrator:innen: [docs/ADMIN-GUIDE.de.md](docs/ADMIN-GUIDE.de.md).
 Anleitung für Lernende, zum Weitergeben an Teilnehmende: [docs/LEARNER-GUIDE.de.md](docs/LEARNER-GUIDE.de.md).
 Anleitung für den Lyra Builder, den Inhaltsblock und die Texteditor-Bausteine (für Admins, Redaktion und Lehrende): [docs/BUILDER-GUIDE.de.md](docs/BUILDER-GUIDE.de.md).
+Kurzanleitung für Lehrende (2 Seiten: Begrüßung, Events, Lyra-Bausteine): [docs/TEACHER-GUIDE.de.md](docs/TEACHER-GUIDE.de.md).
 
 ## Für Entwickler:innen
 

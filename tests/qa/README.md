@@ -46,7 +46,10 @@ Bei jeder Änderung an der Oberfläche werden die Bilder neu erzeugt, damit die 
 node docs-screenshots.js
 node docs-screenshots.js docs-shots.admin.json ../../docs/images/admin
 node docs-screenshots.js docs-shots.builder.json ../../docs/images/builder
+node docs-screenshots.js docs-shots.lehrende.json ../../docs/images/lehrende
 ```
+
+Für die Bilder der Lehrenden braucht die Konfiguration einen Benutzer `teacher` (Lehrende:r im Kurs mit der ID 2).
 
 Das Bild zum Dark Mode auf Moodle 5.0 bis 5.2 entsteht gegen eine 5.0-Testsite (eigene Konfiguration in `LYRA_QA_CONFIG`):
 
