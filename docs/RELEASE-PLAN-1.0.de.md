@@ -18,7 +18,7 @@ Stand: 7. November 2026, nach 1.0.0-beta.5. Ziel: eine Version, die Learnteq ohn
 | M5 | Firefox- und WebKit-Prüfung mit den QA-Skripten (`LYRA_QA_BROWSER`) auf einem Rechner mit diesen Browsern, oder als Behat-Lauf mit Firefox in der vollen CI-Matrix | Learnteq oder CI | 30 Min. | Skripte bereit |
 | M6 | Kurzprüfung mit Screenreader (NVDA mit Firefox, VoiceOver mit Safari) | Learnteq | 2 Std. | offen |
 | M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | offen |
-| M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | Testsite erledigt: 20 Seiten hell und dunkel ohne Kontrastfehler (beta.6). Live offen: Einstellung ist noch aus |
+| M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | erledigt: Testsite (20 Seiten) und Live-Site mit beta.6 (20 Seiten, hell und dunkel) ohne Kontrastfehler |
 | M9 | Volle CI-Matrix einmal starten ("Run workflow"): alle Moodle-Versionen, PHP-Versionen, PostgreSQL, MariaDB, MySQL | Learnteq (startet), Entwicklung (behebt Befunde) | 1 Lauf | offen |
 | M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | Moodle 5.0 erledigt: beta.3 bis beta.6 ohne Datenverlust. Für 1.0.0 einmal wiederholen |
 | M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | bei Freigabe |
