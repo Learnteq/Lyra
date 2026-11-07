@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.6 (2026-11-07)
 
 - Dark mode: light boxes (filters, messages, activity header), tables, `text-dark` and the status cells and grading table of assignments are readable in dark mode. Checked with axe on 20 pages of Moodle 5.0 (activities, calendar, grades, messages, admin pages): no contrast findings left. The assignment colours come from mod_assign itself and also affect Moodle 5.3.
 - Accessibility: the letter filter of the participants list (and other reports) keeps targets of at least 24 by 24 px (WCAG 2.5.8).
