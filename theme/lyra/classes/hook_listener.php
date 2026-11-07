@@ -91,6 +91,13 @@ final class hook_listener {
             $css .= self::sanitise_css((string) $config->customcss);
         }
         $html .= '<style id="lyra-tokens">' . $css . "</style>\n";
+        if (self::dark_mode_fallback($config) === 'system') {
+            // Runs before the first paint, so pages do not flash light first. No request, no storage.
+            $html .= '<script>(function(){var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");'
+                . 'if(!m){return;}var d=document.documentElement,a=function(){'
+                . 'if(m.matches){d.setAttribute("data-bs-theme","dark");}else{d.removeAttribute("data-bs-theme");}};'
+                . 'a();m.addEventListener("change",a);})();</script>' . "\n";
+        }
         $hook->add_html($html);
     }
 
@@ -120,6 +127,9 @@ final class hook_listener {
         }
         foreach (local\tokens::style_attributes(local\tokens::resolve($config)) as $name => $value) {
             $hook->add_attribute($name, $value);
+        }
+        if (self::dark_mode_fallback($config) === 'dark') {
+            $hook->add_attribute('data-bs-theme', 'dark');
         }
         $hook->add_attribute('data-lyra-layout', ($config->layoutwidth ?? 'boxed') === 'full' ? 'full' : 'boxed');
         $headerstyle = !empty(local\colour::normalise($config->headerbg ?? null)) ? 'custom' : ($config->headerstyle ?? 'light');
@@ -169,6 +179,24 @@ final class hook_listener {
             'url' => (new \core\url('/theme/lyra/setup.php'))->out(false),
             'dismissurl' => (new \core\url('/theme/lyra/setup.php', ['skip' => 1, 'sesskey' => sesskey()]))->out(false),
         ]));
+    }
+
+    /**
+     * Colour mode that Lyra provides itself on Moodle versions without core colour modes.
+     *
+     * Moodle 5.3 and later handle colour modes in core (Appearance > Boost), so the setting is
+     * ignored there.
+     *
+     * @param \stdClass $config Theme config.
+     * @return string off, system or dark.
+     */
+    public static function dark_mode_fallback(\stdClass $config): string {
+        global $CFG;
+        if ((int) ($CFG->branch ?? 0) >= 503) {
+            return 'off';
+        }
+        $mode = $config->darkmodefallback ?? 'off';
+        return in_array($mode, ['system', 'dark'], true) ? $mode : 'off';
     }
 
     /**

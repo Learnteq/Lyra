@@ -66,6 +66,36 @@ final class regions_test extends \advanced_testcase {
     /**
      * Perks per page and the greeting.
      */
+    /**
+     * In editing mode every Lyra region shows its translated name, not a string placeholder.
+     */
+    public function test_editing_labels(): void {
+        global $USER;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'lyra');
+        $page = new \moodle_page();
+        $page->set_url('/my/');
+        $page->set_context(\context_system::instance());
+        $page->set_pagelayout('mydashboard');
+        $page->theme->setup_blocks($page->pagelayout, $page->blocks);
+        $USER->editing = 1;
+        $page->set_other_editing_capability('moodle/site:manageblocks');
+        $page->blocks->load_blocks();
+        $output = $page->get_renderer('core');
+        $context = regions::context($page, $output);
+        $this->assertNotEmpty($context);
+        foreach (regions::REGIONS as $key => $region) {
+            if (!isset($context[$key])) {
+                continue;
+            }
+            $this->assertSame(get_string('region-' . $region, 'theme_lyra'), $context[$key]['label']);
+            $html = $output->render_from_template('theme_lyra/region', $context[$key]);
+            $this->assertStringNotContainsString('[[', $html);
+            $this->assertStringContainsString($context[$key]['label'], $html);
+        }
+    }
+
     public function test_perks(): void {
         $this->resetAfterTest();
         $page = new \moodle_page();

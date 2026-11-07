@@ -255,10 +255,24 @@ Im TinyMCE-Editor gibt es die Schaltfläche **Lyra-Bausteine** (und im Menü Ein
 
 ## 4. Dark Mode
 
-Lyra verwendet die Farbmodus-Funktion von Moodle:
-*Darstellung > Boost > Farbmodi aktivieren* und Standardmodus wählen (Hell, Dunkel, System).
-Personen wählen ihren Modus im Header. Die Dark-Mode-Farben stellen Sie im Tab
-*Farben & Schrift* ein.
+Die Dark-Mode-Farben stellen Sie im Tab *Farben & Schrift* unter "Dark Mode" ein. Wie der Dark Mode eingeschaltet wird, hängt von der Moodle-Version ab.
+
+**Moodle 5.3 und neuer:** Lyra verwendet die Farbmodus-Funktion von Moodle.
+
+1. *Website-Administration > Darstellung > Boost > Farbmodi aktivieren* einschalten.
+2. Standardmodus wählen: Hell, Dunkel oder System (folgt dem Gerät).
+3. Personen wählen ihren Modus im Header.
+
+**Moodle 5.0, 5.1 und 5.2:** Diese Versionen haben keine eigenen Farbmodi. Lyra bringt sie mit, standardmäßig sind sie aus.
+
+1. *Website-Administration > Darstellung > Lyra*, Tab *Farben & Schrift*, Abschnitt "Dark Mode".
+2. Einstellung **Dark Mode auf dieser Moodle-Version** wählen:
+   - **Aus (immer hell):** wie bisher.
+   - **Dem Gerät folgen:** dunkel, wenn Betriebssystem oder Browser der Besuchenden auf dunkel stehen. Ein Wechsel am Gerät wirkt sofort, ohne neues Laden der Seite.
+   - **Immer dunkel:** alle Seiten dunkel.
+3. Speichern. Zum Abschalten wieder "Aus" wählen.
+
+Einen Umschalter im Header gibt es auf diesen Versionen nicht; Personen steuern den Modus über die Einstellung ihres Geräts. Lyra speichert dafür nichts und lädt nichts nach. Nach einem Update auf Moodle 5.3 verschwindet die Einstellung, dann gilt die Moodle-Einstellung.
 
 ## 5. Fokus-Modus
 
@@ -279,10 +293,18 @@ gespeichert. Abschalten: Tab *Kursseiten > Fokus-Modus*.
 Keine externen Anfragen, kein Tracking. Schriften liegen im Theme. Gespeichert wird nur die
 Fokus-Modus-Präferenz; sie ist über die Moodle-Datenschutz-Werkzeuge exportierbar.
 
+**Externe Anfragen durch Moodle selbst:** Lyra lädt nichts von fremden Servern. Moodle-Filter können es aber tun. Der Filter **MathJax** lädt seine Skripte standardmäßig von `cdn.jsdelivr.net`, sobald eine Seite Formeln enthalten könnte. Prüfen Sie im Netzwerk-Tab des Browsers, ob solche Anfragen auftreten. Abhilfe, je nach Bedarf:
+
+1. Keine Formeln nötig: *Website-Administration > Plugins > Filter > Filter verwalten*, "MathJax" auf "Aus" stellen.
+2. Formeln nötig: MathJax auf dem eigenen Server ablegen und unter *Filter > MathJax > MathJax-URL* die eigene Adresse eintragen.
+3. Oder den CDN-Abruf in die Datenschutzerklärung aufnehmen.
+
 ## 8. Häufige Fragen
 
 **Meine Farbänderung ist nicht sichtbar.** Prüfen Sie, ob der Browser die Seite neu geladen hat.
 Ein Cache-Leeren ist nicht nötig. Bei eigenem SCSS dagegen schon.
+
+**Auf der Startseite stehen Zahlen wie "98 %" oder "24/7", die nicht zu uns passen.** Das sind Beispielwerte aus der Vorlage "Learnteq Startseite". Ersetzen Sie sie vor dem Veröffentlichen: *Lyra Builder > Seiten*, Seite im visuellen Editor öffnen, Section "Kennzahlen" auswählen und jede Zahl ändern. Als Quelle können Sie statt "Eingetragener Wert" auch einen echten Wert aus Moodle wählen ("Anzahl Kurse", "Anzahl Lernende", "Anzahl Aktivitäten", "Anzahl Kursbereiche"). Das gilt für alle Texte und Bilder der Vorlagen.
 
 **Der transparente Header ist nicht transparent.** Er wird nur auf der Startseite genutzt und nur,
 wenn sie mit einem Hero aus dem Lyra Builder beginnt; sonst wäre Text unter dem Header verdeckt.

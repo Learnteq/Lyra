@@ -57,6 +57,7 @@ Anleitung für Lernende, zum Weitergeben an Teilnehmende: [docs/LEARNER-GUIDE.de
 
 Tests, Barrierefreiheits-Audit, Lighthouse, Performance-Budget und Sicherheitsprüfung: siehe [docs/QA-REPORT.de.md](docs/QA-REPORT.de.md). Unterstützte Plattformen: [COMPATIBILITY.md](COMPATIBILITY.md).
 Vor dem Echtbetrieb: Prüfung auf einer Kopie der eigenen Site nach [docs/STAGING-TEST.de.md](docs/STAGING-TEST.de.md).
+Sicherheitslücken melden: [SECURITY.md](SECURITY.md). GitHub-Einstellungen für Kosten und Sicherheit: [docs/GITHUB-SETTINGS.de.md](docs/GITHUB-SETTINGS.de.md).
 
 ## Datenschutz
 

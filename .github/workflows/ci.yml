@@ -1,17 +1,12 @@
 name: Moodle Plugin CI
 
-# Lean on every pull request and push to main (4 jobs), full matrix weekly,
-# on demand and for release tags (32 jobs plus Firefox and Moodle main).
-# Keeps a private repository within the free Actions minutes.
+# Minutes saving plan (private repository, paid minutes):
+# - pull requests: lean matrix (4 jobs); merges and release tags do not run again,
+#   the pull request already tested that state (the release workflow checks the versions);
+# - no scheduled runs; the full matrix runs only on demand ("Run workflow"), once before a release.
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
   pull_request:
-    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
-  schedule:
-    - cron: '17 3 * * 1'
+    paths-ignore: ['**.md', 'docs/**', 'tests/qa/**', '.github/ISSUE_TEMPLATE/**', '.github/dependabot.yml']
   workflow_dispatch:
     inputs:
       full:
@@ -19,13 +14,19 @@ on:
         type: boolean
         default: true
 
+# Least privilege: the tests only read the repository.
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the older run.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: true
 
 jobs:
   plan:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       full: ${{ steps.m.outputs.full }}
@@ -33,9 +34,7 @@ jobs:
       - id: m
         run: |
           full=false
-          case "${{ github.event_name }}" in schedule) full=true;; esac
           [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ] && full=true
-          case "${{ github.ref }}" in refs/tags/*) full=true;; esac
           plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
           if [ $full = true ]; then
             m="{\"plugin\":$plugins,\"php\":[\"8.3\",\"8.4\"],\"moodle-branch\":[\"MOODLE_502_STABLE\",\"MOODLE_503_STABLE\"],\"database\":[\"pgsql\",\"mariadb\"],\"browser\":[\"chrome\"],\"include\":[{\"plugin\":\"local/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.3\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"pgsql\",\"browser\":\"firefox\"},{\"plugin\":\"local/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"},{\"plugin\":\"theme/lyra\",\"php\":\"8.4\",\"moodle-branch\":\"MOODLE_503_STABLE\",\"database\":\"mysqli\",\"browser\":\"chrome\"}]}"
@@ -50,6 +49,7 @@ jobs:
     needs: plan
     name: ${{ matrix.plugin }} php${{ matrix.php }} ${{ matrix.moodle-branch }} ${{ matrix.database }} ${{ matrix.browser }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     services:
       postgres:
         image: postgres:17
@@ -74,17 +74,27 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: plugin
+          persist-credentials: false
 
       - name: Setup PHP ${{ matrix.php }}
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           extensions: pgsql, mysqli, zip, gd, xmlrpc, soap, intl, sodium
           ini-values: max_input_vars=5000
           coverage: none
+
+      - name: Cache Composer and npm downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/composer
+            ~/.npm
+          key: deps-${{ runner.os }}-php${{ matrix.php }}-${{ matrix.moodle-branch }}-v1
+          restore-keys: deps-${{ runner.os }}-php${{ matrix.php }}-
 
       - name: Initialise moodle-plugin-ci
         run: |
@@ -148,6 +158,7 @@ jobs:
     needs: plan
     if: ${{ needs.plan.outputs.full == 'true' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     continue-on-error: true
     services:
       postgres:
@@ -157,10 +168,11 @@ jobs:
           POSTGRES_HOST_AUTH_METHOD: trust
         ports: [5432:5432]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: plugin
-      - uses: shivammathur/setup-php@v2
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           extensions: pgsql, zip, gd, intl, sodium
@@ -179,6 +191,9 @@ jobs:
 
   cleanroom:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: scripts/cleanroom-audit.sh

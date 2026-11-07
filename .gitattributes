@@ -1,0 +1,9 @@
+# Consistent line endings for all text files, binary files never touched.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.svg text
+*.woff2 binary
+*.zip binary
+*.pdf binary

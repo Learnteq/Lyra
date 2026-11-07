@@ -44,12 +44,19 @@ release workflow.
 
 ## Continuous integration
 
-Pull requests and pushes to `main` run a lean matrix: every component on
-Moodle 5.3, PHP 8.3 and PostgreSQL, including Behat with Chrome. The full
-matrix (Moodle 5.2 and 5.3, PHP 8.3 and 8.4, PostgreSQL and MariaDB, MySQL 8.4
-for builder and theme, Behat with Firefox, Moodle main as early warning) runs every Monday night, for
-release tags and on demand via "Run workflow". Changes that touch only
-Markdown or `docs/` do not start a run. Start a full run before merging
+GitHub Actions minutes are paid for this private repository, so CI is kept lean:
+
+| Trigger | Matrix |
+|---|---|
+| Pull request | lean: every component on the newest Moodle of the branch, one PHP, PostgreSQL, Behat with Chrome (4 jobs) |
+| Merge into `main` or `MOODLE_500_STABLE`, push of a branch | none, the pull request already tested that state |
+| Release tag | none; publishing the release runs one short build job (ZIPs, checksums, version check) |
+| "Run workflow" | full matrix of the chosen branch; run it once before each release |
+
+Work is tested locally first (PHPUnit, the QA scripts in `tests/qa`, local test sites).
+Pull requests are opened in batches, when a release is planned.
+
+Changes that touch only Markdown or `docs/` start no run. Start a full run before merging
 changes to `db/`, SQL or platform specific code.
 
 ## Browser checks
@@ -61,6 +68,16 @@ changes to `db/`, SQL or platform specific code.
 1. Bump `release`, `version` and `maturity` in all four `version.php` files
    and the block_lyra dependency.
 2. Add a section `## <release> (<date>)` at the top of `CHANGES.md`. List
+   upgrade notes in `UPGRADING.md` when admins must act.
+3. Run `scripts/check-versions.sh`, the test suites, the QA scripts and `scripts/cleanroom-audit.sh` locally,
+   and regenerate the guide screenshots.
+4. Open one pull request per branch, start the full matrix once ("Run workflow"), then merge.
+5. Publish the release in the web interface: new tag `v<release>` on publish, target the branch
+   (`main` or `MOODLE_500_STABLE`), pre-release for alpha, beta and rc. The release workflow
+   checks the versions and attaches the ZIPs and `SHA256SUMS.txt`; empty notes are filled from
+   `CHANGES.md`. Repository settings: `docs/GITHUB-SETTINGS.de.md`.
+
+## <release> (<date>)` at the top of `CHANGES.md`. List
    upgrade notes in `UPGRADING.md` when admins must act.
 3. Run `scripts/check-versions.sh`, the test suites and `scripts/cleanroom-audit.sh`.
 4. Merge to `main`, then tag and push:
@@ -76,6 +93,8 @@ changes to `db/`, SQL or platform specific code.
 * Clean room: no code, assets, names or texts taken from other themes.
 * GPL v3 or later, header `@copyright 2026 Learnteq UG (haftungsbeschränkt)`.
 * Code and comments in English, admin documentation in German, strings in EN and DE.
+* User guides have guided steps with screenshots. Every change to the interface updates the guides and
+  regenerates the screenshots with `tests/qa/docs-screenshots.js`.
 * Do not use the en dash character in texts, strings or docs.
 * No core hacks: hooks and overrides only, each override listed in `COMPATIBILITY.md`.
 * Every new feature can be enabled, configured and disabled.

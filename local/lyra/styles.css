@@ -1767,8 +1767,10 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 
 .lyra-ring {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1.25rem;
+    max-inline-size: 100%;
     margin: 0;
     position: relative;
 }
@@ -1821,6 +1823,8 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 }
 
 .lyra-ring__caption {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
     max-inline-size: 16rem;
     color: var(--le-muted);
 }
@@ -2129,8 +2133,9 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
     inset: 0;
 }
 
-.lyra-event--past {
-    opacity: .8;
+/* Past events: the date badge loses its colour; text keeps full contrast (WCAG 1.4.3). */
+.lyra-event--past .lyra-event__date {
+    filter: grayscale(1);
 }
 
 .lyra-event__date {
