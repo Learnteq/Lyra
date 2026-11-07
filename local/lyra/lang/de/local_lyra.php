@@ -726,6 +726,7 @@ $string['style_width_narrow'] = 'Schmal (Lesebreite)';
 $string['style_width_wide'] = 'Volle Breite';
 $string['submissions'] = 'Einsendungen';
 $string['submissions_count'] = '{$a} Einsendungen';
+$string['submissions_count_one'] = '1 Einsendung';
 $string['submissions_deleteall'] = 'Alle Einsendungen dieses Formulars löschen? Das kann nicht rückgängig gemacht werden.';
 $string['submissions_deleteallbutton'] = 'Alle Einsendungen löschen';
 $string['submissions_deleteone'] = 'Diese Einsendung löschen?';

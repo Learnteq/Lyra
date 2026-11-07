@@ -726,6 +726,7 @@ $string['style_width_narrow'] = 'Narrow (reading width)';
 $string['style_width_wide'] = 'Full width';
 $string['submissions'] = 'Submissions';
 $string['submissions_count'] = '{$a} submissions';
+$string['submissions_count_one'] = '1 submission';
 $string['submissions_deleteall'] = 'Delete all submissions of this form? This cannot be undone.';
 $string['submissions_deleteallbutton'] = 'Delete all submissions';
 $string['submissions_deleteone'] = 'Delete this submission?';
