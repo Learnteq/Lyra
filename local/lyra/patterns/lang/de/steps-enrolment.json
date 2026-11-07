@@ -1,0 +1,31 @@
+{
+    "category": "text",
+    "section": {
+        "type": "steps",
+        "variant": "numbered",
+        "settings": {
+            "heading": "So funktioniert es",
+            "items": [
+                {
+                    "title": "Kurs auswählen",
+                    "text": "Stöbern Sie im Katalog und lesen Sie die Kursseite."
+                },
+                {
+                    "title": "Einschreiben",
+                    "text": "Mit einem Klick oder mit dem Einschreibeschlüssel Ihrer Organisation."
+                },
+                {
+                    "title": "Lernen",
+                    "text": "In Ihrem Tempo, auf jedem Gerät."
+                },
+                {
+                    "title": "Zertifikat erhalten",
+                    "text": "Laden Sie es herunter, sobald Sie den Kurs abgeschlossen haben."
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

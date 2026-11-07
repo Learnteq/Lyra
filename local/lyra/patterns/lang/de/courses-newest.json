@@ -1,0 +1,17 @@
+{
+    "category": "courses",
+    "section": {
+        "type": "coursegrid",
+        "variant": "grid",
+        "settings": {
+            "heading": "Neue Kurse",
+            "source": "newest",
+            "limit": 6,
+            "buttonlabel": "Alle Kurse",
+            "buttonurl": "/course/index.php"
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}
