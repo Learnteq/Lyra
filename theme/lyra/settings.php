@@ -99,6 +99,14 @@ if ($ADMIN->fulltree) {
         $page->add(new \theme_lyra\admin\setting_colour($key));
     }
     $page->add(new admin_setting_heading('theme_lyra/coloursdark', $str('coloursdark'), $str('coloursdark_desc')));
+    if ((int) ($CFG->branch ?? 0) < 503) {
+        // Moodle 5.0 to 5.2 have no colour modes of their own: Lyra can provide them.
+        $page->add($select('darkmodefallback', [
+            'off' => $str('darkmodefallback_off'),
+            'system' => $str('darkmodefallback_system'),
+            'dark' => $str('darkmodefallback_dark'),
+        ], 'off'));
+    }
     foreach (['primarydark', 'accentdark', 'inkdark', 'canvasdark', 'surfacedark'] as $key) {
         $page->add(new \theme_lyra\admin\setting_colour($key));
     }
