@@ -42,7 +42,7 @@ final class hook_listener {
             return false;
         }
         if ($PAGE->pagetype === 'site-index' && api::frontpage_active()) {
-            api::set_current((int) get_config('local_lyra', 'frontpageid'));
+            api::set_current(api::frontpage_id());
         }
         return api::get_current() !== null;
     }

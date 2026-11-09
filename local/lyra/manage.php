@@ -123,7 +123,7 @@ switch ($action) {
 }
 
 // List of pages.
-$frontpageid = (int) get_config('local_lyra', 'frontpageid');
+$frontpageids = \local_lyra\api::frontpage_ids();
 $rows = [];
 foreach (page_manager::get_all() as $page) {
     $view = new moodle_url('/local/lyra/page.php', ['slug' => $page->slug]);
@@ -157,7 +157,7 @@ foreach (page_manager::get_all() as $page) {
         'type' => get_string('pagetype_' . $page->pagetype, 'local_lyra'),
         'published' => !empty($page->publishedrevid),
         'visible' => (bool) $page->visible,
-        'isfrontpage' => $page->id === $frontpageid,
+        'isfrontpage' => in_array((int) $page->id, $frontpageids, true),
         'modified' => userdate($page->timemodified, get_string('strftimedatetimeshort', 'langconfig')),
         'actions' => array_map(static fn($a) => ['url' => $a['url']->out(false), 'label' => $a['label']], $actions),
     ];

@@ -84,13 +84,72 @@ final class api {
         return $renderer->render_document($published['document'], $context, $firstheadingh1);
     }
 
+    /** @var int Number of role based front page rules in the settings. */
+    public const FRONTPAGE_RULES = 5;
+
+    /** @var int|null Request cache of the front page for the current user. */
+    private static ?int $frontpageid = null;
+
+    /**
+     * The builder page shown on the front page for the current user.
+     *
+     * The role based rules (Lyra builder > Settings) are checked from top to bottom; the first rule
+     * whose published page exists and whose audience and roles match wins. Otherwise the default
+     * front page applies. Uses the same checks as the visibility rules of sections.
+     *
+     * @return int Page id, 0 when the front page shows no builder page.
+     */
+    public static function frontpage_id(): int {
+        if (self::$frontpageid !== null) {
+            return self::$frontpageid;
+        }
+        $config = get_config('local_lyra');
+        for ($i = 1; $i <= self::FRONTPAGE_RULES; $i++) {
+            $pageid = (int) ($config->{'frontrule' . $i . 'page'} ?? 0);
+            if (!$pageid || self::get_published($pageid) === null) {
+                continue;
+            }
+            $roles = trim((string) ($config->{'frontrule' . $i . 'roles'} ?? ''));
+            $rules = local\visibility::normalise([
+                'audience' => $config->{'frontrule' . $i . 'audience'} ?? 'all',
+                'roles' => $roles === '' ? [] : explode(',', $roles),
+            ]);
+            if (local\visibility::is_visible($rules)) {
+                return self::$frontpageid = $pageid;
+            }
+        }
+        return self::$frontpageid = (int) ($config->frontpageid ?? 0);
+    }
+
+    /**
+     * Ids of all pages that are used as a front page (default or in a role based rule).
+     *
+     * @return int[]
+     */
+    public static function frontpage_ids(): array {
+        $config = get_config('local_lyra');
+        $ids = [(int) ($config->frontpageid ?? 0)];
+        for ($i = 1; $i <= self::FRONTPAGE_RULES; $i++) {
+            $ids[] = (int) ($config->{'frontrule' . $i . 'page'} ?? 0);
+        }
+        return array_values(array_unique(array_filter($ids)));
+    }
+
+    /**
+     * Reset the request caches (tests, user switches).
+     */
+    public static function reset_frontpage_cache(): void {
+        self::$frontpageid = null;
+        local\visibility::reset_caches();
+    }
+
     /**
      * Front page content, if a builder page is assigned to the front page.
      *
      * @return string HTML.
      */
     public static function frontpage_html(): string {
-        $pageid = (int) get_config('local_lyra', 'frontpageid');
+        $pageid = self::frontpage_id();
         if (!$pageid) {
             return '';
         }
@@ -104,7 +163,7 @@ final class api {
      * @return bool
      */
     public static function frontpage_active(): bool {
-        $pageid = (int) get_config('local_lyra', 'frontpageid');
+        $pageid = self::frontpage_id();
         return $pageid && self::get_published($pageid) !== null;
     }
 
