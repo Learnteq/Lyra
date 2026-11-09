@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: front pages by role (Lyra builder > Settings). Up to five rules show a different published page on the front page depending on audience and roles, for example for learners and teachers. Off by default; the default front page stays the fallback. Deleting a page removes it from the rules.
 - Builder (found on the live site): the ready-made blocks of the section library inserted English sample texts on German sites. German versions of 20 blocks (`local/lyra/patterns/lang/de`); other languages keep English. Language variants such as `de_du` use German.
 - Fix (found on the live site): the calendar export of events (.ics) failed with "Call to undefined function send_file()"; the page export could fail the same way.
 - Fix: "1 submissions" on the submissions page; singular text for one submission.

@@ -51,6 +51,7 @@ The dark mode colours are set in the same tab.
 
 - **Pages**: create pages from templates, edit them in the visual editor, publish, restore earlier revisions, export and import. Templates contain sample texts, images and figures (for example "98 %" or "24/7"); replace them before publishing.
 - **Settings**: choose a published page as the front page, either replacing or above the standard front page content. On Moodle 5.3, *Appearance > Navigation > Enable the front page* must be on.
+- **Front pages by role** (same settings page): up to five rules that show a different published page on the front page, for example one for learners and one for teachers. Each rule has a page, an audience (everybody, logged in, guests) and optional roles; a person counts when they have the role anywhere on the site. Rules are checked from top to bottom, the first match wins, the default front page is the fallback.
 - **News ticker**, **Pop-ups and announcements**, **Course welcome**, **Gamification**, **Progress overview**, **Course catalogue**, **Form**, **AI writing assistant** and **Events**: each has its own settings page with an enable switch.
 
 Details for editors and teachers: `BUILDER-GUIDE.de.md` (German) and `TEACHER-GUIDE.de.md` (German, two pages).
