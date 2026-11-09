@@ -64,6 +64,8 @@ final class layout_context {
             ];
         }
 
+        $context = self::unmark_home($context, (string) $page->pagetype);
+
         \theme_lyra\local\perks::require_js($page);
         $context['lyra'] = [
             // Moodle 5.3 introduced the React primary navigation partials and the colour modes.
@@ -93,6 +95,44 @@ final class layout_context {
             'footer' => $output instanceof core_renderer ? $output->lyra_footer_context() : null,
             'jsonld' => $output instanceof core_renderer ? $output->lyra_jsonld() : '',
         ];
+        return $context;
+    }
+
+    /**
+     * Leave "Home" unmarked in the primary navigation on Lyra's own pages.
+     *
+     * Moodle marks "Home" as the active primary item whenever no other item matches. Lyra's own
+     * pages (landing pages, catalogue, events, progress) are not the home page; the mega menu or a
+     * custom menu item can still mark them.
+     *
+     * @param array $context Template context with primarymoremenu and mobileprimarynav.
+     * @param string $pagetype Page type.
+     * @return array
+     */
+    public static function unmark_home(array $context, string $pagetype): array {
+        if (!str_starts_with($pagetype, 'local-lyra-')) {
+            return $context;
+        }
+        foreach ($context['primarymoremenu']['nodearray'] ?? [] as $i => $node) {
+            if (($node['key'] ?? '') === 'home') {
+                $context['primarymoremenu']['nodearray'][$i]['isactive'] = false;
+            }
+        }
+        // Moodle 5.3 passes the items to the React navigation as a JSON string.
+        if (!empty($context['primarymoremenu']['reactprops'])) {
+            $props = json_decode($context['primarymoremenu']['reactprops'], true);
+            foreach ($props['items'] ?? [] as $i => $item) {
+                if (($item['key'] ?? '') === 'home') {
+                    $props['items'][$i]['active'] = false;
+                }
+            }
+            $context['primarymoremenu']['reactprops'] = json_encode($props);
+        }
+        foreach ($context['mobileprimarynav'] ?? [] as $i => $node) {
+            if (($node['key'] ?? '') === 'home') {
+                $context['mobileprimarynav'][$i]['isactive'] = false;
+            }
+        }
         return $context;
     }
 
