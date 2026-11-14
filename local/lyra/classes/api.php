@@ -144,6 +144,19 @@ final class api {
     }
 
     /**
+     * Whether a page is the site front page.
+     *
+     * Moodle error pages ("No access", "Section error") keep the page type site-index, but use
+     * another layout; checking both keeps the builder front page off error pages.
+     *
+     * @param \moodle_page $page Page.
+     * @return bool
+     */
+    public static function is_frontpage(\moodle_page $page): bool {
+        return $page->pagetype === 'site-index' && $page->pagelayout === 'frontpage';
+    }
+
+    /**
      * Front page content, if a builder page is assigned to the front page.
      *
      * @return string HTML.

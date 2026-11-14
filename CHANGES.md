@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix (found with the live test accounts): Moodle error pages such as "No access" showed the builder front page below the message, so people did not notice the error. Lyra now treats only real front page requests (page type and layout) as the front page.
 - Fix (found on the live site): on landing pages, the catalogue, events and the progress page the main menu marked "Home" as active. Lyra's own pages leave it unmarked now (Moodle 5.0 to 5.3).
 - New: front pages by role (Lyra builder > Settings). Up to five rules show a different published page on the front page depending on audience and roles, for example for learners and teachers. Off by default; the default front page stays the fallback. Deleting a page removes it from the rules.
 - Builder (found on the live site): the ready-made blocks of the section library inserted English sample texts on German sites. German versions of 20 blocks (`local/lyra/patterns/lang/de`); other languages keep English. Language variants such as `de_du` use German.
