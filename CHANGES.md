@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.7+moodle50 (2026-11-14)
 
 - Phones: the month names in the calendar block broke mid-word; on narrow screens only the arrows show, with 44 px touch targets (the links keep their full name for screen readers).
 - Fix (found with the live test accounts): Moodle error pages such as "No access" showed the builder front page below the message, so people did not notice the error. Lyra now treats only real front page requests (page type and layout) as the front page.
