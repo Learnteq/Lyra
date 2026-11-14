@@ -44,8 +44,14 @@ html[data-lyra-btn="soft"] .lyra .btn-primary {
     --bs-btn-hover-border-color: var(--lyra-btn-bg);
 }
 
-// Button hover effects (text buttons and icon buttons stay calm).
-html[data-lyra-btnhover="lift"] .lyra .btn:not(.btn-link):not(.btn-icon):not(.dropdown-toggle):hover {
+// Button hover effects (text buttons and icon buttons stay calm). Buttons joined to a field or to
+// other buttons (search fields, button groups), in tables and in the header do not move: a lifted
+// button tore the search field apart. They change colour only.
+$lyra-joined-buttons: ".input-group, .btn-group, .btn-toolbar, table, .navbar, .fp-navbar";
+
+$lyra-lift-buttons: ".btn:not(.btn-link):not(.btn-icon):not(.dropdown-toggle):not(:is(#{$lyra-joined-buttons}) .btn)";
+
+html[data-lyra-btnhover="lift"] .lyra #{$lyra-lift-buttons}:hover {
     transform: translateY(-2px);
     box-shadow: var(--lyra-shadow-2);
 }

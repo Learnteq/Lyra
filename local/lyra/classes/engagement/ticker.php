@@ -90,8 +90,24 @@ final class ticker {
         return $out;
     }
 
+    /** @var string Cookie that remembers a closed ticker (only a checksum of the messages). */
+    public const CLOSED_COOKIE = 'lyra_ticker_closed';
+
+    /**
+     * Checksum of the messages: a closed ticker shows again as soon as they change.
+     *
+     * @param array $items Messages.
+     * @return string
+     */
+    public static function key(array $items): string {
+        return substr(sha1(json_encode($items)), 0, 12);
+    }
+
     /**
      * Template context, or null when the ticker is off or empty.
+     *
+     * People can close the ticker (setting tickerclose); a cookie keeps it closed until the
+     * messages change. The server leaves it out, so it does not flash on the next page.
      *
      * @return array|null
      */
@@ -105,6 +121,12 @@ final class ticker {
         if (!$items) {
             return null;
         }
+        $closable = (bool) config::get('tickerclose', 1);
+        $key = self::key($items);
+        // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalGlobalState
+        if ($closable && ($_COOKIE[self::CLOSED_COOKIE] ?? '') === $key) {
+            return null;
+        }
         $speeds = ['slow' => 9, 'normal' => 6, 'fast' => 4];
         $speed = $speeds[config::get('tickerspeed', 'normal')] ?? 6;
         return [
@@ -113,6 +135,8 @@ final class ticker {
             'style' => in_array(config::get('tickerstyle', 'brand'), ['brand', 'subtle', 'dark'], true)
                 ? config::get('tickerstyle', 'brand') : 'brand',
             'duration' => max(12, count($items) * $speed),
+            'closable' => $closable,
+            'key' => $key,
         ];
     }
 }

@@ -51,6 +51,7 @@ function local_lyra_get_fontawesome_icon_map(): array {
         'local_lyra:ui/invite' => 'fa-envelope-open-text',
         'local_lyra:ui/progress' => 'fa-chart-pie',
         'local_lyra:ui/pause' => 'fa-pause',
+        'local_lyra:ui/close' => 'fa-xmark',
         'local_lyra:ui/desktop' => 'fa-desktop',
         'local_lyra:ui/tablet' => 'fa-tablet-screen-button',
         'local_lyra:ui/mobile' => 'fa-mobile-screen-button',

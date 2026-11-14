@@ -2,6 +2,9 @@
 
 ## 1.0.0-beta.7+moodle50 (2026-11-14)
 
+- News ticker: rounded bar with room to the header, a filled label chip, round pause and close buttons; the subtle style is a translucent brand tint. New: people can close the ticker (setting "People can close the ticker", on by default); it stays closed for 30 days on that device and shows again when the messages change. The cookie holds only a checksum of the messages.
+- Menus: the current page is a filled pill in the brand tint with bold text, without bars; an open mega menu shows the hover pill. The focus ring appears only for keyboard focus and follows the pill (found on the live site: after a click Moodle showed two vertical lines).
+- Fix (found on the live site): buttons joined to a field or to other buttons (search fields, button groups), in tables and in the header no longer lift on hover, which tore the search field apart.
 - No underline as hover effect anywhere: links change colour, content links get the link effect (new default for every skin: a soft tinted box), footer, ticker, announcement and help popover links get a tint. Links on brand and dark builder sections are bold instead of underlined. Underlines stay only where chosen: display panel, "Always underline" and the link effect "Underline".
 - Menus: hover and the current page show a rounded pill behind the text instead of tinting the whole header height; dropdown items are rounded with a little room around them.
 - Help button (bottom right) redesigned: 44 px round button on the card surface with a soft shadow and lift on hover. Its popover uses the Lyra surfaces: support and documentation links as menu rows, readable links in both modes (found on the live site: near black links on dark in dark mode). The setup wizard notice for administrators no longer covers the button.
