@@ -42,13 +42,18 @@ final class layout_context_test extends \advanced_testcase {
     }
 
     /**
-     * Lyra's own pages do not mark "Home" active; other pages keep it.
+     * Only the site home page marks "Home" active: not Lyra's own pages, courses or activities.
      */
     public function test_unmark_home(): void {
         $context = layout_context::unmark_home($this->context(), 'local-lyra-page');
         $this->assertFalse($context['primarymoremenu']['nodearray'][0]['isactive']);
         $this->assertFalse($context['mobileprimarynav'][0]['isactive']);
         $this->assertFalse(json_decode($context['primarymoremenu']['reactprops'], true)['items'][0]['active']);
+
+        $context = layout_context::unmark_home($this->context(), 'course-view-topics');
+        $this->assertFalse($context['primarymoremenu']['nodearray'][0]['isactive'], 'Course page');
+        $context = layout_context::unmark_home($this->context(), 'mod-forum-view');
+        $this->assertFalse($context['mobileprimarynav'][0]['isactive'], 'Activity');
 
         $context = layout_context::unmark_home($this->context(), 'site-index');
         $this->assertTrue($context['primarymoremenu']['nodearray'][0]['isactive']);

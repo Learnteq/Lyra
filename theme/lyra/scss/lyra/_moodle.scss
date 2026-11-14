@@ -163,8 +163,7 @@ body.lyra,
     background-color: transparent;
 }
 
-.lyra .moremenu .nav-link.active,
-.lyra .moremenu .nav-link[aria-current="true"] {
+.lyra .moremenu .nav-link.active {
     border-bottom-color: var(--lyra-primary);
 }
 

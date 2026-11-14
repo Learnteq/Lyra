@@ -82,8 +82,9 @@ html[data-lyra-headerstyle="dark"] .lyra-header {
         transform: none;
     }
 
-    &.active,
-    &[aria-current="true"] {
+    // Only the class marks the current page: Moodle's menu script also sets aria-current on
+    // every menu item that receives focus.
+    &.active {
         color: var(--lyra-nav-active-ink);
         font-weight: 700;
 
@@ -150,9 +151,7 @@ html[data-lyra-motion="reduce"] {
 
 .lyra .dropdown-item {
     &.active,
-    &[aria-current="true"],
-    &.active:hover,
-    &[aria-current="true"]:hover {
+    &.active:hover {
         background-color: var(--lyra-primary-subtle);
         box-shadow: inset 3px 0 0 var(--lyra-primary);
         color: var(--lyra-ink);
@@ -161,8 +160,7 @@ html[data-lyra-motion="reduce"] {
 }
 
 [dir="rtl"] .lyra .dropdown-item {
-    &.active,
-    &[aria-current="true"] {
+    &.active {
         box-shadow: inset -3px 0 0 var(--lyra-primary);
     }
 }

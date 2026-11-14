@@ -41,6 +41,7 @@ In der Kopfzeile finden Sie von links nach rechts:
 - (1) das **Logo** (führt zur Startseite),
 - (2) die **Hauptnavigation** mit Startseite, Dashboard und Meine Kurse; manche Plattformen bieten hier zusätzlich ein großes Menü mit Bereichen und Kursen,
 - (3) die **Lupe** für den **Schnellzugriff** (siehe unten),
+- das Symbol **Mond** (bzw. **Sonne** im dunklen Modus) zum Umschalten zwischen heller und dunkler Darstellung, wenn Ihre Plattform es anbietet (siehe Abschnitt 7),
 - (4) das **Symbol mit der Person im Kreis** für **Darstellung anpassen** (siehe Abschnitt 7),
 - auf Kurs- und Aktivitätsseiten die Schaltfläche **Fokus-Modus** (siehe Abschnitt 4),
 - **Mitteilungen**, **Nachrichten** und (5) Ihr **Personenmenü** mit Profil, Bewertungen, Einstellungen und Abmelden.
@@ -64,10 +65,10 @@ Ihr Dashboard begrüßt Sie (1) mit Ihrem Namen und dem Datum. Darunter finden S
 ### Hinweise und News
 
 - **Ankündigungen** erscheinen als farbige Leiste unter der Kopfzeile. Mit dem **X** blenden Sie eine Ankündigung aus.
-- Der **News-Ticker** zeigt kurze Meldungen als Laufschrift. Mit der Pause-Schaltfläche (1) am rechten Rand halten Sie ihn an.
+- Der **News-Ticker** zeigt kurze Meldungen als Laufschrift. Mit der Pause-Schaltfläche (1) am rechten Rand halten Sie ihn an, ein zweiter Klick lässt ihn weiterlaufen. Wenn Sie die Links mit der Tabulatortaste ansteuern, bleibt er automatisch stehen.
+- Mit dem **X** (2) schließen Sie den Ticker. Er bleibt auf diesem Gerät 30 Tage ausgeblendet und erscheint wieder, sobald es neue Meldungen gibt.
 
-  ![News-Ticker mit Pause-Schaltfläche](images/lernende/05-news.png)
- Wenn Sie die Links mit der Tabulatortaste ansteuern, bleibt er automatisch stehen.
+  ![News-Ticker mit Pause-Schaltfläche und Schließen](images/lernende/05-news.png)
 - **Pop-ups** mit wichtigen Hinweisen schließen Sie mit der Schaltfläche im Fenster oder mit **Escape**.
 
 ## 3. Kurse finden und belegen
@@ -164,13 +165,15 @@ Die Optionen im Überblick:
 | **Links unterstreichen** | Links sind auch ohne Farbe erkennbar |
 | **Hoher Kontrast** | Kräftigere Farben und Ränder |
 | **Bewegung reduzieren** | Schaltet Animationen und die Laufschrift des Tickers ab |
+| **Farbmodus** | Automatisch (wie von der Plattform vorgesehen), Hell oder Dunkel; nur wenn Ihre Plattform die Wahl anbietet |
 | **Besonders gut lesbare Schrift** | Eine Schrift, die für gute Lesbarkeit entwickelt wurde |
 
 **Auf Standard zurücksetzen** stellt alles wieder her.
 
-**Dunkle Darstellung:** Je nach Einrichtung Ihrer Plattform gibt es zwei Wege:
-- Im Personenmenü gibt es einen Umschalter für den Farbmodus: dort Hell, Dunkel oder System wählen.
-- Es gibt keinen Umschalter, aber die Plattform folgt Ihrem Gerät: Stellen Sie Ihr Gerät oder Ihren Browser auf dunkle Darstellung, dann wird auch die Plattform dunkel.
+**Dunkle Darstellung:** Je nach Einrichtung Ihrer Plattform:
+- **Mond oder Sonne in der Kopfzeile:** Ein Klick schaltet zwischen hell und dunkel um. Ihre Wahl bleibt gespeichert. In **Darstellung anpassen** finden Sie dieselbe Wahl unter **Farbmodus**; **Automatisch** stellt den Standard der Plattform wieder her.
+- **Symbol mit dem halben Kreis in der Kopfzeile** (neuere Moodle-Versionen): dort Hell, Dunkel oder System wählen.
+- **Ohne Umschalter** folgt die Plattform Ihrem Gerät, wenn sie so eingerichtet ist: Stellen Sie Ihr Gerät oder Ihren Browser auf dunkle Darstellung, dann wird auch die Plattform dunkel.
 
 Lyra passt alle Farben so an, dass Texte gut lesbar bleiben.
 
