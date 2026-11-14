@@ -137,6 +137,23 @@ html[data-lyra-motion="reduce"] {
     }
 }
 
+// Moodle 5.3 navigation (Moodle design system pills): the same colours as Lyra's pills above.
+// Moodle's dot before the selected item stays as the cue besides colour.
+.lyra .mds-nav-pill {
+    border-radius: var(--lyra-radius-s);
+
+    &:not(.mds-nav-pill--selected):not(.active):hover {
+        background-color: var(--lyra-state-hover);
+    }
+
+    &.mds-nav-pill--selected,
+    &.active {
+        background-color: var(--lyra-state-active);
+        color: var(--lyra-nav-active-ink);
+        font-weight: 700;
+    }
+}
+
 // Dropdown menus: rounded items with a little room around them; the current page stands out
 // with a tinted background and a bar at the start.
 .lyra .dropdown-menu {
