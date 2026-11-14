@@ -4,6 +4,9 @@
 
 Corrections after the live check of 1.0.0-beta.7 (installed on the live site as versions 2026111401 to 2026111403).
 
+- Fix: the main menu marked "Home" as current on course pages and activities. Moodle's menu script sets aria-current on every focused menu item, so Lyra marks the current page by the server class only, and "Home" only on the site home page.
+- Focus mode: the rounded news ticker keeps a little room to the window edges.
+- Docs: learner guide with the light and dark switch, closing the ticker and new screenshots; admin guide with the setting "People can close the ticker". Screenshot tool: no full page capture for areas inside the window (marks were shifted).
 - News ticker: rounded bar with room to the header, a filled label chip, round pause and close buttons; the subtle style is a translucent brand tint. New: people can close the ticker (setting "People can close the ticker", on by default); it stays closed for 30 days on that device and shows again when the messages change. The cookie holds only a checksum of the messages.
 - Menus: the current page is a filled pill in the brand tint with bold text, without bars; an open mega menu shows the hover pill. The focus ring appears only for keyboard focus and follows the pill (found on the live site: after a click Moodle showed two vertical lines).
 - Fix (found on the live site): buttons joined to a field or to other buttons (search fields, button groups), in tables and in the header no longer lift on hover, which tore the search field apart.

@@ -104,18 +104,19 @@ final class layout_context {
     }
 
     /**
-     * Leave "Home" unmarked in the primary navigation on Lyra's own pages.
+     * Mark "Home" in the primary navigation only on the site home page.
      *
-     * Moodle marks "Home" as the active primary item whenever no other item matches. Lyra's own
-     * pages (landing pages, catalogue, events, progress) are not the home page; the mega menu or a
-     * custom menu item can still mark them.
+     * Moodle marks "Home" as the active primary item whenever no other item matches, for example
+     * on course pages, activities and Lyra's own pages (found on the live site). Only the site home
+     * page (page type site-index) is home; the mega menu or a custom menu item can still mark
+     * other pages.
      *
      * @param array $context Template context with primarymoremenu and mobileprimarynav.
      * @param string $pagetype Page type.
      * @return array
      */
     public static function unmark_home(array $context, string $pagetype): array {
-        if (!str_starts_with($pagetype, 'local-lyra-')) {
+        if ($pagetype === 'site-index') {
             return $context;
         }
         foreach ($context['primarymoremenu']['nodearray'] ?? [] as $i => $node) {

@@ -161,7 +161,7 @@ Lyra ergänzt die gewählten Layouts um vier Regionen: **Band unter dem Header**
 - **Begrüßung im Dashboard**, **Lesefortschritt** auf Aktivitätsseiten, **Externe Links kennzeichnen**, **Links zu Überschriften**.
 
 ### Lyra Builder > News-Ticker
-Meldungen je Zeile, optional mit Link (`Text|URL`), getrennt für Gäste und angemeldete Personen. Optional werden Website-Ankündigungen ergänzt. Der Ticker hält bei Maus und Tastaturfokus an und hat eine Pause-Taste; bei reduzierter Bewegung läuft er nicht.
+Meldungen je Zeile, optional mit Link (`Text|URL`), getrennt für Gäste und angemeldete Personen. Optional werden Website-Ankündigungen ergänzt. Der Ticker hält bei Maus und Tastaturfokus an und hat eine Pause-Taste; bei reduzierter Bewegung läuft er nicht. Mit **Ticker schließbar** (Standard an) können Personen ihn mit dem X ausblenden; er bleibt dann auf dem Gerät 30 Tage weg und erscheint wieder, sobald sich die Meldungen ändern. Ein Cookie speichert dafür nur eine Prüfsumme der Meldungen. Stil: Markenfarbe, Dezent (halbtransparente Tönung) oder Dunkel.
 
 ### Lyra Builder > Pop-ups und Ankündigungen
 

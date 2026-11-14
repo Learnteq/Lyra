@@ -128,7 +128,9 @@ const run = async(page, steps) => {
                 const pad = shot.pad === undefined ? 24 : shot.pad;
                 options.clip = {x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad),
                     width: Math.min(viewport.width, box.width + 2 * pad), height: box.height + 2 * pad};
-                options.fullPage = true;
+                // Full page shots enlarge the window, which can move fixed and centred parts away from
+                // their marks; only use them when the area does not fit into the window.
+                options.fullPage = options.clip.y + options.clip.height > viewport.height;
             }
             await page.screenshot(options);
             console.log('ok     ' + shot.file);
