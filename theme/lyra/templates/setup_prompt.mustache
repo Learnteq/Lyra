@@ -33,3 +33,23 @@
         <a class="btn btn-link btn-sm" href="{{dismissurl}}">{{#str}}setupskip, theme_lyra{{/str}}</a>
     </div>
 </div>
+{{#js}}
+// The fixed notice steps aside while the keyboard focus is on something below it (WCAG 2.4.11).
+var lyraTuck = function() {
+    var notice = document.querySelector('.lyra-setupprompt');
+    var target = document.activeElement;
+    if (!notice || !target || notice.contains(target) || target === document.body) {
+        return;
+    }
+    var a = notice.getBoundingClientRect();
+    var b = target.getBoundingClientRect();
+    var covered = b.right > a.left && b.left < a.right && b.bottom > a.top && b.top < a.bottom;
+    notice.classList.toggle('is-tucked', covered);
+};
+// Check again after the browser has scrolled the focused element into view.
+document.addEventListener('focusin', function() {
+    lyraTuck();
+    setTimeout(lyraTuck, 120);
+});
+window.addEventListener('scroll', lyraTuck, {passive: true});
+{{/js}}

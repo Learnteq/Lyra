@@ -1,6 +1,6 @@
 # Plan bis Lyra 1.0.0 (stabil)
 
-Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
+Stand: 14. November 2026, nach 1.0.0-beta.7 (live: Korrekturstand 2026111403). Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
 
 **Bei wem liegt was?**
 
@@ -20,7 +20,7 @@ Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohn
 | M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | offen |
 | M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | erledigt: Testsite (20 Seiten) und Live-Site mit beta.6 (20 Seiten, hell und dunkel) ohne Kontrastfehler |
 | M9 | Volle CI-Matrix einmal starten ("Run workflow"): alle Moodle-Versionen, PHP-Versionen, PostgreSQL, MariaDB, MySQL | Learnteq (startet), Entwicklung (behebt Befunde) | 1 Lauf | offen |
-| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | Moodle 5.0 erledigt: beta.3 bis beta.6 ohne Datenverlust. Für 1.0.0 einmal wiederholen |
+| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | Moodle 5.0 erledigt: beta.3 bis beta.6 und beta.7 bis 2026111404 ohne Datenverlust (QA-Bericht). Mit der Version 1.0.0 einmal wiederholen |
 | M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | bei Freigabe |
 
 ## 2. Sollte vor 1.0.0 erledigt sein

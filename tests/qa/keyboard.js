@@ -51,7 +51,8 @@ const probe = () => {
         tag: el.tagName.toLowerCase(),
         name,
         visible: r.width > 0 && r.height > 0 && cs.visibility !== 'hidden',
-        ring: hasRing(cs) || (wrapper && hasRing(getComputedStyle(wrapper))),
+        // Menu pills draw the focus ring on ::before (theme_lyra _states.scss).
+        ring: hasRing(cs) || hasRing(getComputedStyle(el, '::before')) || (wrapper && hasRing(getComputedStyle(wrapper))),
         onscreen: r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth,
         coveredby: covered ? hit.tagName.toLowerCase() + '.' + String(hit.className).split(' ').slice(0, 2).join('.') : '',
         skip: el.matches('.sr-only-focusable, .visually-hidden-focusable, [href="#maincontent"]'),
