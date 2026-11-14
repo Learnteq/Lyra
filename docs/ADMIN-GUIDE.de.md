@@ -263,7 +263,7 @@ Schritt für Schritt: [Builder-Anleitung](BUILDER-GUIDE.de.md), Abschnitt 8.
 
 ![Einstellung KI-Schreibassistent](images/admin/06-ki.png)
 
-1. Richten Sie zuerst einen KI-Anbieter ein: *Website-Administration > Allgemein > KI > KI-Anbieter*, zum Beispiel Anthropic, mit API-Schlüssel und der Aktion "Text erzeugen".
+1. Richten Sie zuerst einen KI-Anbieter ein: *Website-Administration > Allgemein > KI > KI-Anbieter*, mit API-Schlüssel und der Aktion "Text erzeugen".
 2. Öffnen Sie *Lyra Builder > KI-Schreibassistent* und setzen Sie den Haken bei **KI-Schreibassistent aktivieren** (1). Speichern.
 3. Geben Sie `local/lyra:useaiassist` nur den Rollen, die den Assistenten nutzen sollen (Standard: Manager:in).
 

@@ -67,16 +67,16 @@ Jeden Punkt als Admin und, wo angegeben, als Lehrende und Lernende prüfen. Erge
 | L1 | Ladezeiten typischer Seiten mit Lyra und mit Boost vergleichen | Admin | |
 | L2 | Skripte aus `tests/qa` ausführen (siehe Abschnitt 5) | Technik | |
 
-## 4. KI-Schreibassistent mit Anthropic (optional)
+## 4. KI-Schreibassistent mit einem KI-Anbieter (optional)
 
-1. *Website-Administration > KI > KI-Anbieter*: Anbieter "Anthropic" hinzufügen, API-Schlüssel eintragen, Modell wählen (zum Beispiel ein aktuelles Sonnet-Modell), Aktion "Text generieren" aktivieren.
+1. *Website-Administration > KI > KI-Anbieter*: den gewünschten Anbieter hinzufügen, API-Schlüssel eintragen, Modell wählen, Aktion "Text generieren" aktivieren.
 2. *Website-Administration > KI > KI-Platzierungen*: nichts nötig, Lyra nutzt den Anbieter direkt.
 3. *Lyra Builder > KI-Schreibassistent*: einschalten.
 4. Berechtigung `local/lyra:useaiassist` nur den Rollen geben, die den Assistenten nutzen sollen.
 5. Im visuellen Editor an Textfeldern die Schaltfläche "KI" testen: neue Texte, verbessern, kürzen, übersetzen. Beim ersten Mal erscheint die KI-Richtlinie von Moodle.
 6. Prüfen: Qualität und Ton der Vorschläge auf Deutsch, Antwortzeit, verständliche Meldung bei Fehlern (zum Beispiel ungültiger Schlüssel).
 
-Datenschutz: Die Texte gehen an Anthropic. Vor dem Echtbetrieb Auftragsverarbeitungsvertrag und Datenschutzerklärung prüfen.
+Datenschutz: Die Texte gehen an den gewählten KI-Anbieter. Vor dem Echtbetrieb Auftragsverarbeitungsvertrag und Datenschutzerklärung prüfen.
 
 ## 5. Automatische Prüfungen gegen die Staging-Site
 
