@@ -21,3 +21,9 @@ $input-border-radius-lg: var(--lyra-radius-m);
 $btn-border-radius: var(--lyra-radius-s);
 $btn-border-radius-sm: var(--lyra-radius-s);
 $btn-border-radius-lg: var(--lyra-radius-m);
+
+// Hover colours that Boost compiles as fixed light values: in dark mode they became white boxes
+// (calendar days, course index) or black text on a dark background.
+$calendar-month-clickable-bg: rgba(var(--lyra-ink-rgb), .07);
+$courseindex-item-active-bg: rgba(var(--lyra-ink-rgb), .07);
+$courseindex-link-hover-color: var(--lyra-ink);

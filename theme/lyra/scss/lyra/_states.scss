@@ -1,0 +1,94 @@
+// Hover and active states of menus, tabs and menu items.
+//
+// Moodle compiles several hover backgrounds as a fixed light grey, which turned into white boxes
+// with light text in dark mode. Lyra tints with the current text colour instead, so the states
+// work in light and dark mode and in every header style (light, glass, brand, dark).
+// Active items are marked by weight, a tint and a 3 px bar, not by colour alone (WCAG 1.4.1).
+
+.lyra {
+    --lyra-state-hover: color-mix(in srgb, currentColor 9%, transparent);
+    --lyra-state-active: color-mix(in srgb, var(--lyra-primary) 14%, transparent);
+    --lyra-nav-indicator: var(--lyra-primary);
+}
+
+// On a brand coloured header, a custom header colour or the transparent header over a hero,
+// a brand coloured bar would not be visible.
+html[data-lyra-headerstyle="brand"] .lyra-header,
+html[data-lyra-headerstyle="custom"] .lyra-header,
+html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) .lyra-header {
+    --lyra-nav-indicator: currentColor;
+    --lyra-state-active: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+// Main menu and secondary navigation (both use the Moodle "more menu").
+.lyra .moremenu .nav-link {
+    border-start-start-radius: var(--lyra-radius-s);
+    border-start-end-radius: var(--lyra-radius-s);
+    transition: background-color var(--lyra-duration-1) var(--lyra-ease), border-color var(--lyra-duration-1) var(--lyra-ease);
+
+    // The bar is drawn as a background a few pixels above the bottom edge: the accent line under
+    // the header covers the lowest pixels of the main menu.
+    background-repeat: no-repeat;
+    background-position: center calc(100% - 5px);
+    background-size: calc(100% - 1rem) 3px;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--lyra-state-hover);
+        background-image: linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent));
+        border-color: transparent;
+    }
+
+    &.active,
+    &[aria-current="true"],
+    &.active:hover,
+    &.active:focus,
+    &[aria-current="true"]:hover {
+        background-color: var(--lyra-state-active);
+        background-image: linear-gradient(var(--lyra-nav-indicator), var(--lyra-nav-indicator));
+        border-color: transparent;
+        font-weight: 700;
+    }
+}
+
+// Tabs outside the more menu (settings pages, reports).
+.lyra .nav-tabs .nav-link:not(.active):hover {
+    background-color: var(--lyra-state-hover);
+}
+
+.lyra .nav-tabs .nav-link.active {
+    font-weight: 700;
+    border-bottom-color: var(--lyra-nav-indicator);
+    border-bottom-width: 3px;
+}
+
+// Dropdown menus: the current page stands out with a tinted background and a bar at the start.
+.lyra .dropdown-item {
+    &.active,
+    &[aria-current="true"],
+    &.active:hover,
+    &[aria-current="true"]:hover {
+        background-color: var(--lyra-primary-subtle);
+        box-shadow: inset 3px 0 0 var(--lyra-primary);
+        color: var(--lyra-ink);
+        font-weight: 600;
+    }
+}
+
+[dir="rtl"] .lyra .dropdown-item {
+    &.active,
+    &[aria-current="true"] {
+        box-shadow: inset -3px 0 0 var(--lyra-primary);
+    }
+}
+
+// Submenus inside the "More" menu have a fixed light grey background in Boost.
+.lyra .moremenu .dropdownmoremenu .dropdown-menu .dropdown-item {
+    background-color: transparent;
+
+    &:hover,
+    &:focus {
+        background-color: var(--bs-dropdown-link-hover-bg, var(--lyra-primary-subtle));
+        color: var(--lyra-ink);
+    }
+}

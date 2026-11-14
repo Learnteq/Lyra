@@ -211,12 +211,6 @@ html[data-bs-theme="dark"] .lyra {
         background-color: transparent;
     }
 
-    .moremenu .nav-link.active,
-    .moremenu .nav-link.active:hover,
-    .moremenu .nav-link.active:focus {
-        background-color: transparent;
-    }
-
     blockquote {
         color: var(--lyra-ink-muted);
         border-inline-start-color: var(--lyra-line);
