@@ -1,0 +1,27 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "team",
+        "variant": "grid",
+        "settings": {
+            "heading": "Ihre Lehrenden",
+            "items": [
+                {
+                    "name": "Ana Weber",
+                    "role": "Digitale Lehre"
+                },
+                {
+                    "name": "Tom Becker",
+                    "role": "Datenkompetenz"
+                },
+                {
+                    "name": "Sara Kaya",
+                    "role": "Barrierefreiheit"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

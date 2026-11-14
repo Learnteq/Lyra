@@ -131,6 +131,21 @@ Verfügbare Sections: Hero (mit Kurssuche), Text, Bild und Text, Vorteile, Kurs-
 3. **Modus der Startseite:** "Ersetzen" blendet Neuigkeiten und Kursliste der Moodle-Startseite aus; "Über den Inhalten der Moodle-Startseite" zeigt Ihre Seite darüber.
 4. Ab Moodle 5.3: Unter *Darstellung > Navigation* muss "Startseite aktivieren" eingeschaltet sein. Sonst schickt Moodle nicht angemeldete Personen direkt zur Anmeldung.
 
+**Startseiten nach Rolle:** Zeigen Sie unterschiedlichen Personen unterschiedliche Startseiten, zum Beispiel Lernenden ihre nächsten Schritte und Lehrenden ihre Werkzeuge.
+
+![Einstellungen Startseiten nach Rolle](images/builder/11-startseiten-rollen.png)
+
+1. Legen Sie für jede Gruppe eine Seite vom Typ **Startseite** oder **Landingpage** an und veröffentlichen Sie sie.
+2. Öffnen Sie *Lyra Builder > Einstellungen*, Abschnitt **Startseiten nach Rolle**.
+3. Wählen Sie bei **Regel 1: Seite** (1) die Seite, zum Beispiel "Start für Lehrende".
+4. Wählen Sie die **Zielgruppe** (2): Alle, Angemeldete Personen oder Besucher:innen und Gäste.
+5. Optional: Markieren Sie bei **Rollen** (3) eine oder mehrere Rollen (Strg oder Cmd gedrückt halten), zum Beispiel Trainer:in. Es zählt, ob die Person die Rolle irgendwo auf der Website hat, also auch in einem einzigen Kurs. Administrator:innen zählen als Manager:innen.
+6. Legen Sie bei Bedarf weitere Regeln an (bis zu fünf) und speichern Sie.
+
+Lyra prüft die Regeln **von oben nach unten**. Die erste passende Regel entscheidet. Passt keine Regel, erscheint die Startseite aus der Einstellung **Startseite**. Wer Lehrende und Lernende zugleich ist, sieht deshalb die Seite der weiter oben stehenden Regel. Zum Abschalten einer Regel wählen Sie bei **Seite** "Keine Regel". Wird eine Seite gelöscht, entfernt Lyra sie aus den Regeln.
+
+Damit angemeldete Personen nach der Anmeldung auf der Startseite landen und nicht im Dashboard, stellen Sie unter *Website-Administration > Darstellung > Navigation* die Einstellung **Startseite für Nutzer/innen** auf "Startseite".
+
 **Landingpages** sind unter `.../local/lyra/page.php?slug=IHR-SLUG` erreichbar. Verlinken Sie sie zum Beispiel im Mega-Menü oder im Footer (Admin-Anleitung).
 
 ## 8. Formulare und Einsendungen

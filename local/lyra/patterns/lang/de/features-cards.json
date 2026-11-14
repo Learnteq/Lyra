@@ -1,0 +1,32 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "features",
+        "variant": "cards",
+        "settings": {
+            "heading": "Warum mit uns lernen",
+            "columns": "3",
+            "items": [
+                {
+                    "icon": "clock",
+                    "title": "Kurze Einheiten",
+                    "text": "Lerneinheiten von 10 bis 20 Minuten, die in jeden Tag passen."
+                },
+                {
+                    "icon": "certificate",
+                    "title": "Zertifikate",
+                    "text": "Nachweise, die Sie teilen können."
+                },
+                {
+                    "icon": "users",
+                    "title": "Gemeinsam lernen",
+                    "text": "Foren, Lerngruppen und Feedback von Lehrenden."
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "background": "surface"
+        }
+    }
+}

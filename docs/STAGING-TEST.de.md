@@ -100,6 +100,8 @@ node load.js
 
 Der Lasttest erzeugt viele Aufrufe: nur gegen Staging, nie gegen die Live-Site.
 
+Manche Hoster begrenzen die Zahl der Anfragen (Fehler "Too Many Requests"). Dann fehlen Skripte, und die Prüfungen melden Folgefehler wie eine Fokusfalle. In diesem Fall die Seitenliste in `config.json` verkleinern und die Prüfungen mit Pausen nacheinander ausführen.
+
 ## 6. Prüfungen durch Menschen
 
 ### Screenreader (Kurzprüfung, kein Ersatz für einen BITV-Test)

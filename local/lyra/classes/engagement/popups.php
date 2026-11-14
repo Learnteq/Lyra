@@ -113,7 +113,7 @@ final class popups {
             return null;
         }
         $loggedin = isloggedin() && !isguestuser();
-        if ($which === 'login' && ($loggedin || !in_array($PAGE->pagetype, ['login-index', 'site-index'], true))) {
+        if ($which === 'login' && ($loggedin || !($PAGE->pagetype === 'login-index' || \local_lyra\api::is_frontpage($PAGE)))) {
             return null;
         }
         if ($which === 'site') {
@@ -121,7 +121,7 @@ final class popups {
                 return null;
             }
             $where = config::get('sitepopuppages', 'dashboard');
-            if ($where === 'dashboard' && !in_array($PAGE->pagetype, ['my-index', 'site-index'], true)) {
+            if ($where === 'dashboard' && !($PAGE->pagetype === 'my-index' || \local_lyra\api::is_frontpage($PAGE))) {
                 return null;
             }
         }

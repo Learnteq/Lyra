@@ -59,8 +59,12 @@ const dismissPopups = async(page) => {
  * @param {String} url Address.
  */
 const goto = async(page, url) => {
-    await page.goto(url, {waitUntil: 'load'});
+    await page.goto(url, {waitUntil: 'load', timeout: 90000});
     await page.waitForLoadState('networkidle', {timeout: 10000}).catch(() => null);
+    // Moodle tracks its own pending JavaScript; on slow or rate limited servers this takes longer
+    // than network quiet suggests.
+    await page.waitForFunction(() => window.M && M.util && Array.isArray(M.util.pending_js) && M.util.pending_js.length === 0,
+        null, {timeout: 20000}).catch(() => null);
 };
 
 /**

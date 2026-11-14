@@ -124,13 +124,26 @@ final class editor_data {
     /**
      * Patterns: preconfigured sections from patterns/*.json of local_lyra.
      *
+     * Sample texts come in the language of the person editing when patterns/lang/<lang>/<key>.json
+     * exists (also for variants such as de_du, which fall back to de); otherwise in English.
+     *
+     * @param string|null $lang Language code, default the current language.
      * @return array
      */
-    public static function patterns(): array {
+    public static function patterns(?string $lang = null): array {
+        $dir = __DIR__ . '/../../patterns';
+        $langs = array_unique(array_filter([$lang ?? current_language(), explode('_', $lang ?? current_language())[0]]));
         $patterns = [];
-        foreach (glob(__DIR__ . '/../../patterns/*.json') ?: [] as $file) {
-            $data = json_decode(file_get_contents($file), true);
+        foreach (glob($dir . '/*.json') ?: [] as $file) {
             $key = basename($file, '.json');
+            foreach ($langs as $code) {
+                $localised = $dir . '/lang/' . clean_param($code, PARAM_ALPHANUMEXT) . '/' . $key . '.json';
+                if (is_readable($localised)) {
+                    $file = $localised;
+                    break;
+                }
+            }
+            $data = json_decode(file_get_contents($file), true);
             if (!is_array($data) || !isset($data['section']['type']) || !registry::get_class($data['section']['type'])) {
                 continue;
             }
@@ -178,6 +191,8 @@ final class editor_data {
      * @return array
      */
     public static function visibility_options(): array {
+        global $CFG;
+        require_once($CFG->dirroot . '/cohort/lib.php');
         $roles = [];
         foreach (role_fix_names(get_all_roles()) as $role) {
             if (!in_array($role->archetype, ['guest', 'user', 'frontpage'], true)) {

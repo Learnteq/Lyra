@@ -1,0 +1,18 @@
+{
+    "category": "header",
+    "section": {
+        "type": "hero",
+        "variant": "centered",
+        "settings": {
+            "eyebrow": "Willkommen",
+            "heading": "Ein Ort für Ihr ganzes Lernen.",
+            "lead": "Kurse, Events und Materialien für alle.",
+            "showsearch": true
+        },
+        "style": {
+            "spacing": "xl",
+            "background": "subtle",
+            "align": "center"
+        }
+    }
+}

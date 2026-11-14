@@ -41,8 +41,8 @@ final class hook_listener {
         if (during_initial_install() || empty($PAGE)) {
             return false;
         }
-        if ($PAGE->pagetype === 'site-index' && api::frontpage_active()) {
-            api::set_current((int) get_config('local_lyra', 'frontpageid'));
+        if (api::is_frontpage($PAGE) && api::frontpage_active()) {
+            api::set_current(api::frontpage_id());
         }
         return api::get_current() !== null;
     }
@@ -58,7 +58,7 @@ final class hook_listener {
         }
         $hook->add_attribute('data-lyra-builderpage', '1');
         global $PAGE;
-        if ($PAGE->pagetype === 'site-index' && get_config('local_lyra', 'frontpagemode') !== 'above') {
+        if (api::is_frontpage($PAGE) && get_config('local_lyra', 'frontpagemode') !== 'above') {
             $hook->add_attribute('data-lyra-frontreplace', '1');
         }
         if (api::current_starts_with_hero()) {

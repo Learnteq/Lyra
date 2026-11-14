@@ -229,6 +229,13 @@ html[data-bs-theme="dark"] .lyra {
         color: var(--lyra-ink);
     }
 
+    // Footer help button (bg-secondary is a fixed light grey on Moodle 5.0 to 5.2).
+    .btn-footer-popover {
+        background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
+        border: 1px solid var(--lyra-line);
+        color: var(--lyra-ink);
+    }
+
     // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
     .text-dark:not([class*="bg-"]) {
         color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important
@@ -291,6 +298,28 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
     // The assignment grading table has no scroll frame of its own (the participants list has one).
     .lyra.path-mod-assign #region-main .gradingtable {
         overflow-x: auto;
+    }
+
+    // Calendar block: the neighbouring month names broke mid-word in narrow blocks. The links
+    // keep their full aria-label ("Previous month (October)"), so only the arrows stay visible,
+    // with a 44 px touch target.
+    .lyra .block .calendar-controls {
+        .arrow_text {
+            position: absolute;
+            inline-size: 1px;
+            block-size: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .arrow_link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-inline-size: 44px;
+            min-block-size: 44px;
+        }
     }
 
     // Filter actions (participants and other report filters) and the "Collapse all" link

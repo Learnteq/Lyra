@@ -398,6 +398,11 @@ final class page_manager {
         if ((int) get_config('local_lyra', 'frontpageid') === $pageid) {
             set_config('frontpageid', 0, 'local_lyra');
         }
+        for ($i = 1; $i <= \local_lyra\api::FRONTPAGE_RULES; $i++) {
+            if ((int) get_config('local_lyra', 'frontrule' . $i . 'page') === $pageid) {
+                set_config('frontrule' . $i . 'page', 0, 'local_lyra');
+            }
+        }
         self::purge($pageid);
     }
 

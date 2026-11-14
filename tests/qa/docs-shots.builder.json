@@ -241,5 +241,32 @@
         "n": 2
       }
     ]
+  },
+  {
+    "file": "11-startseiten-rollen.png",
+    "user": "admin",
+    "path": "/admin/settings.php?section=local_lyra_settings",
+    "steps": [
+      {
+        "hide": ".lyra-ticker, .lyra-announcement, .lyra-setupprompt"
+      },
+      {
+        "scroll": "#admin-frontrule1page"
+      }
+    ],
+    "marks": [
+      {
+        "selector": "#admin-frontrule1page",
+        "n": 1
+      },
+      {
+        "selector": "#admin-frontrule1audience",
+        "n": 2
+      },
+      {
+        "selector": "#admin-frontrule1roles",
+        "n": 3
+      }
+    ]
   }
 ]

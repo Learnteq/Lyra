@@ -143,6 +143,8 @@ Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterst
 
 Seiten anlegen, der visuelle Editor, Sections, Veröffentlichen und Revisionen, die eigene Startseite, Landingpages, der Block "Lyra-Inhalt" und die Lyra-Bausteine im Texteditor sind Schritt für Schritt mit Bildern in der **[Builder-Anleitung](BUILDER-GUIDE.de.md)** beschrieben.
 
+Neu: **Startseiten nach Rolle** (*Lyra Builder > Einstellungen*): bis zu fünf Regeln, die Lernenden, Lehrenden, Gästen oder anderen Rollen jeweils eine eigene Startseite zeigen. Schritt für Schritt in der Builder-Anleitung, Abschnitt 7.
+
 Hier nur, wo die Einstellungen liegen: *Website-Administration > Darstellung > Lyra Builder* mit den Seiten **Seiten**, **Einstellungen** (Startseite), **News-Ticker**, **Pop-ups und Ankündigungen**, **Kurs-Begrüßung**, **Gamification**, **Lernerfolg**, **Kurskatalog**, **Formular**, **KI-Schreibassistent** und **Events**.
 
 ## 3d. Neu ab theme_lyra 0.4.0 und local_lyra 0.2.0
