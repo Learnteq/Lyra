@@ -35,19 +35,19 @@
 </div>
 {{#js}}
 // The fixed notice steps aside while the keyboard focus is on something below it (WCAG 2.4.11).
-var lyraTuck = function() {
-    var notice = document.querySelector('.lyra-setupprompt');
-    var target = document.activeElement;
+const lyraTuck = () => {
+    const notice = document.querySelector('.lyra-setupprompt');
+    const target = document.activeElement;
     if (!notice || !target || notice.contains(target) || target === document.body) {
         return;
     }
-    var a = notice.getBoundingClientRect();
-    var b = target.getBoundingClientRect();
-    var covered = b.right > a.left && b.left < a.right && b.bottom > a.top && b.top < a.bottom;
+    const a = notice.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    const covered = b.right > a.left && b.left < a.right && b.bottom > a.top && b.top < a.bottom;
     notice.classList.toggle('is-tucked', covered);
 };
 // Check again after the browser has scrolled the focused element into view.
-document.addEventListener('focusin', function() {
+document.addEventListener('focusin', () => {
     lyraTuck();
     setTimeout(lyraTuck, 120);
 });
