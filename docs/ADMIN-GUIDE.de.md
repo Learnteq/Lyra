@@ -108,9 +108,10 @@ Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterst
 
 * **Layout > Seitenbreite**: *Boxed* rahmt den Inhalt als Fläche ein und richtet Header und
   Ankündigungsleiste an der Inhaltsbreite aus; *Volle Breite* nutzt das ganze Fenster.
-* **Layout > Links**: Standard ist *Automatisch*. Links sind dann nicht unterstrichen, wenn ihre
-  Farbe 4,5:1 zum Hintergrund und 3:1 zum Fließtext erreicht (WCAG-Technik G183). Sonst
-  unterstreicht Lyra automatisch. Bei Hover und Tastaturfokus wird immer unterstrichen.
+* **Layout > Links**: Standard ist *Ohne Unterstreichung*. Lyra wählt eine Linkfarbe mit 4,5:1
+  zum Hintergrund und 3:1 zum Fließtext (WCAG-Technik G183). Lässt die Markenfarbe das nicht zu,
+  werden Links halbfett gesetzt. Bei Hover und Tastaturfokus wird unterstrichen. Wer
+  Unterstreichungen braucht, schaltet sie im Anzeige-Panel für sich ein.
 * **Header**: Stil (Hell, Glas, Markenfarbe, Dunkel), Ausrichtung der Navigation, Website-Name
   neben dem Logo und eine **Ankündigungsleiste** mit Zeitraum (`JJJJ-MM-TT HH:MM`), Zielgruppe
   und Schließen-Button.

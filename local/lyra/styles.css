@@ -50,6 +50,9 @@
 }
 
 .lyra-bg-subtle {
+    /* Links on the tinted background: a colour with AA contrast there (token engine). */
+    --lyra-link: var(--lyra-link-subtle, var(--bs-emphasis-color));
+    --bs-link-color-rgb: var(--lyra-link-subtle-rgb, var(--bs-emphasis-color-rgb));
     background-color: var(--lyra-primary-subtle, var(--bs-primary-bg-subtle));
 }
 
@@ -1360,8 +1363,13 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     display: inline-block;
     padding-block: .25rem;
     color: inherit;
-    text-decoration: underline;
+    text-decoration: none;
     text-underline-offset: .2em;
+}
+
+.lyra-ticker a:hover,
+.lyra-ticker a:focus-visible {
+    text-decoration: underline;
 }
 
 .lyra-ticker__label {
@@ -1421,8 +1429,9 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     font-variant-numeric: tabular-nums;
 }
 
-.lyra-ticker:hover .lyra-ticker__track,
-.lyra-ticker:focus-within .lyra-ticker__track,
+/* Only the moving list pauses on hover and focus: the pause button keeps focus after a click and must not hold the ticker. */
+.lyra-ticker__viewport:hover .lyra-ticker__track,
+.lyra-ticker__viewport:focus-within .lyra-ticker__track,
 .lyra-ticker.is-paused .lyra-ticker__track {
     animation-play-state: paused;
 }

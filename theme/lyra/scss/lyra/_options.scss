@@ -118,7 +118,12 @@ html[data-bs-theme="dark"][data-lyra-headerstyle="dark"] .lyra-header {
     a {
         color: inherit;
         font-weight: 700;
-        text-decoration-line: underline;
+        text-decoration-line: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration-line: underline;
+        }
     }
 
     .btn-icon {
