@@ -22,3 +22,23 @@ Feature: Lyra news ticker
       | tickerenabled | 0 | local_lyra |
     When I visit "/login/index.php"
     Then "[data-region='lyra-ticker']" "css_element" should not exist
+
+  @javascript
+  Scenario: People can close the ticker until the messages change
+    Given I log in as "admin"
+    And I am on site homepage
+    And I should see "Maintenance on Saturday" in the "[data-region='lyra-ticker']" "css_element"
+    When I click on "Close the news ticker" "button"
+    Then "[data-region='lyra-ticker']" "css_element" should not exist
+    And I reload the page
+    And "[data-region='lyra-ticker']" "css_element" should not exist
+    And the following config values are set as admin:
+      | tickerinternal | Maintenance on Sunday | local_lyra |
+    And I reload the page
+    And I should see "Maintenance on Sunday" in the "[data-region='lyra-ticker']" "css_element"
+
+  Scenario: Closing can be switched off
+    Given the following config values are set as admin:
+      | tickerclose | 0 | local_lyra |
+    When I log in as "admin"
+    Then "Close the news ticker" "button" should not exist
