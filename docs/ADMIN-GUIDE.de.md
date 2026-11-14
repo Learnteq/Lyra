@@ -298,7 +298,7 @@ Die Dark-Mode-Farben stellen Sie im Tab *Farben & Schrift* unter "Dark Mode" ein
    - **Hell:** wie bisher (Standard).
    - **Dem Gerät folgen:** dunkel, wenn Betriebssystem oder Browser der Besuchenden auf dunkel stehen. Ein Wechsel am Gerät wirkt sofort, ohne neues Laden der Seite.
    - **Immer dunkel:** alle Seiten dunkel.
-3. **Hell oder dunkel selbst wählen** (an oder aus): zeigt im Header einen Schalter mit Mond bzw. Sonne und im Panel "Darstellung anpassen" die Wahl **Farbmodus** (Automatisch, Hell, Dunkel). "Automatisch" folgt dem Standard aus Schritt 2.
+3. **Hell oder dunkel selbst wählen** (2), an oder aus: zeigt im Header einen Schalter mit Mond bzw. Sonne und im Panel "Darstellung anpassen" die Wahl **Farbmodus** (Automatisch, Hell, Dunkel). "Automatisch" folgt dem Standard aus Schritt 2.
 4. Speichern.
 
 Die persönliche Wahl wird wie die anderen Anzeige-Einstellungen gespeichert: bei angemeldeten Personen in ihrem Profil, bei Gästen in einem Cookie dieser Website, ohne Weitergabe an Dritte. Lyra lädt dafür nichts nach. Nach einem Update auf Moodle 5.3 verschwinden beide Einstellungen, dann gilt die Moodle-Einstellung.
