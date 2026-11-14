@@ -58,7 +58,7 @@ final class presets {
             'buttonsize' => 'regular',
             'buttontransform' => 'none',
             'buttonweight' => '600',
-            'linkeffect' => 'underline',
+            'linkeffect' => 'rect',
             'cardhover' => 'none',
             'accentline' => '0',
             'radiusbutton' => '',

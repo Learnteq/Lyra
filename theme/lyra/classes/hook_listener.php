@@ -91,10 +91,12 @@ final class hook_listener {
             $css .= self::sanitise_css((string) $config->customcss);
         }
         $html .= '<style id="lyra-tokens">' . $css . "</style>\n";
-        if (self::dark_mode_fallback($config) === 'system') {
+        if (local\a11y::colour_mode(self::dark_mode_fallback($config), local\a11y::current()) === 'system') {
             // Runs before the first paint, so pages do not flash light first. No request, no storage.
+            // A personal choice made on this page (data-lyra-colourmode) wins over the device.
             $html .= '<script>(function(){var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");'
                 . 'if(!m){return;}var d=document.documentElement,a=function(){'
+                . 'if(d.hasAttribute("data-lyra-colourmode")){return;}'
                 . 'if(m.matches){d.setAttribute("data-bs-theme","dark");}else{d.removeAttribute("data-bs-theme");}};'
                 . 'a();m.addEventListener("change",a);})();</script>' . "\n";
         }
@@ -128,7 +130,7 @@ final class hook_listener {
         foreach (local\tokens::style_attributes(local\tokens::resolve($config)) as $name => $value) {
             $hook->add_attribute($name, $value);
         }
-        if (self::dark_mode_fallback($config) === 'dark') {
+        if (local\a11y::colour_mode(self::dark_mode_fallback($config), local\a11y::current()) === 'dark') {
             $hook->add_attribute('data-bs-theme', 'dark');
         }
         $hook->add_attribute('data-lyra-layout', ($config->layoutwidth ?? 'boxed') === 'full' ? 'full' : 'boxed');

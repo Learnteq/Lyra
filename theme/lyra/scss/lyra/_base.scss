@@ -60,22 +60,32 @@ small,
     font-size: var(--lyra-step-n1);
 }
 
-// Links: no underline when the token engine could guarantee 4.5:1 to the background and 3:1
-// to the body text (WCAG technique G183); always underlined on hover and keyboard focus.
+// Links: no underline at rest. The token engine guarantees 4.5:1 to the background and 3:1 to
+// the body text (WCAG technique G183), or a bolder weight where no such colour exists (G182).
+// Hover and focus change the colour; content links also get the link effect (_effects.scss).
+// Underlines only when people choose them: display panel or the setting "Always underline".
 a {
-    text-decoration-line: var(--lyra-link-decoration, underline);
+    text-decoration-line: var(--lyra-link-decoration, none);
+    font-weight: var(--lyra-link-weight, inherit);
     text-decoration-thickness: from-font;
     text-underline-offset: .18em;
     transition: color var(--lyra-duration-1) var(--lyra-ease);
 
     &:hover,
     &:focus-visible {
-        text-decoration-line: underline;
+        color: var(--lyra-link-hover);
+        text-decoration-line: var(--lyra-link-decoration, none);
     }
 }
 
+// Moodle underlines many links on hover (activity names, calendar events, course index).
+body.lyra a:hover,
+body.lyra a:focus-visible {
+    text-decoration-line: var(--lyra-link-decoration, none);
+}
+
 // Inside muted or lead text the G183 contrast to the surrounding text is not guaranteed:
-// links there are always underlined (WCAG 1.4.1).
+// links there are set in a bolder weight as the cue besides colour (WCAG 1.4.1, G182).
 body.lyra {
     .lyra-lead,
     .text-muted,
@@ -83,7 +93,7 @@ body.lyra {
     .dimmed_text,
     .form-text {
         a:not(.btn) {
-            text-decoration-line: underline;
+            font-weight: 600;
         }
     }
 }
@@ -110,14 +120,10 @@ body.lyra {
 html[data-bs-theme="dark"] body.lyra {
     #page-header,
     #region-main,
+    #page-footer,
     .block_html .card-text {
         a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
-            text-decoration-line: var(--lyra-link-decoration, underline);
-
-            &:hover,
-            &:focus-visible {
-                text-decoration-line: underline;
-            }
+            text-decoration-line: var(--lyra-link-decoration, none);
         }
     }
 }

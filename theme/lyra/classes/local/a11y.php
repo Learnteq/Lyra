@@ -42,6 +42,8 @@ final class a11y {
         'contrast' => ['normal', 'high'],
         'motion' => ['auto', 'reduce'],
         'font' => ['brand', 'legible'],
+        // Moodle 5.0 to 5.2 only: auto follows the site setting "Dark mode on this Moodle version".
+        'colourmode' => ['auto', 'light', 'dark'],
     ];
 
     /**
@@ -103,6 +105,32 @@ final class a11y {
     }
 
     /**
+     * Whether people can choose light or dark mode themselves.
+     *
+     * Moodle 5.3 and later have their own colour mode switch (Appearance > Boost).
+     *
+     * @return bool
+     */
+    public static function colour_mode_available(): bool {
+        global $CFG;
+        return (int) ($CFG->branch ?? 0) < 503 && get_config('theme_lyra', 'darkmodeswitch') !== '0';
+    }
+
+    /**
+     * Colour mode for this page: the personal choice wins over the site setting.
+     *
+     * @param string $sitemode Site setting: off, system or dark.
+     * @param array $prefs Normalised preferences.
+     * @return string off (light), system or dark.
+     */
+    public static function colour_mode(string $sitemode, array $prefs): string {
+        if (!self::colour_mode_available()) {
+            return $sitemode;
+        }
+        return ['light' => 'off', 'dark' => 'dark'][$prefs['colourmode'] ?? 'auto'] ?? $sitemode;
+    }
+
+    /**
      * Template context for the panel.
      *
      * @return array
@@ -130,8 +158,21 @@ final class a11y {
                 'checked' => $prefs[$key] === $on,
             ];
         }
+        $colourmodes = [];
+        if (self::colour_mode_available()) {
+            foreach (self::OPTIONS['colourmode'] as $mode) {
+                $colourmodes[] = [
+                    'value' => $mode,
+                    'label' => get_string('a11y_colourmode_' . $mode, 'theme_lyra'),
+                    'checked' => $prefs['colourmode'] === $mode,
+                ];
+            }
+        }
         return [
             'persist' => self::uses_preference() ? 'preference' : 'cookie',
+            'sitemode' => \theme_lyra\hook_listener::dark_mode_fallback(get_config('theme_lyra')),
+            'colourmodes' => $colourmodes,
+            'hascolourmodes' => !empty($colourmodes),
             'sizes' => $sizes,
             'toggles' => $toggles,
             'prefs' => json_encode($prefs),
