@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_lyra';
-$plugin->version = 2026111401;
+$plugin->version = 2026111402;
 $plugin->requires = 2025041400;
 $plugin->supported = [500, 501];
 $plugin->maturity = MATURITY_BETA;
 $plugin->release = '1.0.0-beta.7+moodle50';
 $plugin->dependencies = [
-    'local_lyra' => 2026111401,
+    'local_lyra' => 2026111402,
 ];
