@@ -271,7 +271,8 @@ html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
         color: var(--lyra-ink);
     }
 
-    .footer-section {
+    // .popover-body is repeated so these rules outweigh Boost's ".popover.footer .popover-body .footer-section a".
+    .popover-body .footer-section {
         padding: .625rem .75rem !important; // stylelint-disable-line declaration-no-important
         border-color: var(--lyra-line) !important; // stylelint-disable-line declaration-no-important
 
@@ -301,8 +302,8 @@ html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
 
     // The links of the first section (documentation, help, support) and the privacy link work like
     // menu items; links inside sentences ("Powered by Moodle") stay inline.
-    .footer-section:first-child > div > a,
-    .tool_dataprivacy a {
+    .popover-body .footer-section:first-child > div > a,
+    .popover-body .tool_dataprivacy a {
         display: flex;
         align-items: center;
         gap: .5rem;
