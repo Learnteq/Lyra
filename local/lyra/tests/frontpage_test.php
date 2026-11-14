@@ -65,6 +65,24 @@ final class frontpage_test extends \advanced_testcase {
     }
 
     /**
+     * Error pages keep the page type site-index but are not the front page.
+     */
+    public function test_is_frontpage(): void {
+        $page = new \moodle_page();
+        $page->set_pagetype('site-index');
+        $page->set_pagelayout('frontpage');
+        $this->assertTrue(api::is_frontpage($page));
+        $error = new \moodle_page();
+        $error->set_pagetype('site-index');
+        $error->set_pagelayout('admin');
+        $this->assertFalse(api::is_frontpage($error), 'Moodle error pages use the admin layout');
+        $other = new \moodle_page();
+        $other->set_pagetype('local-lyra-page');
+        $other->set_pagelayout('frontpage');
+        $this->assertFalse(api::is_frontpage($other));
+    }
+
+    /**
      * Rules are checked from top to bottom, roles anywhere on the site count, the default is the fallback.
      */
     public function test_rules(): void {

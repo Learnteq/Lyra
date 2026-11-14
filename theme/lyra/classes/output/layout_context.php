@@ -161,7 +161,7 @@ final class layout_context {
      * @return array|null ['html' => string, 'above' => bool] or null.
      */
     public static function builder_context(moodle_page $page): ?array {
-        if ($page->pagetype !== 'site-index' || !class_exists('\\local_lyra\\api')) {
+        if (!class_exists('\\local_lyra\\api') || !\local_lyra\api::is_frontpage($page)) {
             return null;
         }
         $html = \local_lyra\api::frontpage_html();
