@@ -72,6 +72,13 @@ Behobene Befunde:
 - Auf der Anmeldeseite erschienen zwei Schaltflächen zum Anzeigen des Passworts (Moodle und Lyra).
 - Der Kursindex zeigte den Fokus nur über die Textfarbe (Moodle-Kern); Lyra ergänzt einen Fokusrahmen.
 
+**Wiederholung am 14. November 2026 (Moodle 5.0, 20 Seiten inklusive Admin-Seiten, Version 2026111404):**
+- Alle 7 Bedienelemente bestanden, keine Fokusfalle, keine JavaScript-Fehler.
+- Behoben: Der Fokusrahmen der Menüpunkte liegt jetzt auf der abgerundeten Fläche und ist eine Outline, die auch in Kontrastmodi von Windows erhalten bleibt. Das Prüfskript berücksichtigt dafür auch `::before`.
+- Behoben (WCAG 2.4.11): Der Hinweis zum Einrichtungsassistenten für Admins verdeckte beim Tabben Elemente unten auf der Seite. Er blendet sich jetzt aus, solange der Fokus auf etwas darunter liegt. Dazu hält `scroll-padding` fokussierte Elemente von der festen Kopfzeile und vom Hilfe-Knopf frei.
+- Übrig auf 2 von 20 Seiten, beide aus dem Moodle-Kern: In der Kursverwaltung überdeckt eine Spalte die Links "Liste überspringen", in der Bewertungsansicht von Aufgaben überdeckt die feste Fußleiste einzelne Elemente (in Boost identisch).
+- axe auf 20 Seiten, hell und dunkel, Desktop und 390 px: nur die 6 bekannten Hinweise aus dem Moodle-Kern (Nachrichten, TinyMCE).
+
 ## Lasttest
 
 Gleiche Testsite, PHP-Testserver mit 4 Prozessen, 8 gleichzeitige anonyme Nutzer, je 200 Aufrufe pro Seite; Vergleich mit Boost auf denselben Seiten.
@@ -126,6 +133,8 @@ Gefunden und behoben: Die KI-Richtlinie von Moodle öffnete sich hinter dem Dial
 Frische Moodle-5.0.11-Site mit 1.0.0-beta.3+moodle50 und echten Inhalten: Lyra als Design, alle vier Vorlagen als veröffentlichte Seiten (eine mit zwei Fassungen), Startseite aus dem Builder, ein Event mit Zusage, eine Formular-Einsendung, geänderte Farben und Header-Stil. Danach schrittweise Update auf beta.4, beta.5 und beta.6 mit `admin/cli/upgrade.php`.
 
 Ergebnis nach jedem Schritt: Update ohne Fehler, alle Seiten, Fassungen, Events, Zusagen, Einsendungen und Einstellungen unverändert, acht Seiten (Startseite, Dashboard, Kurs, zwei Landingpages, Katalog, Events, Lernerfolg) ohne Fehler und ohne JavaScript-Fehler. Mit beta.5 erscheint die neue Einstellung zum Dark Mode, voreingestellt auf "Aus".
+
+**Update von beta.7 (14. November 2026):** Frische Moodle-5.0.11-Site mit 1.0.0-beta.7+moodle50 (aus dem Release-Tag), befüllt wie oben und zusätzlich mit einer Startseiten-Regel für Lernende, Ticker im Stil "Dezent", Dark Mode "Dem Gerät folgen" und einer persönlichen Anzeige-Einstellung (Textgröße). Update auf 2026111404 ohne Fehler; alle Inhalte und Einstellungen unverändert, die neuen Einstellungen "Hell oder dunkel selbst wählen" und "Ticker schließbar" stehen auf "an". 16 Seitenaufrufe (Admin und Lernende: Startseite, Dashboard, Kurs, Landingpage, Katalog, Events, Lernerfolg, Seitenverwaltung) ohne Fehler und ohne JavaScript-Fehler; die Startseiten-Regel wirkt weiter (Lernende sehen ihre eigene Startseite), Ticker-Schließen und Hell/Dunkel-Knopf erscheinen sofort.
 
 Nebenbefund: Der Git-Tag `v1.0.0-beta.3+moodle50` zeigt auf einen Stand von `main` (für Moodle 5.2), nicht auf den Wartungszweig. Die ZIPs dieses Releases sind richtig (für Moodle 5.0 gebaut). Wer aus dem Quellcode installiert, nimmt den Commit `4d519c8` aus `MOODLE_500_STABLE`.
 

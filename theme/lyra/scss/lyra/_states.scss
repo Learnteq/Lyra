@@ -77,8 +77,10 @@ html[data-lyra-headerstyle="dark"] .lyra-header {
         transform: none;
     }
 
+    // An outline, not a shadow: forced colour modes (Windows contrast themes) keep outlines.
     &:focus-visible::before {
-        box-shadow: 0 0 0 2px var(--lyra-focus);
+        outline: 2px solid var(--lyra-focus);
+        outline-offset: 0;
         transform: none;
     }
 
