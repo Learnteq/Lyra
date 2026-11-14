@@ -11,12 +11,16 @@
     margin-block-start: #{"clamp(2rem, 1rem + 4vw, 4rem)"};
 
     a {
+        border-radius: .25em;
         color: var(--lyra-footer-ink);
         text-decoration: none;
+        transition: background-color var(--lyra-duration-1) var(--lyra-ease);
 
         &:hover,
         &:focus-visible {
-            text-decoration: underline;
+            background-color: var(--lyra-tint-current);
+            box-shadow: 0 0 0 .18em var(--lyra-tint-current);
+            text-decoration: none;
         }
     }
 
@@ -287,7 +291,10 @@ html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
 
             &:hover,
             &:focus-visible {
-                text-decoration-line: underline;
+                color: var(--lyra-link-hover);
+                background-color: var(--lyra-primary-subtle);
+                border-radius: .25em;
+                box-shadow: 0 0 0 .15em var(--lyra-primary-subtle);
             }
         }
     }

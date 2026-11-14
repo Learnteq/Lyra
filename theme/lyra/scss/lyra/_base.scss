@@ -62,7 +62,8 @@ small,
 
 // Links: no underline at rest. The token engine guarantees 4.5:1 to the background and 3:1 to
 // the body text (WCAG technique G183), or a bolder weight where no such colour exists (G182).
-// Underlined on hover and keyboard focus; the display panel and a setting can underline always.
+// Hover and focus change the colour; content links also get the link effect (_effects.scss).
+// Underlines only when people choose them: display panel or the setting "Always underline".
 a {
     text-decoration-line: var(--lyra-link-decoration, none);
     font-weight: var(--lyra-link-weight, inherit);
@@ -72,8 +73,15 @@ a {
 
     &:hover,
     &:focus-visible {
-        text-decoration-line: underline;
+        color: var(--lyra-link-hover);
+        text-decoration-line: var(--lyra-link-decoration, none);
     }
+}
+
+// Moodle underlines many links on hover (activity names, calendar events, course index).
+body.lyra a:hover,
+body.lyra a:focus-visible {
+    text-decoration-line: var(--lyra-link-decoration, none);
 }
 
 // Inside muted or lead text the G183 contrast to the surrounding text is not guaranteed:
@@ -115,11 +123,6 @@ html[data-bs-theme="dark"] body.lyra {
     .block_html .card-text {
         a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
             text-decoration-line: var(--lyra-link-decoration, none);
-
-            &:hover,
-            &:focus-visible {
-                text-decoration-line: underline;
-            }
         }
     }
 }
