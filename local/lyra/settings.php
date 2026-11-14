@@ -58,6 +58,49 @@ if ($hassiteconfig || has_capability('local/lyra:design', context_system::instan
                 'above' => get_string('frontpagemode_above', 'local_lyra'),
             ]
         ));
+
+        // Role based front pages: rules checked from top to bottom, the first match wins.
+        $settings->add(new admin_setting_heading(
+            'local_lyra/frontrules',
+            get_string('frontrules', 'local_lyra'),
+            get_string('frontrules_desc', 'local_lyra')
+        ));
+        $rulepages = [0 => get_string('frontrule_none', 'local_lyra')] + array_slice($choices, 1, null, true);
+        $roles = [];
+        foreach (role_fix_names(get_all_roles()) as $role) {
+            if (!in_array($role->archetype, ['guest', 'user', 'frontpage'], true)) {
+                $roles[$role->shortname] = $role->localname;
+            }
+        }
+        $audiences = [];
+        foreach (\local_lyra\local\visibility::AUDIENCES as $audience) {
+            $audiences[$audience] = get_string('audience_' . $audience, 'local_lyra');
+        }
+        for ($i = 1; $i <= \local_lyra\api::FRONTPAGE_RULES; $i++) {
+            $settings->add(new admin_setting_configselect(
+                'local_lyra/frontrule' . $i . 'page',
+                get_string('frontrule_page', 'local_lyra', $i),
+                $i === 1 ? get_string('frontrule_page_desc', 'local_lyra') : '',
+                0,
+                $rulepages
+            ));
+            $settings->add(new admin_setting_configselect(
+                'local_lyra/frontrule' . $i . 'audience',
+                get_string('frontrule_audience', 'local_lyra', $i),
+                '',
+                'loggedin',
+                $audiences
+            ));
+            $settings->add(new admin_setting_configmultiselect(
+                'local_lyra/frontrule' . $i . 'roles',
+                get_string('frontrule_roles', 'local_lyra', $i),
+                $i === 1 ? get_string('frontrule_roles_desc', 'local_lyra') : '',
+                [],
+                $roles
+            ));
+            $settings->hide_if('local_lyra/frontrule' . $i . 'audience', 'local_lyra/frontrule' . $i . 'page', 'eq', '0');
+            $settings->hide_if('local_lyra/frontrule' . $i . 'roles', 'local_lyra/frontrule' . $i . 'page', 'eq', '0');
+        }
     }
     $ADMIN->add('local_lyra', $settings);
 }

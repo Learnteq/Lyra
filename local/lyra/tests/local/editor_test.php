@@ -82,6 +82,24 @@ final class editor_test extends \advanced_testcase {
     }
 
     /**
+     * Patterns come with German sample texts for German and its variants, English otherwise.
+     */
+    public function test_localised_patterns(): void {
+        $find = static fn(array $patterns, string $key) => array_values(array_filter($patterns, fn($p) => $p['key'] === $key))[0];
+        $en = editor_data::patterns('en');
+        $de = editor_data::patterns('de');
+        $this->assertSame('Contact us', $find($en, 'form-contact')['section']['settings']['heading']);
+        $this->assertSame('Kontakt', $find($de, 'form-contact')['section']['settings']['heading']);
+        $this->assertSame('Kontakt', $find(editor_data::patterns('de_du'), 'form-contact')['section']['settings']['heading']);
+        // The German files keep the structure: same keys, same section types.
+        $this->assertSame(array_column($en, 'key'), array_column($de, 'key'));
+        foreach ($en as $i => $pattern) {
+            $this->assertSame($pattern['type'], $de[$i]['type'], $pattern['key']);
+            $this->assertSame($pattern['category'], $de[$i]['category'], $pattern['key']);
+        }
+    }
+
+    /**
      * Hidden sections are kept in the document but not rendered on the published page.
      */
     public function test_hidden_section(): void {

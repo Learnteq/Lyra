@@ -1,0 +1,20 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "testimonials",
+        "variant": "quote",
+        "settings": {
+            "items": [
+                {
+                    "quote": "Seit wir die Lernplattform nutzen, dauert die Einarbeitung nur noch halb so lange.",
+                    "name": "Dr. Ana Weber",
+                    "role": "Leitung Weiterbildung"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle"
+        }
+    }
+}

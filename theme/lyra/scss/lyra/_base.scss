@@ -88,11 +88,17 @@ body.lyra {
     }
 }
 
+// Controls are recognisable without an underline. Moodle compiles Bootstrap without a
+// text-decoration on .btn, so the link rule above would otherwise underline buttons, navigation
+// and the logo whenever --lyra-link-decoration is "underline" (for example in dark mode).
 .btn,
 .nav-link,
+.navbar-brand,
 .dropdown-item,
 .list-group-item,
 .page-link {
+    text-decoration-line: none;
+
     &:hover,
     &:focus-visible {
         text-decoration-line: none;

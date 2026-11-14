@@ -38,7 +38,7 @@ $page = page_manager::get($pageid);
 $PAGE->set_context(context::instance_by_id($page->contextid));
 $PAGE->set_url(new moodle_url('/local/lyra/form.php'));
 $back = new moodle_url('/local/lyra/page.php', ['slug' => $page->slug]);
-if ((int) $pageid === (int) get_config('local_lyra', 'frontpageid')) {
+if (in_array((int) $pageid, \local_lyra\api::frontpage_ids(), true)) {
     $back = new moodle_url('/', ['redirect' => 0]);
 }
 $section = config::enabled('forms') ? forms::find($pageid, $uid) : null;

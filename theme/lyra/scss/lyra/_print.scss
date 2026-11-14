@@ -2,7 +2,11 @@
     .lyra-header,
     .lyra-sitefooter,
     .lyra-setupprompt,
-    .lyra-focus {
+    .lyra-focus,
+    .lyra-ticker,
+    .lyra-announcement,
+    .btn-footer-popover,
+    [data-region="footer-container-popover"] {
         display: none !important; // stylelint-disable-line declaration-no-important
     }
 
@@ -10,5 +14,14 @@
         box-shadow: none;
         border: 0;
         padding: 0;
+    }
+
+    // Browsers leave out background colours when printing: buttons would print as light text on
+    // white. Print them as framed black text instead.
+    .lyra .btn {
+        color: #000 !important; // stylelint-disable-line declaration-no-important
+        background: none !important; // stylelint-disable-line declaration-no-important
+        border: 1px solid #000 !important; // stylelint-disable-line declaration-no-important
+        box-shadow: none !important; // stylelint-disable-line declaration-no-important
     }
 }

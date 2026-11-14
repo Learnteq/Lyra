@@ -114,7 +114,8 @@ if (count($sections) > 1) {
     $select->set_label(get_string('submissions_form', 'local_lyra'));
     echo $OUTPUT->render($select);
 }
-echo html_writer::tag('p', get_string('submissions_count', 'local_lyra', count($rows)));
+echo html_writer::tag('p', count($rows) === 1 ? get_string('submissions_count_one', 'local_lyra')
+    : get_string('submissions_count', 'local_lyra', count($rows)));
 if ($rows) {
     echo $OUTPUT->download_dataformat_selector(
         get_string('download'),

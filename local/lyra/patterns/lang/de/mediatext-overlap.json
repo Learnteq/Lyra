@@ -1,0 +1,18 @@
+{
+    "category": "media",
+    "section": {
+        "type": "mediatext",
+        "variant": "overlap",
+        "settings": {
+            "heading": "Ihr Lernweg auf einen Blick",
+            "text": "<p>Fortschritt, nächste Schritte und Erfolge auf einer Seite.</p>",
+            "image": "pix:demo/hero",
+            "primarylabel": "Mein Lernerfolg",
+            "primaryurl": "/local/lyra/profile.php"
+        },
+        "style": {
+            "spacing": "l",
+            "background": "subtle"
+        }
+    }
+}
