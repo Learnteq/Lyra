@@ -7,6 +7,7 @@
 
 .lyra {
     --lyra-state-hover: color-mix(in srgb, currentColor 9%, transparent);
+    --lyra-state-bar: color-mix(in srgb, currentColor 35%, transparent);
     --lyra-state-active: color-mix(in srgb, var(--lyra-primary) 14%, transparent);
     --lyra-nav-indicator: var(--lyra-primary);
 }
@@ -35,7 +36,7 @@ html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) .lyra-h
     &:hover,
     &:focus-visible {
         background-color: var(--lyra-state-hover);
-        background-image: linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent));
+        background-image: linear-gradient(var(--lyra-state-bar), var(--lyra-state-bar));
         border-color: transparent;
     }
 

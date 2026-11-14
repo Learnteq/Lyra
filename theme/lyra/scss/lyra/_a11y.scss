@@ -131,3 +131,13 @@ html[data-lyra-contrast="high"][data-bs-theme="dark"] {
 .lyra-a11y__switch {
     margin-block: .5rem;
 }
+
+// Light and dark mode switch in the header: a moon in light mode, a sun in dark mode.
+.lyra-colourmode__sun,
+html[data-bs-theme="dark"] .lyra-colourmode__moon {
+    display: none;
+}
+
+html[data-bs-theme="dark"] .lyra-colourmode__sun {
+    display: inline;
+}

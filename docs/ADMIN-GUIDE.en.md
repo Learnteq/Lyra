@@ -41,7 +41,7 @@ Lyra relies on the Moodle cron (scheduled tasks remove expired form submissions 
 ## 4. Dark mode
 
 - **Moodle 5.3 and later:** Lyra uses the Moodle colour modes. *Appearance > Themes > Boost*, tab *Experimental settings*: enable **Enable colour mode** and choose the default (Light, Dark or System). People switch the mode in the header.
-- **Moodle 5.0 to 5.2:** these versions have no colour modes of their own. *Appearance > Themes > Lyra*, tab *Colours and fonts*, setting **Dark mode on this Moodle version**: Off (always light, the default), Follow the device, or Always dark. Lyra stores nothing for this and loads nothing from other servers.
+- **Moodle 5.0 to 5.2:** these versions have no colour modes of their own. *Appearance > Themes > Lyra*, tab *Colours and fonts*, setting **Dark mode on this Moodle version**: Light (the default), Follow the device, or Always dark. With **People choose light or dark** (on by default) everybody can switch with the moon or sun button in the header or under *Colour mode* in the display panel; the choice is stored like the other display settings. Lyra loads nothing from other servers.
 
 The dark mode colours are set in the same tab.
 

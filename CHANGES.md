@@ -2,6 +2,14 @@
 
 ## 1.0.0-beta.7 (2026-11-14)
 
+- New (Moodle 5.0 to 5.2): everybody can choose light or dark mode, with a moon or sun button in the header or "Colour mode" in the display panel. The choice is stored like the other display settings; "Automatic" follows the site setting. Setting "People choose light or dark" (on by default) switches it off.
+- Links are no longer underlined (found on the live site: in dark mode every link was underlined). Lyra picks a link colour with 4.5:1 to the background and 3:1 to the text; where the brand colour cannot do that, links are set in a bolder weight. Tinted backgrounds get their own link colour. Links are underlined on hover and keyboard focus; the display panel and the setting "Always underline" still underline them.
+- Menus: the current item in the main menu, the tabs and dropdown menus stands out with bold text, a brand coloured tint and a bar. Hover shows a soft tint in every header style.
+- Fix (found on the live site): in dark mode hovering menu items, tabs (site administration) and calendar days showed a white box with light text, and the course index turned black.
+- Fix (found on the live site): the file picker was white with light text in dark mode (11 contrast errors); it uses the Lyra surfaces in both modes, the close cross is visible.
+- Fix (found on the live site): the news ticker could not be restarted after pausing.
+- Dark mode: the news ticker and announcement bar in the brand style use a tinted surface instead of a glaring light band; the round drawer buttons at the side of the page are dark with a visible icon (WCAG 1.4.11).
+- Docs: AI writing assistant described without naming a provider.
 - Phones: the month names in the calendar block broke mid-word; on narrow screens only the arrows show, with 44 px touch targets (the links keep their full name for screen readers).
 - Fix (found with the live test accounts): Moodle error pages such as "No access" showed the builder front page below the message, so people did not notice the error. Lyra now treats only real front page requests (page type and layout) as the front page.
 - Fix (found on the live site): on landing pages, the catalogue, events and the progress page the main menu marked "Home" as active. Lyra's own pages leave it unmarked now (Moodle 5.0 to 5.3).

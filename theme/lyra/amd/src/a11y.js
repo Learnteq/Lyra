@@ -14,7 +14,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * "Adjust display" panel: applies personal display preferences instantly and stores them.
+ * "Adjust display" panel and colour mode switch: apply personal display preferences instantly and store them.
  *
  * @module     theme_lyra/a11y
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -26,9 +26,15 @@ import Pending from 'core/pending';
 
 const PREFERENCE = 'theme_lyra_a11y';
 const COOKIE = 'lyra_a11y';
-const DEFAULTS = {textsize: 'm', spacing: 'normal', links: 'auto', contrast: 'normal', motion: 'auto', font: 'brand'};
+const DEFAULTS = {
+    textsize: 'm', spacing: 'normal', links: 'auto', contrast: 'normal', motion: 'auto', font: 'brand', colourmode: 'auto',
+};
 
 let initialised = false;
+let state = {...DEFAULTS};
+let persistMode = 'cookie';
+let siteMode = 'off';
+const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
 /**
  * Read the current state from the panel controls.
@@ -37,15 +43,30 @@ let initialised = false;
  * @returns {Object} Preferences.
  */
 const read = (panel) => {
-    const prefs = {...DEFAULTS};
-    const size = panel.querySelector('[data-lyra-option="textsize"]:checked');
-    if (size) {
-        prefs.textsize = size.value;
-    }
+    const prefs = {...state};
+    ['textsize', 'colourmode'].forEach((name) => {
+        const radio = panel.querySelector(`[data-lyra-option="${name}"]:checked`);
+        if (radio) {
+            prefs[name] = radio.value;
+        }
+    });
     panel.querySelectorAll('input[type="checkbox"][data-lyra-option]').forEach((input) => {
         prefs[input.dataset.lyraOption] = input.checked ? input.dataset.on : input.dataset.off;
     });
     return prefs;
+};
+
+/**
+ * Whether the page should be dark for a colour mode choice.
+ *
+ * @param {String} mode auto, light or dark.
+ * @returns {Boolean}
+ */
+const isDark = (mode) => {
+    if (mode === 'dark' || mode === 'light') {
+        return mode === 'dark';
+    }
+    return siteMode === 'dark' || (siteMode === 'system' && !!media && media.matches);
 };
 
 /**
@@ -62,17 +83,30 @@ const apply = (prefs) => {
             root.setAttribute(`data-lyra-${key}`, prefs[key]);
         }
     });
+    if (document.querySelector('[data-region="lyra-colourmode"], [data-lyra-option="colourmode"]')) {
+        const dark = isDark(prefs.colourmode);
+        if (dark) {
+            root.setAttribute('data-bs-theme', 'dark');
+        } else {
+            root.removeAttribute('data-bs-theme');
+        }
+        document.querySelectorAll('[data-action="lyra-colourmode-toggle"]').forEach((button) => {
+            button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-lyra-option="colourmode"]').forEach((radio) => {
+            radio.checked = radio.value === prefs.colourmode;
+        });
+    }
 };
 
 /**
  * Store preferences for logged in users (preference) or visitors (cookie, one year).
  *
- * @param {HTMLElement} panel Panel root.
  * @param {Object} prefs Preferences.
  */
-const persist = (panel, prefs) => {
+const persist = (prefs) => {
     const value = JSON.stringify(prefs);
-    if (panel.dataset.persist === 'preference') {
+    if (persistMode === 'preference') {
         const pending = new Pending('theme_lyra/a11y:save');
         // A failed save keeps the choice for this page view only.
         setUserPreference(PREFERENCE, value)
@@ -84,29 +118,67 @@ const persist = (panel, prefs) => {
 };
 
 /**
- * Initialise the panel once per page.
+ * Change preferences: apply, remember and store them.
+ *
+ * @param {Object} prefs Preferences.
+ */
+const update = (prefs) => {
+    state = prefs;
+    apply(prefs);
+    persist(prefs);
+};
+
+/**
+ * Initialise the panel and the colour mode switch once per page.
  */
 export const init = () => {
     if (initialised) {
         return;
     }
     const panel = document.querySelector('[data-region="lyra-a11y"]');
-    if (!panel) {
+    const switcher = document.querySelector('[data-region="lyra-colourmode"]');
+    const source = panel || switcher;
+    if (!source) {
         return;
     }
     initialised = true;
-
-    panel.addEventListener('change', (e) => {
-        if (!e.target.matches('[data-lyra-option]')) {
-            return;
+    persistMode = source.dataset.persist === 'preference' ? 'preference' : 'cookie';
+    siteMode = source.dataset.sitemode || 'off';
+    if (switcher && switcher.dataset.prefs) {
+        try {
+            state = {...DEFAULTS, ...JSON.parse(switcher.dataset.prefs)};
+        } catch (e) {
+            state = {...DEFAULTS};
         }
-        const prefs = read(panel);
-        apply(prefs);
-        persist(panel, prefs);
+    }
+    if (panel) {
+        state = read(panel);
+    }
+    // Following the device: keep the switch state right when the device changes.
+    if (media) {
+        media.addEventListener('change', () => {
+            if (state.colourmode === 'auto') {
+                apply(state);
+            }
+        });
+    }
+    if (switcher) {
+        // The server cannot know the device setting: show the real state.
+        apply(state);
+    }
+
+    document.addEventListener('change', (e) => {
+        if (panel && panel.contains(e.target) && e.target.matches('[data-lyra-option]')) {
+            update(read(panel));
+        }
     });
 
-    panel.addEventListener('click', (e) => {
-        if (!e.target.closest('[data-action="lyra-a11y-reset"]')) {
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-action="lyra-colourmode-toggle"]')) {
+            update({...state, colourmode: isDark(state.colourmode) ? 'light' : 'dark'});
+            return;
+        }
+        if (!panel || !e.target.closest('[data-action="lyra-a11y-reset"]')) {
             return;
         }
         panel.querySelectorAll('input[type="checkbox"][data-lyra-option]').forEach((input) => {
@@ -116,7 +188,6 @@ export const init = () => {
         if (standard) {
             standard.checked = true;
         }
-        apply(DEFAULTS);
-        persist(panel, DEFAULTS);
+        update({...DEFAULTS});
     });
 };

@@ -55,4 +55,34 @@ final class a11y_test extends \advanced_testcase {
         $this->assertSame('auto', $prefs['links']);
         $this->assertSame('preference', a11y::panel_context()['persist']);
     }
+
+    /**
+     * The personal colour mode wins over the site setting on Moodle 5.0 to 5.2 and can be switched off.
+     */
+    public function test_colour_mode(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $dark = a11y::normalise('{"colourmode":"dark"}');
+        $light = a11y::normalise('{"colourmode":"light"}');
+        $auto = a11y::normalise('{"colourmode":"purple"}');
+        $this->assertSame('auto', $auto['colourmode']);
+        if ((int) $CFG->branch >= 503) {
+            // Moodle has its own colour modes: Lyra offers no choice.
+            $this->assertFalse(a11y::colour_mode_available());
+            $this->assertSame('off', a11y::colour_mode('off', $dark));
+            $this->assertFalse(a11y::panel_context()['hascolourmodes']);
+            return;
+        }
+        $this->assertTrue(a11y::colour_mode_available());
+        $this->assertSame('dark', a11y::colour_mode('off', $dark));
+        $this->assertSame('off', a11y::colour_mode('system', $light));
+        $this->assertSame('system', a11y::colour_mode('system', $auto));
+        $this->assertSame('dark', a11y::colour_mode('dark', $auto));
+        $this->assertTrue(a11y::panel_context()['hascolourmodes']);
+        // Switched off by the site: the site setting applies to everybody.
+        set_config('darkmodeswitch', 0, 'theme_lyra');
+        $this->assertFalse(a11y::colour_mode_available());
+        $this->assertSame('system', a11y::colour_mode('system', $light));
+        $this->assertFalse(a11y::panel_context()['hascolourmodes']);
+    }
 }
