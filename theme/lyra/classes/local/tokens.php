@@ -164,18 +164,21 @@ final class tokens {
         $subtle = colour::mix($isdarkcanvas ? $surface : '#ffffff', $primary, $isdarkcanvas ? 0.22 : 0.09);
         // Body text: WCAG AAA (7:1) on page background and on surfaces.
         $ink = colour::satisfy($ink, [[$canvas, colour::AAA_TEXT], [$surface, colour::AAA_TEXT]]) ?? $ink;
-        // Links: AA on both backgrounds and, so that underlines are not needed, 3:1 against body
-        // text (WCAG technique G183). If no variant of the brand colour can do both, links keep
-        // their underline (--lyra-link-decoration).
+        // Links: AA on the page background and on cards and, so that underlines are not needed,
+        // 3:1 against body text (WCAG technique G183). Tinted backgrounds get their own link colour
+        // below; requiring both here left no colour in dark mode and underlined every link. Only if
+        // no variant of the brand colour can do it, links get a bolder weight as the visual cue besides
+        // colour (WCAG technique G182, --lyra-link-weight); underlines are an opt-in setting.
         $linkcolour = colour::satisfy($primary, [
-            [$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT], [$subtle, colour::AA_TEXT], [$ink, colour::LINK_TO_TEXT],
+            [$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT], [$ink, colour::LINK_TO_TEXT],
         ]);
-        // Prefer an underline over a link colour that drifted far from the brand (ratio > 1.8).
-        $linkunderline = $linkcolour === null || colour::contrast($linkcolour, $primary) > 1.8;
-        if ($linkunderline) {
+        // A link colour that drifted too far from the brand (ratio > 2.5) is not used either.
+        $linkcue = $linkcolour === null || colour::contrast($linkcolour, $primary) > 2.5;
+        if ($linkcue) {
             $linkcolour = colour::satisfy($primary, [[$canvas, colour::AA_TEXT], [$surface, colour::AA_TEXT],
                 [$subtle, colour::AA_TEXT]]) ?? $ink;
         }
+        $linksubtle = colour::satisfy($linkcolour, [[$subtle, colour::AA_TEXT]]) ?? $ink;
         $linkhover = colour::mix($linkcolour, $ink, 0.35);
         $muted = colour::satisfy(colour::mix($ink, $canvas, 0.32), [
             [$canvas, colour::MUTED_TEXT], [$surface, colour::MUTED_TEXT], [$subtle, colour::AA_TEXT],
@@ -219,7 +222,10 @@ final class tokens {
             'lyra-line' => $line,
             'lyra-line-strong' => $linestrong,
             'lyra-link' => $linkcolour,
-            'lyra-link-decoration' => $linkunderline ? 'underline' : 'none',
+            'lyra-link-decoration' => 'none',
+            'lyra-link-weight' => $linkcue ? '600' : 'inherit',
+            'lyra-link-subtle' => $linksubtle,
+            'lyra-link-subtle-rgb' => colour::rgb_list($linksubtle),
             'lyra-link-hover' => $linkhover,
             'lyra-focus' => $focus,
             // Bootstrap and Moodle Design System bridge.
