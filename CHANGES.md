@@ -1,6 +1,8 @@
 # Changes
 
-## 1.0.0-beta.7+moodle50 (2026-11-14)
+## Unreleased
+
+Corrections after the live check of 1.0.0-beta.7 (installed on the live site as versions 2026111401 to 2026111403).
 
 - News ticker: rounded bar with room to the header, a filled label chip, round pause and close buttons; the subtle style is a translucent brand tint. New: people can close the ticker (setting "People can close the ticker", on by default); it stays closed for 30 days on that device and shows again when the messages change. The cookie holds only a checksum of the messages.
 - Menus: the current page is a filled pill in the brand tint with bold text, without bars; an open mega menu shows the hover pill. The focus ring appears only for keyboard focus and follows the pill (found on the live site: after a click Moodle showed two vertical lines).
@@ -16,6 +18,10 @@
 - Fix (found on the live site): the news ticker could not be restarted after pausing.
 - Dark mode: the news ticker and announcement bar in the brand style use a tinted surface instead of a glaring light band; the round drawer buttons at the side of the page are dark with a visible icon (WCAG 1.4.11).
 - Docs: AI writing assistant described without naming a provider.
+- Tests: Behat expects the singular "1 submission"; new scenarios for closing the news ticker.
+
+## 1.0.0-beta.7+moodle50 (2026-11-14)
+
 - Phones: the month names in the calendar block broke mid-word; on narrow screens only the arrows show, with 44 px touch targets (the links keep their full name for screen readers).
 - Fix (found with the live test accounts): Moodle error pages such as "No access" showed the builder front page below the message, so people did not notice the error. Lyra now treats only real front page requests (page type and layout) as the front page.
 - Fix (found on the live site): on landing pages, the catalogue, events and the progress page the main menu marked "Home" as active. Lyra's own pages leave it unmarked now (Moodle 5.0 to 5.3).
