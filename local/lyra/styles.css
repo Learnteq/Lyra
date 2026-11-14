@@ -1346,23 +1346,30 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     --le-shadow: var(--lyra-shadow-1, var(--bs-box-shadow-sm));
 }
 
-/* News ticker. */
+/* News ticker: a rounded bar with a little room to the header. */
 .lyra-ticker {
     display: flex;
     align-items: center;
     gap: .75rem;
-    min-block-size: 2.5rem;
-    padding-inline: 1rem .25rem;
+    min-block-size: 2.75rem;
+    margin-block-start: .75rem;
+    padding-inline: .375rem .25rem;
     font-size: .9375rem;
     background-color: var(--le-primary);
     color: var(--le-on-primary);
+    border: 1px solid transparent;
+    border-radius: var(--lyra-radius-m, 12px);
+    box-shadow: 0 8px 24px -14px rgba(var(--lyra-shadow-rgb, 0, 0, 0), .55);
     overflow: hidden;
 }
 
+/* Subtle: a translucent tint of the brand colour with a fine frame. */
 .lyra-ticker--subtle {
-    background-color: var(--le-primary-subtle);
+    background-color: rgba(var(--lyra-primary-rgb, 13, 110, 253), .1);
     color: var(--le-ink);
-    border-block-end: 1px solid var(--le-line);
+    border-color: var(--lyra-primary-line, var(--le-line));
+    box-shadow: none;
+    backdrop-filter: blur(8px);
 }
 
 .lyra-ticker--dark {
@@ -1398,8 +1405,16 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     font-size: .8125rem;
     text-transform: uppercase;
     letter-spacing: .04em;
-    /* A frame instead of a light fill: the text stays on the ticker colour, whose contrast is guaranteed. */
-    border: 1px solid currentColor;
+    /* A filled chip in the inverted ticker colours: the same contrast, more weight. */
+    border: 1px solid var(--le-on-primary);
+    background-color: var(--le-on-primary);
+    color: var(--le-primary);
+}
+
+.lyra-ticker--dark .lyra-ticker__label {
+    border-color: #f4f7fb;
+    background-color: #f4f7fb;
+    color: #0f1720;
 }
 
 .lyra-ticker--subtle .lyra-ticker__label {
@@ -1411,7 +1426,7 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
 [data-bs-theme="dark"] .lyra-ticker--brand {
     background-color: var(--le-primary-subtle);
     color: var(--le-ink);
-    border-block-end: 1px solid var(--le-line);
+    border-color: var(--lyra-primary-line, var(--le-line));
 }
 
 [data-bs-theme="dark"] .lyra-ticker--brand .lyra-ticker__label {
@@ -1454,12 +1469,38 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     animation-play-state: paused;
 }
 
-.lyra-ticker__toggle {
+.lyra-ticker__toggle,
+.lyra-ticker__close {
+    --lyra-tint-current: color-mix(in srgb, currentColor 16%, transparent);
     position: relative;
     z-index: 1;
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border-radius: 50%;
     color: inherit;
-    background-color: inherit;
+    background-color: transparent;
+}
+
+.lyra-ticker__toggle:hover,
+.lyra-ticker__toggle:focus-visible,
+.lyra-ticker__close:hover,
+.lyra-ticker__close:focus-visible {
+    color: inherit;
+    background-color: var(--lyra-tint-current);
+}
+
+.lyra-ticker__close {
+    margin-inline-start: -.5rem;
+}
+
+.lyra-ticker__close .icon {
+    margin: 0;
+    color: inherit;
 }
 
 .lyra-ticker__toggle .icon {

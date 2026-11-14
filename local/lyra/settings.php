@@ -171,6 +171,7 @@ if ($hassiteconfig) {
         $page->add($select('tickerstyle', $choices('tickerstyle', ['brand', 'subtle', 'dark']), 'brand'));
         $page->add($select('tickerspeed', $choices('tickerspeed', ['slow', 'normal', 'fast']), 'normal'));
         $page->add($select('tickermax', array_combine(range(1, 20), range(1, 20)), '8'));
+        $page->add($check('tickerclose', 1));
     }
     $ADMIN->add('local_lyra', $page);
 

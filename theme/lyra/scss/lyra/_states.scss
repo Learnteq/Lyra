@@ -9,8 +9,9 @@
     --lyra-state-hover: color-mix(in srgb, currentColor 9%, transparent);
     --lyra-tint-current: color-mix(in srgb, currentColor 14%, transparent);
     --lyra-state-bar: color-mix(in srgb, currentColor 35%, transparent);
-    --lyra-state-active: color-mix(in srgb, var(--lyra-primary) 14%, transparent);
+    --lyra-state-active: color-mix(in srgb, var(--lyra-primary) 16%, transparent);
     --lyra-nav-indicator: var(--lyra-primary);
+    --lyra-nav-active-ink: var(--lyra-link);
 }
 
 // On a brand coloured header, a custom header colour or the transparent header over a hero,
@@ -19,24 +20,26 @@ html[data-lyra-headerstyle="brand"] .lyra-header,
 html[data-lyra-headerstyle="custom"] .lyra-header,
 html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) .lyra-header {
     --lyra-nav-indicator: currentColor;
-    --lyra-state-active: color-mix(in srgb, currentColor 14%, transparent);
+    --lyra-nav-active-ink: currentColor;
+    --lyra-state-active: color-mix(in srgb, currentColor 18%, transparent);
 }
 
-// Main menu and secondary navigation (both use the Moodle "more menu").
-// Hover and the current page show a rounded pill behind the text instead of tinting the whole
-// header height; the current page also gets a short bar. ::after is left to Moodle, which uses
-// it on tabs to reserve the width of the bold text.
-.lyra .moremenu .nav-link {
+// Dark header: the text stays light, the pill carries the brand tint.
+html[data-lyra-headerstyle="dark"] .lyra-header {
+    --lyra-nav-active-ink: currentColor;
+}
+
+// Main menu, secondary navigation (Moodle "more menu") and mega menu triggers.
+// Hover, an open menu and the current page show a rounded pill behind the text instead of
+// tinting the whole header height. The current page is a filled pill in the brand tint with bold
+// text, no extra bars. ::after is left to Moodle, which uses it on tabs to reserve the width of
+// the bold text.
+.lyra .moremenu .nav-link,
+.lyra .lyra-header .lyra-mega__trigger {
     position: relative;
     isolation: isolate;
     border-color: transparent;
     transition: color var(--lyra-duration-1) var(--lyra-ease);
-
-    // The bar is drawn as a background a few pixels above the bottom edge: the accent line under
-    // the header covers the lowest pixels of the main menu.
-    background-repeat: no-repeat;
-    background-position: center calc(100% - 4px);
-    background-size: calc(100% - 1.25rem) 3px;
 
     &::before {
         content: "";
@@ -48,29 +51,40 @@ html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) .lyra-h
         transform: scale(.94);
         transition:
             background-color var(--lyra-duration-1) var(--lyra-ease),
+            box-shadow var(--lyra-duration-1) var(--lyra-ease),
             transform var(--lyra-duration-1) var(--lyra-ease);
     }
 
+    // Moodle draws a 4 px focus ring on every focused link, also after a mouse click; on the
+    // 64 px high header it showed as two vertical lines. The ring follows the pill and only
+    // appears for keyboard focus.
+    &,
     &:hover,
+    &:focus,
     &:focus-visible,
     &.active,
     &[aria-current="true"],
-    &.active:hover,
-    &.active:focus,
-    &[aria-current="true"]:hover {
+    &[aria-expanded="true"] {
         background-color: transparent;
         border-color: transparent;
+        box-shadow: none;
+        outline: 0;
     }
 
     &:hover::before,
-    &:focus-visible::before {
+    &[aria-expanded="true"]::before {
         background-color: var(--lyra-state-hover);
+        transform: none;
+    }
+
+    &:focus-visible::before {
+        box-shadow: 0 0 0 2px var(--lyra-focus);
         transform: none;
     }
 
     &.active,
     &[aria-current="true"] {
-        background-image: linear-gradient(var(--lyra-nav-indicator), var(--lyra-nav-indicator));
+        color: var(--lyra-nav-active-ink);
         font-weight: 700;
 
         &::before {
@@ -81,26 +95,45 @@ html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) .lyra-h
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .lyra .moremenu .nav-link::before {
+    .lyra .moremenu .nav-link::before,
+    .lyra .lyra-header .lyra-mega__trigger::before {
         transform: none;
         transition: none;
     }
 }
 
-html[data-lyra-motion="reduce"] .lyra .moremenu .nav-link::before {
-    transform: none;
-    transition: none;
+html[data-lyra-motion="reduce"] {
+    .lyra .moremenu .nav-link::before,
+    .lyra .lyra-header .lyra-mega__trigger::before {
+        transform: none;
+        transition: none;
+    }
 }
 
-// Tabs outside the more menu (settings pages, reports).
-.lyra .nav-tabs .nav-link:not(.active):hover {
-    background-color: var(--lyra-state-hover);
+// Tabs outside the more menu (settings pages, reports): the same pill, no bar. Tabs of the more
+// menu (.more-nav) already have the pill above.
+.lyra .nav-tabs {
+    --bs-nav-tabs-link-active-bg: transparent;
 }
 
-.lyra .nav-tabs .nav-link.active {
-    font-weight: 700;
-    border-bottom-color: var(--lyra-nav-indicator);
-    border-bottom-width: 3px;
+.lyra .nav-tabs:not(.more-nav) {
+    --bs-nav-tabs-link-active-border-color: transparent;
+    --bs-nav-tabs-link-hover-border-color: transparent;
+
+    .nav-link {
+        border-color: transparent;
+        border-radius: var(--lyra-radius-s);
+
+        &:not(.active):hover {
+            background-color: var(--lyra-state-hover);
+        }
+
+        &.active {
+            background-color: var(--lyra-state-active);
+            color: var(--lyra-nav-active-ink);
+            font-weight: 700;
+        }
+    }
 }
 
 // Dropdown menus: rounded items with a little room around them; the current page stands out
