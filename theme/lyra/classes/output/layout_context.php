@@ -83,6 +83,7 @@ final class layout_context {
                 'megamenu' => $megamenu,
                 'hasmegamenu' => !empty($megamenu),
                 'focustoggle' => $output instanceof core_renderer ? $output->lyra_focus_toggle() : '',
+                'colourtoggle' => $output instanceof core_renderer ? $output->lyra_colourmode_toggle() : '',
                 'a11ypanel' => $output instanceof core_renderer ? $output->lyra_a11y_panel() : '',
                 'palette' => \theme_lyra\local\perks::for_page($page)['palette'],
                 'navalign' => in_array($config->headernavalign ?? 'start', ['start', 'center', 'end'], true)

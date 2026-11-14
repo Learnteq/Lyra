@@ -289,18 +289,19 @@ Die Dark-Mode-Farben stellen Sie im Tab *Farben & Schrift* unter "Dark Mode" ein
 3. Wählen Sie den **Standardmäßigen Farbmodus** (2): Hell, Dunkel oder System (folgt dem Gerät). Speichern.
 4. Personen wählen ihren Modus im Header über das Symbol mit dem halben Kreis.
 
-**Moodle 5.0, 5.1 und 5.2:** Diese Versionen haben keine eigenen Farbmodi. Lyra bringt sie mit, standardmäßig sind sie aus.
+**Moodle 5.0, 5.1 und 5.2:** Diese Versionen haben keine eigenen Farbmodi. Lyra bringt sie mit: einen Standard für die Website und einen Schalter, mit dem jede Person selbst hell oder dunkel wählt.
 
 ![Lyra-Einstellung Dark Mode auf dieser Moodle-Version](images/admin/09-darkmode-50.png)
 
 1. *Website-Administration > Darstellung > Lyra*, Tab *Farben & Schrift*, Abschnitt "Dark Mode".
 2. Einstellung **Dark Mode auf dieser Moodle-Version** (1) wählen:
-   - **Aus (immer hell):** wie bisher.
+   - **Hell:** wie bisher (Standard).
    - **Dem Gerät folgen:** dunkel, wenn Betriebssystem oder Browser der Besuchenden auf dunkel stehen. Ein Wechsel am Gerät wirkt sofort, ohne neues Laden der Seite.
    - **Immer dunkel:** alle Seiten dunkel.
-3. Speichern. Zum Abschalten wieder "Aus" wählen.
+3. **Hell oder dunkel selbst wählen** (an oder aus): zeigt im Header einen Schalter mit Mond bzw. Sonne und im Panel "Darstellung anpassen" die Wahl **Farbmodus** (Automatisch, Hell, Dunkel). "Automatisch" folgt dem Standard aus Schritt 2.
+4. Speichern.
 
-Einen Umschalter im Header gibt es auf diesen Versionen nicht; Personen steuern den Modus über die Einstellung ihres Geräts. Lyra speichert dafür nichts und lädt nichts nach. Nach einem Update auf Moodle 5.3 verschwindet die Einstellung, dann gilt die Moodle-Einstellung.
+Die persönliche Wahl wird wie die anderen Anzeige-Einstellungen gespeichert: bei angemeldeten Personen in ihrem Profil, bei Gästen in einem Cookie dieser Website, ohne Weitergabe an Dritte. Lyra lädt dafür nichts nach. Nach einem Update auf Moodle 5.3 verschwinden beide Einstellungen, dann gilt die Moodle-Einstellung.
 
 ## 5. Fokus-Modus
 

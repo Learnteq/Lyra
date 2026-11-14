@@ -270,6 +270,26 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Light and dark mode switch for the header (Moodle 5.0 to 5.2).
+     *
+     * @return string HTML or empty string.
+     */
+    public function lyra_colourmode_toggle(): string {
+        $hidden = in_array($this->page->pagelayout, ['embedded', 'popup', 'print', 'maintenance'], true);
+        if ($hidden || !\theme_lyra\local\a11y::colour_mode_available()) {
+            return '';
+        }
+        $sitemode = \theme_lyra\hook_listener::dark_mode_fallback(get_config('theme_lyra'));
+        $prefs = \theme_lyra\local\a11y::current();
+        return $this->render_from_template('theme_lyra/colourmode_toggle', [
+            'persist' => \theme_lyra\local\a11y::uses_preference() ? 'preference' : 'cookie',
+            'sitemode' => $sitemode,
+            'prefs' => json_encode($prefs),
+            'dark' => \theme_lyra\local\a11y::colour_mode($sitemode, $prefs) === 'dark',
+        ]);
+    }
+
+    /**
      * Focus mode toggle for the header.
      *
      * @return string HTML or empty string.

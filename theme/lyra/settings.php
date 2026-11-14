@@ -106,6 +106,7 @@ if ($ADMIN->fulltree) {
             'system' => $str('darkmodefallback_system'),
             'dark' => $str('darkmodefallback_dark'),
         ], 'off'));
+        $page->add($checkbox('darkmodeswitch', 1));
     }
     foreach (['primarydark', 'accentdark', 'inkdark', 'canvasdark', 'surfacedark'] as $key) {
         $page->add(new \theme_lyra\admin\setting_colour($key));
