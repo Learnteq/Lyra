@@ -1,6 +1,6 @@
 # Plan bis Lyra 1.0.0 (stabil)
 
-Stand: 7. November 2026, nach 1.0.0-beta.5. Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
+Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
 
 **Bei wem liegt was?**
 
@@ -15,7 +15,7 @@ Stand: 7. November 2026, nach 1.0.0-beta.5. Ziel: eine Version, die Learnteq ohn
 | M2 | Testkonten für Lehrende und Lernende auf der Live-Site anlegen, damit Rechte und Ansichten jeder Rolle geprüft werden können | Learnteq (Admin-Zugang nötig) | 15 Min. | erledigt: `lyra-lehrende-test` (Trainer:in) und `lyra-lernende-test` (Teilnehmer:in) im Lyra Testkurs |
 | M3 | Rechte aus der Builder-Anleitung mit diesen Konten prüfen: Lehrende sehen den Builder nicht, Begrüßung und Events schon | Entwicklung (mit den Konten aus M2) | 1 Std. | erledigt: 16 Prüfungen wie erwartet; Befund (Fehlerseiten mit Startseiten-Inhalt) behoben |
 | M4 | Safari von Hand auf Mac und iPhone (Abschnitt 6 im Staging-Test) | Learnteq | 1 Std. | offen |
-| M5 | Firefox- und WebKit-Prüfung mit den QA-Skripten (`LYRA_QA_BROWSER`) auf einem Rechner mit diesen Browsern, oder als Behat-Lauf mit Firefox in der vollen CI-Matrix | Learnteq oder CI | 30 Min. | Skripte bereit |
+| M5 | Firefox- und WebKit-Prüfung mit den QA-Skripten (`LYRA_QA_BROWSER`) auf einem Rechner mit diesen Browsern, oder als Behat-Lauf mit Firefox in der vollen CI-Matrix | Learnteq oder CI | 30 Min. | Firefox: in M9 enthalten (Behat mit Firefox auf Moodle 5.3). Safari: mit M4 von Hand. Skripte für einen eigenen Rechner bereit |
 | M6 | Kurzprüfung mit Screenreader (NVDA mit Firefox, VoiceOver mit Safari) | Learnteq | 2 Std. | offen |
 | M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | offen |
 | M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | erledigt: Testsite (20 Seiten) und Live-Site mit beta.6 (20 Seiten, hell und dunkel) ohne Kontrastfehler |
