@@ -211,12 +211,6 @@ html[data-bs-theme="dark"] .lyra {
         background-color: transparent;
     }
 
-    .moremenu .nav-link.active,
-    .moremenu .nav-link.active:hover,
-    .moremenu .nav-link.active:focus {
-        background-color: transparent;
-    }
-
     blockquote {
         color: var(--lyra-ink-muted);
         border-inline-start-color: var(--lyra-line);
@@ -226,13 +220,6 @@ html[data-bs-theme="dark"] .lyra {
     .bg-light,
     &.path-mod .activity-header:not(:empty) {
         background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
-        color: var(--lyra-ink);
-    }
-
-    // Footer help button (bg-secondary is a fixed light grey on Moodle 5.0 to 5.2).
-    .btn-footer-popover {
-        background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
-        border: 1px solid var(--lyra-line);
         color: var(--lyra-ink);
     }
 
@@ -376,4 +363,50 @@ html[data-bs-theme="dark"] .lyra.path-mod-assign {
             color: #ff8a80;
         }
     }
+}
+
+// File picker and other YUI dialogues: Moodle compiles them with fixed white backgrounds,
+// so they stayed white with light text in dark mode. They use the Lyra surfaces in both modes.
+.lyra .moodle-dialogue-base .moodle-dialogue-wrap {
+    background-color: var(--lyra-surface);
+    border-color: var(--lyra-line);
+    border-radius: var(--lyra-radius-menu);
+    color: var(--lyra-ink);
+    overflow: hidden;
+
+    .moodle-dialogue-hd {
+        border-bottom-color: var(--lyra-line);
+    }
+
+    // The close cross is fixed black at 70 % opacity, invisible on a dark surface.
+    .closebutton {
+        color: var(--lyra-ink);
+        opacity: 1;
+    }
+}
+
+.lyra .file-picker {
+    // The repository area is a card: its content keeps inside the rounded corners.
+    .fp-repo-items.card {
+        background-color: var(--lyra-surface);
+        border-color: var(--lyra-line);
+        overflow: hidden;
+    }
+
+    .fp-navbar {
+        background-color: var(--lyra-surface-2);
+    }
+
+    .fp-content {
+        background-color: var(--lyra-surface);
+        color: var(--lyra-ink);
+    }
+}
+
+// Round drawer toggles at the side of the page: a fixed light grey in Boost, which left
+// a light icon on a light circle in dark mode (WCAG 1.4.11).
+.lyra .drawer-toggles .drawer-toggler .btn {
+    background-color: var(--lyra-surface-2);
+    border: 1px solid var(--lyra-line);
+    color: var(--lyra-ink);
 }

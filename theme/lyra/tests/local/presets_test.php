@@ -83,10 +83,17 @@ final class presets_test extends \advanced_testcase {
         $this->assertGreaterThanOrEqual(5.5, colour::contrast($roles['lyra-ink-muted'], $surface), 'muted on surface');
         $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-link'], $canvas), 'link on canvas');
         $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-link'], $surface), 'link on surface');
-        // Links without underline must stand out from body text by 3:1 (WCAG technique G183).
-        if ($roles['lyra-link-decoration'] === 'none') {
+        // Links are not underlined: they stand out from body text by 3:1 (WCAG technique G183) or
+        // by a bolder weight (G182).
+        $this->assertSame('none', $roles['lyra-link-decoration']);
+        if ($roles['lyra-link-weight'] === 'inherit') {
             $this->assertGreaterThanOrEqual(3.0, colour::contrast($roles['lyra-link'], $roles['lyra-ink']), 'link vs text');
         }
+        $this->assertGreaterThanOrEqual(
+            4.5,
+            colour::contrast($roles['lyra-link-subtle'], $roles['lyra-primary-subtle']),
+            'link on tinted background'
+        );
         $this->assertGreaterThanOrEqual(4.5, colour::contrast($roles['lyra-accent-strong'], $canvas), 'accent text');
         $this->assertGreaterThanOrEqual(
             4.5,

@@ -27,7 +27,7 @@ Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohn
 
 | Nr. | Aufgabe | Bei wem | Aufwand |
 |---|---|---|---|
-| S1 | KI-Schreibassistent mit echtem Anbieter (Anthropic) testen: Qualität auf Deutsch, Antwortzeit, Fehlermeldungen. Schlüssel nur in Moodle eintragen, nie in den Chat | Learnteq richtet ein, Entwicklung prüft | 1 Std. |
+| S1 | KI-Schreibassistent mit einem echten KI-Anbieter testen: Qualität auf Deutsch, Antwortzeit, Fehlermeldungen. Schlüssel nur in Moodle eintragen, nie in den Chat | Learnteq richtet ein, Entwicklung prüft | 1 Std. |
 | S2 | Logo und Farben von Learnteq im Live-Customizer endgültig setzen, Beispielzahlen der Startseiten-Vorlage ersetzen | Learnteq | 1 Std. |
 | S3 | Englische Kurzfassung der Admin-Anleitung (für Kund:innen außerhalb Deutschlands) | Entwicklung | erledigt: `docs/ADMIN-GUIDE.en.md` |
 | S4 | Aufräumen auf GitHub: etwa 20 alte, bereits gemergte Zweige löschen | Learnteq | 10 Min. |

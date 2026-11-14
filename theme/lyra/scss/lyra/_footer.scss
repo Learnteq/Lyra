@@ -11,12 +11,16 @@
     margin-block-start: #{"clamp(2rem, 1rem + 4vw, 4rem)"};
 
     a {
+        border-radius: .25em;
         color: var(--lyra-footer-ink);
         text-decoration: none;
+        transition: background-color var(--lyra-duration-1) var(--lyra-ease);
 
         &:hover,
         &:focus-visible {
-            text-decoration: underline;
+            background-color: var(--lyra-tint-current);
+            box-shadow: 0 0 0 .18em var(--lyra-tint-current);
+            text-decoration: none;
         }
     }
 
@@ -200,4 +204,126 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
 // The Boost help popover footer stays, but sits on the canvas.
 .lyra #page-footer {
     background-color: transparent !important; // stylelint-disable-line declaration-no-important
+}
+
+// Help button (bottom right) and its popover with support links, login info and privacy links.
+// Boost draws a flat grey 32 px circle and a popover with near black, underlined links, which
+// were invisible in dark mode. Lyra uses its surfaces, a 44 px target and menu style rows.
+.lyra .btn-footer-popover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    background-color: var(--lyra-surface) !important; // stylelint-disable-line declaration-no-important
+    border: 1px solid var(--lyra-line);
+    box-shadow: var(--lyra-shadow-2);
+    color: var(--lyra-ink);
+    font-size: 1.125rem;
+    transition:
+        transform var(--lyra-duration-1) var(--lyra-ease),
+        box-shadow var(--lyra-duration-1) var(--lyra-ease),
+        color var(--lyra-duration-1) var(--lyra-ease),
+        border-color var(--lyra-duration-1) var(--lyra-ease);
+
+    .icon {
+        margin: 0;
+        color: inherit;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &[aria-describedby] {
+        border-color: var(--lyra-primary-line);
+        box-shadow: var(--lyra-shadow-3);
+        color: var(--lyra-link);
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyra .btn-footer-popover:hover {
+        transform: none;
+    }
+}
+
+html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
+    transform: none;
+}
+
+.lyra .popover.footer {
+    --bs-popover-bg: var(--lyra-surface);
+    --bs-popover-border-color: var(--lyra-line);
+    --bs-popover-border-radius: var(--lyra-radius-l);
+    --bs-popover-inner-border-radius: calc(var(--lyra-radius-l) - 1px);
+    --bs-popover-box-shadow: var(--lyra-shadow-3);
+    --bs-popover-max-width: 20rem;
+    box-shadow: var(--lyra-shadow-3);
+    color: var(--lyra-ink);
+    font-size: var(--lyra-step-n1);
+
+    .popover-body {
+        padding: .25rem 0;
+        color: var(--lyra-ink);
+    }
+
+    // .popover-body is repeated so these rules outweigh Boost's ".popover.footer .popover-body .footer-section a".
+    .popover-body .footer-section {
+        padding: .625rem .75rem !important; // stylelint-disable-line declaration-no-important
+        border-color: var(--lyra-line) !important; // stylelint-disable-line declaration-no-important
+
+        > div {
+            padding-block: .125rem;
+        }
+
+        // Links inside sentences ("Logged in as ... (Log out)", "Powered by Moodle").
+        a {
+            color: var(--lyra-link);
+            font-weight: 600;
+            text-decoration-line: none;
+
+            .icon {
+                color: var(--lyra-ink-muted);
+            }
+
+            &:hover,
+            &:focus-visible {
+                color: var(--lyra-link-hover);
+                background-color: var(--lyra-primary-subtle);
+                border-radius: .25em;
+                box-shadow: 0 0 0 .15em var(--lyra-primary-subtle);
+            }
+        }
+    }
+
+    // The links of the first section (documentation, help, support) and the privacy link work like
+    // menu items; links inside sentences ("Powered by Moodle") stay inline.
+    .popover-body .footer-section:first-child > div > a,
+    .popover-body .tool_dataprivacy a {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        min-block-size: 2.25rem;
+        margin-inline: -.5rem;
+        padding: .375rem .5rem;
+        border-radius: var(--lyra-radius-s);
+        color: var(--lyra-ink);
+        font-weight: 500;
+
+        .icon {
+            inline-size: 1.25em;
+            margin: 0;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: rgba(var(--lyra-ink-rgb), .07);
+            color: var(--lyra-link);
+            text-decoration-line: none;
+        }
+    }
 }

@@ -118,7 +118,15 @@ html[data-bs-theme="dark"][data-lyra-headerstyle="dark"] .lyra-header {
     a {
         color: inherit;
         font-weight: 700;
-        text-decoration-line: underline;
+        text-decoration-line: none;
+
+        border-radius: .25em;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--lyra-tint-current);
+            box-shadow: 0 0 0 .2em var(--lyra-tint-current);
+        }
     }
 
     .btn-icon {
@@ -129,6 +137,14 @@ html[data-bs-theme="dark"][data-lyra-headerstyle="dark"] .lyra-header {
 .lyra-announcement--info {
     --lyra-announcement-bg: var(--lyra-primary-subtle);
     --lyra-announcement-ink: var(--lyra-ink);
+}
+
+// Dark mode: the brand colour is lightened for contrast and becomes a glaring band;
+// the brand style uses the tinted surface there, with a brand coloured edge.
+html[data-bs-theme="dark"] .lyra-announcement--brand {
+    --lyra-announcement-bg: var(--lyra-primary-subtle);
+    --lyra-announcement-ink: var(--lyra-ink);
+    border-block-end: 2px solid var(--lyra-primary);
 }
 
 .lyra-announcement--success {

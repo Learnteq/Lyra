@@ -22,11 +22,11 @@
 
     Example context (json):
     {
-        "label": "News", "style": "brand", "duration": 30,
+        "label": "News", "style": "brand", "duration": 30, "closable": true, "key": "0a1b2c3d4e5f",
         "items": [{"text": "Enrolment is open", "url": "#", "date": ""}]
     }
 }}
-<section class="lyra-ticker lyra-ticker--{{style}} d-print-none" aria-label="{{label}}" data-region="lyra-ticker">
+<section class="lyra-ticker lyra-ticker--{{style}} d-print-none" aria-label="{{label}}" data-region="lyra-ticker" data-key="{{key}}">
     <span class="lyra-ticker__label">{{label}}</span>
     <div class="lyra-ticker__viewport">
         <div class="lyra-ticker__track" style="--lyra-ticker-duration: {{duration}}s">
@@ -47,6 +47,12 @@
         <span class="lyra-ticker__play">{{#pix}}ui/play, local_lyra{{/pix}}</span>
         <span class="visually-hidden">{{#str}}ticker_pause, local_lyra{{/str}}</span>
     </button>
+    {{#closable}}
+    <button type="button" class="btn btn-icon lyra-ticker__close" data-action="lyra-ticker-close" title="{{#str}}ticker_close, local_lyra{{/str}}">
+        {{#pix}}ui/close, local_lyra{{/pix}}
+        <span class="visually-hidden">{{#str}}ticker_close, local_lyra{{/str}}</span>
+    </button>
+    {{/closable}}
 </section>
 {{#js}}
 require(['local_lyra/ticker'], function(Ticker) {

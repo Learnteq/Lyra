@@ -136,6 +136,8 @@ function theme_lyra_get_fontawesome_icon_map(): array {
         'theme_lyra:ui/progress' => 'fa-chart-simple',
         'theme_lyra:ui/wizard' => 'fa-wand-magic-sparkles',
         'theme_lyra:ui/a11y' => 'fa-universal-access',
+        'theme_lyra:ui/moon' => 'fa-moon',
+        'theme_lyra:ui/sun' => 'fa-sun',
         'theme_lyra:ui/close' => 'fa-xmark',
         'theme_lyra:ui/totop' => 'fa-arrow-up',
         'theme_lyra:ui/continue' => 'fa-play',

@@ -35,4 +35,4 @@ Feature: Lyra form sections
     And I click on "Submissions" "link" in the "Contact" "table_row"
     And I should see "Ada Lovelace"
     And I should see "ada@example.org"
-    And I should see "1 submissions"
+    And I should see "1 submission"

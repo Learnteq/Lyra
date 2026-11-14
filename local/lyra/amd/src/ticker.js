@@ -35,6 +35,21 @@ export const init = () => {
     }
     initialised = true;
     document.addEventListener('click', (e) => {
+        const close = e.target.closest('[data-action="lyra-ticker-close"]');
+        if (close) {
+            const region = close.closest('[data-region="lyra-ticker"]');
+            // Only a checksum of the messages, so new messages show the ticker again.
+            const key = encodeURIComponent(region.dataset.key || '');
+            document.cookie = `lyra_ticker_closed=${key}; Max-Age=2592000; Path=/; SameSite=Lax`;
+            region.remove();
+            // Keep keyboard users in place: continue at the main content.
+            const main = document.getElementById('maincontent') || document.querySelector('[role="main"]');
+            if (main) {
+                main.setAttribute('tabindex', '-1');
+                main.focus({preventScroll: true});
+            }
+            return;
+        }
         const button = e.target.closest('[data-action="lyra-ticker-toggle"]');
         if (!button) {
             return;

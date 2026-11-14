@@ -24,12 +24,15 @@
     Example context (json):
     {
         "persist": "preference",
+        "sitemode": "system",
+        "hascolourmodes": true,
+        "colourmodes": [{"value": "auto", "label": "Automatic", "checked": true}],
         "prefs": "{}",
         "sizes": [{"value": "m", "label": "Standard", "checked": true}],
         "toggles": [{"name": "contrast", "on": "high", "off": "normal", "label": "High contrast", "checked": false}]
     }
 }}
-<div class="dropdown lyra-a11y d-flex align-items-center" data-region="lyra-a11y" data-persist="{{persist}}">
+<div class="dropdown lyra-a11y d-flex align-items-center" data-region="lyra-a11y" data-persist="{{persist}}" data-sitemode="{{sitemode}}">
     <button type="button" class="btn btn-icon lyra-a11y__toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside"
             aria-expanded="false" aria-controls="lyra-a11y-panel" title="{{#str}}a11ypanel, theme_lyra{{/str}}">
         {{#pix}}ui/a11y, theme_lyra{{/pix}}
@@ -47,6 +50,18 @@
                 {{/sizes}}
             </div>
         </fieldset>
+        {{#hascolourmodes}}
+        <fieldset class="lyra-a11y__group">
+            <legend class="lyra-a11y__legend">{{#str}}a11y_colourmode, theme_lyra{{/str}}</legend>
+            <div class="lyra-a11y__segmented">
+                {{#colourmodes}}
+                    <input type="radio" class="btn-check" name="lyra-a11y-colourmode" id="lyra-a11y-colourmode-{{value}}"
+                           value="{{value}}" data-lyra-option="colourmode" {{#checked}}checked{{/checked}}>
+                    <label class="btn btn-outline-secondary btn-sm" for="lyra-a11y-colourmode-{{value}}">{{label}}</label>
+                {{/colourmodes}}
+            </div>
+        </fieldset>
+        {{/hascolourmodes}}
         {{#toggles}}
             <div class="form-check form-switch lyra-a11y__switch">
                 <input class="form-check-input" type="checkbox" role="switch" id="lyra-a11y-{{name}}"
