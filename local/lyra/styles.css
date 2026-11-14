@@ -1381,6 +1381,19 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     color: var(--le-on-primary);
 }
 
+/* Dark mode: the brand colour is lightened for contrast and turned into a glaring band; the ticker uses the tinted style there. */
+[data-bs-theme="dark"] .lyra-ticker--brand {
+    background-color: var(--le-primary-subtle);
+    color: var(--le-ink);
+    border-block-end: 1px solid var(--le-line);
+}
+
+[data-bs-theme="dark"] .lyra-ticker--brand .lyra-ticker__label {
+    background-color: var(--le-primary);
+    border-color: var(--le-primary);
+    color: var(--le-on-primary);
+}
+
 .lyra-ticker__viewport {
     flex: 1 1 auto;
     min-inline-size: 0;
