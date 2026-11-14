@@ -217,8 +217,11 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
     box-shadow: var(--lyra-shadow-2);
     color: var(--lyra-ink);
     font-size: 1.125rem;
-    transition: transform var(--lyra-duration-1) var(--lyra-ease), box-shadow var(--lyra-duration-1) var(--lyra-ease),
-        color var(--lyra-duration-1) var(--lyra-ease), border-color var(--lyra-duration-1) var(--lyra-ease);
+    transition:
+        transform var(--lyra-duration-1) var(--lyra-ease),
+        box-shadow var(--lyra-duration-1) var(--lyra-ease),
+        color var(--lyra-duration-1) var(--lyra-ease),
+        border-color var(--lyra-duration-1) var(--lyra-ease);
 
     .icon {
         margin: 0;
