@@ -164,6 +164,21 @@ Durchgeführt mit dem Testkonto (Admin-Rolle) auf learnteq.de/lms, Moodle 5.0, L
 
 Hinweis für weitere Tests: Der Hoster begrenzt die Zahl der Anfragen ("Too Many Requests"). Automatische Prüfungen brauchen Pausen zwischen den Seiten; normale Besuche sind nicht betroffen (frischer Besuch: 0 von 44 Anfragen abgelehnt).
 
+## Rechte mit Testkonten auf der Live-Site (M2, M3)
+
+Testkonten `lyra-lehrende-test` (Trainer:in) und `lyra-lernende-test` (Teilnehmer:in), eingeschrieben im Lyra Testkurs. Geprüft je Konto: Kursmenü, Kurs-Begrüßung bearbeiten, Builder-Seiten, Editor, Formular-Einsendungen, Website-Event anlegen, Kurs-Event anlegen, Mein Lernerfolg, Lyra-Einstellungen.
+
+| Prüfung | Lehrende | Lernende |
+|---|---|---|
+| Kursmenü | Begrüßung, Events | Events |
+| Kurs-Begrüßung bearbeiten | erlaubt | verweigert |
+| Builder (Seiten, Editor), Einsendungen, Lyra-Einstellungen | verweigert | verweigert |
+| Website-Event anlegen | verweigert | verweigert |
+| Kurs-Event anlegen | erlaubt | verweigert |
+| Mein Lernerfolg | erlaubt | erlaubt |
+
+Alle 16 Prüfungen wie erwartet. Befund: Auf Fehlerseiten wie "Kein Zugriff" erschien unter der Meldung der Inhalt der Startseite, sodass die Meldung leicht übersehen wurde (behoben).
+
 ## Nicht geprüft oder offen
 
 - Safari (Firefox läuft in der CI; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in der Safari-Engine).
