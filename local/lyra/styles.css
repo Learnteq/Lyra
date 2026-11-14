@@ -68,10 +68,21 @@
     background-color: color-mix(in srgb, var(--lyra-ink, #111) 92%, var(--lyra-primary, #000));
 }
 
+/* Links take the text colour on brand and dark backgrounds: a bolder weight tells them apart (WCAG 1.4.1, G182). */
 .lyra-bg-brand a:not(.btn),
 .lyra-bg-dark a:not(.btn) {
     color: inherit;
-    text-decoration-line: underline;
+    font-weight: 700;
+    text-decoration-line: none;
+    border-radius: .25em;
+}
+
+.lyra-bg-brand a:not(.btn):hover,
+.lyra-bg-brand a:not(.btn):focus-visible,
+.lyra-bg-dark a:not(.btn):hover,
+.lyra-bg-dark a:not(.btn):focus-visible {
+    background-color: rgba(255, 255, 255, .16);
+    box-shadow: 0 0 0 .18em rgba(255, 255, 255, .16);
 }
 
 .lyra-align-center .lyra-sectionhead,
@@ -1367,9 +1378,16 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     text-underline-offset: .2em;
 }
 
+.lyra-ticker a {
+    --lyra-tint-current: color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: .25em;
+    padding-inline: .25rem;
+}
+
 .lyra-ticker a:hover,
 .lyra-ticker a:focus-visible {
-    text-decoration: underline;
+    color: inherit;
+    background-color: var(--lyra-tint-current);
 }
 
 .lyra-ticker__label {

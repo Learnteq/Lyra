@@ -120,9 +120,12 @@ html[data-bs-theme="dark"][data-lyra-headerstyle="dark"] .lyra-header {
         font-weight: 700;
         text-decoration-line: none;
 
+        border-radius: .25em;
+
         &:hover,
         &:focus-visible {
-            text-decoration-line: underline;
+            background-color: var(--lyra-tint-current);
+            box-shadow: 0 0 0 .2em var(--lyra-tint-current);
         }
     }
 

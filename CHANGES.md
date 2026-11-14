@@ -2,6 +2,8 @@
 
 ## 1.0.0-beta.7 (2026-11-14)
 
+- No underline as hover effect anywhere: links change colour, content links get the link effect (new default for every skin: a soft tinted box), footer, ticker, announcement and help popover links get a tint. Links on brand and dark builder sections are bold instead of underlined. Underlines stay only where chosen: display panel, "Always underline" and the link effect "Underline".
+- Menus: hover and the current page show a rounded pill behind the text instead of tinting the whole header height; dropdown items are rounded with a little room around them.
 - Help button (bottom right) redesigned: 44 px round button on the card surface with a soft shadow and lift on hover. Its popover uses the Lyra surfaces: support and documentation links as menu rows, readable links in both modes (found on the live site: near black links on dark in dark mode). The setup wizard notice for administrators no longer covers the button.
 - New (Moodle 5.0 to 5.2): everybody can choose light or dark mode, with a moon or sun button in the header or "Colour mode" in the display panel. The choice is stored like the other display settings; "Automatic" follows the site setting. Setting "People choose light or dark" (on by default) switches it off.
 - Links are no longer underlined (found on the live site: in dark mode every link was underlined). Lyra picks a link colour with 4.5:1 to the background and 3:1 to the text; where the brand colour cannot do that, links are set in a bolder weight. Tinted backgrounds get their own link colour. Links are underlined on hover and keyboard focus; the display panel and the setting "Always underline" still underline them.

@@ -70,7 +70,8 @@ html[data-lyra-btnhover="none"] .lyra .btn-primary {
 }
 
 // Link effects for content links. Every effect adds a non colour cue on hover and focus,
-// as WCAG technique G183 requires for links without permanent underline.
+// as WCAG technique G183 requires for links without permanent underline. Only the effect
+// "underline" (an explicit choice in the settings) underlines.
 html[data-lyra-linkfx] body.lyra :is(#region-main, .lyra-sitefooter, .lyra-section, .block) #{$lyra-content-links} {
     border-radius: .25em;
     transition:
@@ -88,7 +89,10 @@ html[data-lyra-linkfx="rect"] body.lyra :is(#region-main, .lyra-section, .block)
         box-shadow: 0 0 0 .18em var(--lyra-primary-subtle);
         text-decoration-line: none;
     }
+}
 
+html[data-lyra-linkfx="underline"] body.lyra :is(#region-main, .lyra-sitefooter, .lyra-section, .block) #{$lyra-content-links} {
+    &:hover,
     &:focus-visible {
         text-decoration-line: underline;
     }
@@ -117,7 +121,7 @@ html[data-lyra-linkfx="highlight"] body.lyra :is(#region-main, .lyra-section, .b
     &:focus-visible {
         color: var(--lyra-link-hover);
         background-image: linear-gradient(transparent 55%, var(--lyra-accent-subtle) 55%);
-        text-decoration-line: underline;
+        text-decoration-line: none;
     }
 }
 
