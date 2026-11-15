@@ -90,6 +90,19 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Placeholder for the page content without the main landmark around it.
+     *
+     * The layout uses it when Builder sections are shown, so it can put the main landmark
+     * around the page content and the sections together: screen reader users who jump to
+     * the main content then reach the sections too.
+     *
+     * @return string HTML.
+     */
+    public function lyra_main_content_token(): string {
+        return $this->unique_main_content_token;
+    }
+
+    /**
      * Page header; on course pages it is wrapped into the Lyra course hero.
      *
      * @return string HTML.
