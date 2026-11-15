@@ -28,8 +28,8 @@ $plugin->component = 'theme_lyra';
 $plugin->version = 2026111500;
 $plugin->requires = 2025041400;
 $plugin->supported = [500, 501];
-$plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.0.0+moodle50';
+$plugin->maturity = MATURITY_BETA;
+$plugin->release = '1.0.0-beta.8+moodle50';
 $plugin->dependencies = [
     'theme_boost' => 2025041400,
 ];
