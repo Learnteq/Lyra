@@ -56,10 +56,16 @@
 }
 
 // Setup wizard prompt for administrators.
+// Fixed parts at the edges (header, help button, setup notice) must not cover the element with
+// keyboard focus (WCAG 2.4.11, technique C43): the browser scrolls focused elements clear of them.
+html {
+    scroll-padding-block: calc(#{$navbar-height} + 1rem) 5rem;
+}
+
 .lyra-setupprompt {
     position: fixed;
     // Above the help button in the bottom right corner, which it covered before.
-    inset-block-end: 5.5rem;
+    inset-block-end: 6.5rem;
     inset-inline-end: 1.25rem;
     z-index: 1040;
     max-inline-size: #{"min(28rem, calc(100vw - 2.5rem))"};
@@ -68,6 +74,14 @@
     border-radius: var(--lyra-radius-l);
     box-shadow: var(--lyra-shadow-3);
     padding: 1rem 1.25rem;
+    transition: opacity var(--lyra-duration-1) var(--lyra-ease), visibility var(--lyra-duration-1);
+
+    // Set by the template while the keyboard focus is on something the notice would cover.
+    &.is-tucked {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
 }
 
 .lyra-setupprompt__inner {

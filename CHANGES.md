@@ -1,9 +1,21 @@
 # Changes
 
-## Unreleased
+## 1.0.0 (2026-11-15)
 
-Corrections after the live check of 1.0.0-beta.7 (installed on the live site as versions 2026111401 to 2026111403).
+First stable release. Checked on test sites with Moodle 5.3 (the Moodle 5.0 line also on the live site): PHPUnit, the full CI matrix (all supported Moodle versions, PostgreSQL, MariaDB, MySQL, Chrome and Firefox), axe in light and dark mode on desktop and phone, keyboard tests and the update path from beta.7. Maturity is now "stable". Corrections since 1.0.0-beta.7:
 
+- Text settings with a translated default (ticker label, course welcome title, catalogue title) are empty by default and show the standard text in the language of each person; values equal to the old default are cleared on update (found in the UI test: an English site title on a German site).
+- The setup wizard notice for administrators shows only on the front page, the dashboard, site administration and the Lyra settings, where it no longer covers table actions and forms.
+- Phones: the news ticker keeps a little room to the screen edges; on "My progress" the label in the progress ring stays inside the ring; long words in the facts of the course page wrap inside their tile.
+
+- Fix: the main menu marked "Home" as current on course pages and activities. Moodle's menu script sets aria-current on every focused menu item, so Lyra marks the current page by the server class only, and "Home" only on the site home page.
+- Focus mode: the rounded news ticker keeps a little room to the window edges.
+- Accessibility: the focus ring of menu items follows the rounded pill and is an outline, which forced colour modes keep. The setup notice for administrators steps aside while the keyboard focus is on something below it, and scroll padding keeps focused elements clear of the fixed header and help button (WCAG 2.4.11).
+- Update path checked on Moodle 5.0: beta.7 to 2026111404 with real content, no data loss.
+- Fix (found on the live site): a light or dark choice could get lost when the server rejected the save (rate limits); Lyra tries once more after a short pause.
+- Tests: the keyboard check also accepts a focus ring drawn on ::before.
+- Moodle 5.3: the navigation pills of the Moodle design system use the Lyra colours: brand tint and bold text in the body text colour (a link colour fell below 4.5:1 on tinted tab bars) for the current page, a soft tint on hover.
+- Docs: learner guide with the light and dark switch, closing the ticker and new screenshots; admin guide with the setting "People can close the ticker". Screenshot tool: no full page capture for areas inside the window (marks were shifted).
 - News ticker: rounded bar with room to the header, a filled label chip, round pause and close buttons; the subtle style is a translucent brand tint. New: people can close the ticker (setting "People can close the ticker", on by default); it stays closed for 30 days on that device and shows again when the messages change. The cookie holds only a checksum of the messages.
 - Menus: the current page is a filled pill in the brand tint with bold text, without bars; an open mega menu shows the hover pill. The focus ring appears only for keyboard focus and follows the pill (found on the live site: after a click Moodle showed two vertical lines).
 - Fix (found on the live site): buttons joined to a field or to other buttons (search fields, button groups), in tables and in the header no longer lift on hover, which tore the search field apart.

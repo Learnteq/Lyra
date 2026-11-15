@@ -1363,6 +1363,13 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     overflow: hidden;
 }
 
+/* Phones: the page has no side margins there; the rounded bar keeps a little room to the edges. */
+@media (max-width: 767.98px) {
+    .lyra-ticker {
+        margin-inline: .75rem;
+    }
+}
+
 /* Subtle: a translucent tint of the brand colour with a fine frame. */
 .lyra-ticker--subtle {
     background-color: rgba(var(--lyra-primary-rgb, 13, 110, 253), .1);
@@ -1881,15 +1888,25 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
     stop-color: var(--le-primary); /* stylelint-disable-line csstree/validator */
 }
 
+/* The dial holds the ring and its centre label, so the label stays centred in the ring even when
+   the caption wraps below it (phones). */
+.lyra-ring__dial {
+    position: relative;
+    flex: none;
+    inline-size: 160px;
+    block-size: 160px;
+}
+
 .lyra-ring__center {
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: 160px;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    /* Inside the inner circle of the ring (about 112 of 160 px). */
+    padding-inline: 28px;
+    text-align: center;
 }
 
 .lyra-ring__big {
@@ -1899,8 +1916,12 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
 }
 
 .lyra-ring__small {
-    font-size: .8125rem;
+    margin-block-start: .25rem;
+    font-size: .75rem;
+    line-height: 1.25;
     color: var(--le-muted);
+    overflow-wrap: anywhere;
+    hyphens: auto;
 }
 
 .lyra-ring__caption {
@@ -3037,6 +3058,10 @@ body.lyra-editorpage #region-main {
 }
 
 .lyra-coursepage__facts div {
+    /* Long words ("Abschlussverfolgung") wrap inside the tile on phones. */
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     padding: .75rem 1rem;
     border-radius: var(--lyra-radius-s, .5rem);
     background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));

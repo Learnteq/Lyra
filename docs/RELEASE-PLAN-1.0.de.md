@@ -1,6 +1,6 @@
 # Plan bis Lyra 1.0.0 (stabil)
 
-Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
+Stand: 15. November 2026, Version 1.0.0 vorbereitet. Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
 
 **Bei wem liegt was?**
 
@@ -15,13 +15,13 @@ Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohn
 | M2 | Testkonten für Lehrende und Lernende auf der Live-Site anlegen, damit Rechte und Ansichten jeder Rolle geprüft werden können | Learnteq (Admin-Zugang nötig) | 15 Min. | erledigt: `lyra-lehrende-test` (Trainer:in) und `lyra-lernende-test` (Teilnehmer:in) im Lyra Testkurs |
 | M3 | Rechte aus der Builder-Anleitung mit diesen Konten prüfen: Lehrende sehen den Builder nicht, Begrüßung und Events schon | Entwicklung (mit den Konten aus M2) | 1 Std. | erledigt: 16 Prüfungen wie erwartet; Befund (Fehlerseiten mit Startseiten-Inhalt) behoben |
 | M4 | Safari von Hand auf Mac und iPhone (Abschnitt 6 im Staging-Test) | Learnteq | 1 Std. | offen |
-| M5 | Firefox- und WebKit-Prüfung mit den QA-Skripten (`LYRA_QA_BROWSER`) auf einem Rechner mit diesen Browsern, oder als Behat-Lauf mit Firefox in der vollen CI-Matrix | Learnteq oder CI | 30 Min. | Firefox: in M9 enthalten (Behat mit Firefox auf Moodle 5.3). Safari: mit M4 von Hand. Skripte für einen eigenen Rechner bereit |
+| M5 | Firefox- und WebKit-Prüfung mit den QA-Skripten (`LYRA_QA_BROWSER`) auf einem Rechner mit diesen Browsern, oder als Behat-Lauf mit Firefox in der vollen CI-Matrix | Learnteq oder CI | 30 Min. | Firefox erledigt (Behat in M9). Safari: mit M4 von Hand |
 | M6 | Kurzprüfung mit Screenreader (NVDA mit Firefox, VoiceOver mit Safari) | Learnteq | 2 Std. | offen |
-| M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | offen |
+| M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | erledigt: MathJax bleibt im System (Entscheidung Learnteq). Risiko mit Moodle 5.0.0 mittel (lädt auf jeder Seite), nach Update des Moodle-Kerns (S7) und Hinweis in der Datenschutzerklärung niedrig (QA-Bericht, Abschnitt MathJax) |
 | M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | erledigt: Testsite (20 Seiten) und Live-Site mit beta.6 (20 Seiten, hell und dunkel) ohne Kontrastfehler |
-| M9 | Volle CI-Matrix einmal starten ("Run workflow"): alle Moodle-Versionen, PHP-Versionen, PostgreSQL, MariaDB, MySQL | Learnteq (startet), Entwicklung (behebt Befunde) | 1 Lauf | offen |
-| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | Moodle 5.0 erledigt: beta.3 bis beta.6 ohne Datenverlust. Für 1.0.0 einmal wiederholen |
-| M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | bei Freigabe |
+| M9 | Volle CI-Matrix einmal starten ("Run workflow"): alle Moodle-Versionen, PHP-Versionen, PostgreSQL, MariaDB, MySQL | Learnteq (startet), Entwicklung (behebt Befunde) | 1 Lauf | erledigt: 15. November 2026, beide Zweige je 39 Jobs grün (alle Moodle-Versionen, PostgreSQL, MariaDB, MySQL, Firefox) |
+| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | erledigt: beta.3 bis beta.6 und beta.7 bis 1.0.0 (2026111500) auf Moodle 5.0 ohne Datenverlust |
+| M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | erledigt: Version 1.0.0 (2026111500), Reife MATURITY_STABLE, Changelog und Release-Texte; Release-PRs und Releases legt Learnteq an |
 
 ## 2. Sollte vor 1.0.0 erledigt sein
 
@@ -32,7 +32,8 @@ Stand: 14. November 2026, vor 1.0.0-beta.7. Ziel: eine Version, die Learnteq ohn
 | S3 | Englische Kurzfassung der Admin-Anleitung (für Kund:innen außerhalb Deutschlands) | Entwicklung | erledigt: `docs/ADMIN-GUIDE.en.md` |
 | S4 | Aufräumen auf GitHub: etwa 20 alte, bereits gemergte Zweige löschen | Learnteq | 10 Min. |
 | S5 | Teilnehmerliste von Moodle auf dem Handy: Die Tabelle ist breiter als der Bildschirm (Moodle-Kern, in Boost noch breiter). Erledigt: Mehrfachaktionen und Bewertungstabelle passen jetzt auf den Bildschirm, die Tabelle scrollt in ihrem Rahmen | Entwicklung | erledigt |
-| S6 | Cron auf der Live-Site: Der Moodle-Cron läuft nicht automatisch, und eine Kerndatei fehlt (`admin/tool/installaddon/classes/task/post_install.php`), wodurch jeder Cron-Lauf am Ende abbricht. Moodle-Code vollständig neu hochladen und einen Cron-Job beim Hoster einrichten (jede Minute) | Learnteq | 30 Min. |
+| S6 | Cron auf der Live-Site: Der Moodle-Cron läuft nicht automatisch, und eine Kerndatei fehlt (`admin/tool/installaddon/classes/task/post_install.php`), wodurch jeder Cron-Lauf am Ende abbricht. Moodle-Code vollständig neu hochladen und einen Cron-Job beim Hoster einrichten (jede Minute). Schritt für Schritt: Admin-Anleitung, Abschnitt 8 | Learnteq | 30 Min. |
+| S7 | Moodle-Kern der Live-Site aktualisieren: Dort läuft Moodle 5.0.0 (Dateien vom 13. April 2025) ohne die Sicherheitskorrekturen seither. Auf die aktuelle 5.0-Version (5.0.12) aktualisieren: Code vollständig ersetzen (config.php und Datenverzeichnis behalten), dann *Website-Administration > Benachrichtigungen* aufrufen. Erledigt zugleich S6 (fehlende Datei) und senkt das MathJax-Risiko (M7). Schritt für Schritt: Admin-Anleitung, Abschnitt 8a | Learnteq | 1 Std. |
 
 ## 3. Nach 1.0.0
 

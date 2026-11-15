@@ -1,6 +1,22 @@
-# Qualitätsbericht Lyra 1.0.0-beta.3
+# Qualitätsbericht Lyra 1.0.0
 
-Stand: 6. November 2026 (1.0.0-beta.3). Gegenüber beta.1 ergänzt: GitHub-CI, Tastatur-, Last- und Skalierungstest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 15. November 2026 (1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+
+## Abschlussprüfung für 1.0.0 (15. November 2026)
+
+| Prüfung | Ergebnis |
+|---|---|
+| PHPUnit, Moodle 5.0 und 5.3 | local_lyra 40, theme_lyra 51, block_lyra 1, tiny_lyra 1 Test(s), alle grün |
+| Volle CI-Matrix (GitHub) | beide Zweige je 39 Jobs grün: alle unterstützten Moodle-Versionen, PostgreSQL, MariaDB, MySQL, Chrome und Firefox |
+| Code-Prüfer | Moodle-Codestil, Stylelint, ESLint, Versions- und Clean-Room-Prüfung ohne Befund |
+| Barrierefreiheit (axe), Moodle 5.3 | 10 Seiten hell und dunkel: 0 Befunde |
+| Barrierefreiheit (axe), Moodle 5.0 | 20 Seiten hell und dunkel, Desktop und 390 px: nur 6 bekannte Hinweise aus dem Moodle-Kern |
+| Tastatur | 5.3: 10 Seiten ohne Befund; 5.0: 20 Seiten, Befunde nur auf 2 Seiten aus dem Moodle-Kern |
+| UI-Durchgang | 14 Seiten je hell, dunkel und Handy auf Moodle 5.0: kein Überlauf, keine kaputten Bilder, keine PHP- oder JavaScript-Fehler; Bilder einzeln angesehen |
+| Update-Weg | frische Site mit beta.7 und echten Inhalten, Update auf 1.0.0 ohne Datenverlust |
+| Live-Site (Moodle 5.0.0, Lyra 2026111405) | 20 Seitenaufrufe mit zwei Testkonten, hell und dunkel: axe 0 Befunde, keine JavaScript-Fehler |
+
+Im UI-Durchgang gefunden und behoben: ein englischer Katalog-Titel auf einer deutschen Site (übersetzte Standardtexte wurden fest gespeichert), der Einrichtungshinweis für Admins über Tabellenaktionen, der Ticker ohne Abstand zum Bildschirmrand auf dem Handy und die Beschriftung im Fortschrittsring auf "Mein Lernerfolg".
 
 ## Zusammenfassung
 
@@ -72,6 +88,13 @@ Behobene Befunde:
 - Auf der Anmeldeseite erschienen zwei Schaltflächen zum Anzeigen des Passworts (Moodle und Lyra).
 - Der Kursindex zeigte den Fokus nur über die Textfarbe (Moodle-Kern); Lyra ergänzt einen Fokusrahmen.
 
+**Wiederholung am 14. November 2026 (Moodle 5.0, 20 Seiten inklusive Admin-Seiten, Version 2026111404):**
+- Alle 7 Bedienelemente bestanden, keine Fokusfalle, keine JavaScript-Fehler.
+- Behoben: Der Fokusrahmen der Menüpunkte liegt jetzt auf der abgerundeten Fläche und ist eine Outline, die auch in Kontrastmodi von Windows erhalten bleibt. Das Prüfskript berücksichtigt dafür auch `::before`.
+- Behoben (WCAG 2.4.11): Der Hinweis zum Einrichtungsassistenten für Admins verdeckte beim Tabben Elemente unten auf der Seite. Er blendet sich jetzt aus, solange der Fokus auf etwas darunter liegt. Dazu hält `scroll-padding` fokussierte Elemente von der festen Kopfzeile und vom Hilfe-Knopf frei.
+- Übrig auf 2 von 20 Seiten, beide aus dem Moodle-Kern: In der Kursverwaltung überdeckt eine Spalte die Links "Liste überspringen", in der Bewertungsansicht von Aufgaben überdeckt die feste Fußleiste einzelne Elemente (in Boost identisch).
+- axe auf 20 Seiten, hell und dunkel, Desktop und 390 px: nur die 6 bekannten Hinweise aus dem Moodle-Kern (Nachrichten, TinyMCE).
+
 ## Lasttest
 
 Gleiche Testsite, PHP-Testserver mit 4 Prozessen, 8 gleichzeitige anonyme Nutzer, je 200 Aufrufe pro Seite; Vergleich mit Boost auf denselben Seiten.
@@ -127,6 +150,8 @@ Frische Moodle-5.0.11-Site mit 1.0.0-beta.3+moodle50 und echten Inhalten: Lyra a
 
 Ergebnis nach jedem Schritt: Update ohne Fehler, alle Seiten, Fassungen, Events, Zusagen, Einsendungen und Einstellungen unverändert, acht Seiten (Startseite, Dashboard, Kurs, zwei Landingpages, Katalog, Events, Lernerfolg) ohne Fehler und ohne JavaScript-Fehler. Mit beta.5 erscheint die neue Einstellung zum Dark Mode, voreingestellt auf "Aus".
 
+**Update von beta.7 (14. November 2026):** Frische Moodle-5.0.11-Site mit 1.0.0-beta.7+moodle50 (aus dem Release-Tag), befüllt wie oben und zusätzlich mit einer Startseiten-Regel für Lernende, Ticker im Stil "Dezent", Dark Mode "Dem Gerät folgen" und einer persönlichen Anzeige-Einstellung (Textgröße). Update auf 2026111404 ohne Fehler; alle Inhalte und Einstellungen unverändert, die neuen Einstellungen "Hell oder dunkel selbst wählen" und "Ticker schließbar" stehen auf "an". 16 Seitenaufrufe (Admin und Lernende: Startseite, Dashboard, Kurs, Landingpage, Katalog, Events, Lernerfolg, Seitenverwaltung) ohne Fehler und ohne JavaScript-Fehler; die Startseiten-Regel wirkt weiter (Lernende sehen ihre eigene Startseite), Ticker-Schließen und Hell/Dunkel-Knopf erscheinen sofort.
+
 Nebenbefund: Der Git-Tag `v1.0.0-beta.3+moodle50` zeigt auf einen Stand von `main` (für Moodle 5.2), nicht auf den Wartungszweig. Die ZIPs dieses Releases sind richtig (für Moodle 5.0 gebaut). Wer aus dem Quellcode installiert, nimmt den Commit `4d519c8` aus `MOODLE_500_STABLE`.
 
 ## Live-Site learnteq.de/lms (Moodle 5.0, beta.6)
@@ -178,6 +203,28 @@ Testkonten `lyra-lehrende-test` (Trainer:in) und `lyra-lernende-test` (Teilnehme
 | Mein Lernerfolg | erlaubt | erlaubt |
 
 Alle 16 Prüfungen wie erwartet. Befund: Auf Fehlerseiten wie "Kein Zugriff" erschien unter der Meldung der Inhalt der Startseite, sodass die Meldung leicht übersehen wurde (behoben).
+
+## MathJax: Risikobewertung und Entscheidung (M7, 15. November 2026)
+
+**Entscheidung von Learnteq: MathJax bleibt im System.** Es ist die einzige Stelle, an der beim Seitenaufruf Daten an einen fremden Server gehen. Lyra selbst lädt nichts von fremden Servern.
+
+**Befund auf learnteq.de/lms:** Auf jeder Seite, auch auf der Anmeldeseite und für nicht angemeldete Besucher, lädt der Browser `https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js`. Geprüft auf 11 Seiten, mit einer Anfrage pro Seite. Ursache ist der Moodle-Kern der Live-Site: Seine Dateien stammen vom 13. April 2025, also Moodle 5.0.0. In dieser Version lädt der Filter MathJax schon beim Einrichten jeder Seite. Neuere 5.0-Versionen laden MathJax nur, wenn eine Seite tatsächlich Formeln enthält (`\( \)`, `\[ \]`, `$$`); geprüft im Code von Moodle 5.0.11. Lyra lädt nichts von fremden Servern. (Korrektur: Eine erste Fassung dieses Abschnitts vermutete einen von Hand eingetragenen Skript-Eintrag; das ausgelieferte HTML enthält aber keinen, das Skript fügt der Filter erst im Browser ein.)
+
+| Gesichtspunkt | Bewertung |
+|---|---|
+| Übermittelte Daten | IP-Adresse, Browserkennung und die Herkunftsseite (nur die Domain, Standard der Browser). Keine Cookies, keine Inhalte. |
+| Empfänger | jsDelivr (Betreiber mit Sitz in der EU), ausgeliefert über große CDN-Anbieter, teils mit Sitz in den USA (EU-US Data Privacy Framework). |
+| Rechtliches Risiko | Weitergabe der IP-Adresse an Dritte ohne Einwilligung ist in Deutschland angreifbar (vergleichbar mit Google Fonts, LG München I, 2022). Bei Abruf auf jeder Seite für alle Besucher: **mittel**. Nur auf Seiten mit Formeln und mit Hinweis in der Datenschutzerklärung: **niedrig**. |
+| Sicherheit | Fremdes Skript mit vollem Zugriff auf die Seite, auch auf der Anmeldeseite. Die Version ist fest (3.2.2) und auf npm unveränderlich; eine Prüfsumme (SRI) fehlt. Wahrscheinlichkeit gering, Auswirkung hoch. Mit Laden nur bei Formeln: **niedrig**. |
+| Leistung | Rund 1 MB JavaScript (komprimiert etwa ein Viertel) auf jeder Seite; belastet besonders den Seitenaufbau auf dem Handy. |
+| Verfügbarkeit | Fällt das CDN aus, fehlen nur die Formeln; die Seiten selbst funktionieren. |
+
+**Ergebnis:** Mit Moodle 5.0.0 ist das Risiko **mittel** und nicht als „niedrig“ einzustufen. Mit den beiden Maßnahmen unten sinkt es auf **niedrig**; dann ist MathJax eine **dokumentierte Ausnahme mit niedrigem Risiko**:
+
+1. Den Moodle-Kern auf die aktuelle 5.0-Version aktualisieren (5.0.12, Stand November 2026). Dann lädt MathJax nur auf Seiten mit Formeln. Das Update schließt zugleich die Sicherheitslücken, die Moodle seit April 2025 behoben hat, und ergänzt die fehlende Datei, an der der Cron abbricht (S6). Zusätzlich kann der Filter auf "Aus, aber verfügbar" stehen und nur in Kursen mit Formeln eingeschaltet werden (*Website-Administration > Plugins > Filter > Filter verwalten*).
+2. In der Datenschutzerklärung nennen, zum Beispiel: *"Auf Seiten mit mathematischen Formeln laden wir die Software MathJax vom Dienst jsDelivr (cdn.jsdelivr.net). Dabei wird Ihre IP-Adresse an jsDelivr übermittelt. Rechtsgrundlage ist unser berechtigtes Interesse an der korrekten Darstellung von Formeln (Art. 6 Abs. 1 lit. f DSGVO)."*
+
+Soll MathJax gar keine Daten an Dritte senden, legt man es auf dem eigenen Server ab und trägt die eigene Adresse unter *Filter > MathJax > MathJax-URL* ein (Admin-Anleitung, Abschnitt 7).
 
 ## Nicht geprüft oder offen
 
