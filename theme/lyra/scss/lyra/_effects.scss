@@ -189,6 +189,7 @@ html[data-lyra-headerstyle="custom"] .lyra-header {
     background-color: var(--lyra-header-bg) !important; // stylelint-disable-line declaration-no-important
     color: var(--lyra-header-ink);
     border-color: transparent;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 

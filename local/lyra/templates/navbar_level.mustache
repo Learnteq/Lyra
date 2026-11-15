@@ -26,8 +26,8 @@
 }}
 <div class="lyra-levelchip d-flex align-items-center">
     <a class="lyra-levelchip__link" href="{{url}}" title="{{#str}}levelchip_title, local_lyra, {"number": {{number}}, "name": "{{name}}", "points": {{points}} }{{/str}}">
-        <span class="lyra-levelchip__level">{{number}}</span>
-        <span class="lyra-levelchip__points d-none d-lg-inline">{{points}}</span>
+        <span class="lyra-levelchip__level" aria-hidden="true">{{number}}</span>
+        <span class="lyra-levelchip__points d-none d-lg-inline" aria-hidden="true">{{points}}</span>
         {{#streak}}<span class="lyra-levelchip__streak" aria-hidden="true">{{#pix}}feature/clock, local_lyra{{/pix}}{{.}}</span>{{/streak}}
         <span class="visually-hidden">{{#str}}levelchip_title, local_lyra, {"number": {{number}}, "name": "{{name}}", "points": {{points}} }{{/str}}</span>
     </a>

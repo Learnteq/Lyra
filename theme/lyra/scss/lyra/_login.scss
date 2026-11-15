@@ -191,6 +191,7 @@ html[data-bs-theme="dark"] .lyra-login--fullbg {
 
     #region-main-box.lyra-login__card {
         background-color: rgba(var(--lyra-surface-rgb), .94);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
         backdrop-filter: blur(16px) saturate(1.2);
     }
 
@@ -265,6 +266,7 @@ html[data-bs-theme="dark"] .lyra-login--fullbg {
 
 .pagelayout-login .lyra-login[data-card="glass"] #region-main-box.lyra-login__card {
     background-color: rgba(var(--lyra-surface-rgb), .82);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
     backdrop-filter: blur(18px) saturate(1.3);
 }
 

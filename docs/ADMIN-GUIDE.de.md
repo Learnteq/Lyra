@@ -350,6 +350,14 @@ Moodle erledigt Aufgaben im Hintergrund über den Cron: Mitteilungen und E-Mails
 
 **Wenn ein Cron-Lauf abbricht:** Fehlen Moodle-Dateien (zum Beispiel nach einem unvollständigen Upload), bricht der Lauf mit einer Fehlermeldung ab. Dann den Moodle-Code vollständig neu hochladen (ohne `config.php` und ohne das Datenverzeichnis zu überschreiben).
 
+**Sonderfall Moodle 5.0.0: Cron bricht wegen `post_install` ab.** Meldet der Cron-Lauf eine fehlende Klasse `tool_installaddon\task\post_install`, wartet in der Datenbank eine Aufgabe, deren Datei es erst ab einer späteren 5.0-Version gibt. Ohne Moodle-Update hilft die einzelne Datei aus Moodle 5.0.11 (Paket `moodle-5.0-cron-fix-post_install.zip`, unverändert aus dem Moodle-Kern, GPL):
+
+1. ZIP auf dem eigenen Rechner entpacken.
+2. Den Ordner `admin` per FTP in den Moodle-Programmordner hochladen; es kommt nur die Datei `admin/tool/installaddon/classes/task/post_install.php` hinzu, nichts wird überschrieben.
+3. Nach dem nächsten Cron-Lauf unter *Server > Aufgaben > Ad-hoc-Aufgaben* prüfen: Die Aufgabe `post_install` ist verschwunden.
+
+Die Aufgabe setzt nur eine Einstellung für die Aktivitätenauswahl und hat keine weitere Wirkung.
+
 ## 8a. Moodle aktualisieren (Wartungsversion)
 
 Moodle veröffentlicht etwa alle zwei Monate eine Wartungsversion mit Sicherheitskorrekturen (zum Beispiel 5.0.12). Installieren Sie sie zeitnah. Lyra bleibt dabei unverändert. Welche Version läuft, steht unter *Website-Administration > Mitteilungen*, ganz unten.
@@ -369,6 +377,8 @@ Moodle veröffentlicht etwa alle zwei Monate eine Wartungsversion mit Sicherheit
 7. Läuft alles, den alten Ordner `lms_alt` löschen.
 
 **Zurück, falls etwas nicht klappt:** neuen Ordner wieder umbenennen, `lms_alt` zurückbenennen und die gesicherte Datenbank einspielen.
+
+**Wenn der Hoster das Update nicht anbietet:** Ein-Klick-Installationen der Hoster bieten oft nur bestimmte Versionen an. Der Weg oben funktioniert trotzdem von Hand, denn die Versionen 5.0.x haben fast dieselben Voraussetzungen wie 5.0.0: PHP ab 8.2, dieselben Datenbankversionen; neu ist nur die PHP-Erweiterung `filter`, die praktisch jeder Hoster mitbringt. Meldet Moodle in Schritt 5 eine fehlende Voraussetzung, steht sie unter *Website-Administration > Server > Umgebung*; diese Meldung bitte an die Entwicklung oder den Hoster weitergeben. Ist ein Update dauerhaft nicht möglich, bleiben zwei Ersatzmaßnahmen: die Cron-Datei aus Abschnitt 8 und MathJax vom eigenen Server (Abschnitt 7). Die Sicherheitskorrekturen von Moodle seit April 2025 fehlen dann weiterhin.
 
 Ein vollständig ersetzter Programmordner behebt auch fehlende Moodle-Dateien, zum Beispiel wenn der Cron mit einer Fehlermeldung über eine fehlende Datei abbricht (Abschnitt 8).
 
