@@ -319,8 +319,10 @@ gespeichert. Abschalten: Tab *Kursseiten > Fokus-Modus*.
 
 ## 7. Datenschutz
 
-Keine externen Anfragen, kein Tracking. Schriften liegen im Theme. Gespeichert wird nur die
-Fokus-Modus-Präferenz; sie ist über die Moodle-Datenschutz-Werkzeuge exportierbar.
+Keine externen Anfragen, kein Tracking. Schriften liegen im Theme. Gespeichert werden:
+
+- pro Person: Fokus-Modus, die Einstellungen aus "Darstellung anpassen" (mit Farbmodus), tägliche Aktivitätszähler für die Gamification (nach 400 Tagen gelöscht), Zusagen zu Events, Formular-Einsendungen (nach der Frist des Formulars gelöscht) und wann ein Pop-up zuletzt gesehen wurde. Alles ist über die Moodle-Datenschutz-Werkzeuge exportierbar und löschbar.
+- bei Gästen in Cookies dieser Website: die Einstellungen aus "Darstellung anpassen" und, nach dem Schließen des Tickers, eine Prüfsumme der Meldungen (30 Tage). Keine Weitergabe an Dritte.
 
 **Externe Anfragen durch Moodle selbst:** Lyra lädt nichts von fremden Servern. Moodle-Filter können es aber tun. Der Filter **MathJax** lädt seine Skripte standardmäßig von `cdn.jsdelivr.net`, sobald eine Seite Formeln enthalten könnte. Prüfen Sie im Netzwerk-Tab des Browsers, ob solche Anfragen auftreten. Abhilfe, je nach Bedarf:
 
@@ -328,7 +330,25 @@ Fokus-Modus-Präferenz; sie ist über die Moodle-Datenschutz-Werkzeuge exportier
 2. Formeln nötig: MathJax auf dem eigenen Server ablegen und unter *Filter > MathJax > MathJax-URL* die eigene Adresse eintragen.
 3. Oder den CDN-Abruf in die Datenschutzerklärung aufnehmen.
 
-## 8. Häufige Fragen
+## 8. Cron einrichten (geplante Aufgaben)
+
+Moodle erledigt Aufgaben im Hintergrund über den Cron: Mitteilungen und E-Mails versenden, Caches aufräumen, Kursabschlüsse berechnen. Lyra nutzt ihn für Event-Einladungen, das Löschen abgelaufener Formular-Einsendungen und alter Aktivitätszähler. Läuft der Cron nicht, bleiben zum Beispiel Einladungen liegen.
+
+**So prüfen Sie, ob der Cron läuft:** *Website-Administration > Server > Aufgaben > Geplante Aufgaben*. In der Spalte **Letzte Ausführung** sollten Zeiten von vor wenigen Minuten stehen. Steht dort "Nie" oder ein alter Zeitpunkt, fehlt der Cron.
+
+**Cron beim Hoster einrichten** (Menüpunkt meist "Cronjobs" oder "Geplante Aufgaben" im Kundenbereich):
+
+1. Neuen Cronjob anlegen, Ausführung **jede Minute** (`* * * * *`).
+2. Als Befehl den PHP-Aufruf des Moodle-Crons eintragen, mit dem Pfad Ihrer Installation, zum Beispiel:
+   `/usr/bin/php /pfad/zu/moodle/admin/cli/cron.php >/dev/null`
+   Den genauen PHP-Pfad und den Pfad zu Moodle nennt der Hoster (oft unter "PHP-Version" oder "Dateipfad").
+3. Speichern und nach fünf Minuten die Liste der geplanten Aufgaben prüfen (siehe oben).
+
+**Hoster ohne Kommandozeilen-Cron:** Manche Hoster rufen nur Adressen auf. Dann *Website-Administration > Sicherheit > Website-Sicherheit*: **Cron nur über die Kommandozeile** ausschalten und ein **Cron-Kennwort** setzen. Als Cronjob die Adresse `https://ihre-domain/admin/cron.php?password=IHR-KENNWORT` jede Minute aufrufen lassen. Das Kennwort nur dort eintragen, nirgends sonst weitergeben.
+
+**Wenn ein Cron-Lauf abbricht:** Fehlen Moodle-Dateien (zum Beispiel nach einem unvollständigen Upload), bricht der Lauf mit einer Fehlermeldung ab. Dann den Moodle-Code vollständig neu hochladen (ohne `config.php` und ohne das Datenverzeichnis zu überschreiben).
+
+## 9. Häufige Fragen
 
 **Meine Farbänderung ist nicht sichtbar.** Prüfen Sie, ob der Browser die Seite neu geladen hat.
 Ein Cache-Leeren ist nicht nötig. Bei eigenem SCSS dagegen schon.
