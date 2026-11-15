@@ -171,16 +171,31 @@ final class hook_listener {
         if (!is_siteadmin() || get_config('theme_lyra', 'setupcompleted')) {
             return;
         }
-        if (
-            in_array($PAGE->pagelayout, ['maintenance', 'embedded', 'popup', 'print', 'redirect', 'login'], true)
-                || $PAGE->url->compare(new \core\url('/theme/lyra/setup.php'), URL_MATCH_BASE)
-        ) {
+        if (!self::shows_setup_prompt((string) $PAGE->pagetype, (string) $PAGE->pagelayout)) {
             return;
         }
         $hook->add_html($OUTPUT->render_from_template('theme_lyra/setup_prompt', [
             'url' => (new \core\url('/theme/lyra/setup.php'))->out(false),
             'dismissurl' => (new \core\url('/theme/lyra/setup.php', ['skip' => 1, 'sesskey' => sesskey()]))->out(false),
         ]));
+    }
+
+    /**
+     * Pages that show the setup wizard prompt to administrators.
+     *
+     * Only where administrators start their work (front page, dashboard, site administration and
+     * the Lyra settings): elsewhere the floating notice would cover table actions and forms.
+     *
+     * @param string $pagetype Page type.
+     * @param string $pagelayout Page layout.
+     * @return bool
+     */
+    public static function shows_setup_prompt(string $pagetype, string $pagelayout): bool {
+        if (in_array($pagelayout, ['maintenance', 'embedded', 'popup', 'print', 'redirect', 'login'], true)) {
+            return false;
+        }
+        return in_array($pagetype, ['site-index', 'my-index', 'admin-index', 'admin-search'], true)
+            || str_starts_with($pagetype, 'admin-setting-themesettinglyra');
     }
 
     /**

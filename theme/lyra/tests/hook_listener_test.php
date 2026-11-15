@@ -48,4 +48,17 @@ final class hook_listener_test extends \advanced_testcase {
             $CFG->branch = $branch;
         }
     }
+
+    /**
+     * The setup prompt shows only where administrators start their work.
+     */
+    public function test_shows_setup_prompt(): void {
+        $this->assertTrue(hook_listener::shows_setup_prompt('site-index', 'frontpage'));
+        $this->assertTrue(hook_listener::shows_setup_prompt('my-index', 'mydashboard'));
+        $this->assertTrue(hook_listener::shows_setup_prompt('admin-search', 'admin'));
+        $this->assertTrue(hook_listener::shows_setup_prompt('admin-setting-themesettinglyra', 'admin'));
+        $this->assertFalse(hook_listener::shows_setup_prompt('local-lyra-manage', 'admin'), 'Builder page list');
+        $this->assertFalse(hook_listener::shows_setup_prompt('course-view-topics', 'course'));
+        $this->assertFalse(hook_listener::shows_setup_prompt('site-index', 'embedded'));
+    }
 }

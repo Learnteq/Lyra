@@ -100,6 +100,27 @@ const apply = (prefs) => {
 };
 
 /**
+ * Save the preference on the server. Busy servers can reject a request (rate limits): try once
+ * more after a short pause. If that fails too, the choice applies to this page view only.
+ *
+ * @param {String} value JSON encoded preferences.
+ */
+const save = async(value) => {
+    const pending = new Pending('theme_lyra/a11y:save');
+    try {
+        await setUserPreference(PREFERENCE, value);
+    } catch (e) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        try {
+            await setUserPreference(PREFERENCE, value);
+        } catch (e2) {
+            // Keep the choice for this page view only.
+        }
+    }
+    pending.resolve();
+};
+
+/**
  * Store preferences for logged in users (preference) or visitors (cookie, one year).
  *
  * @param {Object} prefs Preferences.
@@ -107,11 +128,7 @@ const apply = (prefs) => {
 const persist = (prefs) => {
     const value = JSON.stringify(prefs);
     if (persistMode === 'preference') {
-        const pending = new Pending('theme_lyra/a11y:save');
-        // A failed save keeps the choice for this page view only.
-        setUserPreference(PREFERENCE, value)
-            .then(() => pending.resolve())
-            .catch(() => pending.resolve());
+        save(value);
     } else {
         document.cookie = `${COOKIE}=${encodeURIComponent(value)}; Max-Age=31536000; Path=/; SameSite=Lax`;
     }

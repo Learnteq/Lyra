@@ -48,3 +48,8 @@ html[data-lyra-focus="1"] {
         background-color: rgba(var(--lyra-canvas-rgb), .92) !important; // stylelint-disable-line declaration-no-important
     }
 }
+
+// In focus mode the page has no side margins; the rounded ticker keeps a little room to the edges.
+html[data-lyra-focus="1"] .lyra-ticker {
+    margin-inline: #{"clamp(.75rem, 2vw, 1.5rem)"};
+}

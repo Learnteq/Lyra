@@ -19,6 +19,10 @@
       {
         "selector": "#admin-darkmodefallback",
         "n": 1
+      },
+      {
+        "selector": "#admin-darkmodeswitch",
+        "n": 2
       }
     ]
   }

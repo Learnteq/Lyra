@@ -161,7 +161,7 @@ Lyra ergänzt die gewählten Layouts um vier Regionen: **Band unter dem Header**
 - **Begrüßung im Dashboard**, **Lesefortschritt** auf Aktivitätsseiten, **Externe Links kennzeichnen**, **Links zu Überschriften**.
 
 ### Lyra Builder > News-Ticker
-Meldungen je Zeile, optional mit Link (`Text|URL`), getrennt für Gäste und angemeldete Personen. Optional werden Website-Ankündigungen ergänzt. Der Ticker hält bei Maus und Tastaturfokus an und hat eine Pause-Taste; bei reduzierter Bewegung läuft er nicht.
+Meldungen je Zeile, optional mit Link (`Text|URL`), getrennt für Gäste und angemeldete Personen. Optional werden Website-Ankündigungen ergänzt. Der Ticker hält bei Maus und Tastaturfokus an und hat eine Pause-Taste; bei reduzierter Bewegung läuft er nicht. Mit **Ticker schließbar** (Standard an) können Personen ihn mit dem X ausblenden; er bleibt dann auf dem Gerät 30 Tage weg und erscheint wieder, sobald sich die Meldungen ändern. Ein Cookie speichert dafür nur eine Prüfsumme der Meldungen. Stil: Markenfarbe, Dezent (halbtransparente Tönung) oder Dunkel.
 
 ### Lyra Builder > Pop-ups und Ankündigungen
 
@@ -298,7 +298,7 @@ Die Dark-Mode-Farben stellen Sie im Tab *Farben & Schrift* unter "Dark Mode" ein
    - **Hell:** wie bisher (Standard).
    - **Dem Gerät folgen:** dunkel, wenn Betriebssystem oder Browser der Besuchenden auf dunkel stehen. Ein Wechsel am Gerät wirkt sofort, ohne neues Laden der Seite.
    - **Immer dunkel:** alle Seiten dunkel.
-3. **Hell oder dunkel selbst wählen** (an oder aus): zeigt im Header einen Schalter mit Mond bzw. Sonne und im Panel "Darstellung anpassen" die Wahl **Farbmodus** (Automatisch, Hell, Dunkel). "Automatisch" folgt dem Standard aus Schritt 2.
+3. **Hell oder dunkel selbst wählen** (2), an oder aus: zeigt im Header einen Schalter mit Mond bzw. Sonne und im Panel "Darstellung anpassen" die Wahl **Farbmodus** (Automatisch, Hell, Dunkel). "Automatisch" folgt dem Standard aus Schritt 2.
 4. Speichern.
 
 Die persönliche Wahl wird wie die anderen Anzeige-Einstellungen gespeichert: bei angemeldeten Personen in ihrem Profil, bei Gästen in einem Cookie dieser Website, ohne Weitergabe an Dritte. Lyra lädt dafür nichts nach. Nach einem Update auf Moodle 5.3 verschwinden beide Einstellungen, dann gilt die Moodle-Einstellung.
@@ -319,8 +319,10 @@ gespeichert. Abschalten: Tab *Kursseiten > Fokus-Modus*.
 
 ## 7. Datenschutz
 
-Keine externen Anfragen, kein Tracking. Schriften liegen im Theme. Gespeichert wird nur die
-Fokus-Modus-Präferenz; sie ist über die Moodle-Datenschutz-Werkzeuge exportierbar.
+Keine externen Anfragen, kein Tracking. Schriften liegen im Theme. Gespeichert werden:
+
+- pro Person: Fokus-Modus, die Einstellungen aus "Darstellung anpassen" (mit Farbmodus), tägliche Aktivitätszähler für die Gamification (nach 400 Tagen gelöscht), Zusagen zu Events, Formular-Einsendungen (nach der Frist des Formulars gelöscht) und wann ein Pop-up zuletzt gesehen wurde. Alles ist über die Moodle-Datenschutz-Werkzeuge exportierbar und löschbar.
+- bei Gästen in Cookies dieser Website: die Einstellungen aus "Darstellung anpassen" und, nach dem Schließen des Tickers, eine Prüfsumme der Meldungen (30 Tage). Keine Weitergabe an Dritte.
 
 **Externe Anfragen durch Moodle selbst:** Lyra lädt nichts von fremden Servern. Moodle-Filter können es aber tun. Der Filter **MathJax** lädt seine Skripte standardmäßig von `cdn.jsdelivr.net`, sobald eine Seite Formeln enthalten könnte. Prüfen Sie im Netzwerk-Tab des Browsers, ob solche Anfragen auftreten. Abhilfe, je nach Bedarf:
 
@@ -328,7 +330,49 @@ Fokus-Modus-Präferenz; sie ist über die Moodle-Datenschutz-Werkzeuge exportier
 2. Formeln nötig: MathJax auf dem eigenen Server ablegen und unter *Filter > MathJax > MathJax-URL* die eigene Adresse eintragen.
 3. Oder den CDN-Abruf in die Datenschutzerklärung aufnehmen.
 
-## 8. Häufige Fragen
+Moodle 5.0.0 lädt MathJax auf **jeder** Seite, auch ohne Formeln und schon auf der Anmeldeseite. Neuere 5.0-Versionen laden es nur dort, wo Formeln stehen: Halten Sie Moodle auf der aktuellen Wartungsversion. Bewertung und Formulierung für die Datenschutzerklärung: QA-Bericht, Abschnitt "MathJax".
+
+## 8. Cron einrichten (geplante Aufgaben)
+
+Moodle erledigt Aufgaben im Hintergrund über den Cron: Mitteilungen und E-Mails versenden, Caches aufräumen, Kursabschlüsse berechnen. Lyra nutzt ihn für Event-Einladungen, das Löschen abgelaufener Formular-Einsendungen und alter Aktivitätszähler. Läuft der Cron nicht, bleiben zum Beispiel Einladungen liegen.
+
+**So prüfen Sie, ob der Cron läuft:** *Website-Administration > Server > Aufgaben > Geplante Aufgaben*. In der Spalte **Letzte Ausführung** sollten Zeiten von vor wenigen Minuten stehen. Steht dort "Nie" oder ein alter Zeitpunkt, fehlt der Cron.
+
+**Cron beim Hoster einrichten** (Menüpunkt meist "Cronjobs" oder "Geplante Aufgaben" im Kundenbereich):
+
+1. Neuen Cronjob anlegen, Ausführung **jede Minute** (`* * * * *`).
+2. Als Befehl den PHP-Aufruf des Moodle-Crons eintragen, mit dem Pfad Ihrer Installation, zum Beispiel:
+   `/usr/bin/php /pfad/zu/moodle/admin/cli/cron.php >/dev/null`
+   Den genauen PHP-Pfad und den Pfad zu Moodle nennt der Hoster (oft unter "PHP-Version" oder "Dateipfad").
+3. Speichern und nach fünf Minuten die Liste der geplanten Aufgaben prüfen (siehe oben).
+
+**Hoster ohne Kommandozeilen-Cron:** Manche Hoster rufen nur Adressen auf. Dann *Website-Administration > Sicherheit > Website-Sicherheit*: **Cron nur über die Kommandozeile** ausschalten und ein **Cron-Kennwort** setzen. Als Cronjob die Adresse `https://ihre-domain/admin/cron.php?password=IHR-KENNWORT` jede Minute aufrufen lassen. Das Kennwort nur dort eintragen, nirgends sonst weitergeben.
+
+**Wenn ein Cron-Lauf abbricht:** Fehlen Moodle-Dateien (zum Beispiel nach einem unvollständigen Upload), bricht der Lauf mit einer Fehlermeldung ab. Dann den Moodle-Code vollständig neu hochladen (ohne `config.php` und ohne das Datenverzeichnis zu überschreiben).
+
+## 8a. Moodle aktualisieren (Wartungsversion)
+
+Moodle veröffentlicht etwa alle zwei Monate eine Wartungsversion mit Sicherheitskorrekturen (zum Beispiel 5.0.12). Installieren Sie sie zeitnah. Lyra bleibt dabei unverändert. Welche Version läuft, steht unter *Website-Administration > Mitteilungen*, ganz unten.
+
+**Vorher sichern** (beim Hoster oder per FTP und Datenbank-Werkzeug):
+1. die Datenbank (Export),
+2. das Moodle-Datenverzeichnis (`moodledata`, Pfad steht in `config.php` unter `dataroot`),
+3. den Moodle-Programmordner, mindestens `config.php` und die vier Lyra-Ordner: `theme/lyra`, `local/lyra`, `blocks/lyra`, `lib/editor/tiny/plugins/lyra`.
+
+**Aktualisieren:**
+1. *Website-Administration > Server > Wartungsmodus*: **Wartungsmodus aktivieren**.
+2. Die neueste Wartungsversion Ihrer Moodle-Version als ZIP von download.moodle.org laden (für Moodle 5.0 die Reihe "5.0.x") und auf dem eigenen Rechner entpacken.
+3. Auf dem Server den alten Moodle-Programmordner umbenennen (zum Beispiel `lms_alt`) und den neuen Ordner unter dem bisherigen Namen hochladen. Das Datenverzeichnis bleibt, wo es ist.
+4. Aus dem alten Ordner zurückkopieren: `config.php` und die vier Lyra-Ordner (Pfade siehe oben). Ohne die Lyra-Ordner meldet Moodle beim nächsten Schritt "fehlende Plugins".
+5. Im Browser *Website-Administration > Mitteilungen* öffnen und die Aktualisierung bestätigen.
+6. Wartungsmodus wieder ausschalten. Danach Startseite, Anmeldung, einen Kurs und *Server > Aufgaben > Geplante Aufgaben* prüfen.
+7. Läuft alles, den alten Ordner `lms_alt` löschen.
+
+**Zurück, falls etwas nicht klappt:** neuen Ordner wieder umbenennen, `lms_alt` zurückbenennen und die gesicherte Datenbank einspielen.
+
+Ein vollständig ersetzter Programmordner behebt auch fehlende Moodle-Dateien, zum Beispiel wenn der Cron mit einer Fehlermeldung über eine fehlende Datei abbricht (Abschnitt 8).
+
+## 9. Häufige Fragen
 
 **Meine Farbänderung ist nicht sichtbar.** Prüfen Sie, ob der Browser die Seite neu geladen hat.
 Ein Cache-Leeren ist nicht nötig. Bei eigenem SCSS dagegen schon.

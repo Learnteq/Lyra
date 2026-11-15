@@ -57,7 +57,7 @@ Das Bild zum Dark Mode auf Moodle 5.0 bis 5.2 entsteht gegen eine 5.0-Testsite (
 node docs-screenshots.js docs-shots.admin50.json ../../docs/images/admin
 ```
 
-Welche Bilder entstehen, steht in den Dateien `docs-shots.*.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`, `scroll`, `hide` zum Ausblenden von Ticker und Ankündigung) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker).
+Welche Bilder entstehen, steht in den Dateien `docs-shots.*.json`: Seite, Benutzer, Bedienschritte (`click`, `press`, `type`, `scroll`, `hide` zum Ausblenden von Ticker und Ankündigung) und die Elemente, die mit einer Nummer markiert werden (`marks`). Die Nummern entsprechen den Schritten im Text der Anleitung. Die Testsite braucht das deutsche Sprachpaket und Demo-Inhalte (Kurs mit Fortschritt, Events, Ticker). Das Bild zum Fokus-Modus schaltet ihn für die Lernenden-Person ein; vor dem nächsten Lauf die Nutzereinstellung `theme_lyra_focusmode` dieser Person wieder auf 0 setzen.
 
 ## In Firefox und Safari (WebKit) prüfen
 

@@ -164,7 +164,7 @@ if ($hassiteconfig) {
     $page = new admin_settingpage('local_lyra_ticker', $str('settings_ticker'));
     if ($ADMIN->fulltree) {
         $page->add($enable('ticker'));
-        $page->add($text('tickerlabel', $str('ticker_defaultlabel')));
+        $page->add($text('tickerlabel'));
         $page->add($area('tickerguests'));
         $page->add($area('tickerinternal'));
         $page->add($select('tickersitenews', $choices('tickersitenews', ['none', 'all', 'internal', 'guests']), 'none'));
@@ -200,7 +200,7 @@ if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
         $page->add($enable('coursewelcome'));
         $page->add($check('coursewelcomedefault', 1));
-        $page->add($text('coursewelcometitle', $str('coursewelcome_defaulttitle')));
+        $page->add($text('coursewelcometitle'));
         $page->add($html('coursewelcomecontent', $str('coursewelcome_defaultcontent')));
         $page->add($select('coursewelcomefrequency', $frequencies, 'once'));
         $page->add($select('coursewelcomeaudience', $choices('coursewelcomeaudience', ['learners', 'everyone']), 'learners'));
@@ -237,7 +237,7 @@ if ($hassiteconfig) {
     $page = new admin_settingpage('local_lyra_catalogue', $str('settings_catalogue'));
     if ($ADMIN->fulltree) {
         $page->add($enable('catalogue'));
-        $page->add($text('cataloguetitle', $str('catalogue')));
+        $page->add($text('cataloguetitle'));
         $page->add($select('catalogueperpage', array_combine([6, 9, 12, 18, 24, 36], [6, 9, 12, 18, 24, 36]), '12'));
         $page->add($text('cataloguefields', '', PARAM_TEXT));
         $page->add($check('courseinfopage', 1));

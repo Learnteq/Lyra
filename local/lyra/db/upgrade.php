@@ -121,5 +121,26 @@ function xmldb_local_lyra_upgrade($oldversion) {
         }
         upgrade_plugin_savepoint(true, 2026110801, 'local', 'lyra');
     }
+    if ($oldversion < 2026111500) {
+        // Text settings used to store their translated default in the language of the installation,
+        // so every visitor saw it in that language. Empty now means "standard text in the language of
+        // each person"; values equal to the old default (English or German) are cleared.
+        $defaults = ['tickerlabel' => 'ticker_defaultlabel', 'coursewelcometitle' => 'coursewelcome_defaulttitle',
+            'cataloguetitle' => 'catalogue'];
+        $strings = get_string_manager();
+        foreach ($defaults as $setting => $identifier) {
+            $value = get_config('local_lyra', $setting);
+            if ($value === false || $value === '') {
+                continue;
+            }
+            foreach (['en', 'de', 'de_du'] as $lang) {
+                if ($value === $strings->get_string($identifier, 'local_lyra', null, $lang)) {
+                    set_config($setting, '', 'local_lyra');
+                    break;
+                }
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026111500, 'local', 'lyra');
+    }
     return true;
 }

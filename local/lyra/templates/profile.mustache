@@ -43,6 +43,7 @@
             </div>
         </div>
         <figure class="lyra-ring" aria-labelledby="lyra-ring-caption">
+            <div class="lyra-ring__dial">
             <svg viewBox="0 0 128 128" width="160" height="160" role="img" aria-hidden="true" focusable="false">
                 <defs><linearGradient id="lyra-ring-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="lyra-ring__stop1"/><stop offset="1" class="lyra-ring__stop2"/></linearGradient></defs>
                 <circle class="lyra-ring__track" cx="64" cy="64" r="{{ring.radius}}"/>
@@ -51,6 +52,7 @@
             <div class="lyra-ring__center">
                 {{#gamification}}<span class="lyra-ring__big">{{level.number}}</span><span class="lyra-ring__small">{{#str}}level, local_lyra{{/str}}</span>{{/gamification}}
                 {{^gamification}}<span class="lyra-ring__big">{{avgprogress}}%</span><span class="lyra-ring__small">{{#str}}avgprogress, local_lyra{{/str}}</span>{{/gamification}}
+            </div>
             </div>
             <figcaption id="lyra-ring-caption" class="lyra-ring__caption">
                 {{#gamification}}
