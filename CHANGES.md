@@ -8,6 +8,7 @@ Corrections after the live check of 1.0.0-beta.7 (installed on the live site as 
 - Focus mode: the rounded news ticker keeps a little room to the window edges.
 - Accessibility: the focus ring of menu items follows the rounded pill and is an outline, which forced colour modes keep. The setup notice for administrators steps aside while the keyboard focus is on something below it, and scroll padding keeps focused elements clear of the fixed header and help button (WCAG 2.4.11).
 - Update path checked on Moodle 5.0: beta.7 to 2026111404 with real content, no data loss.
+- Fix (found on the live site): a light or dark choice could get lost when the server rejected the save (rate limits); Lyra tries once more after a short pause.
 - Tests: the keyboard check also accepts a focus ring drawn on ::before.
 - Moodle 5.3: the navigation pills of the Moodle design system use the Lyra colours: brand tint and bold text in the body text colour (a link colour fell below 4.5:1 on tinted tab bars) for the current page, a soft tint on hover.
 - Docs: learner guide with the light and dark switch, closing the ticker and new screenshots; admin guide with the setting "People can close the ticker". Screenshot tool: no full page capture for areas inside the window (marks were shifted).
