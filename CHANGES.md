@@ -1,8 +1,8 @@
 # Changes
 
-## 1.0.0 (2026-11-15)
+## 1.0.0-beta.8 (2026-11-15)
 
-First stable release. Checked on test sites with Moodle 5.3 (the Moodle 5.0 line also on the live site): PHPUnit, the full CI matrix (all supported Moodle versions, PostgreSQL, MariaDB, MySQL, Chrome and Firefox), axe in light and dark mode on desktop and phone, keyboard tests and the update path from beta.7. Maturity is now "stable". Corrections since 1.0.0-beta.7:
+Release candidate for 1.0.0. Checked on test sites with Moodle 5.3 (the Moodle 5.0 line also on the live site): PHPUnit, the full CI matrix (all supported Moodle versions, PostgreSQL, MariaDB, MySQL, Chrome and Firefox), axe in light and dark mode on desktop and phone, keyboard tests and the update path from beta.7. Corrections since 1.0.0-beta.7:
 
 - Text settings with a translated default (ticker label, course welcome title, catalogue title) are empty by default and show the standard text in the language of each person; values equal to the old default are cleared on update (found in the UI test: an English site title on a German site).
 - The setup wizard notice for administrators shows only on the front page, the dashboard, site administration and the Lyra settings, where it no longer covers table actions and forms.

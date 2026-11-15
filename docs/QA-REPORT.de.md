@@ -1,8 +1,8 @@
-# Qualitätsbericht Lyra 1.0.0
+# Qualitätsbericht Lyra 1.0.0-beta.8
 
-Stand: 15. November 2026 (1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 15. November 2026 (1.0.0-beta.8, Kandidat für 1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
 
-## Abschlussprüfung für 1.0.0 (15. November 2026)
+## Prüfung für 1.0.0-beta.8 (15. November 2026)
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -13,7 +13,7 @@ Stand: 15. November 2026 (1.0.0). Der Bericht ist mit den Beta-Versionen gewachs
 | Barrierefreiheit (axe), Moodle 5.0 | 20 Seiten hell und dunkel, Desktop und 390 px: nur 6 bekannte Hinweise aus dem Moodle-Kern |
 | Tastatur | 5.3: 10 Seiten ohne Befund; 5.0: 20 Seiten, Befunde nur auf 2 Seiten aus dem Moodle-Kern |
 | UI-Durchgang | 14 Seiten je hell, dunkel und Handy auf Moodle 5.0: kein Überlauf, keine kaputten Bilder, keine PHP- oder JavaScript-Fehler; Bilder einzeln angesehen |
-| Update-Weg | frische Site mit beta.7 und echten Inhalten, Update auf 1.0.0 ohne Datenverlust |
+| Update-Weg | frische Site mit beta.7 und echten Inhalten, Update auf beta.8 (2026111500) ohne Datenverlust |
 | Live-Site (Moodle 5.0.0, Lyra 2026111405) | 20 Seitenaufrufe mit zwei Testkonten, hell und dunkel: axe 0 Befunde, keine JavaScript-Fehler |
 
 Im UI-Durchgang gefunden und behoben: ein englischer Katalog-Titel auf einer deutschen Site (übersetzte Standardtexte wurden fest gespeichert), der Einrichtungshinweis für Admins über Tabellenaktionen, der Ticker ohne Abstand zum Bildschirmrand auf dem Handy und die Beschriftung im Fortschrittsring auf "Mein Lernerfolg".

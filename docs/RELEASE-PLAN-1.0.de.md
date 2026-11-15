@@ -1,6 +1,6 @@
 # Plan bis Lyra 1.0.0 (stabil)
 
-Stand: 15. November 2026, Version 1.0.0 vorbereitet. Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
+Stand: 15. November 2026, nach 1.0.0-beta.8 (Kandidat für 1.0.0). Ziel: eine Version, die Learnteq ohne Vorbehalt im Echtbetrieb und bei Kund:innen einsetzt.
 
 **Bei wem liegt was?**
 
@@ -20,8 +20,8 @@ Stand: 15. November 2026, Version 1.0.0 vorbereitet. Ziel: eine Version, die Lea
 | M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | erledigt: MathJax bleibt im System (Entscheidung Learnteq). Risiko mit Moodle 5.0.0 mittel (lädt auf jeder Seite), nach Update des Moodle-Kerns (S7) und Hinweis in der Datenschutzerklärung niedrig (QA-Bericht, Abschnitt MathJax) |
 | M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | erledigt: Testsite (20 Seiten) und Live-Site mit beta.6 (20 Seiten, hell und dunkel) ohne Kontrastfehler |
 | M9 | Volle CI-Matrix einmal starten ("Run workflow"): alle Moodle-Versionen, PHP-Versionen, PostgreSQL, MariaDB, MySQL | Learnteq (startet), Entwicklung (behebt Befunde) | 1 Lauf | erledigt: 15. November 2026, beide Zweige je 39 Jobs grün (alle Moodle-Versionen, PostgreSQL, MariaDB, MySQL, Firefox) |
-| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | erledigt: beta.3 bis beta.6 und beta.7 bis 1.0.0 (2026111500) auf Moodle 5.0 ohne Datenverlust |
-| M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | erledigt: Version 1.0.0 (2026111500), Reife MATURITY_STABLE, Changelog und Release-Texte; Release-PRs und Releases legt Learnteq an |
+| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | erledigt bis beta.8: beta.3 bis beta.6 und beta.7 bis beta.8 (2026111500) auf Moodle 5.0 ohne Datenverlust. Mit 1.0.0 einmal wiederholen |
+| M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | bei Freigabe: Version 1.0.0 mit Reife MATURITY_STABLE, sobald M4 und M6 erledigt sind. beta.8 ist als Kandidat vorbereitet |
 
 ## 2. Sollte vor 1.0.0 erledigt sein
 
@@ -43,6 +43,8 @@ Stand: 15. November 2026, Version 1.0.0 vorbereitet. Ziel: eine Version, die Lea
 - Moodle 5.4: sobald verfügbar, in die CI-Matrix aufnehmen.
 
 ## 4. Ablauf zum Release
+
+Regeln für Versionsnummern und Release-Arten: `VERSIONING.de.md`. Solange in Abschnitt 1 ein Punkt "offen" ist, sperrt `scripts/check-versions.sh` die Version 1.0.0; das Wochen-Release ist dann die nächste Beta oder RC.
 
 1. Punkte M1 bis M10 abhaken. Befunde als Issue anlegen, die Entwicklung behebt sie in einem Sammel-PR pro Zweig.
 2. M9: volle CI-Matrix auf beiden Zweigen grün.

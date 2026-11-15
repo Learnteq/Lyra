@@ -205,3 +205,7 @@ into `fonts/library/OFL-<key>.txt` and an entry into `LIBRARY`.
 
 TinyMCE plugin with dialog based components (`amd/src/commands.js`). Output is plain HTML with
 `lyra-*` classes; `styles.css` styles it on pages, `editor_styles.css` inside the editor.
+
+## Versions and releases
+
+Release types (pre-release, patch, minor, major) and their rules are in `docs/VERSIONING.de.md`. `scripts/check-versions.sh` enforces them against the previous section of `CHANGES.md` in every pull request and on release: a stable release is blocked while the release plan has open items.

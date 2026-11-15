@@ -28,5 +28,5 @@ $plugin->component = 'tiny_lyra';
 $plugin->version = 2026111500;
 $plugin->requires = 2026042000;
 $plugin->supported = [502, 503];
-$plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.0.0';
+$plugin->maturity = MATURITY_BETA;
+$plugin->release = '1.0.0-beta.8';
