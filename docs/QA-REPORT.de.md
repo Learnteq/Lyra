@@ -188,6 +188,28 @@ Testkonten `lyra-lehrende-test` (Trainer:in) und `lyra-lernende-test` (Teilnehme
 
 Alle 16 Prüfungen wie erwartet. Befund: Auf Fehlerseiten wie "Kein Zugriff" erschien unter der Meldung der Inhalt der Startseite, sodass die Meldung leicht übersehen wurde (behoben).
 
+## MathJax: Risikobewertung und Entscheidung (M7, 15. November 2026)
+
+**Entscheidung von Learnteq: MathJax bleibt im System.** Es ist die einzige Stelle, an der beim Seitenaufruf Daten an einen fremden Server gehen. Lyra selbst lädt nichts von fremden Servern.
+
+**Befund auf learnteq.de/lms:** Auf jeder Seite, auch auf der Anmeldeseite und für nicht angemeldete Besucher, lädt der Browser `https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js`. Geprüft auf 11 Seiten, mit einer Anfrage pro Seite. Das Skript steht fest im `<head>` der Seite. Es stammt weder von Lyra noch vom Moodle-Filter MathJax: Der Filter lädt MathJax nur, wenn eine Seite tatsächlich Formeln enthält (`\( \)`, `\[ \]`, `$$`). Der Eintrag ist also von Hand ergänzt worden, vermutlich unter *Website-Administration > Darstellung > Zusätzliches HTML > Innerhalb von HEAD*.
+
+| Gesichtspunkt | Bewertung |
+|---|---|
+| Übermittelte Daten | IP-Adresse, Browserkennung und die Herkunftsseite (nur die Domain, Standard der Browser). Keine Cookies, keine Inhalte. |
+| Empfänger | jsDelivr (Betreiber mit Sitz in der EU), ausgeliefert über große CDN-Anbieter, teils mit Sitz in den USA (EU-US Data Privacy Framework). |
+| Rechtliches Risiko | Weitergabe der IP-Adresse an Dritte ohne Einwilligung ist in Deutschland angreifbar (vergleichbar mit Google Fonts, LG München I, 2022). Bei Abruf auf jeder Seite für alle Besucher: **mittel**. Nur auf Seiten mit Formeln und mit Hinweis in der Datenschutzerklärung: **niedrig**. |
+| Sicherheit | Fremdes Skript mit vollem Zugriff auf die Seite, auch auf der Anmeldeseite. Die Version ist fest (3.2.2) und auf npm unveränderlich; eine Prüfsumme (SRI) fehlt. Wahrscheinlichkeit gering, Auswirkung hoch. Mit Laden nur bei Formeln: **niedrig**. |
+| Leistung | Rund 1 MB JavaScript (komprimiert etwa ein Viertel) auf jeder Seite, im `<head>` ohne `defer`; verzögert den Seitenaufbau, besonders auf dem Handy. |
+| Verfügbarkeit | Fällt das CDN aus, fehlen nur die Formeln. Der fest eingetragene Abruf im `<head>` kann aber den Seitenaufbau verzögern. |
+
+**Ergebnis:** In der jetzigen Form ist das Risiko **mittel** und nicht als „niedrig“ einzustufen. Mit den beiden Maßnahmen unten sinkt es auf **niedrig**; dann ist MathJax eine **dokumentierte Ausnahme mit niedrigem Risiko**:
+
+1. Den fest eingetragenen `<script>`-Eintrag aus *Zusätzliches HTML* entfernen und Formeln über den Moodle-Filter darstellen (*Website-Administration > Plugins > Filter > Filter verwalten*: MathJax "An" oder "Aus, aber verfügbar" und nur in Kursen mit Formeln einschalten). Dann lädt MathJax nur auf Seiten mit Formeln.
+2. In der Datenschutzerklärung nennen, zum Beispiel: *"Auf Seiten mit mathematischen Formeln laden wir die Software MathJax vom Dienst jsDelivr (cdn.jsdelivr.net). Dabei wird Ihre IP-Adresse an jsDelivr übermittelt. Rechtsgrundlage ist unser berechtigtes Interesse an der korrekten Darstellung von Formeln (Art. 6 Abs. 1 lit. f DSGVO)."*
+
+Soll MathJax gar keine Daten an Dritte senden, legt man es auf dem eigenen Server ab und trägt die eigene Adresse unter *Filter > MathJax > MathJax-URL* ein (Admin-Anleitung, Abschnitt 7).
+
 ## Nicht geprüft oder offen
 
 - Safari (Firefox läuft in der CI; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in der Safari-Engine).
