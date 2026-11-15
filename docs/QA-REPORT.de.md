@@ -1,6 +1,22 @@
-# Qualitätsbericht Lyra 1.0.0-beta.3
+# Qualitätsbericht Lyra 1.0.0
 
-Stand: 6. November 2026 (1.0.0-beta.3). Gegenüber beta.1 ergänzt: GitHub-CI, Tastatur-, Last- und Skalierungstest (Abschnitte am Ende). Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 15. November 2026 (1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+
+## Abschlussprüfung für 1.0.0 (15. November 2026)
+
+| Prüfung | Ergebnis |
+|---|---|
+| PHPUnit, Moodle 5.0 und 5.3 | local_lyra 40, theme_lyra 51, block_lyra 1, tiny_lyra 1 Test(s), alle grün |
+| Volle CI-Matrix (GitHub) | beide Zweige je 39 Jobs grün: alle unterstützten Moodle-Versionen, PostgreSQL, MariaDB, MySQL, Chrome und Firefox |
+| Code-Prüfer | Moodle-Codestil, Stylelint, ESLint, Versions- und Clean-Room-Prüfung ohne Befund |
+| Barrierefreiheit (axe), Moodle 5.3 | 10 Seiten hell und dunkel: 0 Befunde |
+| Barrierefreiheit (axe), Moodle 5.0 | 20 Seiten hell und dunkel, Desktop und 390 px: nur 6 bekannte Hinweise aus dem Moodle-Kern |
+| Tastatur | 5.3: 10 Seiten ohne Befund; 5.0: 20 Seiten, Befunde nur auf 2 Seiten aus dem Moodle-Kern |
+| UI-Durchgang | 14 Seiten je hell, dunkel und Handy auf Moodle 5.0: kein Überlauf, keine kaputten Bilder, keine PHP- oder JavaScript-Fehler; Bilder einzeln angesehen |
+| Update-Weg | frische Site mit beta.7 und echten Inhalten, Update auf 1.0.0 ohne Datenverlust |
+| Live-Site (Moodle 5.0.0, Lyra 2026111405) | 20 Seitenaufrufe mit zwei Testkonten, hell und dunkel: axe 0 Befunde, keine JavaScript-Fehler |
+
+Im UI-Durchgang gefunden und behoben: ein englischer Katalog-Titel auf einer deutschen Site (übersetzte Standardtexte wurden fest gespeichert), der Einrichtungshinweis für Admins über Tabellenaktionen, der Ticker ohne Abstand zum Bildschirmrand auf dem Handy und die Beschriftung im Fortschrittsring auf "Mein Lernerfolg".
 
 ## Zusammenfassung
 
