@@ -44,6 +44,8 @@ Stand: 15. November 2026, nach 1.0.0-beta.8 (Kandidat für 1.0.0). Ziel: eine Ve
 
 ## 4. Ablauf zum Release
 
+Regeln für Versionsnummern und Release-Arten: `VERSIONING.de.md`. Solange in Abschnitt 1 ein Punkt "offen" ist, sperrt `scripts/check-versions.sh` die Version 1.0.0; das Wochen-Release ist dann die nächste Beta oder RC.
+
 1. Punkte M1 bis M10 abhaken. Befunde als Issue anlegen, die Entwicklung behebt sie in einem Sammel-PR pro Zweig.
 2. M9: volle CI-Matrix auf beiden Zweigen grün.
 3. M11: Die Entwicklung erhöht die Version auf 1.0.0 und legt die Release-PRs an.

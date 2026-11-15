@@ -31,6 +31,12 @@ jobs:
       matrix: ${{ steps.m.outputs.matrix }}
       full: ${{ steps.m.outputs.full }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Release type rules: docs/VERSIONING.de.md.
+      - name: Check versions and release type
+        run: scripts/check-versions.sh
       - id: m
         run: |
           full=false
