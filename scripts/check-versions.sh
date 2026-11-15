@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Verify that all components share one release and one version number,
-# that block_lyra depends on the same local_lyra version, and, when a tag
-# is given (v1.2.3 or v1.2.3-beta.1), that the release matches the tag.
+# that block_lyra depends on the same local_lyra version, that the release is
+# an allowed step after the previous release in CHANGES.md (docs/VERSIONING.de.md),
+# and, when a tag is given (v1.2.3 or v1.2.3-beta.1), that the release matches the tag.
 # Usage: scripts/check-versions.sh [tag]
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -30,6 +31,58 @@ for dir in "${COMPONENTS[@]}"; do
 done
 if ! grep -q "^## \[\{0,1\}$release" CHANGES.md; then
     echo "ERROR: CHANGES.md has no section for $release"; fail=1
+fi
+# Release step: compare with the previous section of CHANGES.md.
+# Pre-releases count up (beta.7 > beta.8, beta > rc.1). A stable release after
+# pre-releases needs a release plan without open items. A new major version
+# starts with a pre-release. A version is never released twice.
+heading() { sed -n 's/^## \[\{0,1\}\([0-9][^] ]*\).*/\1/p' CHANGES.md | sed -n "${1}p"; }
+split() { # release -> "major minor patch pretype prenum suffix"
+    local r=$1 suffix="" pre="" num=0
+    case "$r" in *+*) suffix=${r#*+}; r=${r%%+*};; esac
+    case "$r" in *-*) pre=${r#*-}; r=${r%%-*}; num=${pre#*.}; pre=${pre%%.*};; esac
+    echo "${r//./ } ${pre:-stable} $num ${suffix:-none}"
+}
+rank() { case $1 in alpha) echo 1;; beta) echo 2;; rc) echo 3;; *) echo 4;; esac; }
+prev=$(heading 2)
+if [ "$(heading 1)" = "$release" ] && [ -n "$prev" ]; then
+    read -r ma mi pa pt pn sx <<< "$(split "$release")"
+    read -r qma qmi qpa qpt qpn qsx <<< "$(split "$prev")"
+    kind=""
+    [ "$sx" = "$qsx" ] || { echo "ERROR: suffix of $release differs from $prev"; fail=1; }
+    if [ "$ma.$mi.$pa" = "$qma.$qmi.$qpa" ]; then
+        if [ "$qpt" = stable ]; then
+            echo "ERROR: $ma.$mi.$pa was already released stable ($prev)"; fail=1
+        elif [ "$pt" = stable ]; then
+            kind="stable release after pre-releases"
+            plan="docs/RELEASE-PLAN-$ma.$mi.de.md"
+            if [ ! -f "$plan" ]; then
+                echo "ERROR: stable $release needs $plan"; fail=1
+            elif open=$(awk '/^## 1\./{f=1;next} /^## /{f=0} f && /^\| M[0-9]/' "$plan" \
+                | awk -F'|' '{c=$(NF-1); gsub(/^ +| +$/,"",c); if (c ~ /^offen/) print $2}' | tr -d ' ' | paste -sd, -) \
+                && [ -n "$open" ]; then
+                echo "ERROR: stable $release blocked, open items in $plan: $open (release a pre-release instead)"; fail=1
+            fi
+        elif [ "$pt" = "$qpt" ] && [ "$pn" -eq $((qpn + 1)) ]; then
+            kind="pre-release ($qpt.$qpn to $pt.$pn)"
+        elif [ "$(rank "$pt")" -gt "$(rank "$qpt")" ] && [ "$pn" -eq 1 ]; then
+            kind="pre-release ($qpt.$qpn to $pt.$pn)"
+        else
+            echo "ERROR: $release is no allowed step after $prev (next pre-release: $ma.$mi.$pa-$qpt.$((qpn + 1)))"; fail=1
+        fi
+    elif [ "$qpt" != stable ]; then
+        echo "ERROR: $prev is a pre-release; finish $qma.$qmi.$qpa before starting $ma.$mi.$pa"; fail=1
+    elif [ "$ma.$mi.$pa" = "$qma.$qmi.$((qpa + 1))" ]; then
+        kind="patch release (bug fixes only)"
+    elif [ "$ma.$mi.$pa" = "$qma.$((qmi + 1)).0" ]; then
+        kind="minor release (new features, compatible)"
+    elif [ "$ma.$mi.$pa" = "$((qma + 1)).0.0" ]; then
+        kind="major release (incompatible changes)"
+        [ "$pt" != stable ] || { echo "ERROR: major release $release must start with a pre-release (-beta.1)"; fail=1; }
+    else
+        echo "ERROR: $release skips a version after $prev"; fail=1
+    fi
+    [ -n "$kind" ] && echo "Release type: $kind, after $prev"
 fi
 if [ "${1:-}" != "" ] && [ "${1#v}" != "$release" ]; then
     echo "ERROR: tag $1 does not match release $release"; fail=1
