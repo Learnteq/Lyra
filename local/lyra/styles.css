@@ -3058,6 +3058,10 @@ body.lyra-editorpage #region-main {
 }
 
 .lyra-coursepage__facts div {
+    /* Long words ("Abschlussverfolgung") wrap inside the tile on phones. */
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     padding: .75rem 1rem;
     border-radius: var(--lyra-radius-s, .5rem);
     background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));
