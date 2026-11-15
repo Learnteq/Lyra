@@ -11,7 +11,9 @@
     --lyra-state-bar: color-mix(in srgb, currentColor 35%, transparent);
     --lyra-state-active: color-mix(in srgb, var(--lyra-primary) 16%, transparent);
     --lyra-nav-indicator: var(--lyra-primary);
-    --lyra-nav-active-ink: var(--lyra-link);
+    // Body text colour: on the tinted pill (and tinted tab bars) a link colour can fall below
+    // 4.5:1; bold text and the brand tint mark the current page.
+    --lyra-nav-active-ink: var(--lyra-ink);
 }
 
 // On a brand coloured header, a custom header colour or the transparent header over a hero,
