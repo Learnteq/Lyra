@@ -330,7 +330,7 @@ Keine externen Anfragen, kein Tracking. Schriften liegen im Theme. Gespeichert w
 2. Formeln nötig: MathJax auf dem eigenen Server ablegen und unter *Filter > MathJax > MathJax-URL* die eigene Adresse eintragen.
 3. Oder den CDN-Abruf in die Datenschutzerklärung aufnehmen.
 
-Steht MathJax zusätzlich als `<script>` unter *Darstellung > Zusätzliches HTML*, lädt es auf **jeder** Seite, auch ohne Formeln und schon auf der Anmeldeseite. Diesen Eintrag entfernen; der Filter lädt MathJax nur dort, wo Formeln stehen. Bewertung und Formulierung für die Datenschutzerklärung: QA-Bericht, Abschnitt "MathJax".
+Moodle 5.0.0 lädt MathJax auf **jeder** Seite, auch ohne Formeln und schon auf der Anmeldeseite. Neuere 5.0-Versionen laden es nur dort, wo Formeln stehen: Halten Sie Moodle auf der aktuellen Wartungsversion. Bewertung und Formulierung für die Datenschutzerklärung: QA-Bericht, Abschnitt "MathJax".
 
 ## 8. Cron einrichten (geplante Aufgaben)
 
