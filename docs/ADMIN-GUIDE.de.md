@@ -350,6 +350,28 @@ Moodle erledigt Aufgaben im Hintergrund über den Cron: Mitteilungen und E-Mails
 
 **Wenn ein Cron-Lauf abbricht:** Fehlen Moodle-Dateien (zum Beispiel nach einem unvollständigen Upload), bricht der Lauf mit einer Fehlermeldung ab. Dann den Moodle-Code vollständig neu hochladen (ohne `config.php` und ohne das Datenverzeichnis zu überschreiben).
 
+## 8a. Moodle aktualisieren (Wartungsversion)
+
+Moodle veröffentlicht etwa alle zwei Monate eine Wartungsversion mit Sicherheitskorrekturen (zum Beispiel 5.0.12). Installieren Sie sie zeitnah. Lyra bleibt dabei unverändert. Welche Version läuft, steht unter *Website-Administration > Mitteilungen*, ganz unten.
+
+**Vorher sichern** (beim Hoster oder per FTP und Datenbank-Werkzeug):
+1. die Datenbank (Export),
+2. das Moodle-Datenverzeichnis (`moodledata`, Pfad steht in `config.php` unter `dataroot`),
+3. den Moodle-Programmordner, mindestens `config.php` und die vier Lyra-Ordner: `theme/lyra`, `local/lyra`, `blocks/lyra`, `lib/editor/tiny/plugins/lyra`.
+
+**Aktualisieren:**
+1. *Website-Administration > Server > Wartungsmodus*: **Wartungsmodus aktivieren**.
+2. Die neueste Wartungsversion Ihrer Moodle-Version als ZIP von download.moodle.org laden (für Moodle 5.0 die Reihe "5.0.x") und auf dem eigenen Rechner entpacken.
+3. Auf dem Server den alten Moodle-Programmordner umbenennen (zum Beispiel `lms_alt`) und den neuen Ordner unter dem bisherigen Namen hochladen. Das Datenverzeichnis bleibt, wo es ist.
+4. Aus dem alten Ordner zurückkopieren: `config.php` und die vier Lyra-Ordner (Pfade siehe oben). Ohne die Lyra-Ordner meldet Moodle beim nächsten Schritt "fehlende Plugins".
+5. Im Browser *Website-Administration > Mitteilungen* öffnen und die Aktualisierung bestätigen.
+6. Wartungsmodus wieder ausschalten. Danach Startseite, Anmeldung, einen Kurs und *Server > Aufgaben > Geplante Aufgaben* prüfen.
+7. Läuft alles, den alten Ordner `lms_alt` löschen.
+
+**Zurück, falls etwas nicht klappt:** neuen Ordner wieder umbenennen, `lms_alt` zurückbenennen und die gesicherte Datenbank einspielen.
+
+Ein vollständig ersetzter Programmordner behebt auch fehlende Moodle-Dateien, zum Beispiel wenn der Cron mit einer Fehlermeldung über eine fehlende Datei abbricht (Abschnitt 8).
+
 ## 9. Häufige Fragen
 
 **Meine Farbänderung ist nicht sichtbar.** Prüfen Sie, ob der Browser die Seite neu geladen hat.
