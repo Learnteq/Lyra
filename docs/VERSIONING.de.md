@@ -19,6 +19,7 @@ Lyra nutzt semantische Versionsnummern: **MAJOR.MINOR.PATCH**, bei Vorabversione
 3. Keine Version wird zweimal veröffentlicht, keine Version wird übersprungen.
 4. Eine neue Version beginnt erst, wenn die laufende Vorabreihe abgeschlossen ist (erst `1.0.0`, dann `1.0.1` oder `1.1.0`).
 5. Release-Name, Reife und der oberste Abschnitt in `CHANGES.md` passen immer zusammen; alle vier Plugins haben dieselbe Versionsnummer.
+6. **Ein Release pro Woche.** Das Datum eines neuen Releases in `CHANGES.md` liegt mindestens 7 Tage nach dem vorherigen, und der Tag darf nicht vor diesem Datum veröffentlicht werden. Korrekturen innerhalb der Woche sammeln sich im Wochenzweig (`week/JJJJ-MM-TT`) und erscheinen mit dem nächsten Wochen-Release.
 
 ## Automatische Prüfung
 
@@ -29,4 +30,4 @@ Release type: pre-release (beta.7 to beta.8), after 1.0.0-beta.7
 OK: release 1.0.0-beta.8, version 2026111500
 ```
 
-Die Prüfung läuft in jedem Pull Request (CI) und beim Veröffentlichen eines Releases. Ein falscher Sprung, zum Beispiel `1.0.0` mit offenen Punkten im Release-Plan, lässt beide fehlschlagen.
+Die Prüfung läuft in jedem Pull Request (CI) und beim Veröffentlichen eines Releases. Ein falscher Sprung, zum Beispiel `1.0.0` mit offenen Punkten im Release-Plan, oder ein zweites Release in derselben Woche lässt beide fehlschlagen.

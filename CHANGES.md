@@ -1,6 +1,6 @@
 # Changes
 
-## 1.0.0-beta.9 (2026-11-15)
+## 1.0.0-beta.9 (2026-11-22)
 
 Corrections from the live check of beta.8, a screen reader simulation (accessibility tree as read by NVDA and VoiceOver) and a Safari check (CSS support of Safari 16.2 and later, iPhone and iPad views):
 
