@@ -82,7 +82,22 @@ if [ "$(heading 1)" = "$release" ] && [ -n "$prev" ]; then
     else
         echo "ERROR: $release skips a version after $prev"; fail=1
     fi
-    [ -n "$kind" ] && echo "Release type: $kind, after $prev"
+    # One release per week: the date of a new release is at least 7 days after the previous one.
+    date_of() { awk -v r="$1" 'index($0, "## " r " (") == 1 || index($0, "## [" r "] (") == 1 {
+        if (match($0, /\([0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\)/)) { print substr($0, RSTART + 1, 10); exit } }' CHANGES.md; }
+    d1=$(date_of "$release"); d0=$(date_of "$prev")
+    if [ -n "$d1" ] && [ -n "$d0" ]; then
+        days=$(( ($(date -ud "$d1" +%s) - $(date -ud "$d0" +%s)) / 86400 ))
+        if [ "$days" -lt 7 ]; then
+            echo "ERROR: one release per week: $release ($d1) is only $days days after $prev ($d0); earliest $(date -ud "$d0 +7 days" +%F)"; fail=1
+        fi
+    else
+        echo "ERROR: CHANGES.md headings need a date: ## $release (YYYY-MM-DD)"; fail=1
+    fi
+    [ -n "$kind" ] && [ $fail = 0 ] && echo "Release type: $kind, after $prev"
+fi
+if [ "${1:-}" != "" ] && [ -n "${d1:-}" ] && [ "$(date -u +%F)" \< "$d1" ]; then
+    echo "ERROR: $release is planned for $d1 (one release per week); publish it on or after that day"; fail=1
 fi
 if [ "${1:-}" != "" ] && [ "${1#v}" != "$release" ]; then
     echo "ERROR: tag $1 does not match release $release"; fail=1
