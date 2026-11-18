@@ -147,7 +147,6 @@
                     </div>
                 {{/hasblocks}}
             </div>
-            {{#lyra.greeting}}<p class="lyra-greeting"><span class="lyra-greeting__text">{{text}}</span> <span class="lyra-greeting__date">{{date}}</span></p>{{/lyra.greeting}}
             {{{ output.full_header }}}
             {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">
@@ -182,6 +181,7 @@
                         {{#lyra.regions.contenttop}}{{> theme_lyra/region }}{{/lyra.regions.contenttop}}
                         {{#lyra.builder}}
                         <div role="main">
+                            {{#needsheading}}<h1 class="visually-hidden">{{heading}}</h1>{{/needsheading}}
                             {{#above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}
                             {{{ output.lyra_main_content_token }}}
                             {{^above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}
@@ -198,7 +198,9 @@
         </div>
         {{#lyra.regions.bottom}}<div class="lyra-band lyra-band--bottom lyra-band--{{lyra.regions.bandwidth}}">{{> theme_lyra/region }}</div>{{/lyra.regions.bottom}}
         {{#lyra.footer}}{{> theme_lyra/footer }}{{/lyra.footer}}
+        {{#lyra.footer}}<aside class="lyra-helpfooter" aria-label="{{#str}}helpfooter, theme_lyra{{/str}}">{{/lyra.footer}}
         {{> theme_boost/footer }}
+        {{#lyra.footer}}</aside>{{/lyra.footer}}
     </div>
     {{{ output.standard_after_main_region_html }}}
 </div>

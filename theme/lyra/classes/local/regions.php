@@ -157,7 +157,11 @@ final class regions {
                 // Resolved here: {{#str}} in Mustache does not expand variables inside the string key.
                 'label' => get_string('region-' . $region, 'theme_lyra'),
                 'columns' => $columns,
-                'html' => $output->blocks($region, ['lyra-region', 'lyra-region--' . $key, 'lyra-cols-' . $columns], 'section'),
+                'html' => self::name_region(
+                    $output->blocks($region, ['lyra-region', 'lyra-region--' . $key, 'lyra-cols-' . $columns], 'section'),
+                    $region,
+                    get_string('region-' . $region, 'theme_lyra')
+                ),
                 'addblockbutton' => $editing ? $output->addblockbutton($region) : '',
                 'editing' => $editing,
             ];
@@ -166,5 +170,21 @@ final class regions {
             $context['bandwidth'] = get_config('theme_lyra', 'regionbandwidth') === 'full' ? 'full' : 'contained';
         }
         return $context ?: null;
+    }
+
+    /**
+     * Give a block region its own name instead of the generic "Blocks".
+     *
+     * Core labels every block region except the main and supplementary ones "Blocks", so screen
+     * readers would list several landmarks with the same name.
+     *
+     * @param string $html Block region HTML from core_renderer::blocks().
+     * @param string $region Region name.
+     * @param string $label Readable region name.
+     * @return string HTML.
+     */
+    public static function name_region(string $html, string $region, string $label): string {
+        $pattern = '~(<h2\b[^>]*\bid="' . preg_quote($region, '~') . '-block-region-heading"[^>]*>).*?(</h2>)~s';
+        return preg_replace_callback($pattern, fn($m) => $m[1] . s($label) . $m[2], $html, 1);
     }
 }
