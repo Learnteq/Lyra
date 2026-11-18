@@ -103,12 +103,21 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Page header; on course pages it is wrapped into the Lyra course hero.
+     * Page header with the dashboard greeting; on course pages it is wrapped into the Lyra course hero.
      *
      * @return string HTML.
      */
     public function full_header() {
         $header = parent::full_header();
+        $greeting = \theme_lyra\local\perks::greeting($this->page);
+        if ($greeting) {
+            // Inside the page header, so the greeting belongs to the banner landmark.
+            $html = $this->render_from_template('theme_lyra/greeting', $greeting);
+            $header = preg_replace_callback('/<header\b[^>]*>/i', fn($m) => $m[0] . $html, $header, 1, $count);
+            if (!$count) {
+                $header = $html . $header;
+            }
+        }
         if (!$this->show_course_hero()) {
             return $header;
         }

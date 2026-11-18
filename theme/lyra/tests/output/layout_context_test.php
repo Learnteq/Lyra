@@ -61,4 +61,34 @@ final class layout_context_test extends \advanced_testcase {
 
         $this->assertSame([], layout_context::unmark_home([], 'local-lyra-catalogue'), 'Works without navigation');
     }
+
+    /**
+     * Builder sections on the front page get a hidden main heading only when they have none.
+     */
+    public function test_builder_context_heading(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator()->get_plugin_generator('local_lyra');
+        $page = new \moodle_page();
+        $page->set_pagetype('site-index');
+        $page->set_pagelayout('frontpage');
+        $this->assertNull(layout_context::builder_context($page), 'No front page configured');
+
+        foreach (['<h2>Welcome</h2>' => true, '<h1 class="x">Welcome</h1>' => false] as $content => $needsheading) {
+            $lyrapage = $generator->create_page([
+                'title' => 'Home', 'slug' => 'home' . (int) $needsheading, 'pagetype' => 'frontpage', 'published' => 1,
+                'sections' => json_encode([['type' => 'richtext', 'settings' => ['content' => $content]]]),
+            ]);
+            set_config('frontpageid', $lyrapage->id, 'local_lyra');
+            \local_lyra\api::reset_frontpage_cache();
+            $context = layout_context::builder_context($page);
+            $this->assertStringContainsString('Welcome', $context['html']);
+            $this->assertSame($needsheading, $context['needsheading'], $content);
+            $this->assertSame(format_string(get_site()->fullname), $context['heading']);
+        }
+
+        $page = new \moodle_page();
+        $page->set_pagetype('course-view-topics');
+        $page->set_pagelayout('course');
+        $this->assertNull(layout_context::builder_context($page), 'Only on the front page');
+    }
 }

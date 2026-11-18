@@ -90,6 +90,11 @@
     padding-inline: 1rem;
 }
 
+// Inside the page header, which has its own padding.
+#page-header .lyra-greeting {
+    padding-inline: 0;
+}
+
 .lyra-greeting__text {
     font-family: var(--lyra-font-heading);
     font-size: var(--lyra-step-2);

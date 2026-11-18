@@ -724,7 +724,7 @@ html[data-lyra-builderpage] body #page.drawers {
     padding-inline: 0;
 }
 
-html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
+html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not([data-region="lyra-page"]) {
     display: none;
 }
 
