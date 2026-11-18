@@ -1376,6 +1376,7 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent) {
     color: var(--le-ink);
     border-color: var(--lyra-primary-line, var(--le-line));
     box-shadow: none;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
 }
 
@@ -1614,8 +1615,16 @@ html[data-lyra-motion="reduce"] .lyra-ticker__list[aria-hidden="true"] {
 
 .lyra-dialog__close-form {
     position: absolute;
-    inset-block-start: .75rem;
-    inset-inline-end: .75rem;
+    inset-block-start: .375rem;
+    inset-inline-end: .375rem;
+}
+
+/* Touch target (WCAG 2.5.8): the close button is 44 pixels, the cross stays small. */
+.lyra-dialog__close-form .btn-close {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    box-sizing: border-box;
+    background-position: center;
 }
 
 .lyra-dialog__title {

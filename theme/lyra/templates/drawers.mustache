@@ -180,9 +180,14 @@
                             </div>
                         {{/overflow}}
                         {{#lyra.regions.contenttop}}{{> theme_lyra/region }}{{/lyra.regions.contenttop}}
-                        {{#lyra.builder.above}}<div class="lyra-page" data-region="lyra-page">{{{lyra.builder.html}}}</div>{{/lyra.builder.above}}
-                        {{{ output.main_content }}}
-                        {{#lyra.builder}}{{^above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}{{/lyra.builder}}
+                        {{#lyra.builder}}
+                        <div role="main">
+                            {{#above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}
+                            {{{ output.lyra_main_content_token }}}
+                            {{^above}}<div class="lyra-page" data-region="lyra-page">{{{html}}}</div>{{/above}}
+                        </div>
+                        {{/lyra.builder}}
+                        {{^lyra.builder}}{{{ output.main_content }}}{{/lyra.builder}}
                         {{#lyra.regions.contentbottom}}{{> theme_lyra/region }}{{/lyra.regions.contentbottom}}
                         {{{ output.activity_navigation }}}
                         {{{ output.course_content_footer }}}

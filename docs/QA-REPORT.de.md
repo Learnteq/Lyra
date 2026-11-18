@@ -1,6 +1,22 @@
-# Qualitätsbericht Lyra 1.0.0-beta.8
+# Qualitätsbericht Lyra 1.0.0-beta.9
 
-Stand: 15. November 2026 (1.0.0-beta.8, Kandidat für 1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+Stand: 16. November 2026 (1.0.0-beta.9, Wochen-Release am 22. November 2026, Kandidat für 1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
+
+## Prüfung für 1.0.0-beta.9 (16. November 2026)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Live-Site mit beta.8 (Moodle 5.0.0) | 20 Seitenaufrufe mit zwei Testkonten, hell und dunkel: axe 0 Befunde, keine Unterstreichungen, keine JavaScript-Fehler; Ticker anhalten, fortsetzen und schließen sowie Hell/Dunkel-Schalter funktionieren |
+| Befund von Learnteq | Sprachauswahl im Fußbereich: aufgeklappte Liste hellgrau auf weiß. Behoben |
+| Screenreader (Simulation) | Barrierefreiheitsbaum (das, was NVDA und VoiceOver vorlesen) auf 9 Seiten der Live-Site für Gast, Lehrende und Lernende: Sprunglink zuerst, Bereiche benannt, Namen aller Bedienelemente, Zustand des Hell/Dunkel-Schalters. Behoben: Startseiten-Inhalte lagen außerhalb des Hauptbereichs; der Level-Link las seine Zahlen doppelt vor. Aus dem Moodle-Kern (in Boost gleich): eine unbenannte Navigation im Hauptmenü, die Überschrift "Blöcke" vor der Seitenüberschrift auf dem Dashboard |
+| Safari (Simulation) | CSS gegen Safari und iOS ab 16 geprüft (caniuse-Daten): Befund behoben (Unschärfe-Effekt ohne `-webkit-`-Präfix, betrifft Safari bis 17). Verschachteltes CSS nur aus dem Moodle-Kern. Mindestversion für die volle Darstellung: Safari 16.2 (`color-mix`) |
+| iPhone und iPad (Ansicht) | iPhone SE, iPhone 13 und iPad mini, hell und dunkel, 4 Seiten der Live-Site: kein seitliches Scrollen, keine JavaScript-Fehler. Behoben: Tippflächen unter 24 Pixel (Sprachmenü, "Nach oben", Schließen-Knopf von Popups, Link der Ankündigung) |
+| Barrierefreiheit (axe) | Moodle 5.3 und 5.0: je 10 Seiten hell und dunkel, 5.0 auch in Handybreite: 0 Befunde |
+| Tastatur | Moodle 5.3 und 5.0 ohne Befund |
+| PHPUnit (Moodle 5.3) | local_lyra 40, theme_lyra 51 Tests, alle grün |
+| Update-Weg | beta.8 (2026111500) auf beta.9 (2026111501) auf Moodle 5.0 mit echten Inhalten ohne Datenverlust |
+
+Grenzen der Simulation: Sie ersetzt keinen Test mit echtem Safari und echtem Screenreader. Beides ist für den BITV-Test nach 1.0.0 vorgesehen.
 
 ## Prüfung für 1.0.0-beta.8 (15. November 2026)
 
@@ -228,10 +244,10 @@ Soll MathJax gar keine Daten an Dritte senden, legt man es auf dem eigenen Serve
 
 ## Nicht geprüft oder offen
 
-- Safari (Firefox läuft in der CI; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in der Safari-Engine).
+- Safari in der echten Safari-Engine (simuliert, siehe Prüfung für beta.9; die QA-Skripte laufen mit `LYRA_QA_BROWSER=webkit` auch in WebKit).
 - KI-Schreibassistent mit einem echten Sprachmodell (Qualität der Vorschläge, Antwortzeiten); der technische Weg ist geprüft.
 - Katalog mit deutlich mehr als 10.000 Kursen (getestet bis 3000).
-- Prüfung mit Screenreader (NVDA, VoiceOver) und durch Menschen mit Behinderung (BITV-Test).
+- Bedienung mit echtem Screenreader (NVDA, VoiceOver; simuliert, siehe Prüfung für beta.9) und durch Menschen mit Behinderung (BITV-Test).
 
 ## Bekannte Moodle-Kernprobleme (in Boost identisch)
 

@@ -115,6 +115,11 @@ body.lyra {
     }
 }
 
+// Native controls (open select lists, date pickers, scrollbars) follow the colour mode.
+html[data-bs-theme="dark"] {
+    color-scheme: dark;
+}
+
 // Core dark mode underlines content links because its default link colour is too close to the
 // text colour. Lyra guarantees the G183 contrast instead, so the token decides.
 html[data-bs-theme="dark"] body.lyra {
