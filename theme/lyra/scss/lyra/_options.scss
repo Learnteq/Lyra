@@ -51,6 +51,7 @@ html[data-lyra-layout="full"] {
 
 html[data-lyra-headerstyle="glass"] .lyra-header {
     background-color: rgba(var(--lyra-surface-rgb), .72) !important; // stylelint-disable-line declaration-no-important
+    -webkit-backdrop-filter: saturate(1.6) blur(20px);
     backdrop-filter: saturate(1.6) blur(20px);
 }
 
@@ -64,6 +65,7 @@ html[data-lyra-headerstyle="dark"] .lyra-header {
     --bs-body-color: #fff;
     --bs-btn-color: #fff;
     border-color: transparent;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
     color: #fff;
 }
@@ -108,6 +110,13 @@ html[data-bs-theme="dark"][data-lyra-headerstyle="dark"] .lyra-header {
 }
 
 // Announcement bar.
+// Touch target (WCAG 2.5.8).
+.lyra-announcement__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+}
+
 .lyra-announcement {
     --lyra-announcement-bg: var(--lyra-primary);
     --lyra-announcement-ink: var(--lyra-on-primary);

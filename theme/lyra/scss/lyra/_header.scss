@@ -9,6 +9,7 @@
     background-color: rgba(var(--lyra-surface-rgb), .9) !important; // stylelint-disable-line declaration-no-important
     border-block-end: 1px solid var(--lyra-line);
     box-shadow: none;
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
     backdrop-filter: saturate(1.4) blur(14px);
     transition:
         transform var(--lyra-duration-3) var(--lyra-ease),
@@ -94,6 +95,7 @@ html[data-lyra-header="transparent"][data-lyra-hero]:not(.lyra-scrolled) {
         --bs-navbar-brand-hover-color: #fff;
         background-color: transparent !important; // stylelint-disable-line declaration-no-important
         border-color: transparent;
+        -webkit-backdrop-filter: none;
         backdrop-filter: none;
         --bs-btn-color: #fff;
         --bs-nav-link-color: #fff;
@@ -141,4 +143,11 @@ html.lyra-header-hidden .lyra-header[data-sticky="smart"] {
     .lyra-header__tools .editmode-switch-form {
         display: none !important; // stylelint-disable-line declaration-no-important
     }
+}
+
+// Touch target (WCAG 2.5.8): the language menu toggle is a plain text link in core.
+.lyra-header__tools .langmenu .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
 }

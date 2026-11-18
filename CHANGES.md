@@ -1,5 +1,16 @@
 # Changes
 
+## 1.0.0-beta.9 (2026-11-22)
+
+Corrections from the live check of beta.8, a screen reader simulation (accessibility tree as read by NVDA and VoiceOver) and a Safari check (CSS support of Safari 16.2 and later, iPhone and iPad views):
+
+- Footer language menu: the open list showed light grey text on white. The options now use the page colours; in dark mode native controls (open lists, date pickers, scrollbars) are dark too.
+- Screen readers: on the front page the Builder sections are inside the main landmark, so "skip to main content" and landmark navigation reach them.
+- Screen readers: the level chip in the header no longer reads its numbers twice ("1 10 Level 1 ...").
+- Safari up to version 17: the frosted glass header, login card and overlays keep their blur (prefixed backdrop filter).
+- Touch targets (WCAG 2.5.8): language menu in the header, "Back to top" in the footer, the close button of popups and the announcement link are at least 24 pixels high, most 44.
+- Release types are checked automatically (docs/VERSIONING.de.md): pre-releases count up, a stable release is blocked while the release plan has open items.
+
 ## 1.0.0-beta.8 (2026-11-15)
 
 Release candidate for 1.0.0. Checked on test sites with Moodle 5.3 (the Moodle 5.0 line also on the live site): PHPUnit, the full CI matrix (all supported Moodle versions, PostgreSQL, MariaDB, MySQL, Chrome and Firefox), axe in light and dark mode on desktop and phone, keyboard tests and the update path from beta.7. Corrections since 1.0.0-beta.7:

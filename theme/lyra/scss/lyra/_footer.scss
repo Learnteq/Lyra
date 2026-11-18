@@ -162,6 +162,14 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
     gap: .5rem 1.25rem;
 }
 
+// Touch target (WCAG 2.5.8).
+.lyra-sitefooter__totop {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-block-size: 2.75rem;
+}
+
 .lyra-sitefooter__lang .singleselect {
     margin: 0;
 }
@@ -170,6 +178,13 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
     background-color: transparent;
     color: var(--lyra-footer-ink);
     border-color: var(--lyra-footer-line);
+}
+
+// The open list is drawn by the browser on its own surface: give the options the page
+// colours instead of the light footer ink (light grey on white otherwise).
+.lyra .lyra-sitefooter .form-select option {
+    background-color: var(--lyra-surface);
+    color: var(--lyra-ink);
 }
 
 .lyra-social {

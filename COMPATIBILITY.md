@@ -1,6 +1,6 @@
 # Compatibility
 
-Status: 1.0.0-beta.8 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-15.
+Status: 1.0.0-beta.9 (theme_lyra, local_lyra, block_lyra, tiny_lyra), 2026-11-22.
 
 ## Supported platforms and test matrix
 
