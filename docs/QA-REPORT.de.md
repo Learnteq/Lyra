@@ -18,6 +18,17 @@ Stand: 16. November 2026 (1.0.0-beta.9, Wochen-Release am 22. November 2026, Kan
 
 Grenzen der Simulation: Sie ersetzt keinen Test mit echtem Safari und echtem Screenreader. Beides ist für den BITV-Test nach 1.0.0 vorgesehen.
 
+**Nachprüfung vor dem Release (18. November 2026):**
+
+| Prüfung | Ergebnis |
+|---|---|
+| axe mit erweiterten Regeln (Best Practices), Gast, Lernende und Lehrende, Moodle 5.0 und 5.3 | Befunde aus Lyra behoben: Fußbereich ohne Landmark, doppelte Fußzeilen-Landmark, Begrüßung und Kurs-Kopf außerhalb jedes Bereichs, drei Blockbereiche mit dem Namen "Blöcke". Übrig nur Moodle-Kern (Überschriften-Reihenfolge in der Kursliste, Kopf der Kursindex-Leiste), in Boost gleich |
+| Regression im Wochenzweig, vor dem Release gefunden | Startseite im Modus "ersetzen": Die in den Hauptbereich verschobenen Abschnitte waren unsichtbar (CSS-Regel für die ausgeblendeten Moodle-Inhalte). Behoben, neuer Behat-Test für beide Modi und ein Unit-Test |
+| Fußbereich | Am Seitenende verdeckte der Hilfe-Knopf von Moodle auf breiten Bildschirmen die Sprachauswahl (auch live). Behoben |
+| Lighthouse (Moodle 5.3) | Startseite und Katalog: Barrierefreiheit, Best Practices und SEO je 100. Anmeldeseite: SEO 50, weil Moodle sie absichtlich für Suchmaschinen sperrt |
+| Größe | Lyra-Anteil am Stylesheet rund 75 KB (+7 % gegenüber Boost); der Rest ist Moodle-Kern |
+| PHPUnit | Moodle 5.3: theme_lyra 53, local_lyra 40, block_lyra 1, tiny_lyra 1; Moodle 5.0: theme_lyra 53, local_lyra 40, block_lyra 1, tiny_lyra 1; alle grün |
+
 ## Prüfung für 1.0.0-beta.8 (15. November 2026)
 
 | Prüfung | Ergebnis |
