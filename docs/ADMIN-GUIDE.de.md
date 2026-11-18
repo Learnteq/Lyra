@@ -350,11 +350,12 @@ Moodle erledigt Aufgaben im Hintergrund über den Cron: Mitteilungen und E-Mails
 
 **Wenn ein Cron-Lauf abbricht:** Fehlen Moodle-Dateien (zum Beispiel nach einem unvollständigen Upload), bricht der Lauf mit einer Fehlermeldung ab. Dann den Moodle-Code vollständig neu hochladen (ohne `config.php` und ohne das Datenverzeichnis zu überschreiben).
 
-**Sonderfall Moodle 5.0.0: Cron bricht wegen `post_install` ab.** Meldet der Cron-Lauf eine fehlende Klasse `tool_installaddon\task\post_install`, wartet in der Datenbank eine Aufgabe, deren Datei es erst ab einer späteren 5.0-Version gibt. Ohne Moodle-Update hilft die einzelne Datei aus Moodle 5.0.11 (Paket `moodle-5.0-cron-fix-post_install.zip`, unverändert aus dem Moodle-Kern, GPL):
+**Sonderfall Moodle 5.0.0: Cron bricht wegen `post_install` ab.** Meldet der Cron-Lauf eine fehlende Klasse `tool_installaddon\task\post_install`, wartet in der Datenbank eine Aufgabe, deren Datei es erst ab einer späteren 5.0-Version gibt. Ohne Moodle-Update hilft die einzelne Datei `post_install.php` aus Moodle 5.0.11 (unverändert aus dem Moodle-Kern, GPL). Sie ist **kein Plugin**: Der Plugin-Installer von Moodle lehnt sie mit "Die Datei version.php wurde nicht gefunden" ab. Sie wird per FTP oder mit dem Dateimanager des Hosters hochgeladen:
 
-1. ZIP auf dem eigenen Rechner entpacken.
-2. Den Ordner `admin` per FTP in den Moodle-Programmordner hochladen; es kommt nur die Datei `admin/tool/installaddon/classes/task/post_install.php` hinzu, nichts wird überschrieben.
-3. Nach dem nächsten Cron-Lauf unter *Server > Aufgaben > Ad-hoc-Aufgaben* prüfen: Die Aufgabe `post_install` ist verschwunden.
+1. Im Moodle-Programmordner zum Ordner `admin/tool/installaddon/classes/` gehen.
+2. Dort den Ordner `task` anlegen, falls er fehlt.
+3. `post_install.php` in diesen Ordner hochladen. Der vollständige Pfad lautet `admin/tool/installaddon/classes/task/post_install.php`; es wird nichts überschrieben.
+4. Nach dem nächsten Cron-Lauf unter *Server > Aufgaben > Ad-hoc-Aufgaben* prüfen: Die Aufgabe `post_install` ist verschwunden.
 
 Die Aufgabe setzt nur eine Einstellung für die Aktivitätenauswahl und hat keine weitere Wirkung.
 
