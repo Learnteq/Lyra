@@ -80,6 +80,7 @@
                 {{#summary}}<p class="lyra-catcard__summary">{{summary}}</p>{{/summary}}
                 {{#hasfields}}<dl class="lyra-catcard__fields">{{#fields}}<div><dt>{{name}}</dt><dd>{{value}}</dd></div>{{/fields}}</dl>{{/hasfields}}
                 <p class="lyra-catcard__meta">
+                    {{#hidden}}<span class="lyra-chip lyra-chip--hidden">{{#str}}hiddenfromstudents{{/str}}</span>{{/hidden}}
                     {{#enrolled}}<span class="lyra-chip lyra-chip--yes">{{#str}}catalogue_enrolled, local_lyra{{/str}}</span>{{/enrolled}}
                     {{^enrolled}}
                         {{#price}}<span class="lyra-chip">{{price}}</span>{{/price}}

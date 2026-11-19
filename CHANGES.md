@@ -23,6 +23,7 @@ Corrections from the live check of beta.8, a screen reader simulation (accessibi
 - "My progress": five or six key figures fill even rows (3 + 3 instead of 4 + 2).
 - Phones: Moodle's help footer below the Lyra footer is a quiet sub line with room for the help button.
 - Screen readers: user pictures next to a name no longer repeat the name.
+- Catalogue for administrators: courses hidden from learners carry the label "Hidden from students" and a muted image instead of faded text (text contrast below 4.5:1).
 
 ## 1.0.0-beta.8+moodle50 (2026-11-15)
 
