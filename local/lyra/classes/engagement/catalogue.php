@@ -274,11 +274,11 @@ final class catalogue {
         $image = \core_course\external\course_summary_exporter::get_course_image($course);
         $access = self::access((int) $course->id);
         $category = \core_course_category::get($course->category, IGNORE_MISSING, true);
-        $summary = $course->has_summary() ? shorten_text(html_to_text(format_text(
+        $summary = $course->has_summary() ? \local_lyra\local\text::excerpt(format_text(
             $course->summary,
             $course->summaryformat,
             ['context' => $context]
-        ), 0, false), 170) : '';
+        ), 170) : '';
         $teachers = [];
         foreach (array_slice($course->get_course_contacts(), 0, 2) as $contact) {
             $teachers[] = $contact['username'];

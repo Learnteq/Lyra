@@ -109,8 +109,8 @@ class coursegrid extends base {
             $image = \core_course\external\course_summary_exporter::get_course_image($course);
             $summary = '';
             if ($this->settings['showsummary'] && $course->has_summary()) {
-                $summary = shorten_text(
-                    html_to_text(format_text($course->summary, $course->summaryformat, ['context' => $context]), 0, false),
+                $summary = \local_lyra\local\text::excerpt(
+                    format_text($course->summary, $course->summaryformat, ['context' => $context]),
                     160
                 );
             }

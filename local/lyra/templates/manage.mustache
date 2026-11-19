@@ -24,7 +24,7 @@
         "haspages": true, "newurl": "#", "importurl": "#", "settingsurl": "#",
         "pages": [{"title": "Home", "slug": "home", "viewurl": "#", "type": "Front page", "published": true,
             "visible": true, "isfrontpage": true, "modified": "5/11/26",
-            "actions": [{"url": "#", "label": "Edit"}]}]
+            "primaryaction": {"url": "#", "label": "Edit"}, "moreactions": [{"url": "#", "label": "Delete", "danger": true}], "actionslabel": "Actions for Home"}]
     }
 }}
 <div class="lyra-manage">
@@ -56,10 +56,18 @@
                                 {{^visible}}<span class="badge text-bg-warning">{{#str}}hidden, local_lyra{{/str}}</span>{{/visible}}
                             </td>
                             <td>{{modified}}</td>
-                            <td>
-                                <ul class="list-inline mb-0">
-                                    {{#actions}}<li class="list-inline-item"><a href="{{url}}">{{label}}</a></li>{{/actions}}
-                                </ul>
+                            <td class="text-nowrap">
+                                <div class="lyra-rowactions">
+                                    {{#primaryaction}}<a class="btn btn-sm btn-secondary" href="{{url}}">{{label}}</a>{{/primaryaction}}
+                                    <div class="dropdown">
+                                        <button type="button" class="btn btn-sm btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{actionslabel}}" title="{{#str}}moreactions{{/str}}">
+                                            {{#pix}}i/moremenu, core{{/pix}}
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            {{#moreactions}}<li><a class="dropdown-item{{#danger}} text-danger{{/danger}}" href="{{url}}">{{label}}</a></li>{{/moreactions}}
+                                        </ul>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     {{/pages}}

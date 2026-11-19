@@ -213,7 +213,8 @@
 
 .lyra-hero__search {
     display: flex;
-    gap: .5rem;
+    align-items: center;
+    gap: .25rem;
     margin-block-start: 1.75rem;
     max-inline-size: 36rem;
 }
@@ -221,6 +222,62 @@
 .lyra-hero__search .form-control {
     flex: 1 1 auto;
     min-inline-size: 0;
+}
+
+/* One field with the button inside: more room for the placeholder on phones, one focus ring around
+   both. Only with the Lyra theme tokens; other themes keep the field and button side by side. */
+.lyra .lyra-hero__search {
+    padding: .3125rem;
+    background-color: var(--lyra-field-bg, var(--bs-body-bg));
+    border: 1px solid var(--lyra-field-border, var(--bs-border-color));
+    border-radius: calc(var(--lyra-radius-field, .5rem) + .3125rem);
+    box-shadow: var(--lyra-shadow-1, none);
+}
+
+.lyra .lyra-hero__search:focus-within {
+    border-color: var(--lyra-primary);
+    outline: 2px solid var(--lyra-focus, var(--lyra-primary));
+    outline-offset: 2px;
+}
+
+.lyra .lyra-hero__search .form-control {
+    padding-inline: .75rem;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.lyra .lyra-hero__search .form-control:focus,
+.lyra .lyra-hero__search .form-control:focus-visible {
+    border-color: transparent;
+    outline: 0;
+    box-shadow: none;
+}
+
+.lyra .lyra-hero__search .btn {
+    flex: none;
+    border-radius: var(--lyra-radius-field, .5rem);
+}
+
+/* Phones: only the magnifier is visible, the word stays for screen readers. */
+@media (max-width: 575.98px) {
+    .lyra .lyra-hero__search .btn {
+        padding-inline: .875rem;
+    }
+
+    .lyra .lyra-hero__search .btn .icon {
+        display: inline-block;
+        margin: 0;
+    }
+
+    .lyra .lyra-hero__searchlabel {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 .lyra-variant--centered .lyra-hero {
@@ -1363,11 +1420,11 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
     overflow: hidden;
 }
 
-/* Phones: the page has no side margins there; the rounded bar keeps a little room to the edges. */
-@media (max-width: 767.98px) {
-    .lyra-ticker {
-        margin-inline: .75rem;
-    }
+/* The rounded bar floats: it keeps room to the window edges also on pages without side margins
+   (phones, full width Builder pages, the dashboard). */
+.lyra-ticker {
+    --lyra-ticker-inset: clamp(.75rem, 1.5vw, 1.25rem);
+    margin-inline: var(--lyra-ticker-inset);
 }
 
 /* Subtle: a translucent tint of the brand colour with a fine frame. */
@@ -3152,6 +3209,12 @@ body.lyra-editorpage #region-main {
     list-style: none;
 }
 
+/* User picture next to the name it shows: hidden from screen readers, the name follows. */
+.lyra-picture {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
 .lyra-coursepage__teachers li {
     display: flex;
     align-items: center;
@@ -3241,4 +3304,11 @@ body.lyra-editorpage #region-main {
     padding: 1rem;
     border-radius: var(--lyra-radius-s, .5rem);
     background-color: var(--le-surface-2);
+}
+
+/* Builder page list: edit button and a menu with the other actions. */
+.lyra-rowactions {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
 }
