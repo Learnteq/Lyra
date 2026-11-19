@@ -14,6 +14,15 @@ Corrections from the live check of beta.8, a screen reader simulation (accessibi
 - Front page: a hidden main heading with the site name when the Builder sections have none (Moodle hides the page heading on the front page).
 - Footer: on wide screens the last row keeps clear of Moodle's help button, which covered the language menu at the end of the page.
 - Tests: Behat scenario for the front page in both modes (sections visible and inside the main landmark), unit tests for the hidden heading and the region names.
+- Fix: the course information page showed the course name under "Teachers" instead of the teachers (the card's teacher text won over the list). Behat check.
+- Course cards (catalogue and course grid): the short description no longer shows Markdown bullets; list items are joined with a middle dot.
+- Course information page: the completion fact reads "Enabled" instead of repeating its label; the fact tiles take one row each on phones.
+- Builder page list: "Edit" as a button, the other actions in a menu (delete last, in red) instead of seven links per row.
+- Hero search: one field with the search button inside and one focus ring around both; on phones the button shows a magnifier, the word stays for screen readers.
+- The news ticker keeps room to the window edges on full width pages.
+- "My progress": five or six key figures fill even rows (3 + 3 instead of 4 + 2).
+- Phones: Moodle's help footer below the Lyra footer is a quiet sub line with room for the help button.
+- Screen readers: user pictures next to a name no longer repeat the name.
 
 ## 1.0.0-beta.8+moodle50 (2026-11-15)
 

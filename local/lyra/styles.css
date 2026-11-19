@@ -3123,7 +3123,8 @@ body.lyra-editorpage #region-main {
 
 .lyra-coursepage__facts {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    /* Two tiles next to each other on wide screens, one per row on phones. */
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); /* stylelint-disable-line csstree/validator */
     gap: .75rem;
     margin: 1.5rem 0 0;
 }
