@@ -129,7 +129,7 @@ Verfügbare Sections: Hero (mit Kurssuche), Text, Bild und Text, Vorteile, Kurs-
 1. Legen Sie eine Seite vom Typ **Startseite** an (zum Beispiel mit der Vorlage "Learnteq: Startseite") und veröffentlichen Sie sie.
 2. Öffnen Sie *Lyra Builder > Einstellungen*. Wählen Sie bei **Startseite** Ihre Seite.
 3. **Modus der Startseite:** "Ersetzen" blendet Neuigkeiten und Kursliste der Moodle-Startseite aus; "Über den Inhalten der Moodle-Startseite" zeigt Ihre Seite darüber.
-4. Ab Moodle 5.3: Unter *Darstellung > Navigation* muss "Startseite aktivieren" eingeschaltet sein. Sonst schickt Moodle nicht angemeldete Personen direkt zur Anmeldung.
+4. Ab Moodle 5.2: Unter *Darstellung > Navigation* muss "Startseite aktivieren" eingeschaltet sein. Neue Sites starten mit ausgeschalteter Startseite; dann schickt Moodle nicht angemeldete Personen direkt zur Anmeldung und Angemeldete zum Dashboard. Ist eine Lyra-Startseite eingerichtet und die Moodle-Startseite aus, zeigt die Seitenliste des Builders einen Hinweis mit Link zur Einstellung. Moodle 5.0 hat diese Einstellung nicht.
 
 **Startseiten nach Rolle:** Zeigen Sie unterschiedlichen Personen unterschiedliche Startseiten, zum Beispiel Lernenden ihre nächsten Schritte und Lehrenden ihre Werkzeuge.
 
