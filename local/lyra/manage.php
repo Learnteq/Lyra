@@ -159,7 +159,14 @@ foreach (page_manager::get_all() as $page) {
         'visible' => (bool) $page->visible,
         'isfrontpage' => in_array((int) $page->id, $frontpageids, true),
         'modified' => userdate($page->timemodified, get_string('strftimedatetimeshort', 'langconfig')),
-        'actions' => array_map(static fn($a) => ['url' => $a['url']->out(false), 'label' => $a['label']], $actions),
+        // The first action (edit) is a button; the others sit in a menu, delete last and marked.
+        'primaryaction' => ['url' => $actions[0]['url']->out(false), 'label' => $actions[0]['label']],
+        'moreactions' => array_map(static fn($a) => [
+            'url' => $a['url']->out(false),
+            'label' => $a['label'],
+            'danger' => $a['label'] === get_string('delete'),
+        ], array_slice($actions, 1)),
+        'actionslabel' => get_string('actionsfor', 'core', format_string($page->title)),
     ];
 }
 

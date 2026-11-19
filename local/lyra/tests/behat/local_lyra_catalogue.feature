@@ -17,9 +17,11 @@ Feature: Lyra course catalogue and course information page
     And the following "users" exist:
       | username | firstname | lastname |
       | learner  | Lea       | Learner  |
+      | mira     | Mira      | Albers   |
     And the following "course enrolments" exist:
-      | user    | course | role    |
-      | learner | DL1    | student |
+      | user    | course | role           |
+      | learner | DL1    | student        |
+      | mira    | DL1    | editingteacher |
 
   Scenario: Search and filter the catalogue
     When I visit "/local/lyra/catalogue.php"
@@ -39,3 +41,8 @@ Feature: Lyra course catalogue and course information page
     And I log in as "learner"
     And I visit the course info page of "Data literacy basics" for Lyra
     And I should see "Open the course" in the ".lyra-coursepage__box" "css_element"
+
+  Scenario: The course information page lists the teachers
+    When I visit the course info page of "Data literacy basics" for Lyra
+    Then I should see "Mira Albers" in the ".lyra-coursepage__teachers" "css_element"
+    And I should not see "Data literacy basics" in the ".lyra-coursepage__teachers" "css_element"
