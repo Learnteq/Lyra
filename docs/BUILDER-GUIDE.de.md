@@ -50,7 +50,7 @@ Tipp: Wenn ein Redaktionsteam Seiten vorbereiten, aber nicht selbst veröffentli
 ![Seitenliste mit Schaltfläche Neue Seite und Aktionen](images/builder/01-seiten.png)
 
 1. Öffnen Sie *Website-Administration > Darstellung > Lyra Builder > Seiten*. Klicken Sie auf **Neue Seite** (1).
-2. In der Liste finden Sie bei jeder Seite die **Aktionen** (2): Bearbeiten, Veröffentlichen, Einstellungen, Revisionen, Duplizieren, Exportieren, Löschen. Bei Seiten mit Formular kommt **Einsendungen** dazu.
+2. In der Liste finden Sie bei jeder Seite die **Aktionen** (2): die Schaltfläche **Bearbeiten** und daneben das Menü **...** mit Veröffentlichen, Einstellungen, Revisionen, Duplizieren, Exportieren und Löschen. Bei Seiten mit Formular steht dort auch **Einsendungen**.
 
 ![Formular Neue Seite](images/builder/02-neue-seite.png)
 
