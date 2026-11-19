@@ -229,6 +229,16 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
     background-color: transparent !important; // stylelint-disable-line declaration-no-important
 }
 
+// Phones: Moodle shows the help footer content (login info, data retention, "Powered by") inline
+// below the page. Below the Lyra footer it is a quiet sub line, with room for the help button.
+@media (max-width: 767.98px) {
+    .lyra-helpfooter .footer-content-popover {
+        padding-block: .75rem 4.5rem;
+        font-size: var(--lyra-step-n1);
+        color: var(--lyra-ink-muted);
+    }
+}
+
 // Help button (bottom right) and its popover with support links, login info and privacy links.
 // Boost draws a flat grey 32 px circle and a popover with near black, underlined links, which
 // were invisible in dark mode. Lyra uses its surfaces, a 44 px target and menu style rows.
