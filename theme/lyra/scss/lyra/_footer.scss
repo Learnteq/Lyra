@@ -237,6 +237,13 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
         font-size: var(--lyra-step-n1);
         color: var(--lyra-ink-muted);
     }
+
+    // Links stand out without colour (bold) and keep a 24 pixel target (WCAG 2.5.8).
+    .lyra-helpfooter .footer-content-popover a {
+        display: inline-block;
+        padding-block: .25rem;
+        font-weight: 600;
+    }
 }
 
 // Help button (bottom right) and its popover with support links, login info and privacy links.

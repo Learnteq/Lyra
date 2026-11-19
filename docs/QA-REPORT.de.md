@@ -27,6 +27,7 @@ Grenzen der Simulation: Sie ersetzt keinen Test mit echtem Safari und echtem Scr
 | Fußbereich | Am Seitenende verdeckte der Hilfe-Knopf von Moodle auf breiten Bildschirmen die Sprachauswahl (auch live). Behoben |
 | Lighthouse (Moodle 5.3) | Startseite und Katalog: Barrierefreiheit, Best Practices und SEO je 100. Anmeldeseite: SEO 50, weil Moodle sie absichtlich für Suchmaschinen sperrt |
 | Größe | Lyra-Anteil am Stylesheet rund 75 KB (+7 % gegenüber Boost); der Rest ist Moodle-Kern |
+| Design-Durchgang (19. November 2026) | Ganzseitige Aufnahmen aller Hauptseiten hell, dunkel und Handy. Behoben: Lehrende auf der Kursinfo-Seite zeigten den Kurstitel (Fehler), Markdown-Sternchen in Kurzbeschreibungen, sieben Text-Links pro Zeile in der Builder-Liste (jetzt Knopf und Menü), abgeschnittener Platzhalter im Hero-Suchfeld auf dem Handy, Ticker am Fensterrand, Kennzahlen 4 + 2, Moodle-Fußzeile auf dem Handy, verborgene Kurse mit zu blassem Text in der Admin-Ansicht. axe danach auf allen geänderten Seiten (auch als Admin, Menü offen und geschlossen) ohne Befund |
 | PHPUnit | Moodle 5.3: theme_lyra 53, local_lyra 40, block_lyra 1, tiny_lyra 1; Moodle 5.0: theme_lyra 53, local_lyra 40, block_lyra 1, tiny_lyra 1; alle grün |
 
 ## Prüfung für 1.0.0-beta.8 (15. November 2026)

@@ -3027,8 +3027,15 @@ body.lyra-editorpage #region-main {
     box-shadow: var(--lyra-shadow-1, none);
 }
 
+/* Courses hidden from learners (only shown to people who may see them): a label and a muted image,
+   the text keeps its full contrast. */
 .lyra-catcard--hidden {
-    opacity: .7;
+    border-style: dashed;
+}
+
+.lyra-catcard--hidden .lyra-catcard__media {
+    filter: grayscale(1);
+    opacity: .55;
 }
 
 .lyra-catcard__media {
@@ -3316,5 +3323,15 @@ body.lyra-editorpage #region-main {
 .lyra-rowactions {
     display: inline-flex;
     align-items: center;
-    gap: .25rem;
+    gap: .5rem;
+}
+
+.lyra-rowactions .btn-icon {
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+}
+
+/* Destructive action: the emphasis colour of Bootstrap keeps 4.5:1 in light and dark mode. */
+.lyra-rowactions .lyra-rowactions__danger {
+    color: var(--bs-danger-text-emphasis);
 }
