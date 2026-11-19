@@ -18,7 +18,7 @@ Feature: Lyra front page with Builder sections
   Scenario Outline: Builder sections are visible and inside the main landmark
     Given the Lyra page "home" is the front page in "<mode>" mode
     And I log in as "learner"
-    When I am on site homepage
+    When I visit "/?redirect=0"
     Then I should see "Welcome to the academy"
     And "[role='main'] [data-region='lyra-page']" "css_element" should exist
     And "[role='main'] #maincontent" "css_element" should exist
