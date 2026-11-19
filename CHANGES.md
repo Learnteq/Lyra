@@ -24,7 +24,7 @@ Corrections from the live check of beta.8, a screen reader simulation (accessibi
 - Phones: Moodle's help footer below the Lyra footer is a quiet sub line with room for the help button.
 - Screen readers: user pictures next to a name no longer repeat the name.
 - Catalogue for administrators: courses hidden from learners carry the label "Hidden from students" and a muted image instead of faded text (text contrast below 4.5:1).
-- Moodle 5.3: with the course index or the block drawer open, the announcement, the news ticker and the block bands take the width of the content; they ran under the drawer, which Moodle 5.3 places next to the content (the ticker label was hidden).
+- Moodle 5.3: with the course index or the block drawer open, the announcement, the news ticker, the block bands and the footer content take the width of the content; they ran under the drawer, which Moodle 5.3 places next to the content (the ticker label was hidden).
 
 ## 1.0.0-beta.8 (2026-11-15)
 

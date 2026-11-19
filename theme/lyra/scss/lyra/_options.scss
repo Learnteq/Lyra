@@ -43,6 +43,11 @@ html[data-lyra-layout="boxed"] {
             max-inline-size: $course-content-maxwidth;
             margin-inline: auto;
         }
+
+        // The footer band stays full width; its content moves next to the drawer.
+        > .lyra-sitefooter .lyra-container {
+            max-inline-size: $course-content-maxwidth;
+        }
     }
 }
 
