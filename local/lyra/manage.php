@@ -171,6 +171,11 @@ foreach (page_manager::get_all() as $page) {
 }
 
 echo $OUTPUT->header();
+// Moodle 5.2 and later: new sites start with the Home page switched off; a Lyra front page would never show.
+if ($frontpageids && (int) ($CFG->branch ?? 0) >= 502 && empty($CFG->enablemyhome)) {
+    echo $OUTPUT->notification(get_string('frontpage_homedisabled', 'local_lyra',
+        (new moodle_url('/admin/settings.php', ['section' => 'navigation']))->out(false)), 'warning');
+}
 echo $OUTPUT->render_from_template('local_lyra/manage', [
     'pages' => $rows,
     'haspages' => !empty($rows),

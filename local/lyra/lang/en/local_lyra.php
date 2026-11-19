@@ -312,6 +312,7 @@ $string['frequency_always'] = 'On every visit';
 $string['frequency_daily'] = 'Once a day';
 $string['frequency_once'] = 'Once';
 $string['frequency_session'] = 'Once per session';
+$string['frontpage_homedisabled'] = 'Moodle\'s Home page is switched off, so the Lyra front page is not shown. New sites from Moodle 5.2 on start with it switched off. Switch on <a href="{$a}">Enable Home</a> under Appearance > Navigation.';
 $string['frontpage_none'] = 'None (Moodle front page)';
 $string['frontpageid'] = 'Front page';
 $string['frontpageid_desc'] = 'Lyra page shown on the site home. Only published pages are shown.';

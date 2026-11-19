@@ -26,6 +26,7 @@ Corrections from the live check of beta.8, a screen reader simulation (accessibi
 - Catalogue for administrators: courses hidden from learners carry the label "Hidden from students" and a muted image instead of faded text (text contrast below 4.5:1).
 - Moodle 5.3: with the course index or the block drawer open, the announcement, the news ticker, the block bands and the footer content take the width of the content; they ran under the drawer, which Moodle 5.3 places next to the content (the ticker label was hidden).
 - Moodle 5.3, dark mode: the activity description box in the activity header uses the Lyra surface instead of a near black grey.
+- Moodle 5.2 and later: the Builder page list warns administrators when a Lyra front page is set but Moodle's Home page is switched off ("Enable Home", off on new sites), with a link to the setting.
 
 ## 1.0.0-beta.8 (2026-11-15)
 

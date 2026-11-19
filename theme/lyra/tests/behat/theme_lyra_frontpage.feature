@@ -6,8 +6,9 @@ Feature: Lyra front page with Builder sections
 
   Background:
     Given the following config values are set as admin:
-      | theme      | lyra |
-      | forcelogin | 0    |
+      | theme        | lyra |
+      | forcelogin   | 0    |
+      | enablemyhome | 1    |
     And the following "local_lyra > pages" exist:
       | title | slug  | pagetype  | sections                                                                                  | published |
       | Home  | home  | frontpage | [{"type":"richtext","settings":{"content":"<h2>Welcome to the academy</h2>"}}]            | 1         |
