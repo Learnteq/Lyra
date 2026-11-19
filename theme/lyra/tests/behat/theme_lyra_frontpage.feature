@@ -11,9 +11,13 @@ Feature: Lyra front page with Builder sections
     And the following "local_lyra > pages" exist:
       | title | slug  | pagetype  | sections                                                                                  | published |
       | Home  | home  | frontpage | [{"type":"richtext","settings":{"content":"<h2>Welcome to the academy</h2>"}}]            | 1         |
+    And the following "users" exist:
+      | username | firstname | lastname |
+      | learner  | Lea       | Learner  |
 
   Scenario Outline: Builder sections are visible and inside the main landmark
     Given the Lyra page "home" is the front page in "<mode>" mode
+    And I log in as "learner"
     When I am on site homepage
     Then I should see "Welcome to the academy"
     And "[role='main'] [data-region='lyra-page']" "css_element" should exist
