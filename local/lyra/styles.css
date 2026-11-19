@@ -2010,6 +2010,11 @@ html[data-lyra-motion="reduce"] .lyra-confetti {
     list-style: none;
 }
 
+/* Five or six key figures: wider tiles, so the rows fill evenly (3 + 3 instead of 4 + 2). */
+.lyra-kpis:has(> :nth-child(5)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); /* stylelint-disable-line csstree/validator */
+}
+
 .lyra-kpi {
     display: grid;
     gap: .15rem;
