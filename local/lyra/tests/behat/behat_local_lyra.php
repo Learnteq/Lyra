@@ -37,4 +37,19 @@ class behat_local_lyra extends behat_base {
         $id = $DB->get_field('course', 'id', ['fullname' => $fullname], MUST_EXIST);
         $this->execute('behat_general::i_visit', [new moodle_url('/local/lyra/course.php', ['id' => $id])]);
     }
+
+    /**
+     * Use a Lyra page as the site front page.
+     *
+     * @Given /^the Lyra page "(?P<slug>(?:[^"]|\\")*)" is the front page in "(?P<mode>replace|above)" mode$/
+     * @param string $slug Page slug.
+     * @param string $mode Placement next to the core front page content.
+     */
+    public function the_lyra_page_is_the_front_page_in_mode(string $slug, string $mode): void {
+        global $DB;
+        $id = $DB->get_field('local_lyra_page', 'id', ['slug' => $slug], MUST_EXIST);
+        set_config('frontpageid', $id, 'local_lyra');
+        set_config('frontpagemode', $mode, 'local_lyra');
+        \local_lyra\api::reset_frontpage_cache();
+    }
 }

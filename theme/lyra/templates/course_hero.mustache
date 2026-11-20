@@ -35,7 +35,7 @@
         "continue": {"name": "Reading charts critically", "url": "#", "started": true}
     }
 }}
-<div class="lyra-coursehero{{#hasimage}} has-image{{/hasimage}}" data-region="lyra-coursehero">
+<section class="lyra-coursehero{{#hasimage}} has-image{{/hasimage}}" data-region="lyra-coursehero" aria-label="{{#str}}courseoverview, theme_lyra{{/str}}">
 <div class="lyra-coursehero__grid">
     <div class="lyra-coursehero__body">
         {{{header}}}
@@ -49,7 +49,7 @@
                     {{#teachers}}
                         <li>
                             <a href="{{url}}" class="lyra-person">
-                                {{{picture}}}
+                                <span class="lyra-picture" aria-hidden="true">{{{picture}}}</span>
                                 <span class="lyra-person__text">
                                     <span class="lyra-person__name">{{name}}</span>
                                     <span class="lyra-person__role">{{role}}</span>
@@ -88,4 +88,4 @@
         </div>
     {{/hasimage}}
 </div>
-</div>
+</section>

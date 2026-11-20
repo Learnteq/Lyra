@@ -50,7 +50,7 @@ Tipp: Wenn ein Redaktionsteam Seiten vorbereiten, aber nicht selbst veröffentli
 ![Seitenliste mit Schaltfläche Neue Seite und Aktionen](images/builder/01-seiten.png)
 
 1. Öffnen Sie *Website-Administration > Darstellung > Lyra Builder > Seiten*. Klicken Sie auf **Neue Seite** (1).
-2. In der Liste finden Sie bei jeder Seite die **Aktionen** (2): Bearbeiten, Veröffentlichen, Einstellungen, Revisionen, Duplizieren, Exportieren, Löschen. Bei Seiten mit Formular kommt **Einsendungen** dazu.
+2. In der Liste finden Sie bei jeder Seite die **Aktionen** (2): die Schaltfläche **Bearbeiten** und daneben das Menü **...** mit Veröffentlichen, Einstellungen, Revisionen, Duplizieren, Exportieren und Löschen. Bei Seiten mit Formular steht dort auch **Einsendungen**.
 
 ![Formular Neue Seite](images/builder/02-neue-seite.png)
 
@@ -129,7 +129,7 @@ Verfügbare Sections: Hero (mit Kurssuche), Text, Bild und Text, Vorteile, Kurs-
 1. Legen Sie eine Seite vom Typ **Startseite** an (zum Beispiel mit der Vorlage "Learnteq: Startseite") und veröffentlichen Sie sie.
 2. Öffnen Sie *Lyra Builder > Einstellungen*. Wählen Sie bei **Startseite** Ihre Seite.
 3. **Modus der Startseite:** "Ersetzen" blendet Neuigkeiten und Kursliste der Moodle-Startseite aus; "Über den Inhalten der Moodle-Startseite" zeigt Ihre Seite darüber.
-4. Ab Moodle 5.3: Unter *Darstellung > Navigation* muss "Startseite aktivieren" eingeschaltet sein. Sonst schickt Moodle nicht angemeldete Personen direkt zur Anmeldung.
+4. Ab Moodle 5.2: Unter *Darstellung > Navigation* muss "Startseite aktivieren" eingeschaltet sein. Neue Sites starten mit ausgeschalteter Startseite; dann schickt Moodle nicht angemeldete Personen direkt zur Anmeldung und Angemeldete zum Dashboard. Ist eine Lyra-Startseite eingerichtet und die Moodle-Startseite aus, zeigt die Seitenliste des Builders einen Hinweis mit Link zur Einstellung. Moodle 5.0 hat diese Einstellung nicht.
 
 **Startseiten nach Rolle:** Zeigen Sie unterschiedlichen Personen unterschiedliche Startseiten, zum Beispiel Lernenden ihre nächsten Schritte und Lehrenden ihre Werkzeuge.
 

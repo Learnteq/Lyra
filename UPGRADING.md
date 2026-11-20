@@ -15,6 +15,9 @@ Run this list for every new Moodle major release and for every Lyra release.
 - [ ] Check that the hooks listed in `COMPATIBILITY.md` still exist under `public/lib/classes/hook/output/` and keep their method names (`add_html`, `add_attribute`).
 - [ ] Check `theme_boost\colour_mode` (dark mode) for renamed settings or preferences.
 - [ ] Check `core\navigation\output\primary` and `core/primarymoremenu` (React primary navigation).
+- [ ] Check the drawer positions with a drawer open (course index, block drawer): Moodle 5.3 anchors open drawers next to the centred content (`$course-content-maxwidth`) instead of the window edge. Everything Lyra puts directly into `#page` (announcement, ticker, block bands, footer content) must stay clear of them; see `_options.scss`.
+- [ ] Check new site settings that hide pages Lyra builds on. Since Moodle 5.2 the Home page ("Enable Home", `enablemyhome`) is off on new sites, so a Lyra front page never shows there; the Builder page list warns about it. Behat sites are new sites: set such settings in the scenario.
+- [ ] Check the default home page in Behat: "I am on site homepage" may land on the dashboard; open `/?redirect=0` explicitly.
 
 ## 3. SCSS and tokens
 

@@ -114,4 +114,16 @@ final class regions_test extends \advanced_testcase {
         $this->assertContains('Help', $texts);
         $this->assertNotContains('Broken', $texts);
     }
+
+    /**
+     * Lyra block regions carry their own name, not the generic "Blocks".
+     */
+    public function test_name_region(): void {
+        $html = '<section id="block-region-lyra-top" aria-labelledby="lyra-top-block-region-heading">'
+            . '<h2 class="visually-hidden" id="lyra-top-block-region-heading">Blocks</h2><div>Blocks</div></section>';
+        $named = regions::name_region($html, 'lyra-top', 'Band <below> the header');
+        $this->assertStringContainsString('id="lyra-top-block-region-heading">Band &lt;below&gt; the header</h2>', $named);
+        $this->assertStringContainsString('<div>Blocks</div>', $named, 'Only the heading changes');
+        $this->assertSame($html, regions::name_region($html, 'lyra-below', 'Other'), 'Other regions stay unchanged');
+    }
 }
