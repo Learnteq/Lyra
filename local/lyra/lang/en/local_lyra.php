@@ -135,7 +135,7 @@ $string['courseinfopage_desc'] = 'Catalogue cards lead people who are not enroll
 $string['coursepage_about'] = 'About this course';
 $string['coursepage_activities'] = '{$a} activities';
 $string['coursepage_buy'] = 'Enrol for {$a}';
-$string['coursepage_completion'] = 'With completion tracking';
+$string['coursepage_completion'] = 'Enabled';
 $string['coursepage_enrol'] = 'Enrol now';
 $string['coursepage_guest'] = 'Look inside as guest';
 $string['coursepage_login'] = 'Log in';
@@ -312,6 +312,7 @@ $string['frequency_always'] = 'On every visit';
 $string['frequency_daily'] = 'Once a day';
 $string['frequency_once'] = 'Once';
 $string['frequency_session'] = 'Once per session';
+$string['frontpage_homedisabled'] = 'Moodle\'s Home page is switched off, so the Lyra front page is not shown. New sites from Moodle 5.2 on start with it switched off. Switch on <a href="{$a}">Enable Home</a> under Appearance > Navigation.';
 $string['frontpage_none'] = 'None (Moodle front page)';
 $string['frontpageid'] = 'Front page';
 $string['frontpageid_desc'] = 'Lyra page shown on the site home. Only published pages are shown.';

@@ -151,6 +151,14 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
     }
 }
 
+// Keep the last row clear of Moodle's fixed help button (bottom right, 44 pixels) when the
+// page is scrolled to the end; on phones the row wraps and the button sits below it.
+@media (min-width: 768px) {
+    .lyra-sitefooter__bottom {
+        padding-inline-end: 3.5rem;
+    }
+}
+
 .lyra-sitefooter__copyright {
     margin: 0;
     margin-inline-end: auto;
@@ -219,6 +227,23 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
 // The Boost help popover footer stays, but sits on the canvas.
 .lyra #page-footer {
     background-color: transparent !important; // stylelint-disable-line declaration-no-important
+}
+
+// Phones: Moodle shows the help footer content (login info, data retention, "Powered by") inline
+// below the page. Below the Lyra footer it is a quiet sub line, with room for the help button.
+@media (max-width: 767.98px) {
+    .lyra-helpfooter .footer-content-popover {
+        padding-block: .75rem 4.5rem;
+        font-size: var(--lyra-step-n1);
+        color: var(--lyra-ink-muted);
+    }
+
+    // Links stand out without colour (bold) and keep a 24 pixel target (WCAG 2.5.8).
+    .lyra-helpfooter .footer-content-popover a {
+        display: inline-block;
+        padding-block: .25rem;
+        font-weight: 600;
+    }
 }
 
 // Help button (bottom right) and its popover with support links, login info and privacy links.

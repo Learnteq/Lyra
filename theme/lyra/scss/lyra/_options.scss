@@ -29,6 +29,28 @@ html[data-lyra-layout="boxed"] {
     }
 }
 
+// Moodle 5.3 anchors open drawers to the edges of the centred content (main-inner) instead of
+// the window edges. The full width bars above the content (announcement, ticker, block bands)
+// would run under an open drawer: while a drawer is open they take the width of the content.
+@media (min-width: 992px) {
+    #page.drawers.show-drawer-left,
+    #page.drawers.show-drawer-right {
+        > .lyra-announcement,
+        > .lyra-ticker,
+        > .lyra-band {
+            box-sizing: border-box;
+            inline-size: 100%;
+            max-inline-size: $course-content-maxwidth;
+            margin-inline: auto;
+        }
+
+        // The footer band stays full width; its content moves next to the drawer.
+        > .lyra-sitefooter .lyra-container {
+            max-inline-size: $course-content-maxwidth;
+        }
+    }
+}
+
 html[data-lyra-layout="full"] {
     #page.drawers:not(.show-drawer-left):not(.show-drawer-right) .main-inner {
         max-inline-size: none;

@@ -402,6 +402,13 @@ html[data-bs-theme="dark"] .lyra.path-mod-assign {
     }
 }
 
+// Activity description and dates in the activity header (Moodle 5.3): Bootstrap's neutral grey,
+// near black in dark mode; Lyra's second surface keeps the brand tint.
+.lyra .activity-header .activity-details {
+    background-color: var(--lyra-surface-2);
+    border-radius: var(--lyra-radius-m);
+}
+
 // Round drawer toggles at the side of the page: a fixed light grey in Boost, which left
 // a light icon on a light circle in dark mode (WCAG 1.4.11).
 .lyra .drawer-toggles .drawer-toggler .btn {

@@ -138,7 +138,8 @@ $events = \local_lyra\engagement\config::enabled('events')
     : [];
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_lyra/coursepage', $card + [
+// The page values win over the card values: the card has 'teachers' as a comma separated string.
+echo $OUTPUT->render_from_template('local_lyra/coursepage', array_merge($card, [
     'description' => $element->has_summary()
         ? format_text($course->summary, $course->summaryformat, ['context' => $context, 'overflowdiv' => true]) : '',
     'teachers' => $teachers,
@@ -152,5 +153,5 @@ echo $OUTPUT->render_from_template('local_lyra/coursepage', $card + [
     'noenrol' => empty($actions),
     'events' => $events,
     'hasevents' => !empty($events),
-]);
+]));
 echo $OUTPUT->footer();

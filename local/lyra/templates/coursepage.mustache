@@ -72,7 +72,7 @@
             <section aria-labelledby="lyra-coursepage-teachers">
                 <h2 id="lyra-coursepage-teachers">{{#str}}coursepage_teachers, local_lyra{{/str}}</h2>
                 <ul class="lyra-coursepage__teachers">
-                    {{#teachers}}<li>{{{picture}}}<span><strong>{{name}}</strong><br><span class="text-body-secondary">{{role}}</span></span></li>{{/teachers}}
+                    {{#teachers}}<li><span class="lyra-picture" aria-hidden="true">{{{picture}}}</span><span><strong>{{name}}</strong><br><span class="text-body-secondary">{{role}}</span></span></li>{{/teachers}}
                 </ul>
             </section>
             {{/hasteachers}}

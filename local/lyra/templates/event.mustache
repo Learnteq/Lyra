@@ -84,7 +84,7 @@
             {{#groups}}
             <div class="lyra-attendees__group lyra-attendees__group--{{status}}">
                 <h4>{{label}} <span class="lyra-chip">{{count}}</span></h4>
-                {{#haspeople}}<ul class="list-unstyled">{{#people}}<li>{{{picture}}} {{name}}</li>{{/people}}</ul>{{/haspeople}}
+                {{#haspeople}}<ul class="list-unstyled">{{#people}}<li><span class="lyra-picture" aria-hidden="true">{{{picture}}}</span> {{name}}</li>{{/people}}</ul>{{/haspeople}}
             </div>
             {{/groups}}
         </div>

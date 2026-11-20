@@ -135,7 +135,7 @@ $string['courseinfopage_desc'] = 'Katalogkarten führen nicht eingeschriebene Pe
 $string['coursepage_about'] = 'Über diesen Kurs';
 $string['coursepage_activities'] = '{$a} Aktivitäten';
 $string['coursepage_buy'] = 'Für {$a} einschreiben';
-$string['coursepage_completion'] = 'Mit Abschlussverfolgung';
+$string['coursepage_completion'] = 'Aktiviert';
 $string['coursepage_enrol'] = 'Jetzt einschreiben';
 $string['coursepage_guest'] = 'Als Gast reinschauen';
 $string['coursepage_login'] = 'Anmelden';
@@ -312,6 +312,7 @@ $string['frequency_always'] = 'Bei jedem Aufruf';
 $string['frequency_daily'] = 'Einmal am Tag';
 $string['frequency_once'] = 'Einmal';
 $string['frequency_session'] = 'Einmal pro Sitzung';
+$string['frontpage_homedisabled'] = 'Die Moodle-Startseite ist ausgeschaltet, deshalb wird die Lyra-Startseite nicht angezeigt. Neue Sites ab Moodle 5.2 starten mit ausgeschalteter Startseite. Schalten Sie <a href="{$a}">Startseite aktivieren</a> unter Darstellung > Navigation ein.';
 $string['frontpage_none'] = 'Keine (Moodle-Startseite)';
 $string['frontpageid'] = 'Startseite';
 $string['frontpageid_desc'] = 'Lyra-Seite, die auf der Startseite der Website angezeigt wird. Es werden nur veröffentlichte Seiten gezeigt.';
