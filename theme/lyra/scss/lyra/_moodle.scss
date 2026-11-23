@@ -508,3 +508,8 @@ body.lyra.path-mod-assign [data-region="grading-actions-form"] {
         min-block-size: 24px;
     }
 }
+
+// Profile: Moodle sets the card headings as Bootstrap "lead" (weight 300), lighter than every other heading.
+.lyra .profile_tree .node_category h3.lead {
+    font-weight: 600;
+}
