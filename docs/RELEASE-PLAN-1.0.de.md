@@ -35,6 +35,17 @@ Stand: 15. November 2026, nach 1.0.0-beta.9 (Kandidat für 1.0.0). Ziel: eine Ve
 | S6 | Cron auf der Live-Site: Der Moodle-Cron läuft nicht automatisch, und eine Kerndatei fehlt (`admin/tool/installaddon/classes/task/post_install.php`), wodurch jeder Cron-Lauf am Ende abbricht. Moodle-Code vollständig neu hochladen und einen Cron-Job beim Hoster einrichten (jede Minute). Schritt für Schritt: Admin-Anleitung, Abschnitt 8. Ohne Moodle-Update: die fehlende Datei `post_install.php` einzeln per FTP hochladen, nicht über den Plugin-Installer (Abschnitt 8) | Learnteq | erledigt (18. November 2026): fehlende Datei per FTP ergänzt, Ad-hoc-Aufgabe abgearbeitet, Cron läuft |
 | S7 | Moodle-Kern der Live-Site aktualisieren: Dort läuft Moodle 5.0.0 (Dateien vom 13. April 2025) ohne die Sicherheitskorrekturen seither. Auf die aktuelle 5.0-Version (5.0.12) aktualisieren: Code vollständig ersetzen (config.php und Datenverzeichnis behalten), dann *Website-Administration > Benachrichtigungen* aufrufen. Erledigt zugleich S6 (fehlende Datei) und senkt das MathJax-Risiko (M7). Schritt für Schritt: Admin-Anleitung, Abschnitt 8a. Stand 15. November 2026: laut Learnteq vom Server nicht unterstützt. Ersatz: Cron-Datei einzeln (S6), MathJax vom eigenen Server oder Filter nur in Kursen mit Formeln; die Sicherheitskorrekturen seit April 2025 fehlen weiter, daher bleibt das Update empfohlen | Learnteq | 1 Std. |
 
+## 2a. Design-Befunde von Learnteq (aufgenommen am 23. November 2026, live mit beta.9)
+
+Noch nicht behoben. Vor der Behebung jeweils Ursache analysieren und nur die betroffenen Stellen ändern.
+
+| Nr. | Befund | Wo | Erste Einschätzung | Stand |
+|---|---|---|---|---|
+| D1 | Das Logo sieht komisch aus | Anmeldeseite, linke Bildfläche | Das Logo hat einen eigenen Verlaufshintergrund und wirkt auf dem Verlauf der Fläche wie ein Fremdkörper; es wirkt außerdem vergrößert und unscharf | offen |
+| D2 | Der Anmelden-Knopf hat ganz links eine blaue Linie | Anmeldeseite, Knopf "Log in" | Vermutlich passen Rahmen oder Hintergrund des Verlaufsknopfs am linken Rand nicht zusammen | offen |
+| D3 | Die Farben der Rückmeldungen sehen komisch aus | Anmeldeseite im Dark Mode: Hinweis auf fehlgeschlagene Anmeldungen, Fehlermeldung "Invalid login" | Dunkle Flächen mit grellem Text; die zweite Zeile im Hinweis ("Forgotten your username or password?") ist kaum lesbar, also möglicherweise auch ein Kontrastfehler | offen |
+| D4 | Der Fußbereich ist nicht über die ganze Breite | Seiten mit Fußbereich auf dem Desktop | Der dunkle Fußbereich hat links und rechts einen Rand statt bis zum Fensterrand zu reichen | offen |
+
 ## 3. Nach 1.0.0
 
 - BITV-Test durch eine Prüfstelle (Angebot einholen; Grundlage: QA-Bericht und Ergebnisse aus M5 und M6).
