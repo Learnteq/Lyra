@@ -2982,7 +2982,25 @@ body.lyra-editorpage #region-main {
 
 .lyra-catalogue__search {
     display: flex;
+    flex-wrap: wrap;
     gap: .5rem;
+}
+
+/* On narrow screens the button moves below the field (full width) instead of cutting off the placeholder. */
+.lyra-catalogue__search .form-control {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+}
+
+.lyra-catalogue__search .btn {
+    flex: 1 0 auto;
+    max-inline-size: 100%;
+}
+
+@media (min-width: 576px) {
+    .lyra-catalogue__search .btn {
+        flex-grow: 0;
+    }
 }
 
 .lyra-catalogue__selects {

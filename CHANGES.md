@@ -18,6 +18,8 @@ Planned as 1.0.0-beta.9.2+moodle50 (2026-12-06).
 - Pages of limited width (course page, activities, catalogue, profile): the announcement and ticker bars take the width of the content below them instead of running wider (builder pages such as the front page keep full width bars).
 - The narrowed announcement has rounded lower corners like the ticker card.
 - Profile: the card headings use weight 600 instead of the light Bootstrap "lead" style.
+- Course catalogue on phones: the search button moves below the field at full width (the placeholder was cut off).
+- Calendar legend: icon and text form a row; long names wrap next to the colour icon instead of below it.
 
 ## 1.0.0-beta.9.1+moodle50 (2026-11-29)
 
