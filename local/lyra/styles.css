@@ -3175,6 +3175,10 @@ body.lyra-editorpage #region-main {
     font-weight: 600;
 }
 
+.lyra-coursepage__about {
+    margin-block-start: 2rem;
+}
+
 .lyra-coursepage__box {
     overflow: hidden;
     border: 1px solid var(--lyra-card-border, var(--bs-border-color));

@@ -525,3 +525,21 @@ body.lyra.path-mod-assign [data-region="grading-actions-form"] {
         display: none;
     }
 }
+
+// Messaging page: the app was a square box with Bootstrap's light grey (bg-light, also in dark mode) inside the
+// rounded page card. It gets the card radius, the Lyra line colour and surfaces; section headers are tinted.
+.lyra .message-app.main {
+    overflow: hidden;
+    border-color: var(--lyra-line) !important; // stylelint-disable-line declaration-no-important
+    border-radius: var(--lyra-radius-card);
+    background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
+
+    .section.card,
+    .list-group-item {
+        background-color: var(--lyra-surface);
+    }
+
+    .card-header {
+        background-color: var(--lyra-surface-2);
+    }
+}

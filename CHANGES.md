@@ -22,6 +22,8 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Profile: the card headings use weight 600 instead of the light Bootstrap "lead" style.
 - Course catalogue on phones: the search button moves below the field at full width (the placeholder was cut off).
 - Calendar legend: icon and text form a row; long names wrap next to the colour icon instead of below it.
+- Course information page: the course description follows the facts in the first column, next to the enrolment box (there was a large gap below the facts).
+- Messaging page: the app has the card radius, the Lyra line colour and surfaces instead of a square box in Bootstrap light grey (also in dark mode); section headers are tinted.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 
