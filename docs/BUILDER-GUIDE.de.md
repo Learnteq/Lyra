@@ -93,6 +93,8 @@ Tastenkürzel: **Strg+S** speichert den Entwurf, **Strg+Z** macht rückgängig, 
 
 Verfügbare Sections: Hero (mit Kurssuche), Text, Bild und Text, Vorteile, Kurs-Grid (echte Kurse, auch als Karussell), Kategorie-Kacheln, Kennzahlen (eingetragen oder live gezählt), Call to Action, FAQ, Stimmen, Logos, Schritte, Team, Angebote und Preise, Video, Tabs, Countdown, Events, Formular, Trenner und Eigenes HTML.
 
+Für einen ruhigen, modernen Startseiten-Stil: Hero in der Variante **Abgesetzt** (stark gerundete, leicht getönte Fläche mit Abstand zum Fensterrand) und darunter Kennzahlen in der Variante **Kacheln** (große Zahlen auf zarten Flächen in Primär-, Akzent- und Neutralfarbe).
+
 ## 5. Eine Section bearbeiten
 
 ![Einstellungen einer Section mit den Reitern Inhalt, Gestaltung, Sichtbarkeit](images/builder/05-section-bearbeiten.png)

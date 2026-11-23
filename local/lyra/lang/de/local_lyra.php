@@ -786,6 +786,7 @@ $string['variant_fullbleed'] = 'Vollbild';
 $string['variant_grid'] = 'Raster';
 $string['variant_imageleft'] = 'Bild links';
 $string['variant_imageright'] = 'Bild rechts';
+$string['variant_inset'] = 'Abgesetzt';
 $string['variant_line'] = 'Linie';
 $string['variant_list'] = 'Liste';
 $string['variant_narrow'] = 'Schmal';
