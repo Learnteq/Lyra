@@ -1,5 +1,13 @@
 # Changes
 
+## Unreleased
+
+Planned as 1.0.0-beta.9.2+moodle50 (2026-12-06).
+
+- My courses and Dashboard in dark mode: the category name and the course menu button were dark grey on the dark surface (1.05:1); they use the Lyra text colour.
+- Pages with a sticky bar at the bottom (form buttons): at the end of the page the bar no longer hides the last footer row (legal links, language menu).
+- Assignment on phones: the summary table gives the values more room (the label column was fixed at 15em, the values wrapped after one or two words); long labels are hyphenated.
+
 ## 1.0.0-beta.9.1+moodle50 (2026-11-29)
 
 Weekly release with corrections from the live check of beta.9 and the design findings of Learnteq (D1 to D4).
