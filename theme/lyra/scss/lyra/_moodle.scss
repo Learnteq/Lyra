@@ -513,3 +513,15 @@ body.lyra.path-mod-assign [data-region="grading-actions-form"] {
 .lyra .profile_tree .node_category h3.lead {
     font-weight: 600;
 }
+
+// Calendar legend (show and hide event types): long names wrapped below the colour icon. Icon and text form a row;
+// the text wraps next to the icon.
+.lyra a[data-action="filter-event-type"] {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: .25rem;
+
+    > span:not([class]) {
+        display: none;
+    }
+}

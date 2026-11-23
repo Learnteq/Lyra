@@ -20,6 +20,8 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Moodle 5.3, course page and activities with the course index closed: the course index toggle next to the content no longer covers the ticker. The narrowed announcement has rounded lower corners like the ticker card.
 - Pages of limited width (course page, activities, catalogue, profile): the announcement and ticker bars take the width of the content below them instead of running wider (builder pages such as the front page keep full width bars).
 - Profile: the card headings use weight 600 instead of the light Bootstrap "lead" style.
+- Course catalogue on phones: the search button moves below the field at full width (the placeholder was cut off).
+- Calendar legend: icon and text form a row; long names wrap next to the colour icon instead of below it.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 
