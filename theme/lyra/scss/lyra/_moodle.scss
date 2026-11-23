@@ -461,3 +461,33 @@ body.lyra.path-grade-report-grader .gradeparent {
 .lyra .add-section {
     color: var(--lyra-link);
 }
+
+// Assignment grading view and quiz editing: Moodle sets fixed light backgrounds (#f5f5f5, #ffc, #fafafa), which
+// stayed light in dark mode under light text (1.08:1); in light mode the links on #f5f5f5 had 4.38:1.
+body.lyra.path-mod-assign [data-region="grade-panel"],
+body.lyra.path-mod-assign [data-region="grade-panel"] :is(.showmarkerdesc, .showstudentdesc),
+body.lyra#page-mod-quiz-edit ul.slots li.section .content {
+    background-color: var(--lyra-surface);
+}
+
+body.lyra#page-mod-quiz-edit .statusdisplay {
+    background-color: var(--lyra-surface);
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-m);
+}
+
+// Assignment grading footer: the notify checkbox (16 px) sat right next to the help icon (22 px). The help icon
+// gets a 24 px target and the checkbox room, so both meet WCAG 2.5.8 (size or spacing).
+body.lyra.path-mod-assign [data-region="grading-actions-form"] {
+    .form-check-input {
+        margin-inline-end: .5rem;
+    }
+
+    .btn-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 24px;
+        min-block-size: 24px;
+    }
+}
