@@ -446,3 +446,18 @@ body.lyra .que {
         color: var(--lyra-ink);
     }
 }
+
+// Grader report: Moodle 5.0 gives the heading, category and average cells a fixed light grey, which stayed light
+// in dark mode under light text (1.11:1). They use the Lyra surface (on the tint the links had 4.46:1).
+body.lyra.path-grade-report-grader .gradeparent {
+    .heading .cell,
+    .cell.category,
+    .avg .cell {
+        background-color: var(--lyra-surface);
+    }
+}
+
+// Editing mode, "Add section": Moodle 5.0 sets a fixed blue (3.19:1 in dark mode); it takes the Lyra link colour.
+.lyra .add-section {
+    color: var(--lyra-link);
+}

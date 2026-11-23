@@ -9,6 +9,9 @@ Planned as 1.0.0-beta.9.2+moodle50 (2026-12-06).
 - Assignment on phones: the summary table gives the values more room (the label column was fixed at 15em, the values wrapped after one or two words); long labels are hyphenated.
 - Quiz and other question pages: the question area uses the Lyra surface instead of the turquoise info colour (dark teal in dark mode); the question info box is rounded on the plain surface, where the "Flag question" link reaches the contrast it lacked on the tint (4.0:1).
 - Fonts: the footer social icons are inline SVG (Font Awesome Free brand icons, CC BY 4.0, listed in thirdpartylibs.xml). Every page loaded the Font Awesome brands font (119 KB) only for these icons.
+- Course header in editing mode: the bulk edit button sat in the title row and squeezed the course title into a narrow column (hyphenated over five lines); it now sits below the title.
+- Grader report: heading, category and average cells use the Lyra surface; in dark mode they stayed light grey under light text (1.11:1).
+- Editing mode in dark mode: the "Add section" link uses the Lyra link colour (it had 3.19:1).
 
 ## 1.0.0-beta.9.1+moodle50 (2026-11-29)
 
