@@ -19,7 +19,7 @@ done
 if ! grep -q "'local_lyra' => $version" blocks/lyra/version.php; then
     echo "ERROR: blocks/lyra must depend on local_lyra $version"; fail=1
 fi
-if ! echo "$release" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?(\+moodle[0-9]+)?$'; then
+if ! echo "$release" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+(\.[0-9]+)?)?(\+moodle[0-9]+)?$'; then
     echo "ERROR: release $release is not semantic versioning"; fail=1
 fi
 case "$release" in
@@ -43,6 +43,13 @@ split() { # release -> "major minor patch pretype prenum suffix"
     case "$r" in *-*) pre=${r#*-}; r=${r%%-*}; num=${pre#*.}; pre=${pre%%.*};; esac
     echo "${r//./ } ${pre:-stable} $num ${suffix:-none}"
 }
+# Pre-release numbers count up by one: 9 -> 10, or in sub steps 9 -> 9.1 -> 9.2 (and 9.2 -> 10).
+step_ok() { # previous number, new number
+    local qa=${1%%.*} qb=0 a=${2%%.*} b=0
+    case "$1" in *.*) qb=${1#*.};; esac
+    case "$2" in *.*) b=${2#*.};; esac
+    { [ "$a" -eq "$qa" ] && [ "$b" -eq $((qb + 1)) ]; } || { [ "$a" -eq $((qa + 1)) ] && [ "$2" = "$a" ]; }
+}
 rank() { case $1 in alpha) echo 1;; beta) echo 2;; rc) echo 3;; *) echo 4;; esac; }
 prev=$(heading 2)
 if [ "$(heading 1)" = "$release" ] && [ -n "$prev" ]; then
@@ -63,12 +70,13 @@ if [ "$(heading 1)" = "$release" ] && [ -n "$prev" ]; then
                 && [ -n "$open" ]; then
                 echo "ERROR: stable $release blocked, open items in $plan: $open (release a pre-release instead)"; fail=1
             fi
-        elif [ "$pt" = "$qpt" ] && [ "$pn" -eq $((qpn + 1)) ]; then
+        elif [ "$pt" = "$qpt" ] && step_ok "$qpn" "$pn"; then
             kind="pre-release ($qpt.$qpn to $pt.$pn)"
-        elif [ "$(rank "$pt")" -gt "$(rank "$qpt")" ] && [ "$pn" -eq 1 ]; then
+        elif [ "$(rank "$pt")" -gt "$(rank "$qpt")" ] && [ "$pn" = 1 ]; then
             kind="pre-release ($qpt.$qpn to $pt.$pn)"
         else
-            echo "ERROR: $release is no allowed step after $prev (next pre-release: $ma.$mi.$pa-$qpt.$((qpn + 1)))"; fail=1
+            qa=${qpn%%.*}; qb=0; case "$qpn" in *.*) qb=${qpn#*.};; esac
+            echo "ERROR: $release is no allowed step after $prev (next pre-release: $ma.$mi.$pa-$qpt.$qa.$((qb + 1)) or $ma.$mi.$pa-$qpt.$((qa + 1)))"; fail=1
         fi
     elif [ "$qpt" != stable ]; then
         echo "ERROR: $prev is a pre-release; finish $qma.$qmi.$qpa before starting $ma.$mi.$pa"; fail=1

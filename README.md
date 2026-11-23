@@ -9,10 +9,10 @@ Entwickelt von der Learnteq UG (haftungsbeschränkt), Stuttgart. Lizenz: GNU GPL
 
 | Komponente | Verzeichnis im Repository | Installationsort in Moodle | Status |
 |---|---|---|---|
-| `theme_lyra` | `theme/lyra` | `public/theme/lyra` | 1.0.0-beta.9 |
-| `local_lyra` | `local/lyra` | `public/local/lyra` | 1.0.0-beta.9 |
-| `block_lyra` | `blocks/lyra` | `public/blocks/lyra` | 1.0.0-beta.9 |
-| `tiny_lyra` | `tiny/lyra` | `public/lib/editor/tiny/plugins/lyra` | 1.0.0-beta.9 |
+| `theme_lyra` | `theme/lyra` | `public/theme/lyra` | 1.0.0-beta.9.1 |
+| `local_lyra` | `local/lyra` | `public/local/lyra` | 1.0.0-beta.9.1 |
+| `block_lyra` | `blocks/lyra` | `public/blocks/lyra` | 1.0.0-beta.9.1 |
+| `tiny_lyra` | `tiny/lyra` | `public/lib/editor/tiny/plugins/lyra` | 1.0.0-beta.9.1 |
 
 Das Theme funktioniert vollständig ohne die anderen drei Komponenten.
 
