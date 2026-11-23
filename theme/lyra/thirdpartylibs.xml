@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+    <library>
+        <location>pix/social</location>
+        <name>Font Awesome Free (brand icons)</name>
+        <description>SVG brand icons for the footer social links, inlined instead of loading the brands icon font.</description>
+        <version>6.7.2</version>
+        <license>CC BY 4.0</license>
+        <licenseversion>4.0</licenseversion>
+        <repository>https://github.com/FortAwesome/Font-Awesome</repository>
+        <copyrights>
+            <copyright>Fonticons, Inc.</copyright>
+        </copyrights>
+    </library>
+</libraries>
