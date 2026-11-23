@@ -280,6 +280,8 @@ html[data-bs-theme="dark"] .lyra-login--fullbg {
 
 .lyra-login__logo {
     display: block;
+    // The panel is a flex column: without this the logo is stretched to the panel width.
+    align-self: flex-start;
     max-block-size: 56px;
     inline-size: auto;
     margin-block-end: 2rem;

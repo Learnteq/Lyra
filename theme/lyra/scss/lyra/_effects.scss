@@ -12,6 +12,8 @@ html[data-lyra-btn="gradient"] .lyra .btn-primary {
     --bs-btn-hover-border-color: transparent;
     --bs-btn-active-border-color: transparent;
     background-image: var(--lyra-gradient-strong);
+    // Under the transparent 1 px border too: else the end of the gradient shows as a line at the left.
+    background-origin: border-box;
     background-size: 160% 100%;
     background-position: 0% 50%;
 

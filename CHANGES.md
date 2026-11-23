@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Login page: the panel logo kept its aspect ratio (it was stretched to the panel width).
+- Gradient buttons: no line at the left edge (the gradient now also covers the transparent border).
+- Dark mode alerts use the Lyra surfaces and text colour; links in them are readable (the link in the login failure notice had 1.06:1).
+- The footer band reaches the window edges on pages with side padding (catalogue, dashboard, activities), also next to a closed drawer.
 - Course information page: the enrolment box is a named section of the main content instead of a complementary landmark inside it (found on the live site with axe best practices).
 
 ## 1.0.0-beta.9 (2026-11-22)
