@@ -12,6 +12,8 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Quiz and other question pages: the question area uses the Lyra surface instead of the turquoise info colour (dark teal in dark mode); the question info box is rounded on the plain surface, where the "Flag question" link reaches the contrast it lacked on the tint (4.0:1).
 - Fonts: Moodle design system components (navigation pills, switches) use the Lyra body font. Every page loaded Noto Sans (36 KB) only for them.
 - Fonts: the footer social icons are inline SVG (Font Awesome Free brand icons, CC BY 4.0, listed in thirdpartylibs.xml). Every page loaded the Font Awesome brands font (119 KB) only for these icons.
+- Course header in editing mode: the bulk edit button sat in the title row and squeezed the course title into a narrow column (hyphenated over five lines); it now sits below the title.
+- Grader report in dark mode: heading, category and average cells use the Lyra surface instead of a neutral dark grey, where the activity links had 4.41:1.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 

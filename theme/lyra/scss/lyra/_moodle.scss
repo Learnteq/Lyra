@@ -468,3 +468,13 @@ body.lyra .que {
         color: var(--lyra-ink);
     }
 }
+
+// Grader report in dark mode: the heading, category and average cells use Bootstrap's gray-100, a neutral dark
+// grey on which the activity links had 4.41:1. They use the Lyra surface.
+html[data-bs-theme="dark"] body.lyra.path-grade-report-grader .gradeparent {
+    .heading .cell,
+    .cell.category,
+    .avg .cell {
+        background-color: var(--lyra-surface);
+    }
+}
