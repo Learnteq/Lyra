@@ -41,10 +41,10 @@ Noch nicht behoben. Vor der Behebung jeweils Ursache analysieren und nur die bet
 
 | Nr. | Befund | Wo | Erste Einschätzung | Stand |
 |---|---|---|---|---|
-| D1 | Das Logo sieht komisch aus | Anmeldeseite, linke Bildfläche | Das Logo hat einen eigenen Verlaufshintergrund und wirkt auf dem Verlauf der Fläche wie ein Fremdkörper; es wirkt außerdem vergrößert und unscharf | offen |
-| D2 | Der Anmelden-Knopf hat ganz links eine blaue Linie | Anmeldeseite, Knopf "Log in" | Vermutlich passen Rahmen oder Hintergrund des Verlaufsknopfs am linken Rand nicht zusammen | offen |
-| D3 | Die Farben der Rückmeldungen sehen komisch aus | Anmeldeseite im Dark Mode: Hinweis auf fehlgeschlagene Anmeldungen, Fehlermeldung "Invalid login" | Dunkle Flächen mit grellem Text; die zweite Zeile im Hinweis ("Forgotten your username or password?") ist kaum lesbar, also möglicherweise auch ein Kontrastfehler | offen |
-| D4 | Der Fußbereich ist nicht über die ganze Breite | Seiten mit Fußbereich auf dem Desktop | Der dunkle Fußbereich hat links und rechts einen Rand statt bis zum Fensterrand zu reichen | offen |
+| D1 | Das Logo sieht komisch aus | Anmeldeseite, linke Bildfläche | Das Logo hat einen eigenen Verlaufshintergrund und wirkt auf dem Verlauf der Fläche wie ein Fremdkörper; es wirkt außerdem vergrößert und unscharf | behoben: Logo im Flex-Container nicht mehr auf Panelbreite gestreckt (Seitenverhältnis bleibt) |
+| D2 | Der Anmelden-Knopf hat ganz links eine blaue Linie | Anmeldeseite, Knopf "Log in" | Vermutlich passen Rahmen oder Hintergrund des Verlaufsknopfs am linken Rand nicht zusammen | behoben: Verlauf reicht unter den transparenten Rahmen (background-origin) |
+| D3 | Die Farben der Rückmeldungen sehen komisch aus | Anmeldeseite im Dark Mode: Hinweis auf fehlgeschlagene Anmeldungen, Fehlermeldung "Invalid login" | Dunkle Flächen mit grellem Text; die zweite Zeile im Hinweis ("Forgotten your username or password?") ist kaum lesbar, also möglicherweise auch ein Kontrastfehler | behoben: im Dark Mode Lyra-Fläche und Lyra-Schrift, Links fett in Schriftfarbe; Kontrastfehler 1,06 : 1 beseitigt |
+| D4 | Der Fußbereich ist nicht über die ganze Breite | Seiten mit Fußbereich auf dem Desktop | Der dunkle Fußbereich hat links und rechts einen Rand statt bis zum Fensterrand zu reichen | behoben: Fußbereich gleicht den Seitenrand von 3rem aus, außer neben einer offenen Seitenleiste |
 
 ## 3. Nach 1.0.0
 
