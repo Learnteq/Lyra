@@ -1,0 +1,15 @@
+{
+    "category": "media",
+    "section": {
+        "type": "mediatext",
+        "variant": "panelleft",
+        "settings": {
+            "heading": "Learn in small steps",
+            "text": "<p>Short units fit into every working day. Your progress is saved automatically.</p>",
+            "image": "pix:demo/cta"
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}
