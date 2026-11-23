@@ -1,6 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.9.1+moodle50 (2026-11-29)
+
+Weekly release with corrections from the live check of beta.9 and the design findings of Learnteq (D1 to D4).
 
 - Login page: the panel logo kept its aspect ratio (it was stretched to the panel width).
 - Gradient buttons: no line at the left edge (the gradient now also covers the transparent border).
