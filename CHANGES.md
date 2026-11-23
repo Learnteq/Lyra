@@ -14,6 +14,8 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Fonts: the footer social icons are inline SVG (Font Awesome Free brand icons, CC BY 4.0, listed in thirdpartylibs.xml). Every page loaded the Font Awesome brands font (119 KB) only for these icons.
 - Course header in editing mode: the bulk edit button sat in the title row and squeezed the course title into a narrow column (hyphenated over five lines); it now sits below the title.
 - Grader report in dark mode: heading, category and average cells use the Lyra surface instead of a neutral dark grey, where the activity links had 4.41:1.
+- Assignment grading view: the grade panel uses the Lyra surface. It was fixed light grey, in dark mode under light text (1.08:1); in light mode its links had 4.38:1. The notify checkbox and help icon in the footer meet the 24 px target rule (WCAG 2.5.8).
+- Quiz editing in dark mode: the status notice and the section rows use the Lyra surface instead of fixed light backgrounds under light text.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 
