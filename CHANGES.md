@@ -26,6 +26,7 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Messaging page: the app has the card radius, the Lyra line colour and surfaces instead of a square box in Bootstrap light grey (also in dark mode); section headers are tinted.
 - Builder: new hero variant "Inset panel" (split layout on a strongly rounded, tinted panel set off from the window edges) and new stats variant "Tiles" (large figures on soft tiles in the primary, accent and neutral colours). Existing pages are unchanged.
 - Builder, stats: every figure can have an optional icon (the same set as the features section; default "No icon", existing figures are unchanged). In the tiles variant the icon sits at the top of the tile.
+- Builder, media and text: new variants "Image on panel, left" and "Image on panel, right" (the image sits on a strongly rounded, tinted panel). Existing variants are unchanged.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 
