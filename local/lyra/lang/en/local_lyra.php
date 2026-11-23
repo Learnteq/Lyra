@@ -413,6 +413,7 @@ $string['opt_device'] = 'Device';
 $string['opt_globe'] = 'Globe';
 $string['opt_graduation'] = 'Graduation cap';
 $string['opt_heart'] = 'Heart';
+$string['opt_icon_none'] = 'No icon';
 $string['opt_lightbulb'] = 'Light bulb';
 $string['opt_overlay_light'] = 'Light';
 $string['opt_overlay_medium'] = 'Medium';

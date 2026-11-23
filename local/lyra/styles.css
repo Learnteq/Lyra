@@ -662,6 +662,39 @@
     border-radius: var(--ls-radius);
 }
 
+.lyra-stat__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    margin-block-end: 1rem;
+    border-radius: var(--lyra-radius-button, .75rem);
+    background: var(--ls-surface);
+    color: var(--lyra-link, var(--bs-primary));
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.lyra-stat__icon .icon {
+    margin: 0;
+}
+
+/* Tiles: the icon sits at the top of the tile, the figure and label at the bottom. */
+.lyra-variant--tiles .lyra-stat__value {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.lyra-variant--tiles .lyra-stat__icon {
+    margin-block-end: auto;
+    padding-block-end: 0;
+}
+
+.lyra-variant--tiles .lyra-stat__icon + .lyra-stat__number {
+    margin-block-start: 1.5rem;
+}
+
 .lyra-stat__value {
     margin: 0;
     font-family: var(--lyra-font-heading, inherit);
