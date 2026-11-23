@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased
+
+Planned as 1.0.0-beta.9.2 (2026-12-06).
+
+- Course page on Moodle 5.3: the section cards and the area behind the activities use the Lyra surfaces instead of Bootstrap's neutral greys, so they keep the brand tint in dark mode. Activity cards sit on the plain surface and stand out from the tinted area.
+- Course page on Moodle 5.3: an empty section no longer shows an empty grey band below its title (in editing mode the area stays).
+
 ## 1.0.0-beta.9.1 (2026-11-29)
 
 Weekly release with corrections from the live check of beta.9 and the design findings of Learnteq (D1 to D4).

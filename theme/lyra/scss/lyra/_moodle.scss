@@ -139,6 +139,30 @@ body.lyra,
     border-radius: var(--lyra-radius-m);
 }
 
+// Moodle 5.3 course page: sections are cards in Bootstrap's neutral white and greys, which are
+// plain grey in dark mode; Lyra's surfaces keep the brand tint. The activity cards had the same grey
+// as the area behind them, so only thin borders set them apart: on the plain surface they read as
+// cards on a tinted band.
+.lyra .course-section:has(.section-content-inner) .section-item {
+    background-color: var(--lyra-surface);
+    border-color: var(--lyra-line);
+}
+
+.lyra .course-section .course-content-item-content .section-content-inner {
+    background-color: var(--lyra-surface-2);
+    border-color: var(--lyra-line);
+}
+
+.lyra .course-section .section-content-inner .activity-item {
+    background-color: var(--lyra-surface);
+}
+
+// An empty section showed an empty grey band below its title. Without activities and without
+// editing controls (no list item, button or link) the area is not shown.
+.lyra .course-section .section-content-inner:not(:has(li, button, a)) {
+    display: none;
+}
+
 // Forms in Moodle (mform) keep labels readable.
 .lyra .mform .col-form-label {
     font-weight: 600;
