@@ -39,7 +39,7 @@
             </dl>
             {{/hasfacts}}
         </div>
-        <aside class="lyra-coursepage__box" aria-labelledby="lyra-coursepage-enrol">
+        <section class="lyra-coursepage__box" aria-labelledby="lyra-coursepage-enrol">
             <div class="lyra-coursepage__image" style="background-image: url('{{image}}')" aria-hidden="true"></div>
             <div class="lyra-coursepage__boxbody">
                 <h2 id="lyra-coursepage-enrol" class="h5">{{#str}}coursepage_participate, local_lyra{{/str}}</h2>
@@ -48,7 +48,7 @@
                 {{#actions}}<a class="btn {{#primary}}btn-primary{{/primary}}{{^primary}}btn-outline-secondary{{/primary}} btn-lg w-100 mb-2" href="{{url}}">{{label}}</a>{{/actions}}
                 {{#noenrol}}<p>{{#str}}coursepage_noenrol, local_lyra{{/str}}</p>{{/noenrol}}
             </div>
-        </aside>
+        </section>
     </section>
     <div class="lyra-coursepage__grid">
         <div>
