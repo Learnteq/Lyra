@@ -4,7 +4,9 @@
     "variants": [
         "imageleft",
         "imageright",
-        "overlap"
+        "overlap",
+        "panelleft",
+        "panelright"
     ],
     "properties": {
         "eyebrow": {

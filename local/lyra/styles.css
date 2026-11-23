@@ -938,7 +938,8 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
         grid-template-columns: 1fr 1fr;
     }
 
-    .lyra-variant--imageright .lyra-mediatext__media {
+    .lyra-variant--imageright .lyra-mediatext__media,
+    .lyra-variant--panelright .lyra-mediatext__media {
         order: 2;
     }
 }
@@ -948,6 +949,13 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
     block-size: auto;
     border-radius: var(--ls-radius-image);
     box-shadow: var(--ls-shadow);
+}
+
+/* Image on a panel: the image sits on a strongly rounded, tinted panel with room around it. */
+:is(.lyra-variant--panelleft, .lyra-variant--panelright) .lyra-mediatext__media {
+    padding: clamp(1.25rem, 4vw, 3rem); /* stylelint-disable-line csstree/validator */
+    border-radius: clamp(1.5rem, 4vw, 3rem); /* stylelint-disable-line csstree/validator */
+    background-color: color-mix(in srgb, var(--lyra-primary, var(--bs-primary)) 7%, var(--ls-surface));
 }
 
 .lyra-variant--overlap .lyra-mediatext__body {
