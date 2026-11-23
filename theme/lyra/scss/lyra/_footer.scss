@@ -367,3 +367,20 @@ html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
         }
     }
 }
+
+// Full width: from 768 px Moodle gives #page.drawers 3rem side padding. The footer band reaches the
+// window edge on every side without an open drawer (next to an open drawer Moodle versions differ).
+// Builder pages have no padding.
+@media (min-width: 768px) {
+    html:not([data-lyra-builderpage]) #page.drawers > .lyra-sitefooter {
+        margin-inline: -3rem;
+    }
+
+    html:not([data-lyra-builderpage]) #page.drawers.show-drawer-left > .lyra-sitefooter {
+        margin-inline-start: 0;
+    }
+
+    html:not([data-lyra-builderpage]) #page.drawers.show-drawer-right > .lyra-sitefooter {
+        margin-inline-end: 0;
+    }
+}
