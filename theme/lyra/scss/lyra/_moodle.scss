@@ -450,3 +450,21 @@ html[data-bs-theme="dark"] .lyra.path-mod-assign {
         hyphens: auto;
     }
 }
+
+// Questions (quiz, lesson, practice): the question area used the info alert colours (turquoise, off brand
+// and dark teal in dark mode) and the info box a grey square frame. Both use the Lyra surfaces.
+body.lyra .que {
+    // On the plain surface: the link colours are set for it (on the tint the flag link had 4.0:1).
+    .info {
+        background-color: var(--lyra-surface);
+        border-color: var(--lyra-line);
+        border-radius: var(--lyra-radius-m);
+    }
+
+    .formulation {
+        background: var(--lyra-surface-2);
+        border-color: var(--lyra-line);
+        border-radius: var(--lyra-radius-m);
+        color: var(--lyra-ink);
+    }
+}
