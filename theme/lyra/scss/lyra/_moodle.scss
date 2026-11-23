@@ -440,3 +440,13 @@ html[data-bs-theme="dark"] .lyra.path-mod-assign {
     border: 1px solid var(--lyra-line);
     color: var(--lyra-ink);
 }
+
+// Assignment summary tables on phones: Moodle fixes the label column at 15em, which left the values
+// a narrow column with one or two words per line. Long labels (German compounds) are hyphenated.
+@media (max-width: 575.98px) {
+    .lyra.path-mod-assign :is(.submissionsummarytable, .gradingsummarytable) .c0 {
+        width: 40%;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+}

@@ -6,6 +6,9 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 
 - Course page on Moodle 5.3: the section cards and the area behind the activities use the Lyra surfaces instead of Bootstrap's neutral greys, so they keep the brand tint in dark mode. Activity cards sit on the plain surface and stand out from the tinted area.
 - Course page on Moodle 5.3: an empty section no longer shows an empty grey band below its title (in editing mode the area stays).
+- Moodle 5.3, course page and most activities: with the course index open, the footer reaches both window edges and slides over the floating course index card (the card covered the footer's corner and a strip at the window edge stayed empty).
+- Activities with the navigation bar at the bottom (Back, Mark as done, Next): at the end of the page the bar no longer hides the last footer row (legal links, language menu).
+- Assignment on phones: the summary table gives the values more room (the label column was fixed at 15em, the values wrapped after one or two words); long labels are hyphenated.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 

@@ -384,3 +384,33 @@ html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
         margin-inline-end: 0;
     }
 }
+
+// Moodle 5.3, pages of limited width (course page, most activities): an open drawer is a card anchored
+// next to the content, not a band at the window edge. The footer started at the drawer width, so the
+// card covered its corner and a strip at the window edge stayed empty. Here the footer reaches the window
+// edges and slides over the card; its content stays centred below the page content.
+@media (min-width: 992px) {
+    html:not([data-lyra-builderpage]) :is(body.limitedwidth, body.pagelayout-standard) #page.drawers {
+        &.show-drawer-left > .lyra-sitefooter {
+            margin-inline-start: calc(-3rem - #{$drawer-left-width});
+            padding-inline-start: $drawer-left-width;
+        }
+
+        &.show-drawer-right > .lyra-sitefooter {
+            margin-inline-end: calc(-3rem - #{$drawer-right-width});
+            padding-inline-end: $drawer-right-width;
+        }
+
+        // Same level as the drawer card (later in the page, so above it), below the sticky footer.
+        > .lyra-sitefooter {
+            position: relative;
+            z-index: map-get($zindex-levels, 2);
+        }
+    }
+}
+
+// Pages with a sticky footer (activity navigation, form buttons): the fixed bar covers the bottom of the
+// window, so at the end of the page it hid the last footer row (legal links, language menu).
+.hasstickyfooter .lyra-sitefooter {
+    padding-block-end: calc(1.5rem + var(--sticky-footer-total-height, #{$stickyfooter-height}));
+}
