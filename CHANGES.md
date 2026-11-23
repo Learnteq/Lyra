@@ -14,7 +14,7 @@ Planned as 1.0.0-beta.9.2+moodle50 (2026-12-06).
 - Editing mode in dark mode: the "Add section" link uses the Lyra link colour (it had 3.19:1).
 - Assignment grading view: the grade panel uses the Lyra surface. It was fixed light grey, in dark mode under light text (1.08:1); in light mode its links had 4.38:1. The notify checkbox and help icon in the footer meet the 24 px target rule (WCAG 2.5.8).
 - Quiz editing in dark mode: the status notice and the section rows use the Lyra surface instead of fixed light backgrounds under light text.
-- New skin "Studio" (optional, the default skin is unchanged): warm neutral surfaces, very round cards (32 px), near black buttons, bold tightly set headings in Figtree, airy spacing without shadows. Light and dark mode checked with axe.
+- New skin "Studio" (optional, the default skin is unchanged): Learnteq colours, very round cards (32 px), solid buttons, bold tightly set headings in Figtree, airy spacing without shadows. Light and dark mode checked with axe.
 
 ## 1.0.0-beta.9.1+moodle50 (2026-11-29)
 
