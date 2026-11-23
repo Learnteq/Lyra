@@ -219,6 +219,11 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
         margin: 0;
     }
 
+    .lyra-social__svg {
+        inline-size: 1rem;
+        block-size: 1rem;
+    }
+
     &:hover {
         background-color: var(--lyra-footer-line);
     }

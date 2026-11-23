@@ -10,6 +10,8 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Activities with the navigation bar at the bottom (Back, Mark as done, Next): at the end of the page the bar no longer hides the last footer row (legal links, language menu).
 - Assignment on phones: the summary table gives the values more room (the label column was fixed at 15em, the values wrapped after one or two words); long labels are hyphenated.
 - Quiz and other question pages: the question area uses the Lyra surface instead of the turquoise info colour (dark teal in dark mode); the question info box is rounded on the plain surface, where the "Flag question" link reaches the contrast it lacked on the tint (4.0:1).
+- Fonts: Moodle design system components (navigation pills, switches) use the Lyra body font. Every page loaded Noto Sans (36 KB) only for them.
+- Fonts: the footer social icons are inline SVG (Font Awesome Free brand icons, CC BY 4.0, listed in thirdpartylibs.xml). Every page loaded the Font Awesome brands font (119 KB) only for these icons.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 
