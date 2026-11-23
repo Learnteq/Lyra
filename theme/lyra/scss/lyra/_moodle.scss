@@ -105,9 +105,10 @@ body.lyra,
 .lyra .dashboard-card,
 .lyra .coursebox,
 .lyra .course-card {
-    border-radius: var(--lyra-radius-l);
+    // Course cards: a quarter more rounding than the skin's cards, flat at rest (the hover effect stays).
+    border-radius: calc(var(--lyra-radius-card) * 1.25);
     border-color: var(--lyra-line);
-    box-shadow: var(--lyra-shadow-1);
+    box-shadow: none;
     overflow: hidden;
     transition: box-shadow var(--lyra-duration-2) var(--lyra-ease), transform var(--lyra-duration-2) var(--lyra-ease);
 
