@@ -4,6 +4,8 @@
 
 Weekly release with corrections from the live check of beta.9 and the design findings of Learnteq (D1 to D4).
 
+- Catalogue cards follow the card effect setting (lift, glow or border) like the other course cards: they gave no hover feedback, although the whole card opens the course.
+- Login page, split design on wide screens: the logo shows once, in the image panel; the card no longer repeats it (on phones, without the panel, the card keeps it).
 - Login page: the panel logo kept its aspect ratio (it was stretched to the panel width).
 - Gradient buttons: no line at the left edge (the gradient now also covers the transparent border).
 - Dark mode alerts use the Lyra surfaces and text colour; links in them are readable (the link in the login failure notice had 1.06:1).

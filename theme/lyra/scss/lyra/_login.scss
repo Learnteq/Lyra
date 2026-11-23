@@ -287,6 +287,15 @@ html[data-bs-theme="dark"] .lyra-login--fullbg {
     margin-block-end: 2rem;
 }
 
+// Wide screens: the panel already shows the logo next to the form, so the card does not repeat it.
+// The heading of the card names the site for screen readers.
+@media (min-width: 992px) {
+    .lyra-login--split:has(.lyra-login__logo) #loginlogo {
+        // Moodle 5.3 marks the logo box with the utility class d-flex, which is !important.
+        display: none !important; // stylelint-disable-line declaration-no-important
+    }
+}
+
 .lyra-login--split .lyra-login__panel-content {
     align-self: stretch;
     display: flex;
