@@ -134,23 +134,25 @@ html[data-lyra-linkfx="highlight"] body.lyra :is(#region-main, .lyra-section, .b
 }
 
 // Card effects for interactive cards.
-html[data-lyra-cardfx] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card) {
+$lyra-fx-cards: ".dashboard-card, .coursebox, .course-card, .lyra-card, .lyra-catcard";
+
+html[data-lyra-cardfx] .lyra :is(#{$lyra-fx-cards}) {
     transition:
         transform var(--lyra-duration-2) var(--lyra-ease),
         box-shadow var(--lyra-duration-2) var(--lyra-ease),
         border-color var(--lyra-duration-2) var(--lyra-ease);
 }
 
-html[data-lyra-cardfx="lift"] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card):is(:hover, :focus-within) {
+html[data-lyra-cardfx="lift"] .lyra :is(#{$lyra-fx-cards}):is(:hover, :focus-within) {
     transform: translateY(-4px);
     box-shadow: var(--lyra-shadow-3);
 }
 
-html[data-lyra-cardfx="glow"] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card):is(:hover, :focus-within) {
+html[data-lyra-cardfx="glow"] .lyra :is(#{$lyra-fx-cards}):is(:hover, :focus-within) {
     box-shadow: 0 0 0 3px rgba(var(--lyra-primary-rgb), .2), var(--lyra-shadow-2);
 }
 
-html[data-lyra-cardfx="border"] .lyra :is(.dashboard-card, .coursebox, .course-card, .lyra-card):is(:hover, :focus-within) {
+html[data-lyra-cardfx="border"] .lyra :is(#{$lyra-fx-cards}):is(:hover, :focus-within) {
     border-color: var(--lyra-primary);
 }
 
