@@ -51,6 +51,22 @@ html[data-lyra-layout="boxed"] {
     }
 }
 
+// On pages of limited width (course page, most activities) Moodle 5.3 anchors the drawer toggles next to the
+// content even while the drawers are closed: the bars were wider than the content and ran under the toggles.
+// They take the width of the content there too (only where a drawer toggle exists, not on the front page).
+@media (min-width: 992px) {
+    :is(body.limitedwidth, body.pagelayout-standard):has(.drawer-toggler) #page.drawers {
+        > .lyra-announcement,
+        > .lyra-ticker,
+        > .lyra-band {
+            box-sizing: border-box;
+            inline-size: 100%;
+            max-inline-size: $course-content-maxwidth;
+            margin-inline: auto;
+        }
+    }
+}
+
 html[data-lyra-layout="full"] {
     #page.drawers:not(.show-drawer-left):not(.show-drawer-right) .main-inner {
         max-inline-size: none;
@@ -228,4 +244,14 @@ html[data-bs-theme="dark"] .lyra-announcement--brand {
 
 .lyra-continue__name {
     font-weight: 500;
+}
+
+// Narrowed to the content, the announcement is a block hanging from the header: rounded lower corners like the
+// ticker card below it.
+@media (min-width: 992px) {
+    :is(body.limitedwidth, body.pagelayout-standard):has(.drawer-toggler) #page.drawers > .lyra-announcement,
+    #page.drawers:is(.show-drawer-left, .show-drawer-right) > .lyra-announcement {
+        border-end-start-radius: var(--lyra-radius-m);
+        border-end-end-radius: var(--lyra-radius-m);
+    }
 }

@@ -17,6 +17,7 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Assignment grading view: the grade panel uses the Lyra surface. It was fixed light grey, in dark mode under light text (1.08:1); in light mode its links had 4.38:1. The notify checkbox and help icon in the footer meet the 24 px target rule (WCAG 2.5.8).
 - Quiz editing in dark mode: the status notice and the section rows use the Lyra surface instead of fixed light backgrounds under light text.
 - New skin "Studio" (optional, the default skin is unchanged): Learnteq colours, very round cards (32 px), solid buttons, bold tightly set headings in Figtree, airy spacing without shadows. Light and dark mode checked with axe.
+- Moodle 5.3, course page and activities with the course index closed: the announcement and ticker bars take the width of the content, so the course index toggle next to the content no longer covers the ticker. The narrowed announcement has rounded lower corners like the ticker card.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 
