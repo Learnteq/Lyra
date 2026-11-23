@@ -28,6 +28,7 @@ Planned as 1.0.0-beta.9.2 (2026-12-06).
 - Builder, stats: every figure can have an optional icon (the same set as the features section; default "No icon", existing figures are unchanged). In the tiles variant the icon sits at the top of the tile.
 - Builder, media and text: new variants "Image on panel, left" and "Image on panel, right" (the image sits on a strongly rounded, tinted panel). Existing variants are unchanged.
 - Builder: new page template "Studio: Startseite" (inset hero with course search, key figure tiles with icons, image and text on rounded panels in turn, current courses) and three new patterns for single sections: "Hero on an inset panel", "Key figures as tiles", "Image on a panel with text".
+- Course cards (catalogue, dashboard, My courses, course lists): a quarter more rounding than the skin's cards and flat at rest (no shadow, a fine line); the hover effect of the card effect setting stays.
 
 ## 1.0.0-beta.9.1 (2026-11-29)
 

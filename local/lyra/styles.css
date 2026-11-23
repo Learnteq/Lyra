@@ -3114,9 +3114,10 @@ body.lyra-editorpage #region-main {
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--lyra-card-border, var(--bs-border-color));
-    border-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+    /* Like the dashboard course cards: a quarter more rounding than the skin's cards, flat at rest. */
+    border-radius: calc(var(--lyra-radius-card, .75rem) * 1.25);
     background-color: var(--lyra-card-bg, var(--bs-body-bg));
-    box-shadow: var(--lyra-shadow-1, none);
+    box-shadow: none;
 }
 
 /* Courses hidden from learners (only shown to people who may see them): a label and a muted image,
