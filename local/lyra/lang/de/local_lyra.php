@@ -412,6 +412,7 @@ $string['opt_device'] = 'Gerät';
 $string['opt_globe'] = 'Globus';
 $string['opt_graduation'] = 'Doktorhut';
 $string['opt_heart'] = 'Herz';
+$string['opt_icon_none'] = 'Kein Symbol';
 $string['opt_lightbulb'] = 'Glühbirne';
 $string['opt_overlay_light'] = 'Leicht';
 $string['opt_overlay_medium'] = 'Mittel';
