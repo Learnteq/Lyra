@@ -1,7 +1,7 @@
 {
     "type": "hero",
     "category": "header",
-    "variants": ["split", "centered", "fullbleed"],
+    "variants": ["split", "centered", "fullbleed", "inset"],
     "properties": {
         "eyebrow": {"type": "string", "maxLength": 80, "default": ""},
         "heading": {"type": "string", "maxLength": 160, "default": "Learning that lasts."},
