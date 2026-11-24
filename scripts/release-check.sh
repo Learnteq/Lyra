@@ -30,6 +30,8 @@ if [ "$(grep -m1 '^## ' CHANGES.md)" = "## Unreleased" ]; then
 fi
 report=${REPORT:-docs/qa/QA-${release}${suffix}.de.md}
 work=$(mktemp -d)
+export LYRA_QA_SHOTS="$work/shots"
+mkdir -p "$LYRA_QA_SHOTS"
 mkdir -p "$(dirname "$report")"
 rows=()
 details=()
@@ -121,6 +123,12 @@ moodle=$(sed -n "s/.*\$release *= *'\([^']*\)'.*/\1/p" "$MOODLE_DIR"/version.php
         echo "## Befunde"
         echo
         printf '%s\n' "${details[@]}"
+    fi
+    if compgen -G "$LYRA_QA_SHOTS/*.png" >/dev/null; then
+        shots="${report%.de.md}-bilder"
+        mkdir -p "$shots"
+        cp "$LYRA_QA_SHOTS"/*.png "$shots/"
+        echo "Bildschirmfotos der fehlgeschlagenen Schritte: \`$shots\`"
     fi
 } > "$report"
 echo "Bericht: $report ($failed fehlgeschlagen)"

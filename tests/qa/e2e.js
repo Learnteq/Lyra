@@ -25,14 +25,24 @@ const {browserType, config, dismissPopups, login} = require('./lib');
     const cfg = config();
     const e2e = cfg.e2e;
     const results = [];
+    const shots = process.env.LYRA_QA_SHOTS || '.';
+    let current = null;
     const check = (ok, what, detail = '') => {
         results.push({ok, what, detail});
         console.log(`${ok ? 'OK  ' : 'FAIL'} ${what}${detail ? ' (' + detail + ')' : ''}`);
+        if (!ok && current) {
+            // Evidence for the QA report: what the browser showed when the check failed.
+            const file = `${shots}/e2e-fail-${results.length}.png`;
+            current.screenshot({path: file, fullPage: false}).then(() => console.log(`     Bild: ${file}`)).catch(() => null);
+        }
     };
+    // Wait for a state instead of a fixed time (slow first requests after a cache purge or under load).
+    const until = (page, selector, timeout = 30000) => page.waitForSelector(selector, {timeout}).then(() => true).catch(() => false);
     const browser = await browserType().launch();
 
     // Learner flows: every page loads, shows its main element and throws no JavaScript error.
     const learner = await (await browser.newContext({viewport: {width: 1366, height: 900}, locale: 'de-DE'})).newPage();
+    current = learner;
     const errors = [];
     learner.on('pageerror', (e) => errors.push(e.message));
     await login(learner, cfg, 'student');
@@ -48,6 +58,7 @@ const {browserType, config, dismissPopups, login} = require('./lib');
 
     // Builder flows as administrator.
     const admin = await (await browser.newContext({viewport: {width: 1440, height: 900}, locale: 'de-DE'})).newPage();
+    current = admin;
     const adminerrors = [];
     admin.on('pageerror', (e) => adminerrors.push(e.message));
     await login(admin, cfg, 'admin');
@@ -67,20 +78,22 @@ const {browserType, config, dismissPopups, login} = require('./lib');
     check(Boolean(pageid), 'Builder: Seite aus Vorlage angelegt', admin.url().replace(cfg.base, ''));
 
     if (pageid) {
-        await admin.waitForTimeout(2500);
+        await until(admin, '[data-region="sections"] > li');
         const frame = admin.frameLocator('[data-region="preview"]');
+        await frame.locator('.lyra-section').first().waitFor({timeout: 30000}).catch(() => null);
         const sections = await admin.locator('[data-region="sections"] > li').count();
         check(sections >= 3, 'Builder: Bereiche der Vorlage im Editor', `${sections} Bereiche`);
         check(await frame.locator('.lyra-section').count() >= 3, 'Builder: Vorschau zeigt die Bereiche');
 
         // Library: insert a pattern.
         await admin.click('[data-action="library"]');
-        await admin.waitForTimeout(400);
+        await until(admin, `[data-action="insert"][data-key="${e2e.pattern}"]`, 15000);
         const card = admin.locator(`[data-action="insert"][data-key="${e2e.pattern}"]`);
         check(await card.count() === 1, `Builder: Muster ${e2e.pattern} in der Bibliothek`);
         if (await card.count()) {
             await card.click();
-            await admin.waitForTimeout(2000);
+            await admin.waitForFunction((n) => document.querySelectorAll('[data-region="sections"] > li').length > n,
+                sections, {timeout: 15000}).catch(() => null);
         }
         check(await admin.locator('[data-region="sections"] > li').count() === sections + 1, 'Builder: Muster eingefügt');
 
