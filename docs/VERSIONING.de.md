@@ -21,7 +21,7 @@ Lyra nutzt semantische Versionsnummern: **MAJOR.MINOR.PATCH**, bei Vorabversione
 5. Release-Name, Reife und der oberste Abschnitt in `CHANGES.md` passen immer zusammen; alle vier Plugins haben dieselbe Versionsnummer.
 6. **Ein Release pro Woche.** Das Datum eines neuen Releases in `CHANGES.md` liegt mindestens 7 Tage nach dem vorherigen, und der Tag darf nicht vor diesem Datum veröffentlicht werden. Korrekturen innerhalb der Woche sammeln sich im Wochenzweig (`week/JJJJ-MM-TT`) und erscheinen mit dem nächsten Wochen-Release.
 
-7. **Vor jedem Produktiv-Release laufen alle fünf Testarten**, auf Moodle 5.0 und auf der aktuellen Moodle-Version, und alle sind grün. Ergebnisse stehen im QA-Bericht (`QA-REPORT.de.md`, Abschnitt zum jeweiligen Release). Ohne vollständige Tests kein Release.
+7. **Vor jedem Produktiv-Release laufen alle fünf Testarten**, auf Moodle 5.0 und auf der aktuellen Moodle-Version, und alle sind grün. `scripts/release-check.sh` führt alle Prüfungen aus und schreibt den QA-Bericht `docs/qa/QA-<Version>.de.md` (Ablauf: `docs/qa/README.md`). Befunde werden repariert und mit einem Test abgesichert, dann wird der Lauf wiederholt. Ohne bestandenen Bericht kein Release.
 
 | Testart | Was | Werkzeug |
 |---|---|---|
