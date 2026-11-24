@@ -1,0 +1,105 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Test data for the browser based QA suites, on a test site only (never on a production site).
+ *
+ * Creates (or reuses) a learner and a teacher enrolled in a course, a builder test page from the
+ * Studio template and a published page with a form. Prints the ids as JSON for the QA config.
+ *
+ * Usage: php tests/qa/fixtures.php --moodle=/path/to/moodle [--course=2] [--cleanup]
+ * With --cleanup the pages left by e2e.js (slug qa-e2e-...) are deleted.
+ * Passwords come from LYRA_QA_STUDENT_PASSWORD and LYRA_QA_TEACHER_PASSWORD.
+ *
+ * @package    local_lyra
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+// The Moodle path is a parameter, so the script works with any test site (config.php is required below).
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
+define('CLI_SCRIPT', true);
+
+$options = getopt('', ['moodle:', 'course::', 'cleanup']);
+if (empty($options['moodle']) || !is_readable($options['moodle'] . '/config.php')) {
+    fwrite(STDERR, "Usage: php fixtures.php --moodle=/path/to/moodle [--course=2]\n");
+    exit(2);
+}
+require($options['moodle'] . '/config.php');
+require_once($CFG->libdir . '/enrollib.php');
+require_once($CFG->dirroot . '/user/lib.php');
+
+\core\session\manager::set_user(get_admin());
+if (isset($options['cleanup'])) {
+    $old = $DB->get_records_select('local_lyra_page', $DB->sql_like('slug', ':slug'), ['slug' => 'qa-e2e-%'], '', 'id');
+    foreach ($old as $page) {
+        \local_lyra\local\page_manager::delete((int) $page->id);
+    }
+    echo json_encode(['deleted' => count($old)]), "\n";
+    exit(0);
+}
+$courseid = (int) ($options['course'] ?? $DB->get_field_select('course', 'MIN(id)', 'id <> ?', [SITEID]));
+$course = get_course($courseid);
+
+/**
+ * Create or reuse a user and enrol them in the course with a role.
+ *
+ * @param string $username Username.
+ * @param string $passwordenv Environment variable with the password.
+ * @param string $role Role shortname.
+ * @param stdClass $course Course.
+ * @return int User id.
+ */
+function lyra_qa_user(string $username, string $passwordenv, string $role, stdClass $course): int {
+    global $DB, $CFG;
+    $user = $DB->get_record('user', ['username' => $username, 'mnethostid' => $CFG->mnet_localhost_id]);
+    if (!$user) {
+        $password = getenv($passwordenv);
+        if (!$password) {
+            fwrite(STDERR, "Missing $passwordenv for new user $username\n");
+            exit(2);
+        }
+        $id = user_create_user((object) ['username' => $username, 'password' => $password, 'firstname' => 'QA',
+            'lastname' => ucfirst($role), 'email' => $username . '@example.com', 'auth' => 'manual', 'confirmed' => 1,
+            'mnethostid' => $CFG->mnet_localhost_id]);
+        $user = $DB->get_record('user', ['id' => $id]);
+    }
+    $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', MUST_EXIST);
+    $roleid = $DB->get_field('role', 'id', ['shortname' => $role], MUST_EXIST);
+    enrol_get_plugin('manual')->enrol_user($instance, $user->id, $roleid);
+    return (int) $user->id;
+}
+
+lyra_qa_user('student1', 'LYRA_QA_STUDENT_PASSWORD', 'student', $course);
+lyra_qa_user('teacher1', 'LYRA_QA_TEACHER_PASSWORD', 'editingteacher', $course);
+
+$page = $DB->get_record('local_lyra_page', ['slug' => 'qa-builder']);
+$pageid = $page ? (int) $page->id : \local_lyra\local\presets::create_page('studio-startseite', 'qa-builder', 'QA Builder');
+
+$formpage = $DB->get_record('local_lyra_page', ['slug' => 'qa-form']);
+if ($formpage) {
+    $formpageid = (int) $formpage->id;
+} else {
+    $formpageid = \local_lyra\local\page_manager::import(
+        json_encode(['lyra' => 1, 'title' => 'QA Form', 'pagetype' => 'landing',
+        'document' => ['schemaversion' => 1, 'sections' => [['type' => 'form', 'settings' => ['heading' => 'QA']]]]]),
+        'qa-form',
+        'QA Form'
+    );
+    \local_lyra\local\page_manager::publish($formpageid, 'QA');
+}
+
+echo json_encode(['courseid' => $courseid, 'pageid' => $pageid, 'formpageid' => $formpageid]), "\n";
