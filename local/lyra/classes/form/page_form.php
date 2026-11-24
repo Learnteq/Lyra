@@ -77,6 +77,7 @@ class page_form extends \moodleform {
                 );
             }
             $mform->addGroup($radios, 'presetgroup', get_string('startfrom', 'local_lyra'), '', false);
+            $mform->setType('preset', PARAM_ALPHANUMEXT);
             $mform->setDefault('preset', '');
         }
         $this->add_action_buttons();
@@ -96,6 +97,10 @@ class page_form extends \moodleform {
             $errors['slug'] = get_string('slugrequired', 'local_lyra');
         } else if (!page_manager::slug_available($slug, (int) $data['id'])) {
             $errors['slug'] = get_string('slugtaken', 'local_lyra', $slug);
+        }
+        // Only bundled templates (the value comes from the form, so it may be manipulated).
+        if (!empty($data['preset']) && !array_key_exists($data['preset'], \local_lyra\local\presets::get_all())) {
+            $errors['presetgroup'] = get_string('invalidpreset', 'local_lyra');
         }
         return $errors;
     }
