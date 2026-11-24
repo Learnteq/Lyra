@@ -1,12 +1,16 @@
 # Qualitätsprüfungen im Browser
 
-Drei Skripte prüfen eine laufende Moodle-Site mit Lyra im echten Browser (Playwright, Chromium). Sie ergänzen PHPUnit und Behat und wurden für den QA-Bericht (`docs/QA-REPORT.de.md`) verwendet.
+Die Skripte prüfen eine laufende Moodle-Site mit Lyra im echten Browser (Playwright, Chromium). Sie ergänzen PHPUnit und Behat und wurden für den QA-Bericht (`docs/QA-REPORT.de.md`) verwendet.
 
 | Skript | Prüft | Fehlercode 1 bei |
 |---|---|---|
 | `axe.js` | Barrierefreiheit nach WCAG 2.0 bis 2.2 (A und AA) mit axe-core, hell und dunkel, mit `--mobile` in Handybreite | jedem Verstoß |
 | `keyboard.js` | Tab-Reihenfolge, sichtbarer und nicht verdeckter Fokus, Fokusfallen, Skip-Link, Befehlspalette, Tabs, FAQ, Ticker, Editor-Bibliothek | jedem Befund |
 | `load.js` | Aufrufe pro Sekunde und Antwortzeiten öffentlicher Seiten | fehlerhaften Antworten |
+| `e2e.js` | Kernabläufe im Browser: Lernende (Dashboard, Kurs, Katalog, Kursinfo, Nachrichten, Startseite) und Builder (Seite aus Vorlage, Muster einfügen, Variante ändern, speichern, Vorschau); JavaScript-Fehler | jedem fehlgeschlagenen Schritt |
+| `security.js` | Zugriffsrechte für Gast, Lernende und Lehrende auf alle geschützten Seiten und den Web-Dienst zum Speichern, mit Gegenprobe als Admin; reflektierte Eingaben in öffentlichen Suchparametern | jedem Zugriff oder unmaskierten Wert |
+| `budget.js` | Performance-Budget: Theme-CSS (gzip), Schriften je Seite, Antwortzeit (Median, 95. Perzentil), keine Anfragen an fremde Server | jeder Budgetüberschreitung und jeder externen Anfrage |
+| `fixtures.php` | legt die Testdaten auf einer Testsite an (Lernende, Lehrende, Builder-Testseite, Formularseite) und gibt die IDs aus; `--cleanup` löscht die Seiten der E2E-Läufe | |
 | `docs-screenshots.js` | erzeugt die Bilder der Anleitungen neu (deutsche Oberfläche, nummerierte Markierungen) | fehlgeschlagenen Bildern |
 
 ## Einrichtung
@@ -29,12 +33,23 @@ export LYRA_QA_STUDENT_PASSWORD='...'
 
 ## Ausführen
 
+Testdaten anlegen (nur auf einer Testsite, nie auf der Live-Site); die ausgegebenen IDs gehören in `config.json` (`security.pageid`, `security.formpageid`):
+
+```bash
+php fixtures.php --moodle=/pfad/zu/moodle --course=2
+```
+
 ```bash
 node axe.js
 node axe.js --mobile
 node keyboard.js
 node load.js
+node e2e.js
+node security.js
+node budget.js
 ```
+
+Alle Prüfungen vor einem Release mit Bericht: `../../scripts/release-check.sh` (siehe `docs/VERSIONING.de.md`, Regel 7).
 
 Jedes Skript schreibt seine Ergebnisse zusätzlich als JSON-Datei. Eine andere Konfiguration lässt sich mit `LYRA_QA_CONFIG=/pfad/config.json`, eine andere Adresse mit `LYRA_QA_BASE=https://...` wählen.
 

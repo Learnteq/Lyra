@@ -1,0 +1,120 @@
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// @copyright 2026 Learnteq UG (haftungsbeschränkt)
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// End to end flows in a real browser: learner pages and the builder (template picker, library, variants, save).
+// Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
+
+const fs = require('fs');
+const {browserType, config, dismissPopups, login} = require('./lib');
+
+(async() => {
+    const cfg = config();
+    const e2e = cfg.e2e;
+    const results = [];
+    const check = (ok, what, detail = '') => {
+        results.push({ok, what, detail});
+        console.log(`${ok ? 'OK  ' : 'FAIL'} ${what}${detail ? ' (' + detail + ')' : ''}`);
+    };
+    const browser = await browserType().launch();
+
+    // Learner flows: every page loads, shows its main element and throws no JavaScript error.
+    const learner = await (await browser.newContext({viewport: {width: 1366, height: 900}, locale: 'de-DE'})).newPage();
+    const errors = [];
+    learner.on('pageerror', (e) => errors.push(e.message));
+    await login(learner, cfg, 'student');
+    check(!learner.url().includes('/login/'), 'Lernende: Anmeldung');
+    for (const [name, path, selector] of e2e.learner) {
+        const response = await learner.goto(cfg.base + path);
+        await dismissPopups(learner);
+        await learner.waitForTimeout(600);
+        const found = await learner.locator(selector).count();
+        check(response.status() < 400 && found > 0, `Lernende: ${name}`, found ? '' : `fehlt: ${selector}`);
+    }
+    check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
+
+    // Builder flows as administrator.
+    const admin = await (await browser.newContext({viewport: {width: 1440, height: 900}, locale: 'de-DE'})).newPage();
+    const adminerrors = [];
+    admin.on('pageerror', (e) => adminerrors.push(e.message));
+    await login(admin, cfg, 'admin');
+
+    // Template picker: every template card has a preview; a page is created from the Studio template.
+    await admin.goto(cfg.base + '/local/lyra/manage.php?action=new');
+    const cards = await admin.locator('input[name=preset]').count();
+    const images = await admin.locator('.lyra-presetcard__media img').count();
+    check(cards >= 2 && images === cards - 1, 'Builder: Vorlagen-Auswahl mit Vorschaubildern', `${cards} Karten, ${images} Bilder`);
+    const slug = 'qa-e2e-' + Date.now();
+    await admin.fill('#id_title', 'QA E2E ' + slug);
+    await admin.fill('#id_slug', slug);
+    await admin.locator('input[name=preset][value="' + e2e.template + '"]').check();
+    await admin.click('#id_submitbutton');
+    await admin.waitForURL(/edit\.php\?id=\d+/, {timeout: 30000}).catch(() => null);
+    const pageid = (admin.url().match(/id=(\d+)/) || [])[1];
+    check(Boolean(pageid), 'Builder: Seite aus Vorlage angelegt', admin.url().replace(cfg.base, ''));
+
+    if (pageid) {
+        await admin.waitForTimeout(2500);
+        const frame = admin.frameLocator('[data-region="preview"]');
+        const sections = await admin.locator('[data-region="sections"] > li').count();
+        check(sections >= 3, 'Builder: Bereiche der Vorlage im Editor', `${sections} Bereiche`);
+        check(await frame.locator('.lyra-section').count() >= 3, 'Builder: Vorschau zeigt die Bereiche');
+
+        // Library: insert a pattern.
+        await admin.click('[data-action="library"]');
+        await admin.waitForTimeout(400);
+        const card = admin.locator(`[data-action="insert"][data-key="${e2e.pattern}"]`);
+        check(await card.count() === 1, `Builder: Muster ${e2e.pattern} in der Bibliothek`);
+        if (await card.count()) {
+            await card.click();
+            await admin.waitForTimeout(2000);
+        }
+        check(await admin.locator('[data-region="sections"] > li').count() === sections + 1, 'Builder: Muster eingefügt');
+
+        // Variant: change the first section and back, the preview follows.
+        await admin.click('[data-action="closeinspector"]').catch(() => null);
+        await admin.locator('[data-region="sections"] > li').first().locator('[data-action="select"]').click();
+        await admin.waitForTimeout(600);
+        const variant = admin.locator('select[data-path="variant"]');
+        const original = await variant.inputValue();
+        const other = (await variant.locator('option').evaluateAll((o) => o.map((x) => x.value))).find((v) => v !== original);
+        await variant.selectOption(other);
+        await admin.waitForTimeout(1800);
+        const changed = await frame.locator(`.lyra-variant--${other}`).count();
+        await variant.selectOption(original);
+        await admin.waitForTimeout(1800);
+        check(changed > 0 && await frame.locator(`.lyra-variant--${original}`).count() > 0,
+            'Builder: Variante ändern aktualisiert die Vorschau', `${original} -> ${other} -> ${original}`);
+
+        // Save the draft.
+        await admin.click('[data-action="save"]');
+        await admin.waitForTimeout(2500);
+        const status = (await admin.locator('[data-region="status"]').textContent() || '').trim();
+        check(!/fehl|error|nicht/i.test(status) && status !== '', 'Builder: Entwurf gespeichert', status);
+
+        // The saved draft renders in the preview page.
+        await admin.goto(`${cfg.base}/local/lyra/page.php?slug=${slug}&preview=1`);
+        check(await admin.locator('[data-region="lyra-page"] .lyra-section').count() >= sections + 1,
+            'Builder: gespeicherter Entwurf in der Vorschau');
+    }
+    check(adminerrors.length === 0, 'Builder: keine JavaScript-Fehler', adminerrors[0] || '');
+
+    await browser.close();
+    const failed = results.filter((r) => !r.ok).length;
+    fs.writeFileSync(process.argv[2] || 'e2e-results.json', JSON.stringify({failed, results}, null, 2));
+    console.log(`${results.length} Prüfungen, ${failed} fehlgeschlagen`);
+    process.exit(failed ? 1 : 0);
+})();
