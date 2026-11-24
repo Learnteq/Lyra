@@ -3432,3 +3432,71 @@ body.lyra-editorpage #region-main {
 .lyra-rowactions .lyra-rowactions__danger {
     color: var(--bs-danger-text-emphasis);
 }
+
+/* Page template picker (new page): radio cards with a preview image. Moodle renders the group as a flex row
+   (Bootstrap d-flex with !important); the cards form a grid instead. */
+#fgroup_id_presetgroup fieldset > .d-flex {
+    display: grid !important; /* stylelint-disable-line declaration-no-important */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); /* stylelint-disable-line csstree/validator */
+    gap: 1rem;
+}
+
+#fgroup_id_presetgroup .form-check-label.form-check-inline {
+    margin: 0;
+    padding: 0;
+}
+
+#fgroup_id_presetgroup .form-check-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    overflow: hidden;
+    border: 1px solid var(--lyra-line, var(--bs-border-color));
+    border-radius: var(--lyra-radius-card, var(--bs-border-radius-lg));
+    background-color: var(--lyra-surface, var(--bs-body-bg));
+    cursor: pointer;
+}
+
+#fgroup_id_presetgroup .form-check-input {
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-start: .75rem;
+    z-index: 1;
+    margin: 0;
+}
+
+#fgroup_id_presetgroup .form-check-label:has(:checked) {
+    border-color: var(--lyra-primary, var(--bs-primary));
+    box-shadow: 0 0 0 2px var(--lyra-primary, var(--bs-primary));
+}
+
+#fgroup_id_presetgroup .form-check-label:has(:focus-visible) {
+    outline: 3px solid var(--lyra-focus, var(--bs-primary));
+    outline-offset: 2px;
+}
+
+.lyra-presetcard__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: repeating-linear-gradient(45deg, var(--lyra-surface-2, var(--bs-tertiary-bg)) 0 10px, transparent 10px 20px);
+    border-block-end: 1px solid var(--lyra-line, var(--bs-border-color));
+}
+
+.lyra-presetcard__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.lyra-presetcard__title {
+    padding: .75rem 1rem 0;
+    font-weight: 600;
+}
+
+.lyra-presetcard__desc {
+    padding: .25rem 1rem .75rem;
+    font-size: .875rem;
+    color: var(--lyra-ink-muted, var(--bs-secondary-color));
+}

@@ -55,11 +55,29 @@ class page_form extends \moodleform {
         $mform->setType('seodescription', PARAM_TEXT);
         $mform->addElement('advcheckbox', 'seonoindex', get_string('seonoindex', 'local_lyra'));
         if (empty($this->_customdata['id'])) {
-            $presets = ['' => get_string('preset_empty', 'local_lyra')];
+            // Template picker: one radio card per page template with a preview image (pix/presets/<name>.jpg).
+            global $OUTPUT;
+            $card = static function (string $title, string $description, ?string $image): string {
+                $media = $image ? \html_writer::empty_tag('img', ['src' => $image, 'alt' => '', 'loading' => 'lazy',
+                    'width' => 640, 'height' => 480]) : '';
+                return \html_writer::span($media, 'lyra-presetcard__media')
+                    . \html_writer::span(s($title), 'lyra-presetcard__title')
+                    . ($description !== '' ? \html_writer::span(s($description), 'lyra-presetcard__desc') : '');
+            };
+            $radios = [$mform->createElement('radio', 'preset', '', $card(get_string('preset_empty', 'local_lyra'), '', null), '')];
             foreach (\local_lyra\local\presets::get_all() as $name => $preset) {
-                $presets[$name] = $preset['title'];
+                $image = file_exists(__DIR__ . '/../../pix/presets/' . $name . '.jpg')
+                    ? $OUTPUT->image_url('presets/' . $name, 'local_lyra')->out(false) : null;
+                $radios[] = $mform->createElement(
+                    'radio',
+                    'preset',
+                    '',
+                    $card($preset['title'], $preset['description'] ?? '', $image),
+                    $name
+                );
             }
-            $mform->addElement('select', 'preset', get_string('startfrom', 'local_lyra'), $presets);
+            $mform->addGroup($radios, 'presetgroup', get_string('startfrom', 'local_lyra'), '', false);
+            $mform->setDefault('preset', '');
         }
         $this->add_action_buttons();
     }
