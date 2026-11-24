@@ -59,7 +59,8 @@ Regeln für Versionsnummern und Release-Arten: `VERSIONING.de.md`. Solange in Ab
 
 1. Punkte M1 bis M10 abhaken. Befunde als Issue anlegen, die Entwicklung behebt sie in einem Sammel-PR pro Zweig.
 2. M9: volle CI-Matrix auf beiden Zweigen grün.
-3. M11: Die Entwicklung erhöht die Version auf 1.0.0 und legt die Release-PRs an.
-4. Learnteq mergt und legt die Releases `v1.0.0` (Ziel `main`) und `v1.0.0+moodle50` (Ziel `MOODLE_500_STABLE`) an, diesmal ohne Haken bei "pre-release".
+3. Pflicht vor jedem Produktiv-Release: Unit-, Integrations-, End-to-End-, Performance- und Sicherheitstests auf beiden Zweigen, alle grün (Regel 7 in `VERSIONING.de.md`, Ergebnisse im QA-Bericht).
+4. M11: Die Entwicklung erhöht die Version auf 1.0.0 und legt die Release-PRs an.
+5. Learnteq mergt und legt die Releases `v1.0.0` (Ziel `main`) und `v1.0.0+moodle50` (Ziel `MOODLE_500_STABLE`) an, diesmal ohne Haken bei "pre-release".
 
 Schätzung: bei zügigen Rückmeldungen etwa eine Woche, der größte Teil davon Tests durch Menschen (M1, M4, M6).
