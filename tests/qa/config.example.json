@@ -1,20 +1,70 @@
 {
   "base": "http://localhost:8000",
   "users": {
-    "admin": {"username": "admin", "passwordenv": "LYRA_QA_ADMIN_PASSWORD"},
-    "student": {"username": "student1", "passwordenv": "LYRA_QA_STUDENT_PASSWORD"}
+    "admin": {
+      "username": "admin",
+      "passwordenv": "LYRA_QA_ADMIN_PASSWORD"
+    },
+    "student": {
+      "username": "student1",
+      "passwordenv": "LYRA_QA_STUDENT_PASSWORD"
+    },
+    "teacher": {
+      "username": "teacher1",
+      "passwordenv": "LYRA_QA_TEACHER_PASSWORD"
+    }
   },
   "pages": [
-    {"name": "Startseite", "path": "/?redirect=0", "user": null},
-    {"name": "Anmeldung", "path": "/login/index.php", "user": null},
-    {"name": "Katalog", "path": "/local/lyra/catalogue.php", "user": null},
-    {"name": "Kursinfoseite", "path": "/local/lyra/course.php?id=2", "user": null},
-    {"name": "Landingpage", "path": "/local/lyra/page.php?slug=kursstart", "user": null},
-    {"name": "Dashboard", "path": "/my/", "user": "student"},
-    {"name": "Events", "path": "/local/lyra/events.php", "user": "student"},
-    {"name": "Kurs", "path": "/course/view.php?id=2", "user": "student"},
-    {"name": "Customizer", "path": "/theme/lyra/customizer.php", "user": "admin"},
-    {"name": "Editor", "path": "/local/lyra/edit.php?id=1", "user": "admin"}
+    {
+      "name": "Startseite",
+      "path": "/?redirect=0",
+      "user": null
+    },
+    {
+      "name": "Anmeldung",
+      "path": "/login/index.php",
+      "user": null
+    },
+    {
+      "name": "Katalog",
+      "path": "/local/lyra/catalogue.php",
+      "user": null
+    },
+    {
+      "name": "Kursinfoseite",
+      "path": "/local/lyra/course.php?id=2",
+      "user": null
+    },
+    {
+      "name": "Landingpage",
+      "path": "/local/lyra/page.php?slug=kursstart",
+      "user": null
+    },
+    {
+      "name": "Dashboard",
+      "path": "/my/",
+      "user": "student"
+    },
+    {
+      "name": "Events",
+      "path": "/local/lyra/events.php",
+      "user": "student"
+    },
+    {
+      "name": "Kurs",
+      "path": "/course/view.php?id=2",
+      "user": "student"
+    },
+    {
+      "name": "Customizer",
+      "path": "/theme/lyra/customizer.php",
+      "user": "admin"
+    },
+    {
+      "name": "Editor",
+      "path": "/local/lyra/edit.php?id=1",
+      "user": "admin"
+    }
   ],
   "widgets": {
     "palette": "/",
@@ -24,6 +74,124 @@
   "load": {
     "requests": 200,
     "concurrency": 8,
-    "pages": ["/", "/local/lyra/page.php?slug=kursstart", "/local/lyra/catalogue.php", "/login/index.php"]
+    "pages": [
+      "/",
+      "/local/lyra/page.php?slug=kursstart",
+      "/local/lyra/catalogue.php",
+      "/login/index.php"
+    ]
+  },
+  "e2e": {
+    "template": "studio-startseite",
+    "pattern": "stats-tiles",
+    "learner": [
+      [
+        "Dashboard",
+        "/my/",
+        "#region-main"
+      ],
+      [
+        "Meine Kurse",
+        "/my/courses.php",
+        "[data-region=\"courses-view\"], .block_myoverview"
+      ],
+      [
+        "Kurs",
+        "/course/view.php?id=2",
+        ".course-section, li.section"
+      ],
+      [
+        "Katalog",
+        "/local/lyra/catalogue.php",
+        ".lyra-catcard"
+      ],
+      [
+        "Kursinfoseite",
+        "/local/lyra/course.php?id=2",
+        ".lyra-coursepage"
+      ],
+      [
+        "Nachrichten",
+        "/message/index.php",
+        ".message-app"
+      ],
+      [
+        "Startseite",
+        "/?redirect=0",
+        "[data-region=\"lyra-page\"] .lyra-section"
+      ]
+    ]
+  },
+  "security": {
+    "roles": [
+      "guest",
+      "student",
+      "teacher"
+    ],
+    "pageid": 1,
+    "protected": [
+      [
+        "/local/lyra/manage.php",
+        "a[href*=\"action=new\"]"
+      ],
+      [
+        "/local/lyra/manage.php?action=new",
+        "#id_title"
+      ],
+      [
+        "/local/lyra/edit.php?id={pageid}",
+        "[data-region=\"preview\"]"
+      ],
+      [
+        "/local/lyra/preview.php?id={pageid}",
+        "[data-region=\"lyra-page\"]"
+      ],
+      [
+        "/local/lyra/revisions.php?id={pageid}",
+        "#region-main table"
+      ],
+      [
+        "/local/lyra/submissions.php?id={formpageid}",
+        "#region-main h2"
+      ],
+      [
+        "/local/lyra/expert.php?id={pageid}",
+        "#id_document"
+      ],
+      [
+        "/local/lyra/event_edit.php",
+        "#id_name, #id_title"
+      ],
+      [
+        "/theme/lyra/customizer.php",
+        "[data-region=\"lyra-customizer\"]"
+      ],
+      [
+        "/theme/lyra/fonts.php",
+        "[data-region=\"lyra-fontlib\"]"
+      ],
+      [
+        "/theme/lyra/setup.php",
+        "#region-main form.mform"
+      ]
+    ],
+    "reflect": [
+      "/local/lyra/catalogue.php?q={value}",
+      "/local/lyra/catalogue.php?sort={value}",
+      "/local/lyra/page.php?slug={value}"
+    ],
+    "formpageid": 2
+  },
+  "budget": {
+    "pages": [
+      "/",
+      "/local/lyra/catalogue.php",
+      "/local/lyra/page.php?slug=kursstart",
+      "/login/index.php"
+    ],
+    "requests": 20,
+    "p95Ms": 400,
+    "cssGzipKB": 272,
+    "fontKB": 260
   }
 }

@@ -55,7 +55,8 @@ class hero extends base {
             'imagealt' => $this->text($this->settings['imagealt']),
             'overlay' => $this->settings['overlay'],
             'fullbleed' => $this->variant === 'fullbleed',
-            'split' => $this->variant === 'split',
+            // Inset: the split layout on a rounded, tinted panel.
+            'split' => in_array($this->variant, ['split', 'inset'], true),
         ];
     }
 }

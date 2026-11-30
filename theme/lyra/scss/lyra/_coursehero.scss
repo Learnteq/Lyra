@@ -128,3 +128,14 @@
     border-radius: inherit;
     background-color: var(--lyra-primary);
 }
+
+// Editing mode: Moodle puts header actions (bulk edit) in the title row, which left the course title a narrow
+// column, hyphenated over five lines. In the hero the actions move below the title.
+.lyra-coursehero .d-flex:has(> .header-actions-container) {
+    flex-wrap: wrap;
+
+    // Full width: Bootstrap's ms-auto (with !important) would push it to the end of the row.
+    > .header-actions-container {
+        flex-basis: 100%;
+    }
+}

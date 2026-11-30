@@ -189,8 +189,28 @@ final class linklist {
                 'label' => get_string('social_' . $network, 'theme_lyra'),
                 'url' => $url,
                 'icon' => 'social/' . $network,
+                'svg' => self::brand_svg($network),
             ];
         }
         return $out;
+    }
+
+    /**
+     * Inline SVG of a brand icon (pix/social), so the footer does not load the Font Awesome brands
+     * font (about 120 KB) for a few icons. Website and email use the solid icon font, which Moodle loads anyway.
+     *
+     * @param string $network Network key from NETWORKS.
+     * @return string|null SVG markup, or null when there is no brand file.
+     */
+    public static function brand_svg(string $network): ?string {
+        global $CFG;
+        $file = $CFG->dirroot . '/theme/lyra/pix/social/' . $network . '.svg';
+        if (!in_array($network, self::NETWORKS, true) || !is_readable($file)) {
+            return null;
+        }
+        // The licence comment stays in the file (pix/social/LICENSE-FontAwesome.txt), not in every page.
+        $svg = preg_replace('/<!--.*?-->/s', '', (string) file_get_contents($file));
+        $attributes = 'class="icon lyra-social__svg" aria-hidden="true" focusable="false" fill="currentColor"';
+        return str_replace('<svg ', '<svg ' . $attributes . ' ', $svg);
     }
 }

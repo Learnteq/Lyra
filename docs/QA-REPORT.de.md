@@ -2,6 +2,18 @@
 
 Stand: 16. November 2026 (1.0.0-beta.9, Wochen-Release am 22. November 2026, Kandidat für 1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
 
+## Pflichtprüfung vor dem Release 1.0.0-beta.9.2 (24. November 2026)
+
+Alle fünf Testarten nach Regel 7 (`VERSIONING.de.md`), Wochenzweige `week/2026-12-06` (Moodle 5.2/5.3) und `week/2026-12-06-500` (Moodle 5.0). Ergebnis: **bestanden**.
+
+| Testart | Ergebnis |
+|---|---|
+| Unit-Tests | PHPUnit, alle vier Plugins: je Version 98 Tests, rund 1.490 Prüfungen, alle grün (Moodle 5.0.11 und 5.3+) |
+| Integrationstests | Volle CI-Matrix auf beiden Zweigen: 39 von 39 Jobs grün (Moodle 5.2 und 5.3, PHP 8.3 und 8.4, PostgreSQL, MariaDB, MySQL, Chrome und Firefox, mit Installation, Code-Prüfungen, PHPUnit und Behat), dazu die Frühwarnung gegen den Entwicklungsstand von Moodle. Befund behoben: Der Frühwarn-Job installierte den Builder nicht mit, ein Theme-Test brauchte dessen Testdaten-Generator (nur CI, kein Produktfehler) |
+| End-to-End-Tests | Barrierefreiheit (axe, WCAG 2.0 bis 2.2 AA): 10 Seiten je Version, hell, dunkel und Handybreite, 0 Befunde. Tastatur: 10 Seiten und 7 Bedienabläufe je Version ohne Befund. Kernabläufe im Browser: Lernende (Dashboard, Kurs, Textseite, Aufgabe, Forum, Test, Katalog, Kurs-Infoseite, Nachrichten, Startseite) und Builder (Seite aus Vorlage, Muster einfügen, Variante ändern, Entwurf speichern, gespeicherter Stand in der Datenbank) auf beiden Versionen ohne Fehler und ohne JavaScript-Fehler |
+| Performance-Tests | Last: 8 gleichzeitige Nutzer, 200 Aufrufe je Seite, 0 Fehler; Lyra erreicht 89 bis 98 Prozent des Boost-Durchsatzes, direkt nacheinander auf derselben Site gemessen (vorher 85 bis 97). DB-Abfragen gleich oder weniger als zuvor (Startseite 50, Katalog 36, Landingpage 16, Kurs-Infoseite 48). Lighthouse Desktop (5.3): Barrierefreiheit und Best Practices 100, SEO 100 (Anmeldeseite 50, von Moodle so gewollt), Performance 71 bis 89 auf dem Testserver ohne Kompression. CSS +14 KB gzip gegenüber Boost (Budget 40 KB) |
+| Sicherheitstests | Rechte: 12 geschützte Seiten und der Web-Dienst zum Speichern für Gast, Lernende und Lehrende: alles verweigert, auch Formular-Einsendungen und deren Export. Angriffswerte gegen die neuen Builder-Felder (Skript-Code, `javascript:`-Adressen, erfundene Varianten und Symbole): verworfen oder sicher maskiert. Manipulierte Vorlagenwahl im Formular: nur leere Seite, kein Dateizugriff; zusätzlich gehärtet (Parametertyp, Formularprüfung). Code-Audit aller Änderungen seit beta.9.1: keine neuen ungeprüften Eingaben, keine neuen SQL-Abfragen, keine externen Adressen. Abhängigkeiten: `npm audit` 0 Schwachstellen. Clean-Room-Audit bestanden |
+
 ## Prüfung für 1.0.0-beta.9 (16. November 2026)
 
 | Prüfung | Ergebnis |

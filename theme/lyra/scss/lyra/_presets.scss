@@ -1,0 +1,15 @@
+// Preset specific details that design tokens do not cover.
+
+// Studio: bold, tightly set headings (weight 800 and -2 % tracking on the large levels).
+.lyra-preset-studio {
+    :is(h1, h2, .h1, .h2),
+    #page-header :is(.page-header-headings h1, .page-context-header h1, h1.h2) {
+        font-weight: 800;
+        letter-spacing: -.02em;
+    }
+
+    :is(h3, h4, .h3, .h4) {
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+}

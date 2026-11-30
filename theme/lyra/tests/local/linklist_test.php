@@ -53,6 +53,10 @@ final class linklist_test extends \advanced_testcase {
             . "email|hello@example.org\nyoutube|not a url");
         $this->assertCount(2, $social);
         $this->assertSame('social/linkedin', $social[0]['icon']);
+        // Brand icons are inline SVG without the licence comment; email uses the icon font.
+        $this->assertStringStartsWith('<svg class="icon lyra-social__svg" aria-hidden="true"', $social[0]['svg']);
+        $this->assertStringNotContainsString('<!--', $social[0]['svg']);
+        $this->assertNull($social[1]['svg']);
         $this->assertSame('mailto:hello@example.org', $social[1]['url']);
     }
 

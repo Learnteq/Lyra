@@ -51,6 +51,22 @@ html[data-lyra-layout="boxed"] {
     }
 }
 
+// Pages of limited width (course page, activities, catalogue, profile): the bars were wider than the content
+// below them, and on Moodle 5.3 they ran under the drawer toggles anchored next to the content. They take the
+// width of the content. Builder pages (front page) keep full width bars like their full width sections.
+@media (min-width: 992px) {
+    html:not([data-lyra-builderpage]) :is(body.limitedwidth, body.pagelayout-standard) #page.drawers {
+        > .lyra-announcement,
+        > .lyra-ticker,
+        > .lyra-band {
+            box-sizing: border-box;
+            inline-size: 100%;
+            max-inline-size: $course-content-maxwidth;
+            margin-inline: auto;
+        }
+    }
+}
+
 html[data-lyra-layout="full"] {
     #page.drawers:not(.show-drawer-left):not(.show-drawer-right) .main-inner {
         max-inline-size: none;
@@ -228,4 +244,14 @@ html[data-bs-theme="dark"] .lyra-announcement--brand {
 
 .lyra-continue__name {
     font-weight: 500;
+}
+
+// Narrowed to the content, the announcement is a block hanging from the header: rounded lower corners like the
+// ticker card below it.
+@media (min-width: 992px) {
+    html:not([data-lyra-builderpage]) :is(body.limitedwidth, body.pagelayout-standard) #page.drawers > .lyra-announcement,
+    #page.drawers:is(.show-drawer-left, .show-drawer-right) > .lyra-announcement {
+        border-end-start-radius: var(--lyra-radius-m);
+        border-end-end-radius: var(--lyra-radius-m);
+    }
 }

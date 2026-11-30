@@ -72,6 +72,8 @@ class stats extends base {
                 'value' => $value,
                 'suffix' => $this->text($item['suffix']),
                 'label' => $this->text($item['label']),
+                // Optional icon (same set as the features section); "none" keeps the figure alone.
+                'icon' => ($item['icon'] ?? 'none') !== 'none' ? 'feature/' . $item['icon'] : '',
             ];
         }
         return $this->header_context() + ['items' => $items];

@@ -48,3 +48,9 @@
     font-style: normal;
     font-display: swap;
 }
+
+// Moodle design system components (navigation pills, switches) read their font from this token, which
+// Moodle sets to Noto Sans: pages loaded Noto Sans (36 KB) only for them. They use the Lyra body font.
+html:root {
+    --mds-font-family-base: var(--lyra-font-body);
+}

@@ -21,6 +21,16 @@ Lyra nutzt semantische Versionsnummern: **MAJOR.MINOR.PATCH**, bei Vorabversione
 5. Release-Name, Reife und der oberste Abschnitt in `CHANGES.md` passen immer zusammen; alle vier Plugins haben dieselbe Versionsnummer.
 6. **Ein Release pro Woche.** Das Datum eines neuen Releases in `CHANGES.md` liegt mindestens 7 Tage nach dem vorherigen, und der Tag darf nicht vor diesem Datum veröffentlicht werden. Korrekturen innerhalb der Woche sammeln sich im Wochenzweig (`week/JJJJ-MM-TT`) und erscheinen mit dem nächsten Wochen-Release.
 
+7. **Vor jedem Produktiv-Release laufen alle fünf Testarten**, auf Moodle 5.0 und auf der aktuellen Moodle-Version, und alle sind grün. `scripts/release-check.sh` führt alle Prüfungen aus und schreibt den QA-Bericht `docs/qa/QA-<Version>.de.md` (Ablauf: `docs/qa/README.md`). Befunde werden repariert und mit einem Test abgesichert, dann wird der Lauf wiederholt. Ohne bestandenen Bericht kein Release.
+
+| Testart | Was | Werkzeug |
+|---|---|---|
+| Unit-Tests | Alle PHPUnit-Suiten der vier Plugins | `vendor/bin/phpunit --testsuite <plugin>_testsuite` |
+| Integrationstests | Installation, Code-Prüfungen, PHPUnit und Behat in frischer Moodle-Umgebung mit echter Datenbank, volle CI-Matrix (alle Moodle-Versionen, PHP 8.3 und 8.4, PostgreSQL, MariaDB, MySQL, Chrome und Firefox) | GitHub Actions, "Run workflow" mit `full` |
+| End-to-End-Tests | Barrierefreiheit (hell, dunkel, Handy), Tastaturbedienung, Kernabläufe im echten Browser: Anmelden, Kurs, Aktivitäten, Test, Builder (Vorlage wählen, Bereich einfügen, Variante ändern, speichern) | `tests/qa/axe.js`, `tests/qa/keyboard.js`, Ablaufskripte |
+| Performance-Tests | Antwortzeiten und Durchsatz öffentlicher Seiten, Seitengewicht (CSS, JS, Schriften, Bilder), Lighthouse | `tests/qa/load.js`, Lighthouse |
+| Sicherheitstests | Rechte je Rolle (Gast, Lernende, Lehrende) auf allen geschützten Seiten und Web-Diensten, Angriffswerte (XSS, ungültige Werte, manipulierte Formulare), Code-Audit der Änderungen, Abhängigkeiten, Clean-Room-Audit | Prüfskripte, `npm audit`, `scripts/cleanroom-audit.sh` |
+
 ## Automatische Prüfung
 
 `scripts/check-versions.sh` prüft alle Regeln gegen den vorherigen Abschnitt in `CHANGES.md` und meldet die Art des Releases:

@@ -17,11 +17,11 @@
 {{!
     @template local_lyra/sections/stats
 
-    Key figures. Variants: band, cards.
+    Key figures. Variants: band, cards, tiles.
 
     Example context (json):
     {
-        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "items": [{"value": "120", "suffix": "+", "label": "Courses"}]
+        "hasheading": true, "heading": "Heading", "headingtag": "h2", "headingid": "s-1-h", "eyebrow": "", "intro": "", "items": [{"value": "120", "suffix": "+", "label": "Courses", "icon": "feature/rocket"}]
     }
 }}
 {{#hasheading}}
@@ -35,7 +35,7 @@
     {{#items}}
         <div class="lyra-stat">
             <dt class="lyra-stat__label">{{{label}}}</dt>
-            <dd class="lyra-stat__value">{{value}}{{#suffix}}<span class="lyra-stat__suffix">{{{suffix}}}</span>{{/suffix}}</dd>
+            <dd class="lyra-stat__value">{{#icon}}<span class="lyra-stat__icon" aria-hidden="true">{{#pix}}{{icon}}, local_lyra{{/pix}}</span>{{/icon}}<span class="lyra-stat__number">{{value}}{{#suffix}}<span class="lyra-stat__suffix">{{{suffix}}}</span>{{/suffix}}</span></dd>
         </div>
     {{/items}}
 </dl>

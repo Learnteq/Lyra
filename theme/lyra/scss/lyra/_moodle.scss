@@ -105,9 +105,10 @@ body.lyra,
 .lyra .dashboard-card,
 .lyra .coursebox,
 .lyra .course-card {
-    border-radius: var(--lyra-radius-l);
+    // Course cards: a quarter more rounding than the skin's cards, flat at rest (the hover effect stays).
+    border-radius: calc(var(--lyra-radius-card) * 1.25);
     border-color: var(--lyra-line);
-    box-shadow: var(--lyra-shadow-1);
+    box-shadow: none;
     overflow: hidden;
     transition: box-shadow var(--lyra-duration-2) var(--lyra-ease), transform var(--lyra-duration-2) var(--lyra-ease);
 
@@ -137,6 +138,30 @@ body.lyra,
 
 .lyra .activity-item {
     border-radius: var(--lyra-radius-m);
+}
+
+// Moodle 5.3 course page: sections are cards in Bootstrap's neutral white and greys, which are
+// plain grey in dark mode; Lyra's surfaces keep the brand tint. The activity cards had the same grey
+// as the area behind them, so only thin borders set them apart: on the plain surface they read as
+// cards on a tinted band.
+.lyra .course-section:has(.section-content-inner) .section-item {
+    background-color: var(--lyra-surface);
+    border-color: var(--lyra-line);
+}
+
+.lyra .course-section .course-content-item-content .section-content-inner {
+    background-color: var(--lyra-surface-2);
+    border-color: var(--lyra-line);
+}
+
+.lyra .course-section .section-content-inner .activity-item {
+    background-color: var(--lyra-surface);
+}
+
+// An empty section showed an empty grey band below its title. Without activities and without
+// editing controls (no list item, button or link) the area is not shown.
+.lyra .course-section .section-content-inner:not(:has(li, button, a)) {
+    display: none;
 }
 
 // Forms in Moodle (mform) keep labels readable.
@@ -415,4 +440,107 @@ html[data-bs-theme="dark"] .lyra.path-mod-assign {
     background-color: var(--lyra-surface-2);
     border: 1px solid var(--lyra-line);
     color: var(--lyra-ink);
+}
+
+// Assignment summary tables on phones: Moodle fixes the label column at 15em, which left the values
+// a narrow column with one or two words per line. Long labels (German compounds) are hyphenated.
+@media (max-width: 575.98px) {
+    .lyra.path-mod-assign :is(.submissionsummarytable, .gradingsummarytable) .c0 {
+        width: 40%;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+}
+
+// Questions (quiz, lesson, practice): the question area used the info alert colours (turquoise, off brand
+// and dark teal in dark mode) and the info box a grey square frame. Both use the Lyra surfaces.
+body.lyra .que {
+    // On the plain surface: the link colours are set for it (on the tint the flag link had 4.0:1).
+    .info {
+        background-color: var(--lyra-surface);
+        border-color: var(--lyra-line);
+        border-radius: var(--lyra-radius-m);
+    }
+
+    .formulation {
+        background: var(--lyra-surface-2);
+        border-color: var(--lyra-line);
+        border-radius: var(--lyra-radius-m);
+        color: var(--lyra-ink);
+    }
+}
+
+// Grader report in dark mode: the heading, category and average cells use Bootstrap's gray-100, a neutral dark
+// grey on which the activity links had 4.41:1. They use the Lyra surface.
+html[data-bs-theme="dark"] body.lyra.path-grade-report-grader .gradeparent {
+    .heading .cell,
+    .cell.category,
+    .avg .cell {
+        background-color: var(--lyra-surface);
+    }
+}
+
+// Assignment grading view and quiz editing: Moodle sets fixed light backgrounds (#f5f5f5, #ffc, #fafafa), which
+// stayed light in dark mode under light text (1.08:1); in light mode the links on #f5f5f5 had 4.38:1.
+body.lyra.path-mod-assign [data-region="grade-panel"],
+body.lyra.path-mod-assign [data-region="grade-panel"] :is(.showmarkerdesc, .showstudentdesc),
+body.lyra#page-mod-quiz-edit ul.slots li.section .content {
+    background-color: var(--lyra-surface);
+}
+
+body.lyra#page-mod-quiz-edit .statusdisplay {
+    background-color: var(--lyra-surface);
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-m);
+}
+
+// Assignment grading footer: the notify checkbox (16 px) sat right next to the help icon (22 px). The help icon
+// gets a 24 px target and the checkbox room, so both meet WCAG 2.5.8 (size or spacing).
+body.lyra.path-mod-assign [data-region="grading-actions-form"] {
+    .form-check-input {
+        margin-inline-end: .5rem;
+    }
+
+    .btn-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 24px;
+        min-block-size: 24px;
+    }
+}
+
+// Profile: Moodle sets the card headings as Bootstrap "lead" (weight 300), lighter than every other heading.
+.lyra .profile_tree .node_category h3.lead {
+    font-weight: 600;
+}
+
+// Calendar legend (show and hide event types): long names wrapped below the colour icon. Icon and text form a row;
+// the text wraps next to the icon.
+.lyra a[data-action="filter-event-type"] {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: .25rem;
+
+    > span:not([class]) {
+        display: none;
+    }
+}
+
+// Messaging page: the app was a square box with Bootstrap's light grey (bg-light, also in dark mode) inside the
+// rounded page card. It gets the card radius, the Lyra line colour and surfaces; section headers are tinted.
+.lyra .message-app.main {
+    overflow: hidden;
+    border-color: var(--lyra-line) !important; // stylelint-disable-line declaration-no-important
+    border-radius: var(--lyra-radius-card);
+    background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
+
+    .section.card,
+    .list-group-item {
+        background-color: var(--lyra-surface);
+    }
+
+    .card-header {
+        background-color: var(--lyra-surface-2);
+    }
 }
