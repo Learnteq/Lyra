@@ -120,7 +120,27 @@
         "/?redirect=0",
         "[data-region=\"lyra-page\"] .lyra-section"
       ]
-    ]
+    ],
+    "teacher": {
+      "course": "/course/view.php?id=2",
+      "pages": [
+        [
+          "Bewertungsansicht der Aufgabe",
+          "/mod/assign/view.php?id=1&action=grader",
+          "[data-region=\"grade-panel\"]"
+        ],
+        [
+          "Abgabenübersicht",
+          "/mod/assign/view.php?id=1&action=grading",
+          "table.generaltable, .gradingtable"
+        ],
+        [
+          "Test bearbeiten",
+          "/mod/quiz/edit.php?cmid=2",
+          "#page-mod-quiz-edit .mod-quiz-edit-content, ul.slots, .edit-quiz"
+        ]
+      ]
+    }
   },
   "security": {
     "roles": [
