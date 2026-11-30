@@ -28,7 +28,7 @@
     {{#lyra.footer.social}}
         <li>
             <a href="{{url}}" class="lyra-social__link" rel="me noopener">
-                {{#pix}}{{icon}}, theme_lyra{{/pix}}
+                {{#svg}}{{{svg}}}{{/svg}}{{^svg}}{{#pix}}{{icon}}, theme_lyra{{/pix}}{{/svg}}
                 <span class="visually-hidden">{{label}}</span>
             </a>
         </li>

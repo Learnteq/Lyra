@@ -1,0 +1,30 @@
+{
+    "category": "trust",
+    "section": {
+        "type": "stats",
+        "variant": "tiles",
+        "settings": {
+            "items": [
+                {
+                    "icon": "rocket",
+                    "source": "courses",
+                    "label": "Courses"
+                },
+                {
+                    "icon": "users",
+                    "source": "users",
+                    "suffix": "+",
+                    "label": "Learners"
+                },
+                {
+                    "icon": "certificate",
+                    "source": "activities",
+                    "label": "Learning activities"
+                }
+            ]
+        },
+        "style": {
+            "spacing": "m"
+        }
+    }
+}

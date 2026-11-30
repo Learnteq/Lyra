@@ -1,7 +1,7 @@
 {
     "type": "stats",
     "category": "trust",
-    "variants": ["band", "cards"],
+    "variants": ["band", "cards", "tiles"],
     "properties": {
         "heading": {"type": "string", "maxLength": 160, "default": ""},
         "items": {
@@ -9,6 +9,8 @@
             "maxItems": 6,
             "items": {
                 "properties": {
+                    "icon": {"type": "enum", "enum": ["none", "star", "graduation", "users", "clock", "certificate", "chat", "device",
+                        "chart", "shield", "globe", "lightbulb", "rocket", "heart", "book", "compass", "puzzle"]},
                     "source": {"type": "enum", "enum": ["manual", "courses", "users", "categories", "activities"]},
                     "value": {"type": "string", "maxLength": 16, "default": ""},
                     "suffix": {"type": "string", "maxLength": 8, "default": ""},

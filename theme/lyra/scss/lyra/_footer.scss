@@ -219,6 +219,11 @@ html[data-bs-theme="dark"] .lyra-sitefooter {
         margin: 0;
     }
 
+    .lyra-social__svg {
+        inline-size: 1rem;
+        block-size: 1rem;
+    }
+
     &:hover {
         background-color: var(--lyra-footer-line);
     }
@@ -383,4 +388,10 @@ html[data-lyra-motion="reduce"] .lyra .btn-footer-popover:hover {
     html:not([data-lyra-builderpage]) #page.drawers.show-drawer-right > .lyra-sitefooter {
         margin-inline-end: 0;
     }
+}
+
+// Pages with a sticky footer (activity navigation, form buttons): the fixed bar covers the bottom of the
+// window, so at the end of the page it hid the last footer row (legal links, language menu).
+.hasstickyfooter .lyra-sitefooter {
+    padding-block-end: calc(1.5rem + var(--sticky-footer-total-height, #{$stickyfooter-height}));
 }

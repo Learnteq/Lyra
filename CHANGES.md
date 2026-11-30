@@ -1,5 +1,35 @@
 # Changes
 
+## Unreleased
+
+Planned as 1.0.0-beta.9.2+moodle50 (2026-12-06).
+
+- My courses and Dashboard in dark mode: the category name and the course menu button were dark grey on the dark surface (1.05:1); they use the Lyra text colour.
+- Pages with a sticky bar at the bottom (form buttons): at the end of the page the bar no longer hides the last footer row (legal links, language menu).
+- Assignment on phones: the summary table gives the values more room (the label column was fixed at 15em, the values wrapped after one or two words); long labels are hyphenated.
+- Quiz and other question pages: the question area uses the Lyra surface instead of the turquoise info colour (dark teal in dark mode); the question info box is rounded on the plain surface, where the "Flag question" link reaches the contrast it lacked on the tint (4.0:1).
+- Fonts: the footer social icons are inline SVG (Font Awesome Free brand icons, CC BY 4.0, listed in thirdpartylibs.xml). Every page loaded the Font Awesome brands font (119 KB) only for these icons.
+- Course header in editing mode: the bulk edit button sat in the title row and squeezed the course title into a narrow column (hyphenated over five lines); it now sits below the title.
+- Grader report: heading, category and average cells use the Lyra surface; in dark mode they stayed light grey under light text (1.11:1).
+- Editing mode in dark mode: the "Add section" link uses the Lyra link colour (it had 3.19:1).
+- Assignment grading view: the grade panel uses the Lyra surface. It was fixed light grey, in dark mode under light text (1.08:1); in light mode its links had 4.38:1. The notify checkbox and help icon in the footer meet the 24 px target rule (WCAG 2.5.8).
+- Quiz editing in dark mode: the status notice and the section rows use the Lyra surface instead of fixed light backgrounds under light text.
+- New skin "Studio" (optional, the default skin is unchanged): Learnteq colours, very round cards (32 px), solid buttons, bold tightly set headings in Figtree, airy spacing without shadows. Light and dark mode checked with axe.
+- Pages of limited width (course page, activities, catalogue, profile): the announcement and ticker bars take the width of the content below them instead of running wider (builder pages such as the front page keep full width bars).
+- The narrowed announcement has rounded lower corners like the ticker card.
+- Profile: the card headings use weight 600 instead of the light Bootstrap "lead" style.
+- Course catalogue on phones: the search button moves below the field at full width (the placeholder was cut off).
+- Calendar legend: icon and text form a row; long names wrap next to the colour icon instead of below it.
+- Course information page: the course description follows the facts in the first column, next to the enrolment box (there was a large gap below the facts).
+- Messaging page: the app has the card radius, the Lyra line colour and surfaces instead of a square box in Bootstrap light grey (also in dark mode); section headers are tinted.
+- Builder: new hero variant "Inset panel" (split layout on a strongly rounded, tinted panel set off from the window edges) and new stats variant "Tiles" (large figures on soft tiles in the primary, accent and neutral colours). Existing pages are unchanged.
+- Builder, stats: every figure can have an optional icon (the same set as the features section; default "No icon", existing figures are unchanged). In the tiles variant the icon sits at the top of the tile.
+- Builder, media and text: new variants "Image on panel, left" and "Image on panel, right" (the image sits on a strongly rounded, tinted panel). Existing variants are unchanged.
+- Builder: new page template "Studio: Startseite" (inset hero with course search, key figure tiles with icons, image and text on rounded panels in turn, current courses) and three new patterns for single sections: "Hero on an inset panel", "Key figures as tiles", "Image on a panel with text".
+- Course cards (catalogue, dashboard, My courses, course lists): a quarter more rounding than the skin's cards and flat at rest (no shadow, a fine line); the hover effect of the card effect setting stays.
+- New page: the page templates are a picker of cards with a preview image, title and description instead of a plain list (radio buttons, usable with keyboard and screen readers; previews in local/lyra/pix/presets, about 20 KB each).
+- Security hardening, new page form: the template choice only accepts letters, digits, hyphens and underscores, and an unknown template is reported as a form error (manipulated values already led to an empty page, never to file access).
+
 ## 1.0.0-beta.9.1+moodle50 (2026-11-29)
 
 Weekly release with corrections from the live check of beta.9 and the design findings of Learnteq (D1 to D4).

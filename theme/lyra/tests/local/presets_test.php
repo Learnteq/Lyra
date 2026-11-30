@@ -53,6 +53,9 @@ final class presets_test extends \advanced_testcase {
             }
             $this->assertContains($tokens['typescale'], tokens::TYPESCALES);
             $this->assertArrayHasKey($tokens['density'], tokens::DENSITY);
+            // Built in or library fonts (the studio preset uses a library font).
+            $this->assertTrue(fonts::exists($tokens['headingfont']), "$name/headingfont");
+            $this->assertTrue(fonts::exists($tokens['bodyfont']), "$name/bodyfont");
         }
         // Unknown names fall back to the default preset.
         $this->assertSame(presets::get(presets::DEFAULT), presets::get('doesnotexist'));

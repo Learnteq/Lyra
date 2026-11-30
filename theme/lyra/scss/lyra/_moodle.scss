@@ -105,9 +105,10 @@ body.lyra,
 .lyra .dashboard-card,
 .lyra .coursebox,
 .lyra .course-card {
-    border-radius: var(--lyra-radius-l);
+    // Course cards: a quarter more rounding than the skin's cards, flat at rest (the hover effect stays).
+    border-radius: calc(var(--lyra-radius-card) * 1.25);
     border-color: var(--lyra-line);
-    box-shadow: var(--lyra-shadow-1);
+    box-shadow: none;
     overflow: hidden;
     transition: box-shadow var(--lyra-duration-2) var(--lyra-ease), transform var(--lyra-duration-2) var(--lyra-ease);
 
@@ -408,4 +409,121 @@ html[data-bs-theme="dark"] .lyra.path-mod-assign {
     background-color: var(--lyra-surface-2);
     border: 1px solid var(--lyra-line);
     color: var(--lyra-ink);
+}
+
+// Course overview (My courses, Dashboard): Moodle 5.0 sets the category name and the course menu button
+// to a fixed dark grey, which was 1.05:1 on the dark surface. They take the Lyra text colour.
+.lyra .block .block-cards {
+    span.categoryname,
+    .btn-link {
+        color: var(--lyra-ink);
+    }
+}
+
+// Assignment summary tables on phones: Moodle fixes the label column at 15em, which left the values
+// a narrow column with one or two words per line. Long labels (German compounds) are hyphenated.
+@media (max-width: 575.98px) {
+    .lyra.path-mod-assign :is(.submissionsummarytable, .gradingsummarytable) .c0 {
+        width: 40%;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+}
+
+// Questions (quiz, lesson, practice): the question area used the info alert colours (turquoise, off brand
+// and dark teal in dark mode) and the info box a grey square frame. Both use the Lyra surfaces.
+body.lyra .que {
+    // On the plain surface: the link colours are set for it (on the tint the flag link had 4.0:1).
+    .info {
+        background-color: var(--lyra-surface);
+        border-color: var(--lyra-line);
+        border-radius: var(--lyra-radius-m);
+    }
+
+    .formulation {
+        background: var(--lyra-surface-2);
+        border-color: var(--lyra-line);
+        border-radius: var(--lyra-radius-m);
+        color: var(--lyra-ink);
+    }
+}
+
+// Grader report: Moodle 5.0 gives the heading, category and average cells a fixed light grey, which stayed light
+// in dark mode under light text (1.11:1). They use the Lyra surface (on the tint the links had 4.46:1).
+body.lyra.path-grade-report-grader .gradeparent {
+    .heading .cell,
+    .cell.category,
+    .avg .cell {
+        background-color: var(--lyra-surface);
+    }
+}
+
+// Editing mode, "Add section": Moodle 5.0 sets a fixed blue (3.19:1 in dark mode); it takes the Lyra link colour.
+.lyra .add-section {
+    color: var(--lyra-link);
+}
+
+// Assignment grading view and quiz editing: Moodle sets fixed light backgrounds (#f5f5f5, #ffc, #fafafa), which
+// stayed light in dark mode under light text (1.08:1); in light mode the links on #f5f5f5 had 4.38:1.
+body.lyra.path-mod-assign [data-region="grade-panel"],
+body.lyra.path-mod-assign [data-region="grade-panel"] :is(.showmarkerdesc, .showstudentdesc),
+body.lyra#page-mod-quiz-edit ul.slots li.section .content {
+    background-color: var(--lyra-surface);
+}
+
+body.lyra#page-mod-quiz-edit .statusdisplay {
+    background-color: var(--lyra-surface);
+    border: 1px solid var(--lyra-line);
+    border-radius: var(--lyra-radius-m);
+}
+
+// Assignment grading footer: the notify checkbox (16 px) sat right next to the help icon (22 px). The help icon
+// gets a 24 px target and the checkbox room, so both meet WCAG 2.5.8 (size or spacing).
+body.lyra.path-mod-assign [data-region="grading-actions-form"] {
+    .form-check-input {
+        margin-inline-end: .5rem;
+    }
+
+    .btn-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 24px;
+        min-block-size: 24px;
+    }
+}
+
+// Profile: Moodle sets the card headings as Bootstrap "lead" (weight 300), lighter than every other heading.
+.lyra .profile_tree .node_category h3.lead {
+    font-weight: 600;
+}
+
+// Calendar legend (show and hide event types): long names wrapped below the colour icon. Icon and text form a row;
+// the text wraps next to the icon.
+.lyra a[data-action="filter-event-type"] {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: .25rem;
+
+    > span:not([class]) {
+        display: none;
+    }
+}
+
+// Messaging page: the app was a square box with Bootstrap's light grey (bg-light, also in dark mode) inside the
+// rounded page card. It gets the card radius, the Lyra line colour and surfaces; section headers are tinted.
+.lyra .message-app.main {
+    overflow: hidden;
+    border-color: var(--lyra-line) !important; // stylelint-disable-line declaration-no-important
+    border-radius: var(--lyra-radius-card);
+    background-color: var(--lyra-surface-2) !important; // stylelint-disable-line declaration-no-important
+
+    .section.card,
+    .list-group-item {
+        background-color: var(--lyra-surface);
+    }
+
+    .card-header {
+        background-color: var(--lyra-surface-2);
+    }
 }

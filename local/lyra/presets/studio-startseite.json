@@ -1,0 +1,97 @@
+{
+    "lyra": 1,
+    "title": "Studio: Startseite",
+    "description": "Ruhige, moderne Startseite: abgesetzter Kopfbereich mit Kurssuche, Kennzahl-Kacheln mit Symbolen, Bild und Text im Wechsel auf gerundeten Flächen, aktuelle Kurse.",
+    "slug": "studio-startseite",
+    "pagetype": "frontpage",
+    "seo": {
+        "description": "Lernen, das in jeden Tag passt: kurze Einheiten, klare Ziele, persönliche Begleitung."
+    },
+    "document": {
+        "schemaversion": 1,
+        "sections": [
+            {
+                "uid": "s-studio0",
+                "type": "hero",
+                "variant": "inset",
+                "settings": {
+                    "eyebrow": "Lernplattform",
+                    "heading": "Lernen, das in jeden Tag passt.",
+                    "lead": "Kurze Einheiten, klare Ziele und persönliche Begleitung. Sofort starten, auf jedem Gerät.",
+                    "primarylabel": "Kurse entdecken",
+                    "primaryurl": "/local/lyra/catalogue.php",
+                    "showsearch": true,
+                    "image": "pix:demo/hero"
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-studio1",
+                "type": "stats",
+                "variant": "tiles",
+                "settings": {
+                    "items": [
+                        {
+                            "icon": "rocket",
+                            "source": "courses",
+                            "label": "Kurse"
+                        },
+                        {
+                            "icon": "users",
+                            "source": "users",
+                            "suffix": "+",
+                            "label": "Lernende"
+                        },
+                        {
+                            "icon": "certificate",
+                            "source": "activities",
+                            "label": "Lernaktivitäten"
+                        }
+                    ]
+                },
+                "style": {
+                    "spacing": "m"
+                }
+            },
+            {
+                "uid": "s-studio2",
+                "type": "mediatext",
+                "variant": "panelleft",
+                "settings": {
+                    "heading": "Lernen in kleinen Schritten",
+                    "text": "<p>Kurze Einheiten passen in jeden Arbeitstag. Ihr Fortschritt wird automatisch gespeichert.</p>",
+                    "image": "pix:demo/cta"
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-studio3",
+                "type": "mediatext",
+                "variant": "panelright",
+                "settings": {
+                    "heading": "Gemeinsam statt allein",
+                    "text": "<p>Diskutieren Sie im Forum, stellen Sie Fragen und lernen Sie voneinander.</p>",
+                    "image": "pix:demo/hero"
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            },
+            {
+                "uid": "s-studio4",
+                "type": "coursegrid",
+                "variant": "grid",
+                "settings": {
+                    "heading": "Aktuelle Kurse"
+                },
+                "style": {
+                    "spacing": "l"
+                }
+            }
+        ]
+    }
+}

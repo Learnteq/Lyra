@@ -1,0 +1,19 @@
+{
+    "category": "header",
+    "section": {
+        "type": "hero",
+        "variant": "inset",
+        "settings": {
+            "eyebrow": "Learning platform",
+            "heading": "Learning that fits into every day.",
+            "lead": "Short units, clear goals and personal support. Start right away, on any device.",
+            "primarylabel": "Explore courses",
+            "primaryurl": "/local/lyra/catalogue.php",
+            "showsearch": true,
+            "image": "pix:demo/hero"
+        },
+        "style": {
+            "spacing": "l"
+        }
+    }
+}

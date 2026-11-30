@@ -21,7 +21,7 @@ Nach dem Aktivieren erscheint für Administrator:innen unten rechts ein Hinweis 
 
 1. Klicken Sie im Hinweis auf **Einrichtung starten**. Alternativ: *Darstellung > Lyra > Marke > Einrichtungsassistent* oder `/theme/lyra/setup.php`.
 2. **Logo** (1): Datei hochladen, am besten SVG oder PNG mit transparentem Hintergrund. Lyra speichert es in der Logo-Einstellung von Moodle, so erscheint es auch in der App und in E-Mails.
-3. **Skin**: Learnteq, Hochschule, Unternehmensakademie, Schule oder Kursmarktplatz. Ein Skin setzt Farben, Schriften, Radius, Dichte und Schatten auf einmal.
+3. **Skin**: Learnteq, Hochschule, Unternehmensakademie, Schule, Kursmarktplatz oder Studio (ruhig, Learnteq-Farben, stark gerundet). Ein Skin setzt Farben, Schriften, Radius, Dichte und Schatten auf einmal.
 4. **Markenfarbe**: optional; leer bedeutet "Farbe des Skins".
 5. **Header- und Login-Design** wählen und speichern.
 

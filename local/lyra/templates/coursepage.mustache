@@ -38,6 +38,13 @@
                 {{#facts}}<div><dt>{{name}}</dt><dd>{{value}}</dd></div>{{/facts}}
             </dl>
             {{/hasfacts}}
+            {{! The description follows the facts in the first column, next to the enrolment box (no gap below the facts). }}
+            {{#description}}
+            <section class="lyra-coursepage__about" aria-labelledby="lyra-coursepage-about">
+                <h2 id="lyra-coursepage-about">{{#str}}coursepage_about, local_lyra{{/str}}</h2>
+                <div class="lyra-coursepage__description">{{{description}}}</div>
+            </section>
+            {{/description}}
         </div>
         <section class="lyra-coursepage__box" aria-labelledby="lyra-coursepage-enrol">
             <div class="lyra-coursepage__image" style="background-image: url('{{image}}')" aria-hidden="true"></div>
@@ -52,12 +59,6 @@
     </section>
     <div class="lyra-coursepage__grid">
         <div>
-            {{#description}}
-            <section aria-labelledby="lyra-coursepage-about">
-                <h2 id="lyra-coursepage-about">{{#str}}coursepage_about, local_lyra{{/str}}</h2>
-                <div class="lyra-coursepage__description">{{{description}}}</div>
-            </section>
-            {{/description}}
             {{#hasoutline}}
             <section aria-labelledby="lyra-coursepage-outline">
                 <h2 id="lyra-coursepage-outline">{{#str}}coursepage_outline, local_lyra{{/str}}</h2>
