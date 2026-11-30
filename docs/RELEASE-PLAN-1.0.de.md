@@ -20,7 +20,7 @@ Stand: 15. November 2026, nach 1.0.0-beta.9 (Kandidat für 1.0.0). Ziel: eine Ve
 | M7 | Entscheidung MathJax: Filter aus, lokal ablegen oder in der Datenschutzerklärung nennen (Admin-Anleitung, Abschnitt 7) | Learnteq | Entscheidung | erledigt: MathJax bleibt im System (Entscheidung Learnteq). Risiko mit Moodle 5.0.0 mittel (lädt auf jeder Seite), nach Update des Moodle-Kerns (S7) und Hinweis in der Datenschutzerklärung niedrig (QA-Bericht, Abschnitt MathJax) |
 | M8 | Dark Mode auf Moodle 5.0: über alle Seiten der Live-Site prüfen, besonders Fremd-Plugins und Aktivitäten | Entwicklung (Testsite) und Learnteq (Live) | 2 Std. | erledigt: Testsite (20 Seiten) und Live-Site mit beta.6 (20 Seiten, hell und dunkel) ohne Kontrastfehler |
 | M9 | Volle CI-Matrix einmal starten ("Run workflow"): alle Moodle-Versionen, PHP-Versionen, PostgreSQL, MariaDB, MySQL | Learnteq (startet), Entwicklung (behebt Befunde) | 1 Lauf | erledigt: 15. November 2026, beide Zweige je 39 Jobs grün (alle Moodle-Versionen, PostgreSQL, MariaDB, MySQL, Firefox) |
-| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | erledigt bis beta.9: beta.3 bis beta.6, beta.7 bis beta.8 (2026111500) und beta.8 bis beta.9 (2026111501) auf Moodle 5.0 ohne Datenverlust. Mit 1.0.0 einmal wiederholen |
+| M10 | Update-Weg prüfen: frische Installation und Update aller Beta-Versionen bis 1.0.0, mit echten Inhalten | Entwicklung | 2 Std. | erledigt bis beta.9.2: beta.3 bis beta.6, beta.7 bis beta.8 (2026111500), beta.8 bis beta.9 (2026111501) und beta.9.1 bis beta.9.2 (2026120600, 30. November 2026) auf Moodle 5.0 ohne Datenverlust, alle Seiten danach fehlerfrei. Mit 1.0.0 einmal wiederholen |
 | M11 | Version 1.0.0, Reife `MATURITY_STABLE`, `UPGRADING.md` und Release-Notizen | Entwicklung | 30 Min. | bei Freigabe durch Learnteq: M1 bis M10 sind erledigt, beta.9 ist der Kandidat. 1.0.0 erst nach ausdrücklicher Freigabe |
 
 ## 2. Sollte vor 1.0.0 erledigt sein
@@ -37,7 +37,7 @@ Stand: 15. November 2026, nach 1.0.0-beta.9 (Kandidat für 1.0.0). Ziel: eine Ve
 
 ## 2a. Design-Befunde von Learnteq (aufgenommen am 23. November 2026, live mit beta.9)
 
-Noch nicht behoben. Vor der Behebung jeweils Ursache analysieren und nur die betroffenen Stellen ändern.
+Alle vier Befunde sind behoben (Stand in der Tabelle).
 
 | Nr. | Befund | Wo | Erste Einschätzung | Stand |
 |---|---|---|---|---|
