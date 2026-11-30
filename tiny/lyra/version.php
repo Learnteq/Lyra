@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tiny_lyra';
-$plugin->version = 2026112900;
+$plugin->version = 2026120600;
 $plugin->requires = 2025041400;
 $plugin->supported = [500, 501];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '1.0.0-beta.9.1+moodle50';
+$plugin->release = '1.0.0-beta.9.2+moodle50';

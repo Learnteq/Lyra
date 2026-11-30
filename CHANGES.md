@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.9.2+moodle50 (2026-12-06)
 
-Planned as 1.0.0-beta.9.2+moodle50 (2026-12-06).
+Weekly release with the UX sprint (course page, activities, teacher views, messaging, fonts), the optional Studio skin, new builder variants and templates, and the mandatory release check with five test types (unit, integration, end to end, performance, security; report in docs/qa).
 
 - My courses and Dashboard in dark mode: the category name and the course menu button were dark grey on the dark surface (1.05:1); they use the Lyra text colour.
 - Pages with a sticky bar at the bottom (form buttons): at the end of the page the bar no longer hides the last footer row (legal links, language menu).
