@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.9.2 (2026-12-06)
 
-Planned as 1.0.0-beta.9.2 (2026-12-06).
+Weekly release with the UX sprint (course page, activities, teacher views, messaging, fonts), the optional Studio skin, new builder variants and templates, and the mandatory release check with five test types (unit, integration, end to end, performance, security; report in docs/qa).
 
 - Course page on Moodle 5.3: the section cards and the area behind the activities use the Lyra surfaces instead of Bootstrap's neutral greys, so they keep the brand tint in dark mode. Activity cards sit on the plain surface and stand out from the tinted area.
 - Course page on Moodle 5.3: an empty section no longer shows an empty grey band below its title (in editing mode the area stays).
