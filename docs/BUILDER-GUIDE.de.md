@@ -61,7 +61,7 @@ Tipp: Wenn ein Redaktionsteam Seiten vorbereiten, aber nicht selbst veröffentli
    - **Startseite**: für die Startseite der Website (siehe Abschnitt 7).
    - **Blockinhalt**: wird nur in einem Block "Lyra-Inhalt" gezeigt.
    - **Dashboard** und **Kategorieseite**: Inhalte für diese Bereiche.
-6. Bei **Beginnen mit** (4) wählen Sie eine Vorlage, zum Beispiel "Learnteq: Startseite", oder "Leere Seite".
+6. Bei **Beginnen mit** (4) wählen Sie eine Vorlage per Klick auf ihre Karte; das Vorschaubild zeigt, wie die Seite aussieht. Zum Beispiel "Learnteq: Startseite", "Studio: Startseite" oder "Leere Seite". Die Auswahl geht auch mit der Tastatur (Tab, dann Pfeiltasten).
 7. Optional: **Nur für angemeldete Personen**, eine **Meta-Beschreibung** für Suchmaschinen und **Vor Suchmaschinen verbergen**.
 8. **Änderungen speichern**. Der visuelle Editor öffnet sich.
 
