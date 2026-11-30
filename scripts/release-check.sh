@@ -87,7 +87,7 @@ qacount=0
 qa "End-to-End" "Barrierefreiheit (axe, hell und dunkel)" axe.js "$work/axe.json"
 qa "End-to-End" "Barrierefreiheit (axe, Handybreite)" axe.js --mobile
 qa "End-to-End" "Tastaturbedienung" keyboard.js "$work/keyboard.json"
-qa "End-to-End" "Kernabläufe Lernende und Builder" e2e.js "$work/e2e.json"
+qa "End-to-End" "Kernabläufe Lernende, Lehrende und Builder" e2e.js "$work/e2e.json"
 qa "Performance" "Budget (CSS, Schriften, Antwortzeit, keine externen Anfragen)" budget.js "$work/budget.json"
 (cd tests/qa && node load.js "$work/load.json") > "$work/load.txt" 2>&1
 status=$?
