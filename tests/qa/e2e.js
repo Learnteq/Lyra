@@ -15,7 +15,7 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages and the builder (template picker, library, variants, save).
+// End to end flows in a real browser: learner pages, teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -38,6 +38,16 @@ const {browserType, config, dismissPopups, login} = require('./lib');
     };
     // Wait for a state instead of a fixed time (slow first requests after a cache purge or under load).
     const until = (page, selector, timeout = 30000) => page.waitForSelector(selector, {timeout}).then(() => true).catch(() => false);
+    // Wait until Moodle has no pending JavaScript, as Behat does. On Moodle 5.3 the edit mode switch is
+    // replaced by a React component after load; a click before that is lost.
+    const settled = (page) => page.waitForFunction(() => window.M && M.util && M.util.pending_js.length === 0,
+        null, {timeout: 20000}).catch(() => null);
+    // Click the edit mode switch and wait for the reload it triggers.
+    const switchmode = async(page) => {
+        await settled(page);
+        await Promise.all([page.waitForNavigation({timeout: 20000}).catch(() => null), page.locator('input[name=setmode]').click()]);
+        await page.waitForLoadState('load');
+    };
     const browser = await browserType().launch();
 
     // Learner flows: every page loads, shows its main element and throws no JavaScript error.
@@ -55,6 +65,35 @@ const {browserType, config, dismissPopups, login} = require('./lib');
         check(response.status() < 400 && found > 0, `Lernende: ${name}`, found ? '' : `fehlt: ${selector}`);
     }
     check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
+
+    // Teacher flows: editing mode on the course page, grading and quiz editing.
+    if (e2e.teacher) {
+        const teacher = await (await browser.newContext({viewport: {width: 1366, height: 900}, locale: 'de-DE'})).newPage();
+        current = teacher;
+        const teachererrors = [];
+        teacher.on('pageerror', (e) => teachererrors.push(e.message));
+        await login(teacher, cfg, 'teacher');
+        check(!teacher.url().includes('/login/'), 'Lehrende: Anmeldung');
+        await teacher.goto(cfg.base + e2e.teacher.course);
+        await dismissPopups(teacher);
+        if (await teacher.locator('input[name=setmode]').count()) {
+            await switchmode(teacher);
+            const editing = await until(teacher, 'body.editing', 20000);
+            check(editing && await teacher.locator('.add-section, [data-action="addSection"], .section-modchooser, .activity-add').count() > 0,
+                'Lehrende: Bearbeitungsmodus der Kursseite');
+            await switchmode(teacher);
+            check(!(await teacher.locator('body.editing').count()), 'Lehrende: Bearbeitungsmodus wieder aus');
+        } else {
+            check(false, 'Lehrende: Schalter für den Bearbeitungsmodus', 'fehlt');
+        }
+        for (const [name, path, selector] of e2e.teacher.pages) {
+            const response = await teacher.goto(cfg.base + path);
+            await dismissPopups(teacher);
+            const found = await until(teacher, selector, 20000);
+            check(response.status() < 400 && found, `Lehrende: ${name}`, found ? '' : `fehlt: ${selector}`);
+        }
+        check(teachererrors.length === 0, 'Lehrende: keine JavaScript-Fehler', teachererrors[0] || '');
+    }
 
     // Builder flows as administrator.
     const admin = await (await browser.newContext({viewport: {width: 1440, height: 900}, locale: 'de-DE'})).newPage();
