@@ -223,6 +223,17 @@ html[data-bs-theme="dark"] .lyra {
         color: var(--lyra-ink);
     }
 
+    // Editing mode: the "Add a block" buttons and the pen icon of bulk editing (an image icon).
+    .block-add {
+        background-color: var(--lyra-surface-2);
+        border-color: var(--lyra-line);
+        color: var(--lyra-ink);
+    }
+
+    .bulkEnable img.icon {
+        filter: invert(1) hue-rotate(180deg);
+    }
+
     // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
     .text-dark:not([class*="bg-"]) {
         color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important

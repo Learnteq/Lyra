@@ -92,6 +92,27 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             const found = await until(teacher, selector, 20000);
             check(response.status() < 400 && found, `Lehrende: ${name}`, found ? '' : `fehlt: ${selector}`);
         }
+        // Grade a submission in the grader view, save, and read the grade back after a reload.
+        if (e2e.teacher.grade) {
+            const field = '[data-region="grade-panel"] input[name="grade"]';
+            await teacher.goto(cfg.base + e2e.teacher.grade);
+            await dismissPopups(teacher);
+            let saved = await until(teacher, field, 30000);
+            // A value different from the current grade, so an unsaved form cannot pass the check.
+            let value = '';
+            if (saved) {
+                await settled(teacher);
+                const before = parseFloat((await teacher.inputValue(field)).replace(',', '.'));
+                value = String(before === 7 ? 4 : 7);
+                await teacher.fill(field, value);
+                await teacher.click('button[name="savechanges"]');
+                await settled(teacher);
+                await teacher.goto(cfg.base + e2e.teacher.grade);
+                saved = await until(teacher, field, 30000);
+            }
+            const stored = saved ? parseFloat((await teacher.inputValue(field)).replace(',', '.')) : NaN;
+            check(stored === Number(value), 'Lehrende: Note in der Bewertungsansicht gespeichert', `erwartet ${value}, gelesen ${stored}`);
+        }
         check(teachererrors.length === 0, 'Lehrende: keine JavaScript-Fehler', teachererrors[0] || '');
     }
 
