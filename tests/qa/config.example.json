@@ -139,7 +139,8 @@
           "/mod/quiz/edit.php?cmid=2",
           "#page-mod-quiz-edit .mod-quiz-edit-content, ul.slots, .edit-quiz"
         ]
-      ]
+      ],
+      "grade": "/mod/assign/view.php?id=1&action=grader"
     }
   },
   "security": {

@@ -54,7 +54,9 @@
 
 .lyra-header .primary-navigation {
     flex: 1 1 auto;
-    min-inline-size: 0;
+    // Room for at least the "More" menu: with a mega menu next to it, the navigation must not
+    // shrink to zero (the mega menu trigger would cover "More" on tablets).
+    min-inline-size: 5.5rem;
 }
 
 // Centered variant: navigation | brand | tools on one 64px row.
@@ -113,18 +115,22 @@ html.lyra-header-hidden .lyra-header[data-sticky="smart"] {
     transform: translateY(-100%);
 }
 
-// Phones: the tools of the header must fit next to each other, otherwise the user menu
-// is pushed off the screen. Level and points stay reachable via "Mein Lernerfolg" in the
-// user menu; focus mode is not needed while the drawers are folded away.
-@media (max-width: 575.98px) {
+// Phones and tablets: the tools of the header must fit next to the navigation, otherwise the
+// user menu is pushed off the screen or the menus overlap. Level and points stay reachable via
+// "Mein Lernerfolg" in the user menu; focus mode is not needed while the drawers are overlays.
+@media (max-width: 991.98px) {
     .lyra-header__tools {
-        min-inline-size: 0;
-
         > .divider,
         .lyra-levelchip,
         .lyra-focus {
             display: none !important; // stylelint-disable-line declaration-no-important
         }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lyra-header__tools {
+        min-inline-size: 0;
 
         // Narrower buttons without the small dropdown arrows.
         .colourmodemenu .btn,
