@@ -9,6 +9,8 @@
     background:
         radial-gradient(40rem 20rem at 0% 0%, var(--lyra-primary-subtle), transparent 70%),
         var(--lyra-card-bg);
+    // The gradient tile would repeat under the 1px border and draw a line along the right and bottom edge.
+    background-repeat: no-repeat;
     box-shadow: var(--lyra-shadow-1);
     overflow: hidden;
 
@@ -137,5 +139,14 @@
     // Full width: Bootstrap's ms-auto (with !important) would push it to the end of the row.
     > .header-actions-container {
         flex-basis: 100%;
+
+        // Below the title: the first action (bulk editing) starts in line with the title.
+        > .header-action:first-child {
+            margin-inline-start: 0 !important; // stylelint-disable-line declaration-no-important
+
+            > .btn {
+                padding-inline-start: 0;
+            }
+        }
     }
 }

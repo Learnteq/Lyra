@@ -1,5 +1,14 @@
 # Changes
 
+## Unreleased
+
+Planned as 1.0.0-beta.9.3 (2026-12-13).
+
+- Header on tablets (768 to 991 px): with a mega menu the main navigation shrank to zero width and the mega menu trigger covered the "More" menu. The navigation keeps room for "More"; as on phones, the level chip and the focus mode button are hidden there (level and points stay in the user menu).
+- Course header: a thin line ran along the right and bottom edge, because the colour gradient repeated under the border. In the boxed layout the course header no longer draws a second frame and background inside the framed content card.
+- Course header in editing mode: "Bulk edit" starts in line with the course title (it was indented by 26 px).
+- QA: the end to end suite grades a submission in the grader view, saves and reads the grade back after a reload.
+
 ## 1.0.0-beta.9.2 (2026-12-06)
 
 Weekly release with the UX sprint (course page, activities, teacher views, messaging, fonts), the optional Studio skin, new builder variants and templates, and the mandatory release check with five test types (unit, integration, end to end, performance, security; report in docs/qa).
