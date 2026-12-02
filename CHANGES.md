@@ -4,9 +4,11 @@
 
 Planned as 1.0.0-beta.9.4 (2026-12-20).
 
+- Assignment grading view on tablets: the user selector was wider than in Boost, so the arrows moved to own lines and "next user" disappeared under the grading panel; it keeps 16rem now. The action bar at the bottom had a fixed height, and its second row ("Save and show next", "Reset") was cut off; it grows upwards now and has its own background.
 - Builder editor on phones (below 576 px): the "Publish" button lay outside the window. The toolbar now takes two rows; "Save draft" and "Publish" share the second row.
 - QA: the end to end suite submits an assignment as a learner (online text), and checks the status "submitted" and the text on the assignment page. The QA test data script creates the assignment "QA Abgabe" for it.
 - QA: the end to end suite takes a quiz as a learner (start, answer, submit, confirm) and checks that the review page shows the answer as correct. The QA test data script creates the quiz "QA Test" with one true or false question for it.
+- QA: the end to end suite starts a forum discussion as a learner, opens it from the list of discussions and finds the message. The QA test data script creates the forum "QA Forum" for it.
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 
