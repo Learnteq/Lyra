@@ -2617,6 +2617,8 @@ body.lyra-editorpage #region-main {
     z-index: 1030;
     display: grid;
     grid-template-rows: auto 1fr;
+    /* The window width, not the unshortened length of the toolbar. */
+    grid-template-columns: minmax(0, 1fr);
     background-color: var(--le-surface-2);
     color: var(--le-ink);
 }
@@ -2631,6 +2633,7 @@ body.lyra-editorpage #region-main {
 }
 
 .lyra-editor__title {
+    min-inline-size: 0;
     margin: 0;
     font-size: 1rem;
     font-weight: 600;
@@ -2659,9 +2662,24 @@ body.lyra-editorpage #region-main {
 }
 
 .lyra-editor__status {
+    min-inline-size: 0;
     margin: 0 .5rem 0 auto;
     font-size: .875rem;
     color: var(--le-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The buttons keep their width and one line; the title and the status shorten first. */
+.lyra-editor__bar > .btn,
+.lyra-editor__bar > .dropdown,
+.lyra-editor__devices,
+.lyra-editor__history {
+    flex-shrink: 0;
+}
+
+.lyra-editor__bar > .btn {
     white-space: nowrap;
 }
 
@@ -2672,7 +2690,8 @@ body.lyra-editorpage #region-main {
 
 .lyra-editor__body {
     display: grid;
-    grid-template-columns: 26rem 1fr;
+    /* minmax(0, ...): the preview column must not grow to the width of the page inside it. */
+    grid-template-columns: 26rem minmax(0, 1fr);
     min-block-size: 0;
 }
 
@@ -3035,9 +3054,28 @@ body.lyra-editorpage #region-main {
     opacity: .55;
 }
 
+/* Tablets: a narrower panel leaves the preview more room. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .lyra-editor__body {
+        grid-template-columns: 20rem minmax(0, 1fr);
+    }
+
+    .lyra-editor__bar > .btn:not(.btn-icon) {
+        padding-inline: .875rem;
+    }
+}
+
+/* Below 992px the preview column is about as wide as a phone: the device switch would only
+   add a scrollbar, and the title and save status need the room. */
+@media (max-width: 991.98px) {
+    .lyra-editor__devices {
+        display: none;
+    }
+}
+
 @media (max-width: 767.98px) {
     .lyra-editor__body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 45vh 1fr;
     }
 
