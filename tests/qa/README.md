@@ -10,7 +10,7 @@ Die Skripte prüfen eine laufende Moodle-Site mit Lyra im echten Browser (Playwr
 | `e2e.js` | Kernabläufe im Browser: Lernende (Dashboard, Kurs, Katalog, Kursinfo, Nachrichten, Startseite) und Builder (Seite aus Vorlage, Muster einfügen, Variante ändern, speichern, Vorschau); JavaScript-Fehler | jedem fehlgeschlagenen Schritt |
 | `security.js` | Zugriffsrechte für Gast, Lernende und Lehrende auf alle geschützten Seiten und den Web-Dienst zum Speichern, mit Gegenprobe als Admin; reflektierte Eingaben in öffentlichen Suchparametern | jedem Zugriff oder unmaskierten Wert |
 | `budget.js` | Performance-Budget: Theme-CSS (gzip), Schriften je Seite, Antwortzeit (Median, 95. Perzentil), keine Anfragen an fremde Server | jeder Budgetüberschreitung und jeder externen Anfrage |
-| `fixtures.php` | legt die Testdaten auf einer Testsite an (Lernende, Lehrende, Aufgabe „QA Abgabe“ mit Online-Text, Test „QA Test“ mit einer Frage, Builder-Testseite, Formularseite) und gibt die IDs aus; `--cleanup` löscht die Seiten der E2E-Läufe | |
+| `fixtures.php` | legt die Testdaten auf einer Testsite an (Lernende, Lehrende, Aufgabe „QA Abgabe“ mit Online-Text, Test „QA Test“ mit einer Frage, Forum „QA Forum“, Builder-Testseite, Formularseite) und gibt die IDs aus; `--cleanup` löscht die Seiten der E2E-Läufe | |
 | `docs-screenshots.js` | erzeugt die Bilder der Anleitungen neu (deutsche Oberfläche, nummerierte Markierungen) | fehlgeschlagenen Bildern |
 
 ## Einrichtung
@@ -33,7 +33,7 @@ export LYRA_QA_STUDENT_PASSWORD='...'
 
 ## Ausführen
 
-Testdaten anlegen (nur auf einer Testsite, nie auf der Live-Site); die ausgegebenen IDs gehören in `config.json` (`security.pageid`, `security.formpageid`, `submitcmid` als `e2e.submit`, zum Beispiel `/mod/assign/view.php?id=13`, `quizcmid` als `e2e.quiz`, zum Beispiel `/mod/quiz/view.php?id=16`):
+Testdaten anlegen (nur auf einer Testsite, nie auf der Live-Site); die ausgegebenen IDs gehören in `config.json` (`security.pageid`, `security.formpageid`, `submitcmid` als `e2e.submit`, zum Beispiel `/mod/assign/view.php?id=13`, `quizcmid` als `e2e.quiz`, zum Beispiel `/mod/quiz/view.php?id=16`, `forumcmid` als `e2e.forum`, zum Beispiel `/mod/forum/view.php?id=17`):
 
 ```bash
 php fixtures.php --moodle=/pfad/zu/moodle --course=2

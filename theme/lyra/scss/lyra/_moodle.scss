@@ -488,6 +488,35 @@ body.lyra#page-mod-quiz-edit ul.slots li.section .content {
     background-color: var(--lyra-surface);
 }
 
+// Assignment grading view, header: Moodle fits the user selector and both arrows into a 320px column of a header
+// 85px high. With the Lyra input padding the selector was 342px wide, the arrows moved to own lines and "next user"
+// disappeared under the grading panel. The selector keeps 16rem, as in Boost.
+body.lyra.path-mod-assign [data-region="user-selector"] .form-autocomplete-input {
+    inline-size: 16rem;
+    max-inline-size: 100%;
+
+    input {
+        inline-size: 100%;
+        min-inline-size: 0;
+    }
+}
+
+// Assignment grading view, action bar: Moodle gives it a fixed height of 60px. When the buttons need two rows
+// (tablets, also in Boost), the second row ("Save and show next", "Reset") was cut off. The bar grows upwards over
+// the grading panel, which gets room at its end so that nothing stays hidden behind the bar.
+@media (min-width: 768px) {
+    body.lyra.path-mod-assign [data-region="grade-actions-panel"] {
+        z-index: 1;
+        height: auto;
+        min-block-size: 60px;
+        background-color: var(--lyra-surface);
+    }
+
+    body.lyra.path-mod-assign [data-region="grade-panel"] {
+        padding-block-end: 4rem;
+    }
+}
+
 body.lyra#page-mod-quiz-edit .statusdisplay {
     background-color: var(--lyra-surface);
     border: 1px solid var(--lyra-line);

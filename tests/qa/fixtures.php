@@ -18,7 +18,8 @@
  * Test data for the browser based QA suites, on a test site only (never on a production site).
  *
  * Creates (or reuses) a learner and a teacher enrolled in a course, an assignment with online text
- * submissions, a quiz with one question, a builder test page from the Studio template and a published page with a form. Prints the ids as JSON for the QA config.
+ * submissions, a quiz with one question, a forum, a builder test page from the Studio template and
+ * a published page with a form. Prints the ids as JSON for the QA config.
  *
  * Usage: php tests/qa/fixtures.php --moodle=/path/to/moodle [--course=2] [--cleanup]
  * With --cleanup the pages left by e2e.js (slug qa-e2e-...) are deleted.
@@ -146,5 +147,12 @@ if (!$quizcmid) {
     $quizcmid = $quiz->cmid;
 }
 
+// A standard forum in which the learner starts a new discussion on every run.
+$forumcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-forum']);
+if (!$forumcmid) {
+    $forumcmid = lyra_qa_generator()->create_module('forum', ['course' => $courseid, 'name' => 'QA Forum',
+        'idnumber' => 'lyra-qa-forum', 'type' => 'general'])->cmid;
+}
+
 echo json_encode(['courseid' => $courseid, 'pageid' => $pageid, 'formpageid' => $formpageid,
-    'submitcmid' => (int) $submitcmid, 'quizcmid' => (int) $quizcmid]), "\n";
+    'submitcmid' => (int) $submitcmid, 'quizcmid' => (int) $quizcmid, 'forumcmid' => (int) $forumcmid]), "\n";
