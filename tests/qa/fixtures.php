@@ -18,7 +18,7 @@
  * Test data for the browser based QA suites, on a test site only (never on a production site).
  *
  * Creates (or reuses) a learner and a teacher enrolled in a course, an assignment with online text
- * submissions, a builder test page from the Studio template and a published page with a form. Prints the ids as JSON for the QA config.
+ * submissions, a quiz with one question, a builder test page from the Studio template and a published page with a form. Prints the ids as JSON for the QA config.
  *
  * Usage: php tests/qa/fixtures.php --moodle=/path/to/moodle [--course=2] [--cleanup]
  * With --cleanup the pages left by e2e.js (slug qa-e2e-...) are deleted.
@@ -102,18 +102,49 @@ if ($formpage) {
     \local_lyra\local\page_manager::publish($formpageid, 'QA');
 }
 
-// An assignment the learner can submit to again on every run (online text, no draft step).
-$submitcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-submit']);
-if (!$submitcmid) {
+/**
+ * The data generator of the test framework (test sites only).
+ *
+ * @return testing_data_generator
+ */
+function lyra_qa_generator(): testing_data_generator {
+    global $CFG;
     require_once($CFG->libdir . '/testing/generator/lib.php');
     if (!class_exists('testing_util')) {
         // Moodle 5.0: not autoloaded yet.
         require_once($CFG->libdir . '/phpunit/classes/util.php');
     }
-    $submitcmid = testing_util::get_data_generator()->create_module('assign', ['course' => $courseid,
+    return testing_util::get_data_generator();
+}
+
+// An assignment the learner can submit to again on every run (online text, no draft step).
+$submitcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-submit']);
+if (!$submitcmid) {
+    $submitcmid = lyra_qa_generator()->create_module('assign', ['course' => $courseid,
         'name' => 'QA Abgabe', 'idnumber' => 'lyra-qa-submit', 'submissiondrafts' => 0,
         'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_file_enabled' => 0])->cmid;
 }
 
+// A quiz with one true or false question (correct answer: true), unlimited attempts.
+$quizcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-quiz']);
+if (!$quizcmid) {
+    require_once($CFG->dirroot . '/mod/quiz/locallib.php');
+    $quiz = lyra_qa_generator()->create_module('quiz', ['course' => $courseid, 'name' => 'QA Test',
+        'idnumber' => 'lyra-qa-quiz', 'attempts' => 0, 'grade' => 10, 'sumgrades' => 1]);
+    $context = context_module::instance($quiz->cmid);
+    $category = lyra_qa_generator()->get_plugin_generator('core_question')->create_question_category(['contextid' => $context->id]);
+    // Saved like the question form does (the question generator needs PHPUnit on Moodle 5.0).
+    $empty = ['text' => '', 'format' => FORMAT_HTML];
+    $question = question_bank::get_qtype('truefalse')->save_question(
+        (object) ['category' => $category->id, 'qtype' => 'truefalse', 'contextid' => $context->id],
+        (object) ['category' => $category->id . ',' . $context->id, 'name' => 'QA Frage',
+            'questiontext' => ['text' => 'Lyra ist ein Moodle-Theme.', 'format' => FORMAT_HTML],
+            'generalfeedback' => $empty, 'defaultmark' => 1, 'penalty' => 1, 'correctanswer' => 1,
+            'feedbacktrue' => $empty, 'feedbackfalse' => $empty, 'showstandardinstruction' => 0]
+    );
+    quiz_add_quiz_question($question->id, $quiz);
+    $quizcmid = $quiz->cmid;
+}
+
 echo json_encode(['courseid' => $courseid, 'pageid' => $pageid, 'formpageid' => $formpageid,
-    'submitcmid' => (int) $submitcmid]), "\n";
+    'submitcmid' => (int) $submitcmid, 'quizcmid' => (int) $quizcmid]), "\n";

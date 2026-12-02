@@ -15,7 +15,7 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages and an assignment submission, teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
+// End to end flows in a real browser: learner pages, an assignment submission and a quiz attempt, teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -84,6 +84,37 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             detail = `Status abgegeben: ${status > 0 ? 'ja' : 'nein'}, Text sichtbar: ${shown ? 'ja' : 'nein'}`;
         }
         check(submitted, 'Lernende: Aufgabe abgegeben', submitted ? '' : detail);
+    }
+    // Take the quiz: start (or continue) an attempt, answer the true or false question correctly,
+    // submit and confirm, then the review page shows the question as correct.
+    if (e2e.quiz) {
+        await learner.goto(cfg.base + e2e.quiz);
+        await dismissPopups(learner);
+        let step = 'Start';
+        let correct = false;
+        const start = learner.locator('#region-main form[action*="startattempt.php"] [type=submit]').first();
+        if (await start.count()) {
+            await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null), start.click()]);
+            step = 'Frage';
+            if (await until(learner, '.que.truefalse input[type=radio][value="1"]', 30000)) {
+                await learner.locator('.que.truefalse input[type=radio][value="1"]').first().check();
+                await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null), learner.click('#mod_quiz-next-nav')]);
+                step = 'Abgeben';
+                const finish = learner.locator('#region-main form[action*="processattempt.php"] [type=submit]').first();
+                if (await until(learner, '#region-main form[action*="processattempt.php"] [type=submit]', 30000)) {
+                    await settled(learner);
+                    await finish.click();
+                    step = 'Bestätigen';
+                    if (await until(learner, '.modal [data-action="save"]', 15000)) {
+                        await Promise.all([learner.waitForURL(/review\.php/, {timeout: 30000}).catch(() => null),
+                            learner.click('.modal [data-action="save"]')]);
+                        step = 'Auswertung';
+                        correct = learner.url().includes('review.php') && await until(learner, '.que.truefalse.correct', 15000);
+                    }
+                }
+            }
+        }
+        check(correct, 'Lernende: Test (Quiz) abgegeben und ausgewertet', correct ? '' : `Abbruch bei: ${step}`);
     }
     check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
 
