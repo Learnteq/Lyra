@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.9.3 (2026-12-13)
 
-Planned as 1.0.0-beta.9.3 (2026-12-13).
+Weekly release: tablet layout of the header, the course page in editing mode and the builder editor, course header fixes, and a new end to end check for grading. Passed the release check with all five test types (report in docs/qa).
 
 - Header on tablets (768 to 991 px): with a mega menu the main navigation shrank to zero width and the mega menu trigger covered the "More" menu. The navigation keeps room for "More"; as on phones, the level chip and the focus mode button are hidden there (level and points stay in the user menu).
 - Course header: a thin line ran along the right and bottom edge, because the colour gradient repeated under the border. In the boxed layout the course header no longer draws a second frame and background inside the framed content card.
