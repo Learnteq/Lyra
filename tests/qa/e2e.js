@@ -15,7 +15,7 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages, teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
+// End to end flows in a real browser: learner pages and an assignment submission, teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -63,6 +63,27 @@ const {browserType, config, dismissPopups, login} = require('./lib');
         await learner.waitForTimeout(600);
         const found = await learner.locator(selector).count();
         check(response.status() < 400 && found > 0, `Lernende: ${name}`, found ? '' : `fehlt: ${selector}`);
+    }
+    // Submit an assignment (online text): write a new text, save, and find it as a submitted
+    // submission on the assignment page. A new text on every run, so an old submission cannot pass.
+    if (e2e.submit) {
+        const text = 'QA-Abgabe ' + Date.now();
+        await learner.goto(cfg.base + e2e.submit + '&action=editsubmission');
+        await dismissPopups(learner);
+        let submitted = false;
+        let detail = 'kein Textfeld';
+        // The text editor (TinyMCE) replaces the hidden text area with a frame.
+        if (await until(learner, '#id_onlinetext_editor_ifr', 30000)) {
+            await settled(learner);
+            await learner.frameLocator('#id_onlinetext_editor_ifr').locator('body').fill(text);
+            await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null), learner.click('#id_submitbutton')]);
+            await learner.goto(cfg.base + e2e.submit);
+            const status = await learner.locator('.submissionstatussubmitted').count();
+            const shown = (await learner.locator('#region-main').innerText()).includes(text);
+            submitted = status > 0 && shown;
+            detail = `Status abgegeben: ${status > 0 ? 'ja' : 'nein'}, Text sichtbar: ${shown ? 'ja' : 'nein'}`;
+        }
+        check(submitted, 'Lernende: Aufgabe abgegeben', submitted ? '' : detail);
     }
     check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
 

@@ -121,6 +121,7 @@
         "[data-region=\"lyra-page\"] .lyra-section"
       ]
     ],
+    "submit": "/mod/assign/view.php?id=2",
     "teacher": {
       "course": "/course/view.php?id=2",
       "pages": [
