@@ -15,7 +15,8 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages, an assignment submission and a quiz attempt, teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
+// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt and a forum post,
+// teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -115,6 +116,37 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             }
         }
         check(correct, 'Lernende: Test (Quiz) abgegeben und ausgewertet', correct ? '' : `Abbruch bei: ${step}`);
+    }
+    // Start a forum discussion with the form on the forum page, then open it from the list
+    // and find the message. A new subject on every run, so an old discussion cannot pass.
+    if (e2e.forum) {
+        const subject = 'QA-Thema ' + Date.now();
+        const message = 'QA-Beitrag ' + Date.now();
+        await learner.goto(cfg.base + e2e.forum);
+        await dismissPopups(learner);
+        let step = 'Formular';
+        let posted = false;
+        const add = learner.locator('#region-main a[href="#collapseAddForm"]');
+        if (await add.count()) {
+            await settled(learner);
+            await add.first().click();
+            if (await until(learner, '#collapseAddForm #id_message_ifr', 30000)) {
+                await settled(learner);
+                await learner.fill('#collapseAddForm #id_subject', subject);
+                await learner.frameLocator('#collapseAddForm #id_message_ifr').locator('body').fill(message);
+                await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null),
+                    learner.click('#collapseAddForm #id_submitbutton')]);
+                step = 'Themenliste';
+                await learner.goto(cfg.base + e2e.forum);
+                const link = learner.locator('#region-main a', {hasText: subject});
+                if (await link.count()) {
+                    step = 'Beitrag';
+                    await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null), link.first().click()]);
+                    posted = (await learner.locator('#region-main').innerText()).includes(message);
+                }
+            }
+        }
+        check(posted, 'Lernende: Beitrag im Forum geschrieben', posted ? '' : `Abbruch bei: ${step}`);
     }
     check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
 
