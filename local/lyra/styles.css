@@ -3085,6 +3085,25 @@ body.lyra-editorpage #region-main {
     }
 }
 
+/* Phones: the bar takes two rows, the save and publish buttons share the second one.
+   In one row the publish button was cut off at the right edge. */
+@media (max-width: 575.98px) {
+    .lyra-editor__bar {
+        flex-wrap: wrap;
+    }
+
+    .lyra-editor__title {
+        flex: 1 1 40%;
+    }
+
+    .lyra-editor__bar > .btn[data-action] {
+        flex: 1 1 calc(50% - .25rem);
+        min-inline-size: 0;
+        padding-inline: .5rem;
+        white-space: normal;
+    }
+}
+
 /* Catalogue and course information page. */
 .lyra-catalogue__filters {
     display: grid;

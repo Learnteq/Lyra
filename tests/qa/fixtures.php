@@ -17,8 +17,8 @@
 /**
  * Test data for the browser based QA suites, on a test site only (never on a production site).
  *
- * Creates (or reuses) a learner and a teacher enrolled in a course, a builder test page from the
- * Studio template and a published page with a form. Prints the ids as JSON for the QA config.
+ * Creates (or reuses) a learner and a teacher enrolled in a course, an assignment with online text
+ * submissions, a builder test page from the Studio template and a published page with a form. Prints the ids as JSON for the QA config.
  *
  * Usage: php tests/qa/fixtures.php --moodle=/path/to/moodle [--course=2] [--cleanup]
  * With --cleanup the pages left by e2e.js (slug qa-e2e-...) are deleted.
@@ -102,4 +102,18 @@ if ($formpage) {
     \local_lyra\local\page_manager::publish($formpageid, 'QA');
 }
 
-echo json_encode(['courseid' => $courseid, 'pageid' => $pageid, 'formpageid' => $formpageid]), "\n";
+// An assignment the learner can submit to again on every run (online text, no draft step).
+$submitcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-submit']);
+if (!$submitcmid) {
+    require_once($CFG->libdir . '/testing/generator/lib.php');
+    if (!class_exists('testing_util')) {
+        // Moodle 5.0: not autoloaded yet.
+        require_once($CFG->libdir . '/phpunit/classes/util.php');
+    }
+    $submitcmid = testing_util::get_data_generator()->create_module('assign', ['course' => $courseid,
+        'name' => 'QA Abgabe', 'idnumber' => 'lyra-qa-submit', 'submissiondrafts' => 0,
+        'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_file_enabled' => 0])->cmid;
+}
+
+echo json_encode(['courseid' => $courseid, 'pageid' => $pageid, 'formpageid' => $formpageid,
+    'submitcmid' => (int) $submitcmid]), "\n";
