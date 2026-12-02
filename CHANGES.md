@@ -6,6 +6,7 @@ Planned as 1.0.0-beta.9.4 (2026-12-20).
 
 - Builder editor on phones (below 576 px): the "Publish" button lay outside the window. The toolbar now takes two rows; "Save draft" and "Publish" share the second row.
 - QA: the end to end suite submits an assignment as a learner (online text), and checks the status "submitted" and the text on the assignment page. The QA test data script creates the assignment "QA Abgabe" for it.
+- QA: the end to end suite takes a quiz as a learner (start, answer, submit, confirm) and checks that the review page shows the answer as correct. The QA test data script creates the quiz "QA Test" with one true or false question for it.
 
 ## 1.0.0-beta.9.3+moodle50 (2026-12-13)
 
