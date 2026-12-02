@@ -123,6 +123,7 @@
     ],
     "submit": "/mod/assign/view.php?id=2",
     "quiz": "/mod/quiz/view.php?id=3",
+    "forum": "/mod/forum/view.php?id=4",
     "teacher": {
       "course": "/course/view.php?id=2",
       "pages": [
