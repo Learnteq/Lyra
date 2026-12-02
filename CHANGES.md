@@ -8,6 +8,7 @@ Planned as 1.0.0-beta.9.3+moodle50 (2026-12-13).
 - Course header: a thin line ran along the right and bottom edge, because the colour gradient repeated under the border. In the boxed layout the course header no longer draws a second frame and background inside the framed content card.
 - Course header in editing mode: "Bulk edit" starts in line with the course title (it was indented by 26 px).
 - Editing mode in dark mode: the "Add a block" buttons were light boxes (Moodle 5.0 fixed colour); they use the Lyra surface and text colour. The pen icon of bulk editing is visible on the dark course header.
+- Builder editor on tablets: at 768 px the "Publish" button lay outside the window and the preview was cut off on the right (the editor grid grew to the unshortened width of the toolbar and of the page in the preview). The editor now keeps to the window width; between 768 and 1199 px the panel is narrower (20rem) and the toolbar buttons are more compact; below 992 px the device switch of the preview is hidden, as on phones.
 - QA: the end to end suite grades a submission in the grader view, saves and reads the grade back after a reload.
 
 ## 1.0.0-beta.9.2+moodle50 (2026-12-06)
