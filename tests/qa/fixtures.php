@@ -17,7 +17,8 @@
 /**
  * Test data for the browser based QA suites, on a test site only (never on a production site).
  *
- * Creates (or reuses) a learner and a teacher enrolled in a course, an assignment with online text
+ * Creates (or reuses) a course (on a site without one), a learner and a teacher enrolled in it, a
+ * published page from every template, an assignment with online text
  * submissions, a quiz with one question, a forum, a builder test page from the Studio template and
  * a published page with a form. Prints the ids as JSON for the QA config.
  *
@@ -53,6 +54,13 @@ if (isset($options['cleanup'])) {
     exit(0);
 }
 $courseid = (int) ($options['course'] ?? $DB->get_field_select('course', 'MIN(id)', 'id <> ?', [SITEID]));
+if (!$courseid) {
+    // A fresh test site: one course with completion tracking.
+    require_once($CFG->dirroot . '/course/lib.php');
+    $courseid = (int) create_course((object) ['fullname' => 'QA Kurs', 'shortname' => 'QA101',
+        'category' => (int) $DB->get_field_select('course_categories', 'MIN(id)', ''), 'enablecompletion' => 1,
+        'summary' => 'Kurs für die QA-Prüfungen.', 'summaryformat' => FORMAT_HTML])->id;
+}
 $course = get_course($courseid);
 
 /**
@@ -116,6 +124,18 @@ function lyra_qa_generator(): testing_data_generator {
         require_once($CFG->libdir . '/phpunit/classes/util.php');
     }
     return testing_util::get_data_generator();
+}
+
+// A published page from every template (for example "kursstart" for the load and budget checks). On a site
+// without a front page, the Learnteq template becomes the front page.
+foreach (\local_lyra\local\presets::get_all() as $name => $preset) {
+    if (!$DB->record_exists('local_lyra_page', ['slug' => $preset['slug'] ?? $name])) {
+        $id = \local_lyra\local\presets::create_page($name);
+        \local_lyra\local\page_manager::publish($id, 'QA');
+        if ($name === 'learnteq-startseite' && !get_config('local_lyra', 'frontpageid')) {
+            set_config('frontpageid', $id, 'local_lyra');
+        }
+    }
 }
 
 // An assignment the learner can submit to again on every run (online text, no draft step).
