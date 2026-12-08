@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 8. Dezember 2026, abends.
+Stand: 8. Dezember 2026, abends (beta.9.4 vorbereitet).
 
 ## Zweige
 
@@ -10,8 +10,8 @@ Stand: 8. Dezember 2026, abends.
 |---|---|---|
 | `main` | 5.2 und 5.3 | 1.0.0-beta.9.3 (Version 2026121300), zuletzt PR #67 |
 | `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.3+moodle50, zuletzt PR #68 |
-| `week/beta-9.4` | 5.2 und 5.3 | Sammelzweig für 1.0.0-beta.9.4, 4 Commits, noch kein PR |
-| `week/beta-9.4-500` | 5.0 | dasselbe für Moodle 5.0, 4 Commits, noch kein PR |
+| `week/beta-9.4` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), Pflichtprüfung bestanden, PR angelegt |
+| `week/beta-9.4-500` | 5.0 | 1.0.0-beta.9.4+moodle50, Pflichtprüfung bestanden, PR angelegt |
 
 Regel: Änderungen sammeln sich auf den beiden Wochenzweigen. Ein PR pro Moodle-Linie erst vor dem Wochen-Release, damit die GitHub Actions nicht für jede Kleinigkeit laufen.
 
@@ -25,7 +25,7 @@ Schon auf `main` und `MOODLE_500_STABLE` gemergt (PR #61 bis #68):
 - Bewertungsansicht auf dem Tablet: Nutzerauswahl bleibt schmal, Leiste unten wächst nach oben.
 - QA: E2E für Abgabe, Test und Forum; Testdaten für frische Sites.
 
-Nur auf den Wochenzweigen (noch kein PR):
+Auf den Wochenzweigen, mit diesem PR:
 
 - Abgabenübersicht: Tabelle scrollt in der Inhaltskarte, Filterleiste bricht um, klebende Kopfzeile verdeckt die erste Abgabe nicht mehr.
 - Bewertungsansicht auf dem Handy: Pfeile und Nutzersuche in einer Zeile, 44 px Tippfläche.
@@ -38,8 +38,11 @@ Geprüft am 8. Dezember 2026 auf frischen Testsites (Moodle 5.3 und 5.0): E2E 33
 
 ## Nächste Schritte der Entwicklung
 
-1. Weitere Prüfungen auf den Wochenzweigen (Ideen: Kurs-, Aufgaben- und Forumseiten im Dunkelmodus auf 5.0; E2E „Lehrende legen eine Aktivität an“).
-2. Vor dem 20. Dezember: Version auf 1.0.0-beta.9.4 erhöhen (Nebenversion, nur Korrekturen und Tests), Pflichtprüfung mit allen fünf Testarten, dann je ein PR pro Moodle-Linie, mergen, Release.
+1. PRs für beta.9.4 mergen, sobald die CI grün ist.
+2. Am 20. Dezember 2026 (nicht früher, Wochenregel): Release `v1.0.0-beta.9.4` auf `main` und `v1.0.0-beta.9.4+moodle50` auf `MOODLE_500_STABLE` anlegen; der Workflow baut die ZIP-Dateien.
+3. Neue Änderungen danach auf neuen Wochenzweigen für beta.9.5 (27. Dezember 2026) sammeln.
+
+Pflichtprüfung beta.9.4 am 8. Dezember 2026: alle 15 Prüfungen je Moodle-Linie bestanden (`docs/qa/QA-1.0.0-beta.9.4-vorab.de.md`, `docs/qa/QA-1.0.0-beta.9.4+moodle50-vorab.de.md`), volle CI-Matrix Läufe 48118811359 und 48118817400, Update von beta.9.3 auf beta.9.4 auf beiden Testsites ohne Fehler.
 
 ## Offen bei Learnteq
 
@@ -58,4 +61,4 @@ php -d max_input_vars=5000 -S localhost:8053 -t /home/user/ref/moodle503/public
 php -d max_input_vars=5000 -S localhost:8050 -t /home/user/ref/moodle500
 ```
 
-Die QA-Skripte brauchen axe-core 4.10.3 (wie in `tests/qa/package.json`); neuere Versionen melden zusätzliche Moodle-Kernbefunde.
+Für `scripts/release-check.sh` brauchen die Testsites PHPUnit und Behat: Einträge `phpunit_*` und `behat_*` in `config.php`, `composer install`, eine Datei `composer.phar` im Moodle-Ordner (Moodle lädt sie sonst von einem gesperrten Server), das Sprachpaket `en_AU.UTF-8` und je einen zweiten PHP-Server für Behat (Port 8153 und 8150). Die QA-Skripte brauchen axe-core 4.10.3 (wie in `tests/qa/package.json`); neuere Versionen melden zusätzliche Moodle-Kernbefunde.
