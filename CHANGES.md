@@ -9,12 +9,14 @@ Planned as 1.0.0-beta.9.4 (2026-12-20).
 - Assignment grading view on phones: the previous arrow, the user search and the next arrow share one row instead of three, and the arrows have a 44 px touch target.
 - Grader report: in the boxed layout the content card was as wide as the screen and the table ran out of it. The card now grows with the table; the page scrolls sideways as in Boost, so the header row and the name column keep working.
 - Tables on phones: screen reader texts inside a scrolling table (the "Actions" heading of the user report on Moodle 5.0) widened the page by a few pixels. They stay at the start edge of the table now.
+- Grades overview of learners (user report) in dark mode: Moodle's fixed light cell backgrounds stayed light under light text (about 1.1:1). The table uses the Lyra surfaces and lines now. The black activity icons of grade items were nearly invisible on the dark page (also in Boost); they are inverted like Moodle's other monochrome icons.
 - Builder editor on phones (below 576 px): the "Publish" button lay outside the window. The toolbar now takes two rows; "Save draft" and "Publish" share the second row.
 - QA: the end to end suite submits an assignment as a learner (online text), and checks the status "submitted" and the text on the assignment page. The QA test data script creates the assignment "QA Abgabe" for it.
 - QA: the end to end suite takes a quiz as a learner (start, answer, submit, confirm) and checks that the review page shows the answer as correct. The QA test data script creates the quiz "QA Test" with one true or false question for it.
 - QA: the end to end suite starts a forum discussion as a learner, opens it from the list of discussions and finds the message. The QA test data script creates the forum "QA Forum" for it.
 - QA: after the teacher has graded the submission, the end to end suite opens the learner's grades overview and checks that it shows the new grade in the row of the assignment (`e2e.grades` in the QA configuration).
 - QA: the teacher also writes feedback in the grading view, and the learner finds it on the assignment page. The QA test data script turns on feedback comments for "QA Abgabe", also on sites set up before.
+- QA: the test data script sets the colour mode of the test site to follow the device. New sites start light only, so the dark pass of the accessibility check saw light pages; `axe.js` now warns when a page stays light in the dark pass.
 
 ## 1.0.0-beta.9.3+moodle50 (2026-12-13)
 

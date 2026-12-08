@@ -138,6 +138,14 @@ foreach (\local_lyra\local\presets::get_all() as $name => $preset) {
     }
 }
 
+// Colour mode follows the device, so the dark pass of axe.js really sees dark pages (new sites start light only).
+if ((int) $CFG->branch >= 503) {
+    set_config('enablecolourmodes', 1, 'theme_boost');
+    set_config('defaultcolourmode', 'auto', 'theme_boost');
+} else {
+    set_config('darkmodefallback', 'system', 'theme_lyra');
+}
+
 // An assignment the learner can submit to again on every run (online text, no draft step).
 $submitcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-submit']);
 if (!$submitcmid) {

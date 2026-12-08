@@ -494,6 +494,37 @@ body.lyra.path-grade-report-grader .gradeparent {
     color: var(--lyra-link);
 }
 
+// User report (grades overview of learners): gradereport_user sets fixed light backgrounds (#f8f9fa, white) and a
+// dark toggle icon. In dark mode the light text stood on them (1.1:1). They use the Lyra surfaces and lines.
+html[data-bs-theme="dark"] body.lyra {
+    &.path-grade-report-user,
+    .grade-report-user {
+        .user-report-container,
+        .user-grade thead th,
+        .user-grade td,
+        .user-grade :is(.baggt, .baggb),
+        .user-grade tbody tr,
+        .user-grade tbody tr:hover {
+            background-color: var(--lyra-surface-2);
+        }
+
+        .user-grade :is(td.item, th.category, th.column-itemname:not(.header, .category, .baggt, .baggb)) {
+            background-color: var(--lyra-surface);
+            border-color: var(--lyra-line);
+        }
+
+        .user-grade th.category a.toggle-category i {
+            color: inherit;
+        }
+    }
+
+    // Activity icons of grade items (user, grader and single view report) are monochrome images drawn in black,
+    // which stayed black on the dark page (also in Boost). They are inverted like Moodle's other monochrome icons.
+    img.icon.itemicon[src*="monologo"] {
+        filter: invert(1);
+    }
+}
+
 // Assignment grading view and quiz editing: Moodle sets fixed light backgrounds (#f5f5f5, #ffc, #fafafa), which
 // stayed light in dark mode under light text (1.08:1); in light mode the links on #f5f5f5 had 4.38:1.
 body.lyra.path-mod-assign [data-region="grade-panel"],
