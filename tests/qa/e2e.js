@@ -15,8 +15,9 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt and a forum post,
-// teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
+// End to end flows in a real browser: learner pages, an assignment submission, a file upload, a quiz attempt,
+// a forum post, the grade and written feedback, teacher pages (edit mode, grading, quiz editing) and the builder
+// (template picker, library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -86,6 +87,47 @@ const {browserType, config, dismissPopups, login} = require('./lib');
         }
         check(submitted, 'Lernende: Aufgabe abgegeben', submitted ? '' : detail);
     }
+    // Upload a file as a submission through the file picker: remove the file of the last run (one file
+    // allowed), add a new file with a new name, save, and find the name on the assignment page.
+    if (e2e.upload) {
+        const name = `qa-upload-${Date.now()}.txt`;
+        await learner.goto(cfg.base + e2e.upload + '&action=editsubmission');
+        await dismissPopups(learner);
+        await settled(learner);
+        let step = 'Dateibereich';
+        let uploaded = false;
+        const files = learner.locator('.filemanager .fp-content .fp-file:visible');
+        for (let i = 0; i < 3 && await files.count(); i++) {
+            await files.first().click();
+            await learner.locator('.fp-select .fp-file-delete:visible').click();
+            await learner.locator('.modal.show .modal-footer .btn-primary, .fp-dlg .fp-dlg-butconfirm:visible').first().click();
+            await learner.waitForTimeout(800);
+        }
+        const add = learner.locator('.filemanager .fp-btn-add a:visible');
+        if (await add.count()) {
+            step = 'Dateiauswahl';
+            await add.first().click();
+            const repo = learner.locator('.file-picker .fp-repo .fp-repo-name', {hasText: /hochladen|upload/i});
+            if (await until(learner, '.file-picker .fp-repo-area', 15000) && await repo.count()) {
+                await repo.first().click();
+                step = 'Hochladen';
+                if (await until(learner, '.file-picker .fp-upload-form input[type=file]', 15000)) {
+                    await learner.setInputFiles('.file-picker .fp-upload-form input[type=file]',
+                        {name, mimeType: 'text/plain', buffer: Buffer.from('Lyra QA ' + name)});
+                    await learner.locator('.file-picker .fp-upload-btn:visible').click();
+                    if (await until(learner, `.filemanager .fp-content .fp-filename:text("${name}")`, 20000)) {
+                        step = 'Speichern';
+                        await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null),
+                            learner.click('#id_submitbutton')]);
+                        await learner.goto(cfg.base + e2e.upload);
+                        uploaded = await learner.locator('.submissionstatussubmitted').count() > 0
+                            && (await learner.locator('#region-main').innerText()).includes(name);
+                    }
+                }
+            }
+        }
+        check(uploaded, 'Lernende: Datei als Abgabe hochgeladen', uploaded ? '' : `Abbruch bei: ${step}`);
+    }
     // Take the quiz: start (or continue) an attempt, answer the true or false question correctly,
     // submit and confirm, then the review page shows the question as correct.
     if (e2e.quiz) {
@@ -151,6 +193,8 @@ const {browserType, config, dismissPopups, login} = require('./lib');
     check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
 
     // Teacher flows: editing mode on the course page, grading and quiz editing.
+    let graded = '';
+    let feedback = '';
     if (e2e.teacher) {
         const teacher = await (await browser.newContext({viewport: {width: 1366, height: 900}, locale: 'de-DE'})).newPage();
         current = teacher;
@@ -189,6 +233,11 @@ const {browserType, config, dismissPopups, login} = require('./lib');
                 const before = parseFloat((await teacher.inputValue(field)).replace(',', '.'));
                 value = String(before === 7 ? 4 : 7);
                 await teacher.fill(field, value);
+                // Written feedback (feedback comments), new on every run like the grade.
+                if (await teacher.locator('#id_assignfeedbackcomments_editor_ifr').count()) {
+                    feedback = 'QA-Feedback ' + Date.now();
+                    await teacher.frameLocator('#id_assignfeedbackcomments_editor_ifr').locator('body').fill(feedback);
+                }
                 await teacher.click('button[name="savechanges"]');
                 await settled(teacher);
                 await teacher.goto(cfg.base + e2e.teacher.grade);
@@ -196,8 +245,32 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             }
             const stored = saved ? parseFloat((await teacher.inputValue(field)).replace(',', '.')) : NaN;
             check(stored === Number(value), 'Lehrende: Note in der Bewertungsansicht gespeichert', `erwartet ${value}, gelesen ${stored}`);
+            if (stored === Number(value)) {
+                graded = value;
+            }
         }
         check(teachererrors.length === 0, 'Lehrende: keine JavaScript-Fehler', teachererrors[0] || '');
+    }
+
+    // The learner finds the grade the teacher has just saved in their grades overview (user report),
+    // in the row of the graded assignment. A new value on every run, so an old grade cannot pass.
+    if (e2e.grades && graded) {
+        current = learner;
+        await learner.goto(cfg.base + e2e.grades.path);
+        await dismissPopups(learner);
+        const row = learner.locator('#region-main tr', {hasText: e2e.grades.item});
+        const text = await row.count() ? await row.first().innerText() : '';
+        const shown = new RegExp(`(^|[^0-9])${graded}[,.]00([^0-9]|$)`).test(text);
+        check(shown, 'Lernende: Note in der Notenübersicht', shown ? '' : `erwartet ${graded} in der Zeile ${e2e.grades.item}`);
+    }
+
+    // The learner reads the teacher's written feedback on the assignment page.
+    if (e2e.submit && feedback && graded) {
+        current = learner;
+        await learner.goto(cfg.base + e2e.submit);
+        await dismissPopups(learner);
+        const shown = (await learner.locator('#region-main').innerText()).includes(feedback);
+        check(shown, 'Lernende: Feedback der Lehrkraft auf der Aufgabenseite', shown ? '' : `fehlt: ${feedback}`);
     }
 
     // Builder flows as administrator.

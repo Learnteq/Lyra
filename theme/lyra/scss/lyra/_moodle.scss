@@ -258,6 +258,31 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
     background: var(--lyra-canvas);
 }
 
+// Screen reader texts in scrolling tables (the "Actions" heading of the user report on Moodle 5.0) are
+// positioned absolutely where they stand. The scroll frame does not contain them, so they widened the page
+// on phones. They are anchored to the start edge instead.
+.lyra .table-responsive .visually-hidden {
+    inset-inline-start: 0;
+}
+
+// The assignment grading table has no scroll frame of its own (the participants list has one).
+// With all columns it is about 1700 px wide, so it scrolls inside the card on every screen.
+// The tertiary navigation (filters and the grading button) wraps when it does not fit.
+// Moodle's sticky header row sits 64 px below the top for the navbar; inside the frame that
+// offset pushed it over the first submission, so it starts at the top of the frame instead.
+.lyra.path-mod-assign #region-main .gradingtable {
+    overflow-x: auto;
+
+    thead tr {
+        top: 0;
+    }
+}
+
+.lyra .tertiary-navigation > .d-flex {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+}
+
 // Tertiary navigation on phones: the page selector (a heading sized dropdown on Moodle 5.0
 // and 5.1) and the action buttons wrap instead of running off the screen.
 @media (max-width: 575.98px) {
@@ -291,11 +316,6 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
 
     .lyra #region-main .flex-wrap > * {
         min-inline-size: 0;
-    }
-
-    // The assignment grading table has no scroll frame of its own (the participants list has one).
-    .lyra.path-mod-assign #region-main .gradingtable {
-        overflow-x: auto;
     }
 
     // Calendar block: the neighbouring month names broke mid-word in narrow blocks. The links
@@ -474,6 +494,37 @@ body.lyra.path-grade-report-grader .gradeparent {
     color: var(--lyra-link);
 }
 
+// User report (grades overview of learners): gradereport_user sets fixed light backgrounds (#f8f9fa, white) and a
+// dark toggle icon. In dark mode the light text stood on them (1.1:1). They use the Lyra surfaces and lines.
+html[data-bs-theme="dark"] body.lyra {
+    &.path-grade-report-user,
+    .grade-report-user {
+        .user-report-container,
+        .user-grade thead th,
+        .user-grade td,
+        .user-grade :is(.baggt, .baggb),
+        .user-grade tbody tr,
+        .user-grade tbody tr:hover {
+            background-color: var(--lyra-surface-2);
+        }
+
+        .user-grade :is(td.item, th.category, th.column-itemname:not(.header, .category, .baggt, .baggb)) {
+            background-color: var(--lyra-surface);
+            border-color: var(--lyra-line);
+        }
+
+        .user-grade th.category a.toggle-category i {
+            color: inherit;
+        }
+    }
+
+    // Activity icons of grade items (user, grader and single view report) are monochrome images drawn in black,
+    // which stayed black on the dark page (also in Boost). They are inverted like Moodle's other monochrome icons.
+    img.icon.itemicon[src*="monologo"] {
+        filter: invert(1);
+    }
+}
+
 // Assignment grading view and quiz editing: Moodle sets fixed light backgrounds (#f5f5f5, #ffc, #fafafa), which
 // stayed light in dark mode under light text (1.08:1); in light mode the links on #f5f5f5 had 4.38:1.
 body.lyra.path-mod-assign [data-region="grade-panel"],
@@ -492,6 +543,47 @@ body.lyra.path-mod-assign [data-region="user-selector"] .form-autocomplete-input
     input {
         inline-size: 100%;
         min-inline-size: 0;
+    }
+}
+
+// Grader on phones: Moodle stacks the previous arrow, the user search and the next arrow on three lines.
+// They share one row, and the arrows get a 44 px touch target. Count, filter and reset follow below.
+@media (max-width: 767.98px) {
+    body.lyra.path-mod-assign [data-region="user-selector"] .alignment {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        column-gap: .25rem;
+        inline-size: auto;
+
+        > a:not([data-region]) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-inline-size: 44px;
+            min-block-size: 44px;
+        }
+
+        > [data-region="input-field"] {
+            flex: 1 1 0;
+            min-inline-size: 0;
+        }
+
+        .form-autocomplete-input {
+            inline-size: 100%;
+        }
+
+        > [data-region="user-count"],
+        > [data-region="user-filters"],
+        > [data-region="user-resettable"] {
+            order: 1;
+        }
+
+        &::after {
+            content: "";
+            flex-basis: 100%;
+        }
     }
 }
 

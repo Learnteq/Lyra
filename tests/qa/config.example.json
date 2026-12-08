@@ -122,6 +122,7 @@
       ]
     ],
     "submit": "/mod/assign/view.php?id=2",
+    "upload": "/mod/assign/view.php?id=5",
     "quiz": "/mod/quiz/view.php?id=3",
     "forum": "/mod/forum/view.php?id=4",
     "teacher": {
@@ -144,6 +145,10 @@
         ]
       ],
       "grade": "/mod/assign/view.php?id=1&action=grader"
+    },
+    "grades": {
+      "path": "/grade/report/user/index.php?id=2",
+      "item": "QA Abgabe"
     }
   },
   "security": {

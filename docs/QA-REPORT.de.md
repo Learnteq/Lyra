@@ -2,6 +2,21 @@
 
 Stand: 16. November 2026 (1.0.0-beta.9, Wochen-Release am 22. November 2026, Kandidat für 1.0.0). Der Bericht ist mit den Beta-Versionen gewachsen; die Abschnitte unten nennen jeweils ihr Datum. Geprüft wurden theme_lyra, local_lyra, block_lyra und tiny_lyra.
 
+## Zwischenprüfung im Wochenzweig für 1.0.0-beta.9.4 (8. Dezember 2026)
+
+Frisch eingerichtete Testsites, Moodle 5.0 und 5.3, axe-core 4.10.3 wie in `package.json`.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Dunkelmodus wirklich aktiv | Auf neuen Testsites ist der Farbmodus aus. Der dunkle Durchlauf von `axe.js` prüfte dort nur die helle Seite ein zweites Mal. `fixtures.php` stellt den Farbmodus jetzt auf „folgt dem Gerät“, `axe.js` warnt, wenn eine Seite im dunklen Durchlauf hell bleibt |
+| axe, 10 Standardseiten, hell und echt dunkel, Desktop und 390 px | 0 Befunde auf beiden Versionen |
+| axe, 10 weitere Seiten (Abgabenübersicht, Bewertungsansicht, Bewerterübersicht, Teilnehmer, Notenübersicht, Aufgabe, Kalender, Mitteilungen, Profil, Profil bearbeiten) | Behoben: Notenübersicht der Lernenden im Dunkelmodus unlesbar (feste helle Zellen aus Moodle, etwa 1,1:1), Aktivitätssymbole der Bewertungsaspekte im Dunkeln fast unsichtbar. Übrig nur Moodle-Kern und TinyMCE (siehe unten) |
+| Breite auf Tablet (820 px) und Handy (390 px), 13 Seiten für Lehrende und Lernende | Behoben: Abgabenübersicht und Bewerterübersicht liefen aus der Inhaltskarte; in der Abgabenübersicht verdeckte die klebende Kopfzeile die erste Abgabe; ein Screenreader-Text verbreiterte die Notenübersicht auf 5.0 um 9 px; der Nutzerwechsel der Bewertungsansicht stand auf dem Handy auf drei Zeilen |
+| Tastatur, 10 weitere Seiten (wie bei axe) | Tabreihenfolge, sichtbarer Fokus, kein verdeckter Fokus, keine Fallen: ohne Befund auf beiden Versionen. Die Einführungstour der Bewerterübersicht hielt im Test den Fokus; der Testhelfer beendet Touren jetzt (für Nutzende ist die Tour mit Escape beendbar) |
+| E2E | 33 Prüfungen je Version ohne Fehler, neu: Note und schriftliches Feedback der Lehrkraft erscheinen bei Lernenden, Datei-Upload über die Dateiauswahl |
+
+Hinweis für spätere Läufe: axe-core ab 4.11 meldet zusätzlich „label-content-name-mismatch“ für Moodles Sprach- und Nutzermenü, die Filter der Kursübersicht und der Zeitleiste und den Kursindex (sichtbarer Text, etwa die Initialen, steht nicht im Namen). Alle aus Moodle-Vorlagen, in Boost gleich.
+
 ## Pflichtprüfung vor dem Release 1.0.0-beta.9.2 (24. November 2026)
 
 Alle fünf Testarten nach Regel 7 (`VERSIONING.de.md`), Wochenzweige `week/2026-12-06` (Moodle 5.2/5.3) und `week/2026-12-06-500` (Moodle 5.0). Ergebnis: **bestanden**.
@@ -279,3 +294,6 @@ Soll MathJax gar keine Daten an Dritte senden, legt man es auf dem eigenen Serve
 - Ein Warnsymbol im Nachrichtenforum der Startseite hat ein falsches Seitenverhältnis.
 - Moodle 5.2 liefert keine Schriften aus Unterordnern aus (Lyra legt sie flach ab).
 - Das Favicon wird im Kind-Theme fest als favicon.ico gesucht (Lyra bringt eines mit).
+- Bewertungsansicht von Aufgaben: ein leeres Tooltip-Element ohne Namen (axe „aria-tooltip-name“).
+- Mitteilungen: das versteckte Mitteilungsfenster enthält fokussierbare Elemente (axe „aria-hidden-focus“).
+- TinyMCE: der Größenregler trägt auf Moodle 5.0 ein nicht erlaubtes `aria-label`, die Menüleiste ist auf dem Handy ein Scroll-Bereich ohne eigenen Tabstopp (erreichbar über Alt+F9).

@@ -44,7 +44,8 @@ const config = () => {
 const dismissPopups = async(page) => {
     await page.waitForTimeout(1200);
     for (let i = 0; i < 2; i++) {
-        if (await page.evaluate(() => !!document.querySelector('.modal.show, dialog[open]'))) {
+        // Dialogs and Moodle's user tours (first visit of a page) hold the focus until they are closed.
+        if (await page.evaluate(() => !!document.querySelector('.modal.show, dialog[open], [data-flexitour="container"]'))) {
             await page.keyboard.press('Escape');
             await page.waitForTimeout(400);
         }

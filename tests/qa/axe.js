@@ -46,6 +46,10 @@ const out = process.argv.slice(2).find((a) => a.endsWith('.json')) || 'axe-resul
             const page = await contexts[key].newPage();
             await goto(page, cfg.base + target.path);
             await dismissPopups(page);
+            if (scheme === 'dark' && await page.evaluate(() => document.documentElement.getAttribute('data-bs-theme')) !== 'dark') {
+                // Colour mode switched off on the site: this pass checks the light page again.
+                console.log(`Warnung: ${target.name} ist im dunklen Durchlauf hell (Farbmodus der Site aus, siehe README)`);
+            }
             await page.addScriptTag({content: AXE});
             const r = await page.evaluate(async() => await window.axe.run(document, {
                 runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']},
