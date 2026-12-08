@@ -15,9 +15,9 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt, a forum post,
-// the grade and written feedback, teacher pages (edit mode, grading, quiz editing) and the builder (template picker,
-// library, variants, save).
+// End to end flows in a real browser: learner pages, an assignment submission, a file upload, a quiz attempt,
+// a forum post, the grade and written feedback, teacher pages (edit mode, grading, quiz editing) and the builder
+// (template picker, library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -86,6 +86,47 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             detail = `Status abgegeben: ${status > 0 ? 'ja' : 'nein'}, Text sichtbar: ${shown ? 'ja' : 'nein'}`;
         }
         check(submitted, 'Lernende: Aufgabe abgegeben', submitted ? '' : detail);
+    }
+    // Upload a file as a submission through the file picker: remove the file of the last run (one file
+    // allowed), add a new file with a new name, save, and find the name on the assignment page.
+    if (e2e.upload) {
+        const name = `qa-upload-${Date.now()}.txt`;
+        await learner.goto(cfg.base + e2e.upload + '&action=editsubmission');
+        await dismissPopups(learner);
+        await settled(learner);
+        let step = 'Dateibereich';
+        let uploaded = false;
+        const files = learner.locator('.filemanager .fp-content .fp-file:visible');
+        for (let i = 0; i < 3 && await files.count(); i++) {
+            await files.first().click();
+            await learner.locator('.fp-select .fp-file-delete:visible').click();
+            await learner.locator('.modal.show .modal-footer .btn-primary, .fp-dlg .fp-dlg-butconfirm:visible').first().click();
+            await learner.waitForTimeout(800);
+        }
+        const add = learner.locator('.filemanager .fp-btn-add a:visible');
+        if (await add.count()) {
+            step = 'Dateiauswahl';
+            await add.first().click();
+            const repo = learner.locator('.file-picker .fp-repo .fp-repo-name', {hasText: /hochladen|upload/i});
+            if (await until(learner, '.file-picker .fp-repo-area', 15000) && await repo.count()) {
+                await repo.first().click();
+                step = 'Hochladen';
+                if (await until(learner, '.file-picker .fp-upload-form input[type=file]', 15000)) {
+                    await learner.setInputFiles('.file-picker .fp-upload-form input[type=file]',
+                        {name, mimeType: 'text/plain', buffer: Buffer.from('Lyra QA ' + name)});
+                    await learner.locator('.file-picker .fp-upload-btn:visible').click();
+                    if (await until(learner, `.filemanager .fp-content .fp-filename:text("${name}")`, 20000)) {
+                        step = 'Speichern';
+                        await Promise.all([learner.waitForNavigation({timeout: 30000}).catch(() => null),
+                            learner.click('#id_submitbutton')]);
+                        await learner.goto(cfg.base + e2e.upload);
+                        uploaded = await learner.locator('.submissionstatussubmitted').count() > 0
+                            && (await learner.locator('#region-main').innerText()).includes(name);
+                    }
+                }
+            }
+        }
+        check(uploaded, 'Lernende: Datei als Abgabe hochgeladen', uploaded ? '' : `Abbruch bei: ${step}`);
     }
     // Take the quiz: start (or continue) an attempt, answer the true or false question correctly,
     // submit and confirm, then the review page shows the question as correct.
