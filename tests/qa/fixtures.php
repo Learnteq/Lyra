@@ -146,6 +146,16 @@ if ((int) $CFG->branch >= 503) {
     set_config('darkmodefallback', 'system', 'theme_lyra');
 }
 
+// Lyra features that are off on a new site but covered by the QA suites: the event pages (rights check of
+// event_edit.php) and the ticker (keyboard check of its pause button). Existing ticker texts are kept.
+set_config('eventsenabled', 1, 'local_lyra');
+set_config('tickerenabled', 1, 'local_lyra');
+foreach (['tickerguests', 'tickerinternal'] as $name) {
+    if (!get_config('local_lyra', $name)) {
+        set_config($name, "QA-Meldung eins\nQA-Meldung zwei", 'local_lyra');
+    }
+}
+
 // An assignment the learner can submit to again on every run (online text, no draft step).
 $submitcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-submit']);
 if (!$submitcmid) {
