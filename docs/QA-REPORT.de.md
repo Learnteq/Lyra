@@ -12,7 +12,8 @@ Frisch eingerichtete Testsites, Moodle 5.0 und 5.3, axe-core 4.10.3 wie in `pack
 | axe, 10 Standardseiten, hell und echt dunkel, Desktop und 390 px | 0 Befunde auf beiden Versionen |
 | axe, 10 weitere Seiten (Abgabenübersicht, Bewertungsansicht, Bewerterübersicht, Teilnehmer, Notenübersicht, Aufgabe, Kalender, Mitteilungen, Profil, Profil bearbeiten) | Behoben: Notenübersicht der Lernenden im Dunkelmodus unlesbar (feste helle Zellen aus Moodle, etwa 1,1:1), Aktivitätssymbole der Bewertungsaspekte im Dunkeln fast unsichtbar. Übrig nur Moodle-Kern und TinyMCE (siehe unten) |
 | Breite auf Tablet (820 px) und Handy (390 px), 13 Seiten für Lehrende und Lernende | Behoben: Abgabenübersicht und Bewerterübersicht liefen aus der Inhaltskarte; in der Abgabenübersicht verdeckte die klebende Kopfzeile die erste Abgabe; ein Screenreader-Text verbreiterte die Notenübersicht auf 5.0 um 9 px; der Nutzerwechsel der Bewertungsansicht stand auf dem Handy auf drei Zeilen |
-| E2E | 32 Prüfungen je Version ohne Fehler, neu: Note und schriftliches Feedback der Lehrkraft erscheinen bei Lernenden |
+| Tastatur, 10 weitere Seiten (wie bei axe) | Tabreihenfolge, sichtbarer Fokus, kein verdeckter Fokus, keine Fallen: ohne Befund auf beiden Versionen. Die Einführungstour der Bewerterübersicht hielt im Test den Fokus; der Testhelfer beendet Touren jetzt (für Nutzende ist die Tour mit Escape beendbar) |
+| E2E | 33 Prüfungen je Version ohne Fehler, neu: Note und schriftliches Feedback der Lehrkraft erscheinen bei Lernenden, Datei-Upload über die Dateiauswahl |
 
 Hinweis für spätere Läufe: axe-core ab 4.11 meldet zusätzlich „label-content-name-mismatch“ für Moodles Sprach- und Nutzermenü, die Filter der Kursübersicht und der Zeitleiste und den Kursindex (sichtbarer Text, etwa die Initialen, steht nicht im Namen). Alle aus Moodle-Vorlagen, in Boost gleich.
 

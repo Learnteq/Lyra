@@ -17,6 +17,8 @@ Planned as 1.0.0-beta.9.4 (2026-12-20).
 - QA: after the teacher has graded the submission, the end to end suite opens the learner's grades overview and checks that it shows the new grade in the row of the assignment (`e2e.grades` in the QA configuration).
 - QA: the teacher also writes feedback in the grading view, and the learner finds it on the assignment page. The QA test data script turns on feedback comments for "QA Abgabe", also on sites set up before.
 - QA: the test data script sets the colour mode of the test site to follow the device. New sites start light only, so the dark pass of the accessibility check saw light pages; `axe.js` now warns when a page stays light in the dark pass.
+- QA: the end to end suite uploads a file as a learner through the file picker (replacing the file of the last run) and finds its name on the submitted assignment. The QA test data script creates the assignment "QA Datei" with file submissions for it (`e2e.upload`).
+- QA: the popup helper also ends Moodle's user tours. A tour on the first visit of the grader report held the focus, so the keyboard check saw only the tour.
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 
