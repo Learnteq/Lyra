@@ -15,8 +15,9 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt and a forum post,
-// teacher pages (edit mode, grading, quiz editing) and the builder (template picker, library, variants, save).
+// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt, a forum post
+// and the grades overview, teacher pages (edit mode, grading, quiz editing) and the builder (template picker,
+// library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
 const fs = require('fs');
@@ -151,6 +152,7 @@ const {browserType, config, dismissPopups, login} = require('./lib');
     check(errors.length === 0, 'Lernende: keine JavaScript-Fehler', errors[0] || '');
 
     // Teacher flows: editing mode on the course page, grading and quiz editing.
+    let graded = '';
     if (e2e.teacher) {
         const teacher = await (await browser.newContext({viewport: {width: 1366, height: 900}, locale: 'de-DE'})).newPage();
         current = teacher;
@@ -196,8 +198,23 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             }
             const stored = saved ? parseFloat((await teacher.inputValue(field)).replace(',', '.')) : NaN;
             check(stored === Number(value), 'Lehrende: Note in der Bewertungsansicht gespeichert', `erwartet ${value}, gelesen ${stored}`);
+            if (stored === Number(value)) {
+                graded = value;
+            }
         }
         check(teachererrors.length === 0, 'Lehrende: keine JavaScript-Fehler', teachererrors[0] || '');
+    }
+
+    // The learner finds the grade the teacher has just saved in their grades overview (user report),
+    // in the row of the graded assignment. A new value on every run, so an old grade cannot pass.
+    if (e2e.grades && graded) {
+        current = learner;
+        await learner.goto(cfg.base + e2e.grades.path);
+        await dismissPopups(learner);
+        const row = learner.locator('#region-main tr', {hasText: e2e.grades.item});
+        const text = await row.count() ? await row.first().innerText() : '';
+        const shown = new RegExp(`(^|[^0-9])${graded}[,.]00([^0-9]|$)`).test(text);
+        check(shown, 'Lernende: Note in der Notenübersicht', shown ? '' : `erwartet ${graded} in der Zeile ${e2e.grades.item}`);
     }
 
     // Builder flows as administrator.

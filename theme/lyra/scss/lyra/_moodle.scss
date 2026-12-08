@@ -271,6 +271,24 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
     background: var(--lyra-canvas);
 }
 
+// The assignment grading table has no scroll frame of its own (the participants list has one).
+// With all columns it is about 1700 px wide, so it scrolls inside the card on every screen.
+// The tertiary navigation (filters and the grading button) wraps when it does not fit.
+// Moodle's sticky header row sits 64 px below the top for the navbar; inside the frame that
+// offset pushed it over the first submission, so it starts at the top of the frame instead.
+.lyra.path-mod-assign #region-main .gradingtable {
+    overflow-x: auto;
+
+    thead tr {
+        top: 0;
+    }
+}
+
+.lyra .tertiary-navigation > .d-flex {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+}
+
 // Tertiary navigation on phones: the page selector (a heading sized dropdown on Moodle 5.0
 // and 5.1) and the action buttons wrap instead of running off the screen.
 @media (max-width: 575.98px) {
@@ -304,11 +322,6 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
 
     .lyra #region-main .flex-wrap > * {
         min-inline-size: 0;
-    }
-
-    // The assignment grading table has no scroll frame of its own (the participants list has one).
-    .lyra.path-mod-assign #region-main .gradingtable {
-        overflow-x: auto;
     }
 
     // Calendar block: the neighbouring month names broke mid-word in narrow blocks. The links
@@ -498,6 +511,47 @@ body.lyra.path-mod-assign [data-region="user-selector"] .form-autocomplete-input
     input {
         inline-size: 100%;
         min-inline-size: 0;
+    }
+}
+
+// Grader on phones: Moodle stacks the previous arrow, the user search and the next arrow on three lines.
+// They share one row, and the arrows get a 44 px touch target. Count, filter and reset follow below.
+@media (max-width: 767.98px) {
+    body.lyra.path-mod-assign [data-region="user-selector"] .alignment {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        column-gap: .25rem;
+        inline-size: auto;
+
+        > a:not([data-region]) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-inline-size: 44px;
+            min-block-size: 44px;
+        }
+
+        > [data-region="input-field"] {
+            flex: 1 1 0;
+            min-inline-size: 0;
+        }
+
+        .form-autocomplete-input {
+            inline-size: 100%;
+        }
+
+        > [data-region="user-count"],
+        > [data-region="user-filters"],
+        > [data-region="user-resettable"] {
+            order: 1;
+        }
+
+        &::after {
+            content: "";
+            flex-basis: 100%;
+        }
     }
 }
 
