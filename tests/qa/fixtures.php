@@ -19,7 +19,7 @@
  *
  * Creates (or reuses) a course (on a site without one), a learner and a teacher enrolled in it, a
  * published page from every template, an assignment with online text
- * submissions, a quiz with one question, a forum, a builder test page from the Studio template and
+ * submissions, an assignment with file submissions, a quiz with one question, a forum, a builder test page from the Studio template and
  * a published page with a form. Prints the ids as JSON for the QA config.
  *
  * Usage: php tests/qa/fixtures.php --moodle=/path/to/moodle [--course=2] [--cleanup]
@@ -138,12 +138,38 @@ foreach (\local_lyra\local\presets::get_all() as $name => $preset) {
     }
 }
 
+// Colour mode follows the device, so the dark pass of axe.js really sees dark pages (new sites start light only).
+if ((int) $CFG->branch >= 503) {
+    set_config('enablecolourmodes', 1, 'theme_boost');
+    set_config('defaultcolourmode', 'auto', 'theme_boost');
+} else {
+    set_config('darkmodefallback', 'system', 'theme_lyra');
+}
+
+// Lyra features that are off on a new site but covered by the QA suites: the event pages (rights check of
+// event_edit.php) and the ticker (keyboard check of its pause button). Existing ticker texts are kept.
+set_config('eventsenabled', 1, 'local_lyra');
+set_config('tickerenabled', 1, 'local_lyra');
+foreach (['tickerguests', 'tickerinternal'] as $name) {
+    if (!get_config('local_lyra', $name)) {
+        set_config($name, "QA-Meldung eins\nQA-Meldung zwei", 'local_lyra');
+    }
+}
+
 // An assignment the learner can submit to again on every run (online text, no draft step).
 $submitcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-submit']);
 if (!$submitcmid) {
     $submitcmid = lyra_qa_generator()->create_module('assign', ['course' => $courseid,
         'name' => 'QA Abgabe', 'idnumber' => 'lyra-qa-submit', 'submissiondrafts' => 0,
         'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_file_enabled' => 0])->cmid;
+}
+// Feedback comments on, also for an assignment created by an earlier version of this script.
+$feedback = ['assignment' => $DB->get_field('course_modules', 'instance', ['id' => $submitcmid]),
+    'plugin' => 'comments', 'subtype' => 'assignfeedback', 'name' => 'enabled'];
+if ($configid = $DB->get_field('assign_plugin_config', 'id', $feedback)) {
+    $DB->set_field('assign_plugin_config', 'value', 1, ['id' => $configid]);
+} else {
+    $DB->insert_record('assign_plugin_config', $feedback + ['value' => 1]);
 }
 
 // A quiz with one true or false question (correct answer: true), unlimited attempts.
@@ -174,5 +200,15 @@ if (!$forumcmid) {
         'idnumber' => 'lyra-qa-forum', 'type' => 'general'])->cmid;
 }
 
+// An assignment with file submissions only, for the upload flow (one file, no draft step).
+$filecmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-file']);
+if (!$filecmid) {
+    $filecmid = lyra_qa_generator()->create_module('assign', ['course' => $courseid,
+        'name' => 'QA Datei', 'idnumber' => 'lyra-qa-file', 'submissiondrafts' => 0,
+        'assignsubmission_onlinetext_enabled' => 0, 'assignsubmission_file_enabled' => 1,
+        'assignsubmission_file_maxfiles' => 1, 'assignsubmission_file_maxsizebytes' => 1048576])->cmid;
+}
+
 echo json_encode(['courseid' => $courseid, 'pageid' => $pageid, 'formpageid' => $formpageid,
-    'submitcmid' => (int) $submitcmid, 'quizcmid' => (int) $quizcmid, 'forumcmid' => (int) $forumcmid]), "\n";
+    'submitcmid' => (int) $submitcmid, 'quizcmid' => (int) $quizcmid, 'forumcmid' => (int) $forumcmid,
+    'filecmid' => (int) $filecmid]), "\n";
