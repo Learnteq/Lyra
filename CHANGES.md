@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.9.4+moodle50 (2026-12-20)
 
-Planned as 1.0.0-beta.9.4 (2026-12-20).
+Weekly release: the assignment grading pages and the grader report on tablets and phones, the grades overview in dark mode, and new end to end checks for grades, feedback and file uploads. Passed the release check with all five test types (report in docs/qa).
 
 - Assignment grading view on tablets: the user selector was wider than in Boost, so the arrows moved to own lines and "next user" disappeared under the grading panel; it keeps 16rem now. The action bar at the bottom had a fixed height, and its second row ("Save and show next", "Reset") was cut off; it grows upwards now and has its own background.
 - Assignment submissions overview (grading table): the table is about 1700 px wide and widened the whole page on tablets and desktops, running out of the content card; the filter bar cut off the "Grade" button. The table now scrolls inside the card on every screen, and the filter bar wraps. Moodle's sticky header row no longer covers the first submission inside the scroll frame (this also affected phones).
