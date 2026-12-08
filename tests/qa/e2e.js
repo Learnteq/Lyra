@@ -15,8 +15,8 @@
 //
 // @copyright 2026 Learnteq UG (haftungsbeschränkt)
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
-// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt, a forum post
-// and the grades overview, teacher pages (edit mode, grading, quiz editing) and the builder (template picker,
+// End to end flows in a real browser: learner pages, an assignment submission, a quiz attempt, a forum post,
+// the grade and written feedback, teacher pages (edit mode, grading, quiz editing) and the builder (template picker,
 // library, variants, save).
 // Usage: node e2e.js [out.json]. Exit code 1 on any failed check or JavaScript error.
 
@@ -153,6 +153,7 @@ const {browserType, config, dismissPopups, login} = require('./lib');
 
     // Teacher flows: editing mode on the course page, grading and quiz editing.
     let graded = '';
+    let feedback = '';
     if (e2e.teacher) {
         const teacher = await (await browser.newContext({viewport: {width: 1366, height: 900}, locale: 'de-DE'})).newPage();
         current = teacher;
@@ -191,6 +192,11 @@ const {browserType, config, dismissPopups, login} = require('./lib');
                 const before = parseFloat((await teacher.inputValue(field)).replace(',', '.'));
                 value = String(before === 7 ? 4 : 7);
                 await teacher.fill(field, value);
+                // Written feedback (feedback comments), new on every run like the grade.
+                if (await teacher.locator('#id_assignfeedbackcomments_editor_ifr').count()) {
+                    feedback = 'QA-Feedback ' + Date.now();
+                    await teacher.frameLocator('#id_assignfeedbackcomments_editor_ifr').locator('body').fill(feedback);
+                }
                 await teacher.click('button[name="savechanges"]');
                 await settled(teacher);
                 await teacher.goto(cfg.base + e2e.teacher.grade);
@@ -215,6 +221,15 @@ const {browserType, config, dismissPopups, login} = require('./lib');
         const text = await row.count() ? await row.first().innerText() : '';
         const shown = new RegExp(`(^|[^0-9])${graded}[,.]00([^0-9]|$)`).test(text);
         check(shown, 'Lernende: Note in der Notenübersicht', shown ? '' : `erwartet ${graded} in der Zeile ${e2e.grades.item}`);
+    }
+
+    // The learner reads the teacher's written feedback on the assignment page.
+    if (e2e.submit && feedback && graded) {
+        current = learner;
+        await learner.goto(cfg.base + e2e.submit);
+        await dismissPopups(learner);
+        const shown = (await learner.locator('#region-main').innerText()).includes(feedback);
+        check(shown, 'Lernende: Feedback der Lehrkraft auf der Aufgabenseite', shown ? '' : `fehlt: ${feedback}`);
     }
 
     // Builder flows as administrator.

@@ -271,6 +271,13 @@ html[data-bs-theme="dark"] .pagelayout-login #page {
     background: var(--lyra-canvas);
 }
 
+// Screen reader texts in scrolling tables (the "Actions" heading of the user report on Moodle 5.0) are
+// positioned absolutely where they stand. The scroll frame does not contain them, so they widened the page
+// on phones. They are anchored to the start edge instead.
+.lyra .table-responsive .visually-hidden {
+    inset-inline-start: 0;
+}
+
 // The assignment grading table has no scroll frame of its own (the participants list has one).
 // With all columns it is about 1700 px wide, so it scrolls inside the card on every screen.
 // The tertiary navigation (filters and the grading button) wraps when it does not fit.
