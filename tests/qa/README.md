@@ -39,6 +39,8 @@ Testdaten anlegen (nur auf einer Testsite, nie auf der Live-Site); die ausgegebe
 php fixtures.php --moodle=/pfad/zu/moodle --course=2
 ```
 
+`fixtures.php` stellt auch den Farbmodus der Testsite auf „folgt dem Gerät“ (Moodle 5.3: Boost-Einstellungen *Enable colour modes* an und *Default colour mode* auf *Auto*; Moodle 5.0: Lyra-Einstellung *Dark Mode auf dieser Moodle-Version* auf *Dem Gerät folgen*). Sonst prüft der dunkle Durchlauf von `axe.js` nur die helle Seite noch einmal; `axe.js` meldet das als Warnung.
+
 ```bash
 node axe.js
 node axe.js --mobile
