@@ -145,6 +145,14 @@ if (!$submitcmid) {
         'name' => 'QA Abgabe', 'idnumber' => 'lyra-qa-submit', 'submissiondrafts' => 0,
         'assignsubmission_onlinetext_enabled' => 1, 'assignsubmission_file_enabled' => 0])->cmid;
 }
+// Feedback comments on, also for an assignment created by an earlier version of this script.
+$feedback = ['assignment' => $DB->get_field('course_modules', 'instance', ['id' => $submitcmid]),
+    'plugin' => 'comments', 'subtype' => 'assignfeedback', 'name' => 'enabled'];
+if ($configid = $DB->get_field('assign_plugin_config', 'id', $feedback)) {
+    $DB->set_field('assign_plugin_config', 'value', 1, ['id' => $configid]);
+} else {
+    $DB->insert_record('assign_plugin_config', $feedback + ['value' => 1]);
+}
 
 // A quiz with one true or false question (correct answer: true), unlimited attempts.
 $quizcmid = $DB->get_field('course_modules', 'id', ['course' => $courseid, 'idnumber' => 'lyra-qa-quiz']);
