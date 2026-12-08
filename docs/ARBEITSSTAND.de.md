@@ -17,7 +17,7 @@ Regel: Änderungen sammeln sich auf den beiden Wochenzweigen. Ein PR pro Moodle-
 
 ## Geplant als 1.0.0-beta.9.4 (20. Dezember 2026)
 
-Alles steht in `CHANGES.md` unter „Unreleased“.
+Alles steht in `CHANGES.md` unter „1.0.0-beta.9.4“.
 
 Schon auf `main` und `MOODLE_500_STABLE` gemergt (PR #61 bis #68):
 
