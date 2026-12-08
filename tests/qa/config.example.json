@@ -144,6 +144,10 @@
         ]
       ],
       "grade": "/mod/assign/view.php?id=1&action=grader"
+    },
+    "grades": {
+      "path": "/grade/report/user/index.php?id=2",
+      "item": "QA Abgabe"
     }
   },
   "security": {

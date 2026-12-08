@@ -33,7 +33,7 @@ export LYRA_QA_STUDENT_PASSWORD='...'
 
 ## Ausführen
 
-Testdaten anlegen (nur auf einer Testsite, nie auf der Live-Site); die ausgegebenen IDs gehören in `config.json` (`security.pageid`, `security.formpageid`, `submitcmid` als `e2e.submit`, zum Beispiel `/mod/assign/view.php?id=13`, `quizcmid` als `e2e.quiz`, zum Beispiel `/mod/quiz/view.php?id=16`, `forumcmid` als `e2e.forum`, zum Beispiel `/mod/forum/view.php?id=17`):
+Testdaten anlegen (nur auf einer Testsite, nie auf der Live-Site); die ausgegebenen IDs gehören in `config.json` (`security.pageid`, `security.formpageid`, `submitcmid` als `e2e.submit`, zum Beispiel `/mod/assign/view.php?id=13`, `quizcmid` als `e2e.quiz`, zum Beispiel `/mod/quiz/view.php?id=16`, `forumcmid` als `e2e.forum`, zum Beispiel `/mod/forum/view.php?id=17`; `e2e.grades` nennt die Notenübersicht des Kurses und die Aufgabe „QA Abgabe“, in deren Zeile Lernende die gerade vergebene Note sehen müssen):
 
 ```bash
 php fixtures.php --moodle=/pfad/zu/moodle --course=2
