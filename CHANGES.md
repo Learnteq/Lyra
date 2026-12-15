@@ -20,6 +20,8 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - QA: the end to end suite uploads a file as a learner through the file picker (replacing the file of the last run) and finds its name on the submitted assignment. The QA test data script creates the assignment "QA Datei" with file submissions for it (`e2e.upload`).
 - QA: the test data script turns on the event pages and the ticker (with two test messages), which are off on a new site, so the rights check of the event editor and the keyboard check of the ticker run there too.
 - QA: the popup helper also ends Moodle's user tours. A tour on the first visit of the grader report held the focus, so the keyboard check saw only the tour.
+- Course header: long course titles ("Pflichtschulung Gleichbehandlung und respektvolles Miteinander") broke over five hyphenated lines in a narrow column next to the picture. The title is one type step smaller (the size of other page titles) and the text column gets 5:2 of the row instead of 3:2.
+- News ticker: with few messages on a wide screen the two copies of the list were shorter than the bar, so the end of each loop showed an empty stretch and a jump. Each copy is at least as wide as the window now; the static lists (reduced motion, keyboard browsing) are unchanged.
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 
