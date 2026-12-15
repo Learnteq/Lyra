@@ -20,6 +20,7 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - QA: the end to end suite uploads a file as a learner through the file picker (replacing the file of the last run) and finds its name on the submitted assignment. The QA test data script creates the assignment "QA Datei" with file submissions for it (`e2e.upload`).
 - QA: the test data script turns on the event pages and the ticker (with two test messages), which are off on a new site, so the rights check of the event editor and the keyboard check of the ticker run there too.
 - QA: the popup helper also ends Moodle's user tours. A tour on the first visit of the grader report held the focus, so the keyboard check saw only the tour.
+- SCORM start page: the page was at full width while the course page and most activities are limited to the content width, so title and tabs sat in a narrow column above text that ran across the whole window, and the announcement bar was far wider than on the course page. The start page carries Moodle's `limitedwidth` class now (the player and the reports keep full width), so content, bars, footer and drawers follow the same width as on the course page.
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 

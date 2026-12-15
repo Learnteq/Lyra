@@ -76,6 +76,24 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * The SCORM start page gets the content width of the course page; the player and the reports keep full width.
+     */
+    public function test_scorm_view_has_limited_width(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $renderer = $this->renderer('incourse');
+        $PAGE->set_pagetype('mod-scorm-view');
+        $this->assertStringContainsString('limitedwidth', $renderer->body_attributes());
+        $this->assertSame(1, substr_count($renderer->body_attributes(), 'limitedwidth'), 'The class is added once');
+
+        foreach (['mod-scorm-player', 'mod-scorm-report'] as $pagetype) {
+            $renderer = $this->renderer('incourse');
+            $PAGE->set_pagetype($pagetype);
+            $this->assertStringNotContainsString('limitedwidth', $renderer->body_attributes(), $pagetype);
+        }
+    }
+
+    /**
      * Focus mode is only offered on course pages for logged in users.
      */
     public function test_focus_mode_available(): void {
