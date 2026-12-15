@@ -63,6 +63,12 @@
     }
 }
 
+// The sign in button spans the form: the main action of the page is easy to hit on phones and does not
+// float as a small button below two wide fields.
+.pagelayout-login .lyra-login .login-form-submit .btn {
+    inline-size: 100%;
+}
+
 .lyra-login .login-container .login-form .login-input-wrapper .form-control {
     background-color: var(--lyra-surface-2);
 
