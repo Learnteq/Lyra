@@ -84,7 +84,19 @@ class behat_theme_lyra extends behat_base {
             var box = function(s) { return document.querySelector(s).getBoundingClientRect(); };
             var layout = box("#scorm_layout"), content = box("#scorm_content"), frame = box("#scorm_object");
             var main = box("#page.drawers .main-inner");
-            return {window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
+            var above = [], e = document.querySelector("#scorm_layout");
+            var name = function(n) { return n.id ? "#" + n.id : n.tagName.toLowerCase() + "." + String(n.className).split(" ")[0]; };
+            while (e && e !== document.body) {
+                for (var p = e.previousElementSibling; p; p = p.previousElementSibling) {
+                    var h = Math.round(p.getBoundingClientRect().height);
+                    if (h > 0) { above.push(name(p) + "=" + h); }
+                }
+                e = e.parentElement;
+                var s = getComputedStyle(e);
+                above.push("in " + name(e) + " top=" + Math.round(e.getBoundingClientRect().top + window.scrollY)
+                    + " pad=" + s.paddingTop + " mar=" + s.marginTop);
+            }
+            return {above: above.join("; "), window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
                 layout: Math.round(layout.width), toc: Math.round(box("#scorm_toc").width),
                 content: Math.round(content.width), frame: Math.round(frame.width), frameheight: Math.round(frame.height),
                 gapright: Math.round(layout.right - content.right), layouttop: Math.round(layout.top + window.scrollY),
