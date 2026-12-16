@@ -18,6 +18,7 @@
 
 require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 
+use Behat\Mink\Exception\ExpectationException;
 use Moodle\BehatExtension\Exception\SkippedException;
 
 /**
@@ -41,6 +42,59 @@ class behat_theme_lyra extends behat_base {
         global $CFG;
         if ((int) $CFG->branch < (int) $branch) {
             throw new SkippedException("Requires Moodle branch {$branch}, this site is {$CFG->branch}.");
+        }
+    }
+
+    /**
+     * Set the size of the browser window.
+     *
+     * @Given /^the Lyra browser window is (?P<width>\d+) by (?P<height>\d+) pixels$/
+     * @param string $width Width in pixels.
+     * @param string $height Height in pixels.
+     */
+    public function the_lyra_browser_window_is(string $width, string $height): void {
+        $this->getSession()->resizeWindow((int) $width, (int) $height);
+    }
+
+    /**
+     * The page content has the "Content width" of the theme, like the header, and nothing scrolls sideways.
+     *
+     * @Then /^the Lyra page content is as wide as the header$/
+     */
+    public function the_lyra_page_content_is_as_wide_as_the_header(): void {
+        $m = $this->evaluate_script('(function() {
+            var main = document.querySelector("#page.drawers .main-inner");
+            var root = document.documentElement;
+            return {window: window.innerWidth, content: Math.round(main.getBoundingClientRect().width),
+                setting: parseInt(getComputedStyle(root).getPropertyValue("--lyra-container"), 10),
+                sideways: root.scrollWidth - window.innerWidth};
+        })()');
+        if (abs($m['content'] - $m['setting']) > 2 || $m['sideways'] > 0) {
+            throw new ExpectationException('Page width: ' . json_encode($m), $this->getSession());
+        }
+    }
+
+    /**
+     * The module frame of the SCORM player uses its column and the layout, and the player ends inside the window.
+     *
+     * @Then /^the Lyra SCORM player fills its space$/
+     */
+    public function the_lyra_scorm_player_fills_its_space(): void {
+        $m = $this->evaluate_script('(function() {
+            var box = function(s) { return document.querySelector(s).getBoundingClientRect(); };
+            var layout = box("#scorm_layout"), content = box("#scorm_content"), frame = box("#scorm_object");
+            var main = box("#page.drawers .main-inner");
+            return {window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
+                layout: Math.round(layout.width), toc: Math.round(box("#scorm_toc").width),
+                content: Math.round(content.width), frame: Math.round(frame.width), frameheight: Math.round(frame.height),
+                gapright: Math.round(layout.right - content.right), layouttop: Math.round(layout.top + window.scrollY),
+                below: Math.round(layout.bottom + window.scrollY - window.innerHeight),
+                scroll: document.documentElement.scrollHeight - window.innerHeight,
+                contentclass: document.querySelector("#scorm_content").className,
+                tocclass: document.querySelector("#scorm_toc").className, bodyclass: document.body.className};
+        })()');
+        if ($m['frame'] < $m['content'] - 2 || $m['gapright'] > 2 || $m['below'] > 0) {
+            throw new ExpectationException('SCORM player: ' . json_encode($m), $this->getSession());
         }
     }
 }
