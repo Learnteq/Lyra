@@ -71,6 +71,12 @@ class core_renderer extends \theme_boost\output\core_renderer {
         if ($this->show_course_hero()) {
             $additionalclasses[] = 'lyra-has-coursehero';
         }
+        // The SCORM start page (not the player or the reports) is a plain activity page, but Moodle leaves it
+        // at full width. With the class it gets the content width of the course page, and the bars and the
+        // drawers that follow that class (see _options.scss) stay in line with it.
+        if ($this->page->pagetype === 'mod-scorm-view') {
+            $this->page->add_body_class('limitedwidth');
+        }
         return parent::body_attributes($additionalclasses);
     }
 
