@@ -29,9 +29,14 @@ body#page-mod-scorm-player #scormpage #scorm_object {
 // The player page is a place to work through a module: less room above the player and no site footer, so that
 // the module starts high and the page has no second scrollbar.
 body#page-mod-scorm-player {
+    // No room below the player either: with it the page scrolled a little although the player fitted.
     #page.drawers .main-inner {
-        margin-block: .5rem;
-        padding-block: .5rem;
+        margin-block: .5rem 0;
+        padding-block: .5rem 0;
+    }
+
+    #page-content {
+        padding-block-end: 0 !important; // stylelint-disable-line declaration-no-important
     }
 
     #page-header {
