@@ -129,7 +129,7 @@ Für einen ruhigen, modernen Startseiten-Stil: Hero in der Variante **Abgesetzt*
 **Eigene Startseite:**
 
 1. Legen Sie eine Seite vom Typ **Startseite** an (zum Beispiel mit der Vorlage "Learnteq: Startseite") und veröffentlichen Sie sie.
-2. Öffnen Sie *Lyra Builder > Einstellungen*. Wählen Sie bei **Startseite** Ihre Seite.
+2. Öffnen Sie *Lyra Builder > Startseite*. Wählen Sie bei **Startseite** Ihre Seite.
 3. **Modus der Startseite:** "Ersetzen" blendet Neuigkeiten und Kursliste der Moodle-Startseite aus; "Über den Inhalten der Moodle-Startseite" zeigt Ihre Seite darüber.
 4. Ab Moodle 5.2: Unter *Darstellung > Navigation* muss "Startseite aktivieren" eingeschaltet sein. Neue Sites starten mit ausgeschalteter Startseite; dann schickt Moodle nicht angemeldete Personen direkt zur Anmeldung und Angemeldete zum Dashboard. Ist eine Lyra-Startseite eingerichtet und die Moodle-Startseite aus, zeigt die Seitenliste des Builders einen Hinweis mit Link zur Einstellung. Moodle 5.0 hat diese Einstellung nicht.
 
@@ -138,7 +138,7 @@ Für einen ruhigen, modernen Startseiten-Stil: Hero in der Variante **Abgesetzt*
 ![Einstellungen Startseiten nach Rolle](images/builder/11-startseiten-rollen.png)
 
 1. Legen Sie für jede Gruppe eine Seite vom Typ **Startseite** oder **Landingpage** an und veröffentlichen Sie sie.
-2. Öffnen Sie *Lyra Builder > Einstellungen*, Abschnitt **Startseiten nach Rolle**.
+2. Öffnen Sie *Lyra Builder > Startseite*, Abschnitt **Startseiten nach Rolle**.
 3. Wählen Sie bei **Regel 1: Seite** (1) die Seite, zum Beispiel "Start für Lehrende".
 4. Wählen Sie die **Zielgruppe** (2): Alle, Angemeldete Personen oder Besucher:innen und Gäste.
 5. Optional: Markieren Sie bei **Rollen** (3) eine oder mehrere Rollen (Strg oder Cmd gedrückt halten), zum Beispiel Trainer:in. Es zählt, ob die Person die Rolle irgendwo auf der Website hat, also auch in einem einzigen Kurs. Administrator:innen zählen als Manager:innen.

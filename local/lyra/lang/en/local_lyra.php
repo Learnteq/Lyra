@@ -685,6 +685,7 @@ $string['settings_aiassist'] = 'AI writing assistant';
 $string['settings_catalogue'] = 'Course catalogue';
 $string['settings_coursewelcome'] = 'Course welcome';
 $string['settings_events'] = 'Events';
+$string['settings_frontpage'] = 'Front page';
 $string['settings_gamification'] = 'Gamification';
 $string['settings_popups'] = 'Pop-ups and announcements';
 $string['settings_progress'] = 'Progress overview';

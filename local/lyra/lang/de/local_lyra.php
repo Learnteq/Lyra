@@ -685,6 +685,7 @@ $string['settings_aiassist'] = 'KI-Schreibassistent';
 $string['settings_catalogue'] = 'Kurskatalog';
 $string['settings_coursewelcome'] = 'Kurs-Begrüßung';
 $string['settings_events'] = 'Events';
+$string['settings_frontpage'] = 'Startseite';
 $string['settings_gamification'] = 'Gamification';
 $string['settings_popups'] = 'Pop-ups und Ankündigungen';
 $string['settings_progress'] = 'Lernerfolg';
