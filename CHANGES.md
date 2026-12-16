@@ -26,6 +26,7 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - Course lists (category pages, front page, search): every course is a card with a larger picture beside title and text; before, a 100 px picture hung below the title and the courses ran into each other. In the category tree the top categories are boxes and their courses rows of a list.
 - Page titles from 768 px: words are no longer hyphenated ("Selbstorga-nisation").
 - News ticker: with few messages on a wide screen the two copies of the list were shorter than the bar, so the end of each loop showed an empty stretch and a jump. Each copy is at least as wide as the window now; the static lists (reduced motion, keyboard browsing) are unchanged.
+- Site administration: the Appearance tab had no link to the theme settings, only to the live customizer and the font library (Moodle lists a theme's page only when it exists without its settings being loaded). The three entries are listed together and named "Lyra: ...", with all theme settings first; the builder entry "Settings" is named "Front page" after what it holds. The "Catalogue" and "Builder" tabs link to the pages they mention (the builder tab named a wrong path).
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 

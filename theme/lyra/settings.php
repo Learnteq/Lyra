@@ -30,23 +30,27 @@ defined('MOODLE_INTERNAL') || die();
 
 use theme_lyra\local\presets;
 
+// The main page has to exist in every build of the admin tree, also without its settings: otherwise the
+// Appearance tab of the site administration has no link to it. It is added here so that it is listed first.
+$settings = new theme_boost_admin_settingspage_tabs('themesettinglyra', get_string('configtitle', 'theme_lyra'));
+$ADMIN->add('themes', $settings);
+
 // Live customizer (own page next to the settings).
 $ADMIN->add('themes', new admin_externalpage(
     'theme_lyra_customizer',
-    get_string('customizer', 'theme_lyra'),
+    get_string('menu_customizer', 'theme_lyra'),
     new moodle_url('/theme/lyra/customizer.php'),
     'moodle/site:config'
 ));
 $ADMIN->add('themes', new admin_externalpage(
     'theme_lyra_fonts',
-    get_string('fonts', 'theme_lyra'),
+    get_string('menu_fonts', 'theme_lyra'),
     new moodle_url('/theme/lyra/fonts.php'),
     'moodle/site:config'
 ));
 
 if ($ADMIN->fulltree) {
     $component = 'theme_lyra';
-    $settings = new theme_boost_admin_settingspage_tabs('themesettinglyra', get_string('configtitle', $component));
 
     $str = static function (string $id) use ($component): string {
         return get_string($id, $component);
@@ -414,11 +418,14 @@ if ($ADMIN->fulltree) {
     $haslocal = core_component::get_component_directory('local_lyra') !== null;
     foreach (['catalogue', 'builder'] as $tab) {
         $page = new admin_settingpage('theme_lyra_' . $tab, $str('tab_' . $tab));
-        $page->add(new admin_setting_description(
-            "theme_lyra/{$tab}info",
-            '',
-            $haslocal ? $str($tab . 'info_installed') : $str($tab . 'info_missing')
-        ));
+        $info = $str($tab . 'info_missing');
+        if ($haslocal) {
+            $target = $tab === 'builder'
+                ? new moodle_url('/local/lyra/manage.php')
+                : new moodle_url('/admin/settings.php', ['section' => 'local_lyra_catalogue']);
+            $info = $str($tab . 'info_installed') . ' ' . html_writer::link($target, $str($tab . 'info_link'));
+        }
+        $page->add(new admin_setting_description("theme_lyra/{$tab}info", '', $info));
         $settings->add($page);
     }
 
@@ -441,3 +448,6 @@ if ($ADMIN->fulltree) {
     $page->add($setting);
     $settings->add($page);
 }
+
+// The page is added at the top of this file: Moodle must not add it a second time.
+$settings = null;
