@@ -105,7 +105,8 @@ class behat_theme_lyra extends behat_base {
                 contentclass: document.querySelector("#scorm_content").className,
                 tocclass: document.querySelector("#scorm_toc").className, bodyclass: document.body.className};
         })()');
-        if ($m['frame'] < $m['content'] - 2 || $m['gapright'] > 2 || $m['below'] > 0) {
+        $narrow = $m['frame'] < $m['content'] - 2 || $m['gapright'] > 2;
+        if ($narrow || $m['below'] > 0 || $m['scroll'] > 1 || $m['frameheight'] < 450) {
             throw new ExpectationException('SCORM player: ' . json_encode($m), $this->getSession());
         }
     }

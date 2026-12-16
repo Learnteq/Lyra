@@ -25,3 +25,42 @@ body#page-mod-scorm-player #scormpage #scorm_object {
     inline-size: 100%;
     block-size: 100%;
 }
+
+// The player page is a place to work through a module: less room above the player and no site footer, so that
+// the module starts high and the page has no second scrollbar.
+body#page-mod-scorm-player {
+    #page.drawers .main-inner {
+        margin-block: .5rem;
+        padding-block: .5rem;
+    }
+
+    #page-header {
+        margin: 0;
+        padding-block: 0;
+
+        h1 {
+            margin-block: 0;
+            font-size: var(--lyra-step-1);
+        }
+    }
+
+    .secondary-navigation {
+        margin-block: 0;
+
+        .nav-link {
+            padding-block: .25rem;
+        }
+    }
+
+    .lyra-sitefooter {
+        display: none;
+    }
+
+    // The player ends with the window. Moodle keeps it at least 680 px high, so on a laptop screen the module
+    // ran below the window and was cut off. --lyra-scorm-top is where the player starts (see hook_listener).
+    #scormpage #scorm_layout {
+        block-size: calc(100vh - var(--lyra-scorm-top, 14rem) - .5rem) !important; // stylelint-disable-line declaration-no-important
+        min-block-size: 22rem;
+        margin-block-end: 0;
+    }
+}
