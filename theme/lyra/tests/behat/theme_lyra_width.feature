@@ -9,7 +9,7 @@ Feature: Lyra uses the width of the window
       | theme | lyra |
     And the following "courses" exist:
       | fullname | shortname |
-      | Course 1 | C1        |
+      | Customer Success Management bei Learnteq: Qualifizierung Kernteam | C1 |
     And the following "activities" exist:
       | activity | name      | course | idnumber |
       | scorm    | Package 1 | C1     | scorm1   |
