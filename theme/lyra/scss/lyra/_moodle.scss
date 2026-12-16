@@ -672,9 +672,3 @@ body.lyra.path-mod-assign [data-region="grading-actions-form"] {
         background-color: var(--lyra-surface-2);
     }
 }
-
-// SCORM player: the module frame was lower than the window, so modules were cut off behind a second
-// scrollbar. Frame and its wrappers use at least the window below the header.
-body#page-mod-scorm-player :is(#scorm_layout, #scorm_content, #scorm_object) {
-    min-block-size: calc(100vh - #{$navbar-height} - 2rem);
-}

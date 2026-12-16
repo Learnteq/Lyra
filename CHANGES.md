@@ -24,7 +24,6 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - Course header: long course titles ("Pflichtschulung Gleichbehandlung und respektvolles Miteinander") broke over five hyphenated lines in a narrow column next to the picture. The title is one type step smaller (the size of other page titles) and the text column gets 5:2 of the row instead of 3:2.
 - Sign in page: the "Log in" button spans the form instead of a small button below two wide fields.
 - Course lists (category pages, front page, search): every course is a card with a larger picture beside title and text; before, a 100 px picture hung below the title and the courses ran into each other. In the category tree the top categories are boxes and their courses rows of a list.
-- SCORM player: the module frame uses at least the window below the header, so modules are no longer cut off behind a second scrollbar.
 - Page titles from 768 px: words are no longer hyphenated ("Selbstorga-nisation").
 - News ticker: with few messages on a wide screen the two copies of the list were shorter than the bar, so the end of each loop showed an empty stretch and a jump. Each copy is at least as wide as the window now; the static lists (reduced motion, keyboard browsing) are unchanged.
 
