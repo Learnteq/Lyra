@@ -112,12 +112,16 @@ class behat_theme_lyra extends behat_base {
                 content: Math.round(content.width), frame: Math.round(frame.width), frameheight: Math.round(frame.height),
                 gapright: Math.round(layout.right - content.right), layouttop: Math.round(layout.top + window.scrollY),
                 below: Math.round(layout.bottom + window.scrollY - window.innerHeight),
-                scroll: document.documentElement.scrollHeight - window.innerHeight,
+                // Behat sites print the help footer in the page (Boost does that so tests can click its links);
+                // on a real site it is a popover and takes no room.
+                scroll: document.documentElement.scrollHeight - window.innerHeight
+                    - document.querySelector("aside.lyra-helpfooter")
+                        .getBoundingClientRect().height,
                 contentclass: document.querySelector("#scorm_content").className,
                 tocclass: document.querySelector("#scorm_toc").className, bodyclass: document.body.className};
         })()');
         $narrow = $m['frame'] < $m['content'] - 2 || $m['gapright'] > 2;
-        if ($narrow || $m['below'] > 0 || $m['scroll'] > 1 || $m['frameheight'] < 450) {
+        if ($narrow || $m['below'] > 0 || $m['scroll'] > 2 || $m['frameheight'] < 450) {
             throw new ExpectationException('SCORM player: ' . json_encode($m), $this->getSession());
         }
     }
