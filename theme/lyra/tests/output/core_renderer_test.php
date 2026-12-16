@@ -83,9 +83,10 @@ final class core_renderer_test extends \advanced_testcase {
         $this->resetAfterTest();
         $renderer = $this->renderer('incourse');
         $PAGE->set_pagetype('mod-scorm-view');
-        // The layout calls this while the header is being printed, when body classes can no longer be added.
-        $PAGE->set_state(\moodle_page::STATE_PRINTING_HEADER);
         $this->assertStringContainsString('limitedwidth', $renderer->body_attributes());
+        // The layout asks for the attributes while the header is printed; the page's own list of body classes is
+        // closed then, so it must not be touched.
+        $this->assertStringNotContainsString('limitedwidth', $PAGE->bodyclasses);
         $this->assertSame(1, substr_count($renderer->body_attributes(), 'limitedwidth'), 'The class is added once');
 
         foreach (['mod-scorm-player', 'mod-scorm-report'] as $pagetype) {
