@@ -3,6 +3,9 @@
 // values that cannot be custom properties live here.
 
 $navbar-height: 64px;
+// Course pages, activities and the other pages of limited width are as wide as the header: the theme setting
+// "Content width" (Boost: 830px). Boost uses the variable only in max-width and calc(), where var() works.
+$course-content-maxwidth: var(--lyra-container, 1240px);
 $headings-font-family: var(--lyra-font-heading);
 $headings-font-weight: 620;
 $headings-line-height: 1.18;
