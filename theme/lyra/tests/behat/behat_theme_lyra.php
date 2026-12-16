@@ -121,7 +121,10 @@ class behat_theme_lyra extends behat_base {
                 tocclass: document.querySelector("#scorm_toc").className, bodyclass: document.body.className};
         })()');
         $narrow = $m['frame'] < $m['content'] - 2 || $m['gapright'] > 2;
-        if ($narrow || $m['below'] > 0 || $m['scroll'] > 2 || $m['frameheight'] < 450) {
+        // The frame takes the height that is left below the page header; how much that is depends on the window.
+        $left = (int) explode('x', $m['window'])[1] - $m['layouttop'];
+        $low = $m['frameheight'] < max(350, $left - 20);
+        if ($narrow || $m['below'] > 0 || $m['scroll'] > 2 || $low) {
             throw new ExpectationException('SCORM player: ' . json_encode($m), $this->getSession());
         }
     }
