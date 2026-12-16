@@ -25,3 +25,10 @@ Feature: Lyra uses the width of the window
     When I press "Enter"
     And I wait "3" seconds
     Then the Lyra SCORM player fills its space
+
+  Scenario: The SCORM player fills its space on a phone
+    Given the Lyra browser window is 420 by 844 pixels
+    And I am on the "Package 1" "scorm activity" page logged in as "admin"
+    When I press "Enter"
+    And I wait "3" seconds
+    Then the Lyra SCORM player fills its space
