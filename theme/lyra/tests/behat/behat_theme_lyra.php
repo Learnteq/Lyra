@@ -85,7 +85,17 @@ class behat_theme_lyra extends behat_base {
             var layout = box("#scorm_layout"), content = box("#scorm_content"), frame = box("#scorm_object");
             var main = box("#page.drawers .main-inner");
             var above = [], e = document.querySelector("#scorm_layout");
-            var name = function(n) { return n.id ? "#" + n.id : n.tagName.toLowerCase() + "." + String(n.className).split(" ")[0]; };
+            var name = function(n) {
+                return n.id ? "#" + n.id : n.tagName.toLowerCase() + "." + String(n.className).split(" ")[0];
+            };
+            var size = function(n) { return name(n) + "=" + Math.round(n.getBoundingClientRect().height); };
+            var end = document.documentElement.scrollHeight - 30;
+            var last = Array.prototype.filter.call(document.querySelectorAll("body *"), function(n) {
+                return n.getBoundingClientRect().bottom + window.scrollY >= end;
+            }).slice(0, 8).map(size);
+            var head = Array.prototype.map.call(
+                document.querySelectorAll("#page-header > * > *, .secondary-navigation, .secondary-navigation *:not(li *)"),
+                size).slice(0, 12);
             while (e && e !== document.body) {
                 for (var p = e.previousElementSibling; p; p = p.previousElementSibling) {
                     var h = Math.round(p.getBoundingClientRect().height);
@@ -96,7 +106,7 @@ class behat_theme_lyra extends behat_base {
                 above.push("in " + name(e) + " top=" + Math.round(e.getBoundingClientRect().top + window.scrollY)
                     + " pad=" + s.paddingTop + " mar=" + s.marginTop);
             }
-            return {above: above.join("; "), window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
+            return {last: last.join("; "), head: head.join("; "), above: above.join("; "), window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
                 layout: Math.round(layout.width), toc: Math.round(box("#scorm_toc").width),
                 content: Math.round(content.width), frame: Math.round(frame.width), frameheight: Math.round(frame.height),
                 gapright: Math.round(layout.right - content.right), layouttop: Math.round(layout.top + window.scrollY),

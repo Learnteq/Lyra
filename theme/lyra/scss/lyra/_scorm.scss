@@ -38,9 +38,14 @@ body#page-mod-scorm-player {
         margin: 0;
         padding-block: 0;
 
-        h1 {
-            margin-block: 0;
-            font-size: var(--lyra-step-1);
+        // The breadcrumbs name course and activity; the large title stays for screen readers only.
+        .page-context-header {
+            position: absolute;
+            overflow: hidden;
+            inline-size: 1px;
+            block-size: 1px;
+            clip-path: inset(50%);
+            white-space: nowrap;
         }
     }
 
