@@ -1,0 +1,32 @@
+@theme @theme_lyra @javascript
+Feature: Lyra pages on phones and large screens
+  In order to read and navigate comfortably
+  As a learner
+  I need headings in whole words and nothing hidden behind the drawer buttons
+
+  Background:
+    Given the following config values are set as admin:
+      | theme | lyra |
+    And the following "courses" exist:
+      | fullname                                  | shortname |
+      | Selbstorganisation und Projektmanagement  | SO1       |
+    And the following "users" exist:
+      | username | firstname | lastname |
+      | learner  | Lea       | Learner  |
+    And the following "course enrolments" exist:
+      | user    | course | role    |
+      | learner | SO1    | student |
+    And the following "activities" exist:
+      | activity | name                                        | course | idnumber |
+      | quiz     | Abschlusstest: Selbstorganisation im Alltag | SO1    | quiz1    |
+
+  Scenario: The drawer buttons cover nothing on a phone
+    Given the Lyra browser window is 420 by 844 pixels
+    When I am on the "SO1" "Course" page logged in as "learner"
+    And I wait "2" seconds
+    Then the Lyra drawer buttons cover nothing
+
+  Scenario: The quiz heading is not hyphenated on a large screen
+    Given the Lyra browser window is 1775 by 900 pixels
+    When I am on the "Abschlusstest: Selbstorganisation im Alltag" "quiz activity" page logged in as "learner"
+    Then the Lyra page heading is not hyphenated
