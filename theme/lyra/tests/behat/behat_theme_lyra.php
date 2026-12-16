@@ -128,4 +128,45 @@ class behat_theme_lyra extends behat_base {
             throw new ExpectationException('SCORM player: ' . json_encode($m), $this->getSession());
         }
     }
+
+    /**
+     * The fixed drawer buttons do not cover the course tabs, the heading or the course header when a page opens.
+     *
+     * @Then /^the Lyra drawer buttons cover nothing$/
+     */
+    public function the_lyra_drawer_buttons_cover_nothing(): void {
+        $covered = $this->evaluate_script('(function() {
+            var visible = function(n) { var r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+            var pick = function(s) { return Array.prototype.filter.call(document.querySelectorAll(s), visible); };
+            var targets = pick(".secondary-navigation .nav-link, #page-header h1, .lyra-coursehero h1, "
+                + ".lyra-coursehero a, .lyra-coursehero button");
+            var hits = [];
+            pick(".drawer-toggles .drawer-toggler .btn").forEach(function(button) {
+                var a = button.getBoundingClientRect();
+                targets.forEach(function(target) {
+                    var b = target.getBoundingClientRect();
+                    if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+                        hits.push(target.textContent.trim().slice(0, 30) + " button=" + Math.round(a.left) + "/"
+                            + Math.round(a.top) + " target=" + Math.round(b.left) + "/" + Math.round(b.top));
+                    }
+                });
+            });
+            return hits.join("; ");
+        })()');
+        if ($covered !== '') {
+            throw new ExpectationException('Covered by a drawer button: ' . $covered, $this->getSession());
+        }
+    }
+
+    /**
+     * Words of the page heading are not hyphenated.
+     *
+     * @Then /^the Lyra page heading is not hyphenated$/
+     */
+    public function the_lyra_page_heading_is_not_hyphenated(): void {
+        $hyphens = $this->evaluate_script('getComputedStyle(document.querySelector("#page-header h1")).hyphens');
+        if ($hyphens !== 'manual') {
+            throw new ExpectationException('Heading hyphens: ' . $hyphens, $this->getSession());
+        }
+    }
 }
