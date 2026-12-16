@@ -106,7 +106,8 @@ class behat_theme_lyra extends behat_base {
                 above.push("in " + name(e) + " top=" + Math.round(e.getBoundingClientRect().top + window.scrollY)
                     + " pad=" + s.paddingTop + " mar=" + s.marginTop);
             }
-            return {last: last.join("; "), head: head.join("; "), above: above.join("; "), window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
+            return {last: last.join("; "), head: head.join("; "),
+                above: above.join("; "), window: window.innerWidth + "x" + window.innerHeight, main: Math.round(main.width),
                 layout: Math.round(layout.width), toc: Math.round(box("#scorm_toc").width),
                 content: Math.round(content.width), frame: Math.round(frame.width), frameheight: Math.round(frame.height),
                 gapright: Math.round(layout.right - content.right), layouttop: Math.round(layout.top + window.scrollY),
