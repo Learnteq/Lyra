@@ -28,6 +28,7 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - News ticker: with few messages on a wide screen the two copies of the list were shorter than the bar, so the end of each loop showed an empty stretch and a jump. Each copy is at least as wide as the window now; the static lists (reduced motion, keyboard browsing) are unchanged.
 - Site administration: the Appearance tab had no link to the theme settings, only to the live customizer and the font library (Moodle lists a theme's page only when it exists without its settings being loaded). The three entries are listed together and named "Lyra: ...", with all theme settings first; the builder entry "Settings" is named "Front page" after what it holds. The "Catalogue" and "Builder" tabs link to the pages they mention (the builder tab named a wrong path).
 - SCORM start page: since the change to the content width the page showed only the error "Cannot call moodle_page::add_body_class after output has been started". The class is passed to the body attributes now; the tests open the page.
+- Page width: course pages, activities and "My courses" were limited to 830 px while the header is as wide as the setting "Content width" (1240 px by default). The content follows that setting now.
 
 ## 1.0.0-beta.9.3+moodle50 (2026-12-13)
 

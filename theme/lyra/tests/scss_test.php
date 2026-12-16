@@ -32,5 +32,6 @@ final class scss_test extends \advanced_testcase {
         $this->resetAfterTest();
         $css = \theme_config::load('lyra')->get_css_content();
         $this->assertStringContainsString('.coursebox:not(.collapsed)', $css);
+        $this->assertStringContainsString('max-width: var(--lyra-container', $css, 'Pages are as wide as the header');
     }
 }
