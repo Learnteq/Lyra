@@ -58,6 +58,13 @@ body.lyra,
         font-weight: 640;
         letter-spacing: -.018em;
         hyphens: auto;
+
+        // With room for them, words stay whole ("Selbstorga-nisation" broke although the word fits on a
+        // line); a single word wider than the line still breaks.
+        @media (min-width: 768px) {
+            hyphens: manual;
+            overflow-wrap: break-word;
+        }
     }
 
     // Phones: the heading moves below picture and buttons instead of breaking inside a word.
@@ -664,4 +671,10 @@ body.lyra.path-mod-assign [data-region="grading-actions-form"] {
     .card-header {
         background-color: var(--lyra-surface-2);
     }
+}
+
+// SCORM player: the module frame was lower than the window, so modules were cut off behind a second
+// scrollbar. Frame and its wrappers use at least the window below the header.
+body#page-mod-scorm-player :is(#scorm_layout, #scorm_content, #scorm_object) {
+    min-block-size: calc(100vh - #{$navbar-height} - 2rem);
 }
