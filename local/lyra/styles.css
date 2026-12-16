@@ -1592,6 +1592,9 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
     gap: 3rem;
     margin: 0;
     padding: 0 3rem 0 0;
+    /* Each copy is at least as wide as the window: with few messages on a wide screen the two copies were
+       shorter than the bar, so the end of the loop showed an empty stretch and a jump. */
+    min-inline-size: 100vw;
     list-style: none;
     white-space: nowrap;
 }
@@ -1670,6 +1673,11 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
     display: none;
 }
 
+/* Without movement the list needs no extra width. */
+.lyra-ticker.is-browsing .lyra-ticker__list {
+    min-inline-size: 0;
+}
+
 /* Keep the pause button clear of the floating drawer toggles of Boost based themes (WCAG 2.5.8). */
 #page.drawers .lyra-ticker {
     padding-inline-end: 3.5rem;
@@ -1709,6 +1717,10 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
     .lyra-ticker__toggle {
         display: none;
     }
+
+    .lyra-ticker__list {
+        min-inline-size: 0;
+    }
 }
 
 html[data-lyra-motion="reduce"] .lyra-ticker__track {
@@ -1717,6 +1729,10 @@ html[data-lyra-motion="reduce"] .lyra-ticker__track {
 
 html[data-lyra-motion="reduce"] .lyra-ticker__list[aria-hidden="true"] {
     display: none;
+}
+
+html[data-lyra-motion="reduce"] .lyra-ticker__list {
+    min-inline-size: 0;
 }
 
 /* Dialogs (pop-ups, course welcome, celebration). */
