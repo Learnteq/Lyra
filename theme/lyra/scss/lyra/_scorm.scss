@@ -1,0 +1,27 @@
+// SCORM player.
+
+// The module frame fills its column. Moodle gives the columns fixed percentages (20 % contents, 75 % module)
+// and the frame 98 %, which left an empty strip on the right. Narrow screens keep Moodle's stacked layout.
+@media (min-width: 768px) {
+    body#page-mod-scorm-player #scormpage {
+        #scorm_layout {
+            display: flex;
+        }
+
+        #scorm_toc,
+        #scorm_toc_toggle {
+            flex: none;
+        }
+
+        #scorm_content {
+            flex: 1;
+            min-inline-size: 0;
+        }
+    }
+}
+
+body#page-mod-scorm-player #scormpage #scorm_object {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+}
