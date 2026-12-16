@@ -21,6 +21,12 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - QA: the test data script turns on the event pages and the ticker (with two test messages), which are off on a new site, so the rights check of the event editor and the keyboard check of the ticker run there too.
 - QA: the popup helper also ends Moodle's user tours. A tour on the first visit of the grader report held the focus, so the keyboard check saw only the tour.
 - SCORM start page: the page was at full width while the course page and most activities are limited to the content width, so title and tabs sat in a narrow column above text that ran across the whole window, and the announcement bar was far wider than on the course page. The start page carries Moodle's `limitedwidth` class now (the player and the reports keep full width), so content, bars, footer and drawers follow the same width as on the course page.
+- Course header: long course titles ("Pflichtschulung Gleichbehandlung und respektvolles Miteinander") broke over five hyphenated lines in a narrow column next to the picture. The title is one type step smaller (the size of other page titles) and the text column gets 5:2 of the row instead of 3:2.
+- Sign in page: the "Log in" button spans the form instead of a small button below two wide fields.
+- Course lists (category pages, front page, search): every course is a card with a larger picture beside title and text; before, a 100 px picture hung below the title and the courses ran into each other. In the category tree the top categories are boxes and their courses rows of a list.
+- SCORM player: the module frame uses at least the window below the header, so modules are no longer cut off behind a second scrollbar.
+- Page titles from 768 px: words are no longer hyphenated ("Selbstorga-nisation").
+- News ticker: with few messages on a wide screen the two copies of the list were shorter than the bar, so the end of each loop showed an empty stretch and a jump. Each copy is at least as wide as the window now; the static lists (reduced motion, keyboard browsing) are unchanged.
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 
