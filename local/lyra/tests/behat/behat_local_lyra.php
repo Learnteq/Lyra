@@ -52,4 +52,33 @@ class behat_local_lyra extends behat_base {
         set_config('frontpagemode', $mode, 'local_lyra');
         \local_lyra\api::reset_frontpage_cache();
     }
+
+    /**
+     * Linked and plain ticker messages sit on the same line.
+     *
+     * @Then /^the Lyra ticker messages share one line$/
+     */
+    public function the_lyra_ticker_messages_share_one_line(): void {
+        $offset = $this->evaluate_script('(function() {
+            var items = document.querySelectorAll(".lyra-ticker__list:not([aria-hidden]) li");
+            var tops = Array.prototype.map.call(items, function(li) {
+                var range = document.createRange();
+                range.selectNodeContents(li.querySelector("a") || li);
+                return range.getBoundingClientRect().top;
+            });
+            return tops.length < 2 ? -1 : Math.max.apply(null, tops) - Math.min.apply(null, tops);
+        })()');
+        if ($offset < 0 || $offset > 1) {
+            throw new \Behat\Mink\Exception\ExpectationException('Ticker text offset: ' . $offset, $this->getSession());
+        }
+    }
+
+    /**
+     * Give logged in users one ticker message with a link and one without.
+     *
+     * @Given /^the Lyra ticker has a linked and a plain message$/
+     */
+    public function the_lyra_ticker_has_a_linked_and_a_plain_message(): void {
+        set_config('tickerinternal', "Enrolment is open|/course/index.php\nMaintenance on Saturday", 'local_lyra');
+    }
 }
