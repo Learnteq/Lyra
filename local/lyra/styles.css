@@ -496,6 +496,11 @@
     object-fit: cover;
 }
 
+/* An uploaded course picture is shown whole (a square badge lost its top and bottom); generated patterns keep filling. */
+.lyra-coursecard__media img[src*="overviewfiles"] {
+    object-fit: contain;
+}
+
 .lyra-coursecard__body {
     display: flex;
     flex-direction: column;
@@ -3211,6 +3216,11 @@ body.lyra-editorpage #region-main {
     background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));
     background-size: cover;
     background-position: center;
+}
+
+.lyra-catcard__media[style*="overviewfiles"] {
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
 .lyra-catcard__body {
