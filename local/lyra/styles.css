@@ -3130,6 +3130,8 @@ body.lyra-editorpage #region-main {
 /* Catalogue and course information page. */
 .lyra-catalogue__filters {
     display: grid;
+    /* The column follows the screen, not the longest category name of the select box. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin-block-end: 1.25rem;
 }
@@ -3166,6 +3168,7 @@ body.lyra-editorpage #region-main {
 
 .lyra-catalogue__selects > div {
     flex: 1 1 12rem;
+    min-inline-size: 0;
 }
 
 .lyra-catalogue__selects label {

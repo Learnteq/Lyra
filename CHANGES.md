@@ -32,6 +32,8 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - SCORM player: the module ran below the window on laptop screens (Moodle keeps the player at least 680 px high) and left an empty strip on the right. The module frame fills its column, the player ends with the window, and the page header on this page is compact, without the site footer.
 - News ticker: text of messages with a link sat 4 pixels lower than text of messages without one. Both are on one line now.
 - Course cards (front page grid, catalogue, course list, dashboard): an uploaded course picture that is not 16:9, such as a square badge, was cut off at top and bottom. It is shown whole now; generated patterns still fill the card.
+- Phones: the course catalogue (with long category names) and the "lost password" page were wider than the screen; both fit now. Breadcrumbs wrap to a new line instead of being shortened to a few letters.
+- Dark mode: highlighted search hits were hard to read (contrast 3.7:1); they use the accent colour now.
 
 ## 1.0.0-beta.9.3 (2026-12-13)
 
