@@ -199,6 +199,10 @@ class behat_theme_lyra extends behat_base {
      * @Then /^the Lyra course picture is shown whole$/
      */
     public function the_lyra_course_picture_is_shown_whole(): void {
+        // My courses loads its cards after the page.
+        $this->spin(function () {
+            return $this->evaluate_script('!!document.querySelector("img[src*=overviewfiles], [style*=overviewfiles]")');
+        }, [], false, new ExpectationException('No course picture', $this->getSession()));
         $fit = $this->evaluate_script('(function() {
             var img = document.querySelector("img[src*=overviewfiles]");
             if (img) {
@@ -209,6 +213,103 @@ class behat_theme_lyra extends behat_base {
         })()');
         if ($fit !== 'contain') {
             throw new ExpectationException('Course picture: ' . $fit, $this->getSession());
+        }
+    }
+
+    /**
+     * Load a page in a frame as wide as a phone: the browser window of the test site does not get narrower than 500 pixels.
+     *
+     * @When /^I open "(?P<url>(?:[^"]|\\")*)" as a Lyra phone page$/
+     * @param string $url Local URL.
+     */
+    public function i_open_as_a_lyra_phone_page(string $url): void {
+        $src = json_encode((new \moodle_url($url))->out(false));
+        $this->execute_script('(function() {
+            var frame = document.createElement("iframe");
+            frame.id = "lyra-phone";
+            frame.style.cssText = "position:fixed;left:0;top:0;width:375px;height:700px;border:0;z-index:99999";
+            frame.onload = function() { frame.setAttribute("data-loaded", "1"); };
+            frame.src = ' . $src . ';
+            document.body.appendChild(frame);
+        })()');
+        $this->spin(function () {
+            return $this->evaluate_script('(function() {
+                var frame = document.getElementById("lyra-phone");
+                return !!frame.getAttribute("data-loaded") && !!frame.contentDocument.querySelector("#region-main");
+            })()');
+        }, [], false, new ExpectationException('The phone page did not load', $this->getSession()));
+    }
+
+    /**
+     * Open a category page at phone width.
+     *
+     * @When /^I open the category "(?P<idnumber>(?:[^"]|\\")*)" as a Lyra phone page$/
+     * @param string $idnumber Category idnumber.
+     */
+    public function i_open_the_category_as_a_lyra_phone_page(string $idnumber): void {
+        global $DB;
+        $id = $DB->get_field('course_categories', 'id', ['idnumber' => $idnumber], MUST_EXIST);
+        $this->i_open_as_a_lyra_phone_page('/course/index.php?categoryid=' . $id);
+    }
+
+    /**
+     * The phone page is not wider than the phone.
+     *
+     * @Then /^the Lyra phone page does not scroll sideways$/
+     */
+    public function the_lyra_phone_page_does_not_scroll_sideways(): void {
+        $over = (int) $this->evaluate_script('(function() {
+            var doc = document.getElementById("lyra-phone").contentDocument.documentElement;
+            return doc.scrollWidth - doc.clientWidth;
+        })()');
+        if ($over > 0) {
+            throw new ExpectationException('Phone page is ' . $over . ' pixels too wide', $this->getSession());
+        }
+    }
+
+    /**
+     * No entry of the breadcrumbs on the phone page is shortened.
+     *
+     * @Then /^the Lyra phone breadcrumbs are not cut off$/
+     */
+    public function the_lyra_phone_breadcrumbs_are_not_cut_off(): void {
+        $cut = (string) $this->evaluate_script('(function() {
+            var doc = document.getElementById("lyra-phone").contentDocument;
+            var items = Array.prototype.slice.call(doc.querySelectorAll(".breadcrumb li"));
+            var cut = items.filter(function(li) { return li.scrollWidth > li.clientWidth + 1; });
+            return items.length ? cut.map(function(li) { return li.textContent.trim(); }).join(", ") : "no breadcrumbs";
+        })()');
+        if ($cut !== '') {
+            throw new ExpectationException('Cut off breadcrumbs: ' . $cut, $this->getSession());
+        }
+    }
+
+    /**
+     * A highlighted search hit has enough contrast on its course card in dark mode (WCAG AA, 4.5).
+     *
+     * @Then /^the Lyra search hits are readable in dark mode$/
+     */
+    public function the_lyra_search_hits_are_readable_in_dark_mode(): void {
+        $this->execute_script('document.documentElement.setAttribute("data-bs-theme", "dark")');
+        $ratio = (float) $this->evaluate_script('(function() {
+            var context = document.createElement("canvas").getContext("2d");
+            var light = function(colour) {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = colour;
+                context.fillRect(0, 0, 1, 1);
+                var channels = Array.prototype.slice.call(context.getImageData(0, 0, 1, 1).data, 0, 3).map(function(value) {
+                    value = value / 255;
+                    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            };
+            var hit = document.querySelector(".coursebox .highlight");
+            var text = light(getComputedStyle(hit).color);
+            var card = light(getComputedStyle(hit.closest(".coursebox")).backgroundColor);
+            return (Math.max(text, card) + 0.05) / (Math.min(text, card) + 0.05);
+        })()');
+        if ($ratio < 4.5) {
+            throw new ExpectationException('Search hit contrast: ' . round($ratio, 2), $this->getSession());
         }
     }
 }
