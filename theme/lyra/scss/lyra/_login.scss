@@ -19,6 +19,8 @@
 
 .lyra-login__main {
     display: grid;
+    // The column follows the screen, not the widest form field inside the card.
+    grid-template-columns: #{"minmax(0, 1fr)"};
     place-items: center;
     padding: #{"clamp(1.25rem, .5rem + 3vw, 3rem)"};
 }
@@ -43,6 +45,11 @@
         max-block-size: 64px;
         inline-size: auto;
     }
+}
+
+// Moodle's size attribute gives text fields a minimum width that is too much for narrow phones.
+.lyra-login .mform .form-control {
+    min-inline-size: 0;
 }
 
 // Moodle 5.0 and 5.1 style the login box as a card of its own (padding, shadow, fixed 500px width

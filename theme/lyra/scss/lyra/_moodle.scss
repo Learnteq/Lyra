@@ -85,6 +85,13 @@ body.lyra,
     --bs-breadcrumb-divider-color: var(--lyra-ink-muted);
     --bs-breadcrumb-item-active-color: var(--lyra-ink-muted);
     font-size: var(--lyra-step-n1);
+    // On narrow screens the entries move to a new line instead of being shortened to a few letters.
+    flex-wrap: wrap;
+}
+
+// Search hits in dark mode: the fixed teal of Moodle was hard to read on the dark surface.
+[data-bs-theme="dark"] .lyra .highlight {
+    color: var(--lyra-accent-strong, var(--bs-primary-text-emphasis));
 }
 
 // Secondary navigation (course, category, admin tabs).
@@ -133,6 +140,7 @@ body.lyra,
     }
 
     // An uploaded course picture is shown whole; the generated patterns keep filling the card.
+    .card-img-top[style*="overviewfiles"],
     .dashboard-card-img[style*="overviewfiles"] {
         background-repeat: no-repeat;
         background-size: contain;
