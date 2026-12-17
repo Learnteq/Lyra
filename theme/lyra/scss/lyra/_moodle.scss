@@ -131,6 +131,12 @@ body.lyra,
         block-size: auto;
         object-fit: cover;
     }
+
+    // An uploaded course picture is shown whole; the generated patterns keep filling the card.
+    .dashboard-card-img[style*="overviewfiles"] {
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
 }
 
 .lyra .dashboard-card .coursename,
