@@ -30,3 +30,15 @@ Feature: Lyra pages on phones and large screens
     Given the Lyra browser window is 1775 by 900 pixels
     When I am on the "Abschlusstest: Selbstorganisation im Alltag" "quiz activity" page logged in as "learner"
     Then the Lyra page heading is not hyphenated
+
+  Scenario: A square course picture is shown whole in the course list
+    Given the course "SO1" has a square picture
+    And I log in as "learner"
+    When I visit "/course/index.php?categoryid=1"
+    Then the Lyra course picture is shown whole
+
+  Scenario: A square course picture is shown whole on My courses
+    Given the course "SO1" has a square picture
+    And I log in as "learner"
+    When I visit "/my/courses.php"
+    Then the Lyra course picture is shown whole
