@@ -42,3 +42,10 @@ Feature: Lyra news ticker
       | tickerclose | 0 | local_lyra |
     When I log in as "admin"
     Then "Close the news ticker" "button" should not exist
+
+  @javascript
+  Scenario: Linked and plain messages share one line
+    Given the Lyra ticker has a linked and a plain message
+    And I log in as "admin"
+    And I am on site homepage
+    Then the Lyra ticker messages share one line
