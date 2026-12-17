@@ -11,7 +11,7 @@ Feature: Lyra pages fit on a phone and hits stay readable
     And the following "categories" exist:
       | name                                                               | category | idnumber |
       | Learnteq Akademie                                                  | 0        | AKA      |
-      | Onboarding und Lernpfade                                           | AKA      | ONB      |
+      | Onboarding, Lernpfade und Einarbeitung neuer Kolleginnen           | AKA      | ONB      |
       | Technik, Betrieb, Sicherheit und Informationsschutz im Unternehmen | AKA      | TEC      |
     And the following "courses" exist:
       | fullname                 | shortname | category |
