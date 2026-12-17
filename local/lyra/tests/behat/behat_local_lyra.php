@@ -81,4 +81,46 @@ class behat_local_lyra extends behat_base {
     public function the_lyra_ticker_has_a_linked_and_a_plain_message(): void {
         set_config('tickerinternal', "Enrolment is open|/course/index.php\nMaintenance on Saturday", 'local_lyra');
     }
+
+    /**
+     * Give a course an uploaded square picture, like a course badge.
+     *
+     * @Given /^the course "(?P<shortname>(?:[^"]|\\")*)" has a square image for Lyra$/
+     * @param string $shortname Course short name.
+     */
+    public function the_course_has_a_square_image_for_lyra(string $shortname): void {
+        global $DB;
+        $courseid = $DB->get_field('course', 'id', ['shortname' => $shortname], MUST_EXIST);
+        $picture = imagecreatetruecolor(64, 64);
+        ob_start();
+        imagepng($picture);
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_course::instance($courseid)->id,
+            'component' => 'course',
+            'filearea' => 'overviewfiles',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'badge.png',
+        ], ob_get_clean());
+        \cache::make('core', 'course_image')->delete($courseid);
+    }
+
+    /**
+     * The uploaded course picture on the page is not cropped.
+     *
+     * @Then /^the Lyra card image is shown whole$/
+     */
+    public function the_lyra_card_image_is_shown_whole(): void {
+        $fit = $this->evaluate_script('(function() {
+            var img = document.querySelector("img[src*=overviewfiles]");
+            if (img) {
+                return getComputedStyle(img).objectFit;
+            }
+            var box = document.querySelector("[style*=overviewfiles]");
+            return box ? getComputedStyle(box).backgroundSize : "no course picture";
+        })()');
+        if ($fit !== 'contain') {
+            throw new \Behat\Mink\Exception\ExpectationException('Course picture: ' . $fit, $this->getSession());
+        }
+    }
 }

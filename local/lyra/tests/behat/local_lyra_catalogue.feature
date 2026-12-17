@@ -46,3 +46,18 @@ Feature: Lyra course catalogue and course information page
     When I visit the course info page of "Data literacy basics" for Lyra
     Then I should see "Mira Albers" in the ".lyra-coursepage__teachers" "css_element"
     And I should not see "Data literacy basics" in the ".lyra-coursepage__teachers" "css_element"
+
+  @javascript
+  Scenario: A square course picture is shown whole in the catalogue
+    Given the course "DL1" has a square image for Lyra
+    When I visit "/local/lyra/catalogue.php"
+    Then the Lyra card image is shown whole
+
+  @javascript
+  Scenario: A square course picture is shown whole in the course grid
+    Given the course "DL1" has a square image for Lyra
+    And the following "local_lyra > pages" exist:
+      | title   | slug    | patterns       | published |
+      | Courses | courses | courses-newest | 1         |
+    When I visit "/local/lyra/page.php?slug=courses"
+    Then the Lyra card image is shown whole
