@@ -1589,6 +1589,8 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
 
 .lyra-ticker__list {
     display: flex;
+    /* A linked message is taller than a plain one (its padding): centred, both have their text on one line. */
+    align-items: center;
     gap: 3rem;
     margin: 0;
     padding: 0 3rem 0 0;
