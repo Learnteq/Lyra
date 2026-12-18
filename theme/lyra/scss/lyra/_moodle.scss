@@ -89,6 +89,12 @@ body.lyra,
     flex-wrap: wrap;
 }
 
+// The text of an entry wraps too: Moodle clipped it to one line with an ellipsis, also when it is longer than the screen.
+.lyra .breadcrumb:not(:empty) .breadcrumb-item :is(a, span) {
+    white-space: normal;
+    text-overflow: clip;
+}
+
 // Search hits in dark mode: the fixed teal of Moodle was hard to read on the dark surface.
 [data-bs-theme="dark"] .lyra .highlight {
     color: var(--lyra-accent-strong, var(--bs-primary-text-emphasis));
