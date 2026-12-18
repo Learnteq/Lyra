@@ -1,0 +1,39 @@
+# QA-Nachtrag zu 1.0.0-beta.9.4: Befunde der Oberflächenprüfung (16. bis 18.12.2026)
+
+Dieser Nachtrag ergänzt den automatisch erzeugten Bericht `QA-1.0.0-beta.9.4-vorab.de.md`. Er hält die Befunde fest, die bei der Prüfung der Oberfläche auf der echten Site und in der CI auftraten: Schweregrad, Reparatur, Test und Nachtest. Er ist **kein** Freigabebericht: Die Liste des Nichtgetesteten am Ende gilt.
+
+Stand: `feature/lyra-width-500` (Moodle 5.0) und `feature/lyra-width` (Moodle 5.3). Letzter in der CI grüner Stand für 5.0: `d84a090`.
+
+## Befunde
+
+Jeder Befund wurde mit einem Test belegt, der ohne die Reparatur fehlschlägt und mit ihr besteht.
+
+| Nr. | Befund | Schwere | Reparatur | Test | Vorher rot | Nachher grün |
+|---|---|---|---|---|---|---|
+| B1 | Die SCORM-Startseite brach mit "Cannot call moodle_page::add_body_class after output has been started" ab. Der Fehler kam durch eine eigene frühere Änderung (PR 72/73). | hoch | Die Klasse `limitedwidth` wird in `body_attributes()` an die Liste der Klassen angehängt statt über `add_body_class()` | PHPUnit `core_renderer_test::test_scorm_view_has_limited_width`, Behat `theme_lyra_scorm.feature` | `tmp/admin-nav-red` | `fix/admin-lyra-navigation` (d6a35d4), `fix/admin-lyra-navigation-500` (caa2a00) |
+| B2 | Eine eigene frühere Mindesthöhe des SCORM-Players (PR 74/75) schob das Modul unter das Fensterende und erzeugte eine zweite Scrollbar | mittel | Regel zurückgenommen (Revert `a14c261`), danach neuer Player (B4) | Behat `theme_lyra_width.feature` | `tmp/width-measure-500` (Messung) | Lauf 49806578884 (844cea4) |
+| B3 | Die Einstellungen des Themes waren unter "Darstellung" nicht verlinkt, die Einträge unübersichtlich benannt | mittel | Seite wird immer in den Admin-Baum aufgenommen, drei Einträge "Lyra: ..." | PHPUnit `admin_navigation_test`, Behat `theme_lyra_adminmenu.feature` | `tmp/admin-nav-red` | `fix/admin-lyra-navigation` (d6a35d4) |
+| B4 | Kursseite 830 px statt der eingestellten Inhaltsbreite; SCORM-Rahmen schmaler als seine Spalte und unter dem Fensterrand | mittel | `$course-content-maxwidth` folgt `--lyra-container`; neues `_scorm.scss` | `scss_test`, Behat `theme_lyra_width.feature` | `tmp/width-measure-500` | Lauf 49806578884 |
+| B5 | Ticker: Text verlinkter Meldungen 4 px tiefer als unverlinkter | niedrig | `align-items: center` an der Liste | Behat `local_lyra_ticker.feature` | Lauf 50153533868 (Versatz 4) | Lauf 50153540977 |
+| B6 | Kurskarten schnitten quadratische Kursbilder (Badges) oben und unten ab | niedrig | Hochgeladene Kursbilder `contain`, erzeugte Muster bleiben `cover`; Karten: Startseite, Katalog, Kursliste, "Meine Kurse" | Behat `local_lyra_catalogue.feature`, `theme_lyra_layout.feature` | Läufe 50156076145, 50158514177 | Lauf 50158522670 |
+| B7 | Katalog auf dem Handy 108 px breiter als der Bildschirm (lange Kategorienamen in der Auswahl) | mittel | Spalte `minmax(0, 1fr)` | Behat `theme_lyra_phone.feature` | Lauf 50158514177 | Lauf 50158522670 |
+| B8 | "Kennwort vergessen" auf dem Handy 21 px zu breit | mittel | Spalte `minmax(0, 1fr)`, Formularfelder `min-inline-size: 0` | Behat `theme_lyra_phone.feature` | Lauf 50158514177 | Lauf 50158522670 |
+| B9 | Suchtreffer im Dunkelmodus mit Kontrast 3,74:1 (WCAG AA verlangt 4,5:1) | mittel | Akzentfarbe im Dunkelmodus (Kontrast 10,1:1) | Behat `theme_lyra_phone.feature` | Lauf 50158514177 | Lauf 50158522670 |
+| B10 | Brotkrumen auf dem Handy auf wenige Buchstaben gekürzt ("Ku...") | niedrig | Umbruch der Einträge, danach auch Umbruch des Textes eines überlangen Eintrags | Behat `theme_lyra_phone.feature`. Die erste Fassung der Prüfung maß den Listeneintrag statt des Links darin und bestand auch ohne Reparatur; die Fassung mit Messung am Link ist gültig | Lauf 50216393093 (Fassung mit Messung am Link) | **Nicht belegt.** Nur der Umbruch der Einträge ist reproduzierbar geprüft: Lauf 50216404823 schlug danach nur noch bei einem einzelnen überlangen Eintrag fehl. Die Regel dafür (Commits `3475148`, `e084d2e`) ist live im Browser bei 320, 375 und 1440 px bestätigt, aber in der CI nicht gelaufen (siehe unten) |
+
+Sicherheitsdurchsicht (keine Befunde): Eine Durchsicht der geänderten Nicht-Test-Dateien (`hook_listener.php`, `core_renderer.php`, beide `settings.php`, Sprachdateien, Stylesheets) ergab keine Befunde. Das einzige neue Skript ist ein fester Text ohne Eingaben von außen; Ausgaben der Einstellungsseiten nutzen Sprachtexte und `moodle_url`. Die Rechte der Admin-Seiten blieben unverändert (Standard `moodle/site:config`).
+
+## Offener Befund auf den Hauptzweigen
+
+Die PRs 74 und 75 sind bereits in `main` und `MOODLE_500_STABLE` gemergt und enthalten die schädliche Mindesthöhe des SCORM-Players (B2). Die Rücknahme steckt nur in den noch nicht gemergten Zweigen `feature/lyra-width` und `feature/lyra-width-500`. Bis diese gemergt sind, enthalten die Hauptzweige den Fehler.
+
+## Nicht getestet
+
+- **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt 19:14 UTC). Nicht in der CI geprüft sind die Commits `3475148` und `e447307` auf 5.0 sowie `e084d2e` und `24d398e` auf 5.3; für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
+- **Live-Seite:** Die Seiten hinter der Anmeldung (SCORM-Start, Player, Kurs, Dashboard) wurden nur in der CI geprüft, nicht live. Die Live-Seite lief bei der Messung (18.12.2026) mit einem älteren Stand ohne die Breite und den Player.
+- **Echte Geräte:** Die Handy-Prüfungen laufen in einem Rahmen mit 375 px Breite, nicht auf einem Telefon. Ob die festen Drawer-Schalter auf einem echten Handy etwas verdecken, ist nicht gemessen (die CI-Fenster sind nie schmaler als 500 px).
+- **Eigenes Lernmodul:** Der Player wurde nur mit dem Beispielpaket von Moodle getestet. Ein Modul mit fester Höhe scrollt auf kleinen Fenstern im Rahmen.
+- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen. Sie brauchen eine Testsite mit Testkonten, die in dieser Umgebung nicht vorhanden ist.
+- **Screenreader und Safari:** nicht geprüft.
+- **Platzhalter im Suchfeld der Startseite:** auf dem Handy (375 px) fehlen 3 px; der Text ist Inhalt des Builders. Nicht behoben (geringfügig).
+- **Nebenwirkungen ohne eigenen Test:** Die Bilder der Kursliste sind rund 10 % niedriger (16:9 statt 16:10); die Brotkrumen belegen auf Handys zwei bis drei Zeilen.
