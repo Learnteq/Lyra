@@ -17,7 +17,7 @@ There is no Moodle checkout, `package.json` or Composer file at the root. Nothin
 
 ## Branches (two Moodle lines)
 
-* `main` is the Moodle 5.2/5.3 line. `MOODLE_500_STABLE` is the Moodle 5.0/5.1 line with releases `<version>+moodle50`. Production for Learnteq runs 5.0.
+* `main` is the Moodle 5.2/5.3 line. `MOODLE_500_STABLE` is the Moodle 5.0/5.1 line with releases `<version>+moodle50`.
 * Changes land on `main` first and are cherry-picked to `MOODLE_500_STABLE`; the two lines differ in details (for example the card image class in Moodle 5.0 is `.card-img-top`, not `.dashboard-card-img`). Check the rendered markup of the target Moodle version before writing selectors.
 * Work on `feature/<topic>` or `fix/<topic>`; never commit to `main` directly. See `CONTRIBUTING.md` for conventional commits and the release process.
 
