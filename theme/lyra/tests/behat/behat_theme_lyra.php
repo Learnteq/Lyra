@@ -268,16 +268,16 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
-     * No entry of the breadcrumbs on the phone page is shortened.
+     * No entry of the breadcrumbs on the phone page is shortened (Moodle clips the link inside the entry).
      *
      * @Then /^the Lyra phone breadcrumbs are not cut off$/
      */
     public function the_lyra_phone_breadcrumbs_are_not_cut_off(): void {
         $cut = (string) $this->evaluate_script('(function() {
             var doc = document.getElementById("lyra-phone").contentDocument;
-            var items = Array.prototype.slice.call(doc.querySelectorAll(".breadcrumb li"));
-            var cut = items.filter(function(li) { return li.scrollWidth > li.clientWidth + 1; });
-            return items.length ? cut.map(function(li) { return li.textContent.trim(); }).join(", ") : "no breadcrumbs";
+            var items = Array.prototype.slice.call(doc.querySelectorAll(".breadcrumb li > a, .breadcrumb li > span"));
+            var cut = items.filter(function(item) { return item.scrollWidth > item.clientWidth + 1; });
+            return items.length ? cut.map(function(item) { return item.textContent.trim(); }).join(", ") : "no breadcrumbs";
         })()');
         if ($cut !== '') {
             throw new ExpectationException('Cut off breadcrumbs: ' . $cut, $this->getSession());
