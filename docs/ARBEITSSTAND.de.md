@@ -2,51 +2,50 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 8. Dezember 2026, abends (beta.9.4 vorbereitet).
+Stand: 22. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI blockiert).
 
 ## Zweige
 
 | Zweig | Moodle | Inhalt |
 |---|---|---|
-| `main` | 5.2 und 5.3 | 1.0.0-beta.9.3 (Version 2026121300), zuletzt PR #67 |
-| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.3+moodle50, zuletzt PR #68 |
-| `week/beta-9.4` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), Pflichtprüfung bestanden, PR angelegt |
-| `week/beta-9.4-500` | 5.0 | 1.0.0-beta.9.4+moodle50, Pflichtprüfung bestanden, PR angelegt |
+| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #74. Enthält den Befund B2 (Mindesthöhe des SCORM-Players) und B1 (Fehler auf der SCORM-Startseite) |
+| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #75. Enthält dieselben Befunde |
+| `feature/lyra-width` | 5.2 und 5.3 | PR #76: Reparaturen B1 bis B10, Seitenbreite, SCORM-Player, Admin-Menü, Handy und Dunkelmodus |
+| `feature/lyra-width-500` | 5.0 | PR #77: dasselbe für Moodle 5.0 |
 
-Regel: Änderungen sammeln sich auf den beiden Wochenzweigen. Ein PR pro Moodle-Linie erst vor dem Wochen-Release, damit die GitHub Actions nicht für jede Kleinigkeit laufen.
+Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` und `v1.0.0-beta.9.4+moodle50` sind **nicht** angelegt.
 
-## Geplant als 1.0.0-beta.9.4 (20. Dezember 2026)
+## Offene PRs #76 und #77
 
-Alles steht in `CHANGES.md` unter „1.0.0-beta.9.4“.
+Inhalt: `CHANGES.md` unter „1.0.0-beta.9.4“ (letzte zwölf Punkte). Befunde mit Schweregrad, Reparatur, Test und der Liste des Nichtgetesteten: `docs/qa/BEFUNDE-beta.9.4-nachtrag.de.md`.
 
-Schon auf `main` und `MOODLE_500_STABLE` gemergt (PR #61 bis #68):
+- Beide PRs sind ohne Konflikt mergebar.
+- Letzte grüne CI-Läufe: `3e110c3` auf 5.3 (50160596787) und `d84a090` auf 5.0 (50160605318), 17. Dezember 2026.
+- Danach kam nur noch die Regel für einen einzelnen überlangen Brotkrumen-Eintrag (`e084d2e` auf 5.3, `3475148` auf 5.0) und Dokumentation. Diese Regel ist live im Browser geprüft, aber nicht in der CI (Befund B10).
 
-- Builder-Editor auf dem Handy: Werkzeugleiste in zwei Zeilen.
-- Bewertungsansicht auf dem Tablet: Nutzerauswahl bleibt schmal, Leiste unten wächst nach oben.
-- QA: E2E für Abgabe, Test und Forum; Testdaten für frische Sites.
+## CI blockiert seit 18. Dezember 2026
 
-Auf den Wochenzweigen, mit diesem PR:
+GitHub beendet seit 18. Dezember 2026, 14:22 UTC, jeden Lauf von `ci.yml` sofort mit `startup_failure`, zuletzt geprüft am 21. Dezember 2026 (Lauf 50928527614).
 
-- Abgabenübersicht: Tabelle scrollt in der Inhaltskarte, Filterleiste bricht um, klebende Kopfzeile verdeckt die erste Abgabe nicht mehr.
-- Bewertungsansicht auf dem Handy: Pfeile und Nutzersuche in einer Zeile, 44 px Tippfläche.
-- Bewerterübersicht: Inhaltskarte wächst mit der Tabelle.
-- Tabellen auf dem Handy: Screenreader-Texte verbreitern die Seite nicht mehr.
-- Notenübersicht im Dunkelmodus lesbar, Aktivitätssymbole sichtbar.
-- QA: E2E für Note, Feedback, Notenübersicht und Datei-Upload (33 Prüfungen je Version), Dunkelmodus wird im axe-Lauf wirklich geprüft, Touren werden geschlossen.
+- An der Workflow-Datei liegt es nach allem, was prüfbar ist, nicht: Sie ist seit 24. November 2026 unverändert, am 17. Dezember liefen die Läufe grün, die festgelegten Actions sind erreichbar.
+- Ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19. Dezember 2026 genauso ab. Die Ursache liegt also bei der Organisation.
+- Beobachtung, kein Beleg: Die Abrechnung der Organisation weist für Dezember rund 53.000 Actions-Minuten und erstmals Nettokosten aus. Ein erreichtes Budget würde das Verhalten erklären. Die Budget-Einstellungen kann nur ein Admin der Organisation sehen.
 
-Geprüft am 8. Dezember 2026 auf frischen Testsites (Moodle 5.3 und 5.0): E2E 33 von 33, axe hell und dunkel auf 20 Seiten ohne Lyra-Befund, Tastatur auf 20 Seiten ohne Befund, Clean-Room-Audit bestanden. Details: `docs/QA-REPORT.de.md`, Abschnitt „Zwischenprüfung im Wochenzweig für 1.0.0-beta.9.4“.
+Auf diesem Rechner (Windows) gibt es weder Moodle noch Datenbank oder Docker. PHPUnit, Behat und die QA-Skripte laufen nur in der Cloud-Umgebung „Lyra“ (siehe Testumgebung) oder in der CI. Lokal laufen nur `php -l`, `scripts/cleanroom-audit.sh` und `scripts/check-versions.sh`; alle drei sind am 22. Dezember 2026 bestanden.
 
 ## Nächste Schritte der Entwicklung
 
-1. PRs für beta.9.4 mergen, sobald die CI grün ist.
-2. Am 20. Dezember 2026 (nicht früher, Wochenregel): Release `v1.0.0-beta.9.4` auf `main` und `v1.0.0-beta.9.4+moodle50` auf `MOODLE_500_STABLE` anlegen; der Workflow baut die ZIP-Dateien.
-3. Neue Änderungen danach auf neuen Wochenzweigen für beta.9.5 (27. Dezember 2026) sammeln.
-
-Pflichtprüfung beta.9.4 am 8. Dezember 2026: alle 15 Prüfungen je Moodle-Linie bestanden (`docs/qa/QA-1.0.0-beta.9.4-vorab.de.md`, `docs/qa/QA-1.0.0-beta.9.4+moodle50-vorab.de.md`), volle CI-Matrix Läufe 48118811359 und 48118817400, Update von beta.9.3 auf beta.9.4 auf beiden Testsites ohne Fehler.
+1. Sobald die CI wieder startet: je einen Lauf auf `feature/lyra-width` und `feature/lyra-width-500`. Sind sie grün, ist B10 belegt; den QA-Nachtrag entsprechend ergänzen.
+2. PR #76 und #77 mergen (nur auf Anweisung von Learnteq). Erst damit verschwinden B1 und B2 von den Hauptzweigen.
+3. Vor dem Release die Pflichtprüfung mit allen fünf Testarten auf genau dem Commit wiederholen (`scripts/release-check.sh` in der Cloud-Umgebung). Die Pflichtprüfung vom 8. Dezember 2026 gilt für den Stand von PR #69 und #70, nicht für die Änderungen danach.
+4. Das Datum von beta.9.4 in `CHANGES.md` (20. Dezember 2026) und die Wochenregel in `VERSIONING.de.md` prüfen, bevor die Releases angelegt werden: Der Termin ist verstrichen, ohne dass veröffentlicht wurde.
+5. Neue Änderungen danach auf neuen Wochenzweigen für die nächste Beta sammeln.
 
 ## Offen bei Learnteq
 
-- Release beta.9.3: Die ZIP-Dateien fehlen, weil die Wochenprüfung den Build erst ab dem 13. Dezember 2026 erlaubt. Ab dann die beiden Release-Läufe neu starten oder die ZIP-Dateien von Hand anhängen.
+- GitHub Actions: Budget und Abrechnung der Organisation prüfen (siehe oben). Ohne CI ist kein Merge und kein Release belegbar.
+- Freigabe zum Mergen von PR #76 und #77 und zum Anlegen der Releases für beta.9.4.
+- Release beta.9.3: Die ZIP-Dateien fehlen weiter (beide Release-Läufe vom 2. Dezember 2026 sind fehlgeschlagen). Die Läufe neu starten oder die ZIP-Dateien von Hand anhängen, sobald die CI wieder läuft.
 - S1 KI-Anbieter testen, S2 Logo, Farben und Beispielzahlen, S4 alte Zweige löschen, S7 Moodle-Kern der Live-Site aktualisieren, M11 Freigabe für 1.0.0 (siehe `RELEASE-PLAN-1.0.de.md`).
 
 ## Testumgebung
