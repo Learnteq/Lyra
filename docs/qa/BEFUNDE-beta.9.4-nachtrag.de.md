@@ -40,7 +40,9 @@ Auf derselben lokalen Site (Moodle 5.3.2+, Stand `b8ed745` plus die Reparatur zu
 - **B1:** Die SCORM-Startseite lädt ohne Fehler und trägt `limitedwidth`.
 - **B3:** Die Suche der Website-Administration zeigt die drei Einträge "Lyra: ..." mit ihren Zielen.
 - **Handybreite 375 px:** kein seitlicher Überlauf auf 22 Seiten (Startseite mit Builder-Abschnitten, Dashboard, Meine Kurse, Kurs, Katalog, Kursinfoseite, Aufgabe, Test, Forum, Notenübersicht, Teilnehmerliste, Events, Mitteilungen, Kalender, Kurssuche, Einstellungen, Profil, Kursbereiche, Seitenverwaltung, Customizer, Schriftenbibliothek, Editor).
-- Nicht geprüft: Ansichten als Lernende und Lehrende, Dunkelmodus, Tablet-Breite, Moodle 5.0.
+- **Dunkelmodus** (im Browser über `data-bs-theme="dark"` eingeschaltet, nicht über den Schalter der Oberfläche): Kontrast aller sichtbaren Texte gegen ihren Hintergrund nach WCAG AA gerechnet (4,5:1, große Schrift 3:1; Texte auf Bildern und Verläufen sowie deaktivierte Elemente ausgenommen). Kein Text unter der Schwelle auf 11 Seiten als Admin bei 1366 px (Dashboard, Kurs, SCORM, Aufgabe, Test, Forum, Kalender, Katalog, Teilnehmerliste, Seitenverwaltung, Theme-Einstellungen) und auf der Anmeldeseite. Das Skript wurde mit einem absichtlich kontrastarmen Probetext geprüft und meldet ihn.
+- **Ansicht als Lernende** (Testkonto der QA-Daten, Dunkelmodus): kein seitlicher Überlauf, kein Text unter der Kontrastschwelle und keine Fehlermeldung auf 12 Seiten bei 375 px (Dashboard, Meine Kurse, Kurs, Aufgabe, Test, Forum, Notenübersicht, SCORM, Kursinfoseite, Events, Profil, Startseite) und auf 6 Seiten bei Tablet-Breite 768 px. SCORM-Player bei 768 x 1024: Leiste endet mit dem Player, kein Scrollen.
+- Nicht geprüft: Ansicht als Lehrende, der Schalter für den Dunkelmodus selbst, heller Modus per Kontrastrechnung, Moodle 5.0. Die Kontrastrechnung ersetzt den axe-Lauf aus `tests/qa` nicht.
 
 ## Nicht getestet
 
