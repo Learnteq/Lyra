@@ -26,7 +26,7 @@ Inhalt: `CHANGES.md` unter „1.0.0-beta.9.4“ (letzte zwölf Punkte). Befunde 
 
 Neu am 22. Dezember 2026: Befund B11 (Navigationsleiste des SCORM-Moduls unter dem Fensterrand), auf der lokalen Testsite gefunden, repariert und im Browser nachgemessen; der Behat-Schritt dazu ist erweitert, aber in der CI nicht gelaufen. Auf Moodle 5.0 ist die Reparatur ungetestet.
 
-**Wartet auf Entscheidung (22. Dezember 2026):** Die Reparatur zu B12 (fehlende SVG-Symbole) liegt fertig auf `wip/lyra-icon-svg` (5.3, lokal getestet) und `wip/lyra-icon-svg-500` (5.0, nur Dateiabgleich). Sie ist noch nicht in den Zweigen der Pull Requests. Beide Zweige enthalten auch den jeweiligen Nachtrag und `CHANGES.md`-Eintrag; beim Übernehmen genügen die Commits "WIP: tests for the missing SVG fallbacks", "Fix: SVG fallbacks for all icons" und "Docs: finding B12 repaired". Außerdem lokal geprüft: Code-Checker ohne Meldung, Farbmodus-Schalter, Darstellung von rechts nach links, CSS- und JavaScript-Budget (Einzelheiten im QA-Nachtrag).
+**B12 (22. Dezember 2026):** Die Reparatur der fehlenden SVG-Symbole ist in die Zweige beider Pull Requests übernommen. Auf Moodle 5.3 lokal mit PHPUnit geprüft, auf 5.0 nur per Dateiabgleich. Die Zweige `wip/lyra-icon-svg` und `wip/lyra-icon-svg-500` werden nicht mehr gebraucht. Außerdem lokal geprüft: Code-Checker ohne Meldung, Farbmodus-Schalter, Darstellung von rechts nach links, CSS- und JavaScript-Budget (Einzelheiten im QA-Nachtrag).
 
 ## CI blockiert seit 18. Dezember 2026
 
