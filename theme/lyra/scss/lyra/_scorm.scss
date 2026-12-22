@@ -20,10 +20,37 @@
     }
 }
 
-body#page-mod-scorm-player #scormpage #scorm_object {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
+// The module frame shares its column with Moodle's navigation bar of the module (previous, next): the frame takes
+// the height that the bar leaves. With a frame of full height the bar lay below the player and the window.
+body#page-mod-scorm-player #scormpage {
+    #scorm_content {
+        // Inline, as in Moodle: on narrow screens the module stays beside an opened contents list.
+        display: inline-flex;
+        flex-direction: column;
+
+        // Contents list closed: Moodle gives the module the whole line.
+        &.yui3-u-1 {
+            display: flex;
+        }
+    }
+
+    #scorm_object {
+        display: block;
+        flex: 1 1 auto;
+        inline-size: 100%;
+        min-block-size: 0;
+    }
+
+    #scorm_navpanel {
+        flex: none;
+    }
+}
+
+// Narrow screens: the button of the contents list is on its own line above the module, which is that much lower.
+@media (max-width: 767.98px) {
+    body#page-mod-scorm-player #scormpage #scorm_content {
+        block-size: calc(100% - 2.25rem);
+    }
 }
 
 // The player page is a place to work through a module: less room above the player and no site footer, so that
