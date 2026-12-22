@@ -88,6 +88,21 @@ Frische Datenbank mit den Plugins vom Tag `v1.0.0-beta.9.3`, Testinhalte aus dem
 - Danach als Gast geladen: Startseite, Katalog, Kursinfo, Formularseite. Als Admin: Dashboard, Kurs, Seitenverwaltung, Editor, Live-Customizer, Theme-Einstellungen. Keine Fehler- oder Debugmeldungen (Debugstufe Entwickler).
 - Nicht geprüft: die Linie für Moodle 5.0 (dort läuft die Live-Seite); Abschnitt M10 im Release-Plan gilt dafür nicht als wiederholt.
 
+## Katalog mit 10.000 Kursen (22. Dezember 2026, Moodle 5.3 lokal)
+
+10.000 Kurse in 10 Kursbereichen, 500 davon verborgen, ein Kursfeld, ein Teil mit Selbsteinschreibung. Gast (in Klammern: Teilnehmer:in), Debug aus, Antwort mit warmem Cache, PHP-Entwicklungsserver mit nur einem Prozess. Die Zeiten gelten nur für diesen Rechner und sind nicht mit der Messung im QA-Bericht (3004 Kurse) vergleichbar.
+
+| Aufruf | 1.000 | 3.000 | 10.000 | Abfragen bei 10.000 |
+|---|---|---|---|---|
+| ohne Filter | 0,54 s (0,80) | 0,72 s (1,00) | 1,30 s (1,63) | 135 (135) |
+| Suche | 1,07 s (1,32) | 1,73 s (1,91) | 2,57 s (3,48) | 214 (214) |
+| nach Name sortiert, Seite 21 | 1,14 s (1,29) | 1,47 s (2,08) | 1,77 s (2,80) | 232 (232) |
+
+- Filter "Selbsteinschreibung" und Kursfeld zugleich bei 10.000 Kursen (3166 Treffer): rund 2,0 s warm, 176 (197) Abfragen, 80 MB Speicher je Aufruf. Ohne Filter waren es 34 MB. Für 1.000 und 3.000 Kurse liegt keine gültige Messung dieses Filters vor (die Kombination traf dort keinen Kurs).
+- Der erste Aufruf nach dem Leeren aller Caches dauerte 8 bis 19 s; darin steckt Moodles eigener Neuaufbau.
+- Keine Fehler. Die Zahl der Abfragen wächst nicht mit der Zahl der Kurse, die Antwortzeit schon. Keine Änderung am Code.
+- Nicht geprüft: gleichzeitige Nutzer, ein Server mit Webserver und OPcache, Moodle 5.0.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
