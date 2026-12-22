@@ -20,7 +20,8 @@ So arbeitet die Testpipeline seit dieser Version:
 | Pull Request | 4 (schlank) |
 | Merge, Hochladen eines Branches, Release-Tag | keine |
 | Release veröffentlichen | 1 kurzer Lauf (ZIPs und Prüfsummen) |
-| Volle Matrix (36 bis 38 Jobs) | nur von Hand, einmal vor einem Release |
+| Volle Matrix (36 bis 38 Jobs) | nur von Hand, einmal vor einem Release, oder durch das Label `test:full` an einem Pull Request |
+| Sicherheitsprüfung (Secrets mit Gitleaks, statische Analyse mit Semgrep) | 2 kurze Jobs in jedem Lauf; mit der vollen Matrix über die ganze Historie und alle Dateien |
 | Aktualisierung der Actions (Dependabot) | höchstens 1 Pull Request pro Monat |
 
 ## 2. Sicherheit
@@ -37,6 +38,14 @@ So arbeitet die Testpipeline seit dieser Version:
 4. Unter *Allow specified actions and reusable workflows* eintragen: `shivammathur/setup-php@*`, *Save*.
 
 Alle Actions sind in den Workflows zusätzlich auf einen festen Commit festgelegt. Dependabot hält diese Festlegung einmal im Monat aktuell.
+
+**Pflicht-Check für den Merge**
+1. *Settings* > *Branches* (oder *Rules* > *Rulesets*): Regel für `main` und `MOODLE_500_STABLE`.
+2. Unter *Require status checks to pass* den Check **gate** eintragen. Er schlägt fehl, sobald ein Job des Laufs fehlschlägt.
+3. Achtung: Pull Requests, die nur Markdown oder `docs/` ändern, starten keinen Lauf und bekommen deshalb keinen Check `gate`. Solche Pull Requests muss ein Admin dann von Hand freigeben, oder der Check bleibt freiwillig.
+
+**Label für die volle Prüfung**
+Das Label `test:full` an einem Pull Request startet beim nächsten Push die volle Matrix statt der schlanken. Es gehört an Änderungen an Anmeldung, Rechten, gespeicherten Daten oder `db/`.
 
 **Sicherheitswarnungen einschalten**
 1. *Settings* > *Advanced Security* (bei älteren Oberflächen *Code security and analysis*).
