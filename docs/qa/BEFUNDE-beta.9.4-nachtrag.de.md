@@ -65,6 +65,13 @@ Skripte aus `tests/qa` gegen die lokale Site (Moodle 5.3.2+, Stand `54ea71e` der
 
 **Hinweis für die nächste Aktualisierung von axe-core:** Die Regel `label-content-name-mismatch` schlägt in 4.14.1 auf Moodle-Kern-Markup an. Vor dem Anheben der Version prüfen, sonst wird der axe-Lauf rot, ohne dass Lyra sich geändert hat.
 
+## Weitere Prüfungen auf der lokalen Testsite (22.12.2026, Stand der Plugins `e8835d4`)
+
+- **Lehrende bei 375 px** (Dunkelmodus): kein Überlauf, kein Kontrastfehler und keine Fehlermeldung auf 7 Seiten (Kurs, Abgaben, Bewertungsansicht, Testfragen bearbeiten, Kurseinstellungen, Teilnehmerliste, SCORM-Bericht). Die Bewertertabelle zieht die Seite auf 1494 px auf (Moodles Verhalten, siehe oben); die Kopfzeile wird dabei mit so breit, ihr Inhalt bleibt wie auf breiten Bildschirmen zentriert, das Menüsymbol bleibt sichtbar, die Nutzerschaltflächen erreicht man durch Scrollen. Keine Änderung.
+- **Schalter für den Farbmodus:** Hell, Dunkel, Hell und System wirken sofort; die Wahl bleibt auf der nächsten Seite erhalten.
+- **Von rechts nach links:** mit Moodles RTL-Stylesheet (`all-rtl`) und `dir="rtl"` im Browser nachgestellt, ohne arabisches Sprachpaket: kein Überlauf und kein Kontrastfehler auf Kurs, Dashboard, Forum, Katalog und Startseite (Desktop, Handy: Kurs, Startseite, Katalog), Darstellung gespiegelt.
+- **Budget:** Theme-CSS 254 408 Bytes gzip gegenüber 240 017 bei Boost, also rund 14 KB mehr (Grenze 40 KB). JavaScript aller vier Plugins zusammen 26,6 KB gzip (Grenze 30 KB). `budget.js`: keine externen Anfragen, Schriften 191 bis 216 KB (Grenze 260 KB). Seine vier Antwortzeit-Prüfungen schlagen auf dem lokalen Ein-Prozess-Server fehl und sind dort nicht aussagekräftig; sie bleiben für eine richtige Testsite offen.
+
 ## Offener Befund B12: SVG-Ersatzdateien der Symbole fehlen (niedrig, älter als dieser Zweig)
 
 Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map` schlägt für `theme_lyra` und `local_lyra` fehl: Zu 43 Einträgen der beiden Symbol-Zuordnungen (14 im Theme, 29 im Builder) gibt es keine SVG-Datei unter `pix/`. Sichtbar wäre das nur auf Sites, die statt Font Awesome das Standard-Symbolsystem verwenden. Die Einträge stammen vom 05.11.2026; die CI prüft nur die Tests der Plugins selbst, der Kerntest lief dort also wohl nie. Aufgefallen ist er, weil `phpunit --filter theme_lyra` auch die Kerntests mit dem Namen des Plugins auswählt (70 statt 58 Tests). Gemessen auf der 5.3-Testsite; für diese Linie sind nur die Dateien gezählt, PHPUnit lief hier nicht.
