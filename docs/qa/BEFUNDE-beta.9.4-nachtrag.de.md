@@ -27,6 +27,10 @@ Sicherheitsdurchsicht (keine Befunde): Eine Durchsicht der geänderten Nicht-Tes
 
 Die PRs 74 und 75 sind bereits in `main` und `MOODLE_500_STABLE` gemergt und enthalten die schädliche Mindesthöhe des SCORM-Players (B2). Die Rücknahme steckt nur in den noch nicht gemergten Zweigen `feature/lyra-width` und `feature/lyra-width-500`. Bis diese gemergt sind, enthalten die Hauptzweige den Fehler.
 
+## Lokaler Ersatzlauf (22.12.2026)
+
+Weil die CI nicht startet, lief PHPUnit auf einer lokalen Testsite (Windows, Moodle 5.3.2+, PHP 8.4.28, PostgreSQL 17) für den Stand `b8ed745` von `feature/lyra-width`, mit `--fail-on-warning`: `theme_lyra` 58 Tests und 745 Prüfungen, `local_lyra` 46 und 777, `block_lyra` 1 und 3, `tiny_lyra` 1 und 4, alle bestanden. Darin enthalten sind die PHPUnit-Tests zu B1 und B3 und `scss_test` (B4). Der Lauf ist kein Ersatz für die CI: kein Behat, keine Code-Prüfungen, nur eine PHP- und Moodle-Version, und der Zweig `feature/lyra-width-500` lief lokal nicht.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
