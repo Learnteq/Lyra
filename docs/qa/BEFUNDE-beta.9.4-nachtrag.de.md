@@ -46,7 +46,7 @@ Auf derselben lokalen Site (Moodle 5.3.2+, Stand `b8ed745` plus die Reparatur zu
 - **Ansicht als Lernende** (Testkonto der QA-Daten, Dunkelmodus): kein seitlicher Überlauf, kein Text unter der Kontrastschwelle und keine Fehlermeldung auf 12 Seiten bei 375 px (Dashboard, Meine Kurse, Kurs, Aufgabe, Test, Forum, Notenübersicht, SCORM, Kursinfoseite, Events, Profil, Startseite) und auf 6 Seiten bei Tablet-Breite 768 px. SCORM-Player bei 768 x 1024: Leiste endet mit dem Player, kein Scrollen.
 - **Ansicht als Lehrende** (Testkonto der QA-Daten, heller Modus über die Systemeinstellung des Browsers, 1366 px): kein Text unter der Kontrastschwelle und keine Fehlermeldung auf 12 Seiten (Dashboard, Kurs, Abgaben der Aufgabe, Test, Testfragen bearbeiten, Forum, Bewertertabelle, Teilnehmerliste, Kurseinstellungen, SCORM-Bericht, Katalog, Startseite). Seitlicher Überlauf nur in der Bewertertabelle (538 px): Moodle gibt dort jeder Spalte 200 px und lässt die ganze Seite seitlich scrollen (`min-width: max-content` am Seiteninhalt). Das ist Moodles eigenes Verhalten und kein Lyra-Befund; nichts geändert.
 - Der Browser der Prüfung meldet "dunkel" als Systemeinstellung, Lyra folgte ihr in der Einstellung "automatisch"; die Seiten der Prüfung oben liefen deshalb im Dunkelmodus.
-- Nicht geprüft: der Schalter für den Dunkelmodus selbst, Lehrenden-Ansicht auf dem Handy, Moodle 5.0. Die Kontrastrechnung ersetzt den axe-Lauf aus `tests/qa` nicht.
+- Nicht geprüft: Moodle 5.0. Die Kontrastrechnung ersetzt den axe-Lauf aus `tests/qa` nicht.
 
 ## QA-Skripte gegen die lokale Testsite (22.12.2026)
 
@@ -86,7 +86,7 @@ Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map`
 - **Live-Seite:** Die Seiten hinter der Anmeldung (SCORM-Start, Player, Kurs, Dashboard) wurden nur in der CI geprüft, nicht live. Die Live-Seite lief bei der Messung (18.12.2026) mit einem älteren Stand ohne die Breite und den Player.
 - **Echte Geräte:** Die Handy-Prüfungen laufen in einem Rahmen mit 375 px Breite, nicht auf einem Telefon. Ob die festen Drawer-Schalter auf einem echten Handy etwas verdecken, ist nicht gemessen (die CI-Fenster sind nie schmaler als 500 px).
 - **Eigenes Lernmodul:** Der Player wurde nur mit dem Beispielpaket von Moodle getestet. Ein Modul mit fester Höhe scrollt auf kleinen Fenstern im Rahmen.
-- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen. Sie brauchen eine Testsite mit Testkonten, die in dieser Umgebung nicht vorhanden ist.
+- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen und nie gegen Moodle 5.0 aus diesem Zweig; `load.js` lief nie.
 - **Screenreader und Safari:** nicht geprüft.
 - **Platzhalter im Suchfeld der Startseite:** auf dem Handy (375 px) fehlen 3 px; der Text ist Inhalt des Builders. Nicht behoben (geringfügig).
 - **Nebenwirkungen ohne eigenen Test:** Die Bilder der Kursliste sind rund 10 % niedriger (16:9 statt 16:10); die Brotkrumen belegen auf Handys zwei bis drei Zeilen.
