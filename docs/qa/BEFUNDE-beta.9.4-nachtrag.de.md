@@ -65,7 +65,7 @@ Skripte aus `tests/qa` gegen die lokale Site (Moodle 5.3.2+, Stand `54ea71e` der
 
 **Hinweis für die nächste Aktualisierung von axe-core:** Die Regel `label-content-name-mismatch` schlägt in 4.14.1 auf Moodle-Kern-Markup an. Vor dem Anheben der Version prüfen, sonst wird der axe-Lauf rot, ohne dass Lyra sich geändert hat.
 
-## Weitere Prüfungen auf der lokalen Testsite (22.12.2026, Stand der Plugins `e8835d4`)
+## Weitere Prüfungen auf der lokalen Testsite (22.12.2026, gemessen auf der 5.3-Testsite, Stand der Plugins `e8835d4`; nicht auf Moodle 5.0)
 
 - **Lehrende bei 375 px** (Dunkelmodus): kein Überlauf, kein Kontrastfehler und keine Fehlermeldung auf 7 Seiten (Kurs, Abgaben, Bewertungsansicht, Testfragen bearbeiten, Kurseinstellungen, Teilnehmerliste, SCORM-Bericht). Die Bewertertabelle zieht die Seite auf 1494 px auf (Moodles Verhalten, siehe oben); die Kopfzeile wird dabei mit so breit, ihr Inhalt bleibt wie auf breiten Bildschirmen zentriert, das Menüsymbol bleibt sichtbar, die Nutzerschaltflächen erreicht man durch Scrollen. Keine Änderung.
 - **Schalter für den Farbmodus:** Hell, Dunkel, Hell und System wirken sofort; die Wahl bleibt auf der nächsten Seite erhalten.
