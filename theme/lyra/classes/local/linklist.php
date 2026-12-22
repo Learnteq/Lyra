@@ -205,7 +205,8 @@ final class linklist {
     public static function brand_svg(string $network): ?string {
         global $CFG;
         $file = $CFG->dirroot . '/theme/lyra/pix/social/' . $network . '.svg';
-        if (!in_array($network, self::NETWORKS, true) || !is_readable($file)) {
+        // The files for website and email are only the fallback of the icon map, the footer keeps the font icon.
+        if (in_array($network, ['website', 'email'], true) || !in_array($network, self::NETWORKS, true) || !is_readable($file)) {
             return null;
         }
         // The licence comment stays in the file (pix/social/LICENSE-FontAwesome.txt), not in every page.
