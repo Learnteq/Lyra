@@ -72,13 +72,13 @@ Skripte aus `tests/qa` gegen die lokale Site (Moodle 5.3.2+, Stand `54ea71e` der
 - **Von rechts nach links:** mit Moodles RTL-Stylesheet (`all-rtl`) und `dir="rtl"` im Browser nachgestellt, ohne arabisches Sprachpaket: kein Überlauf und kein Kontrastfehler auf Kurs, Dashboard, Forum, Katalog und Startseite (Desktop, Handy: Kurs, Startseite, Katalog), Darstellung gespiegelt.
 - **Budget:** Theme-CSS 254 408 Bytes gzip gegenüber 240 017 bei Boost, also rund 14 KB mehr (Grenze 40 KB). JavaScript aller vier Plugins zusammen 26,6 KB gzip (Grenze 30 KB). `budget.js`: keine externen Anfragen, Schriften 191 bis 216 KB (Grenze 260 KB). Seine vier Antwortzeit-Prüfungen schlagen auf dem lokalen Ein-Prozess-Server fehl und sind dort nicht aussagekräftig; sie bleiben für eine richtige Testsite offen.
 
-## Offener Befund B12: SVG-Ersatzdateien der Symbole fehlen (niedrig, älter als dieser Zweig)
+## Befund B12: SVG-Ersatzdateien der Symbole fehlen (niedrig, älter als dieser Zweig)
 
 Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map` schlägt für `theme_lyra` und `local_lyra` fehl: Zu 44 Einträgen der beiden Symbol-Zuordnungen (15 im Theme, 29 im Builder) gibt es keine SVG-Datei unter `pix/`. Sichtbar wäre das nur auf Sites, die statt Font Awesome das Standard-Symbolsystem verwenden. Die Einträge stammen vom 05.11.2026; die CI prüft nur die Tests der Plugins selbst, der Kerntest lief dort also wohl nie. Aufgefallen ist er, weil `phpunit --filter theme_lyra` auch die Kerntests mit dem Namen des Plugins auswählt (70 statt 58 Tests). Gemessen auf der 5.3-Testsite; für diese Linie sind nur die Dateien gezählt, PHPUnit lief hier nicht.
 
-- **Offen, nicht repariert.** Die Tests dazu liegen rot auf dem Zweig `wip/lyra-icon-svg`, nicht auf den Zweigen der Pull Requests.
-- **Quellen:** Für einen Teil gibt es lokal Font-Awesome-Free-Dateien (Moodle selbst, ein anderes Learnteq-Projekt). Für 10 Symbole nicht: `compress`, `chalkboard-user`, `laptop`, `lightbulb`, `heart`, `envelope-open-text`, `chart-pie`, `pause`, `tablet-screen-button`, `mobile-screen-button`. Dafür wäre ein Download (Font Awesome Free 6.7.2) nötig.
-- **Bei der Reparatur beachten:** `linklist::brand_svg()` liest `pix/social/<Netzwerk>.svg`. Kommen `website.svg` und `email.svg` hinzu, ändert sich die Fußzeile; die Funktion muss die beiden dann ausnehmen. Neue Dateien brauchen dieselbe Lizenzangabe wie `pix/social`.
+- **Repariert auf `wip/lyra-icon-svg-500`, noch nicht in die Zweige der Pull Requests übernommen.** 34 Dateien sind Font-Awesome-Free-Symbole aus lokal vorhandenen Quellen (Moodle 6.5.2, ein anderes Learnteq-Projekt 6.7.2), ohne Download. 10 sind von Learnteq selbst gezeichnet (`focus/exit`, `ui/teacher`, `feature/device`, `feature/heart`, `feature/lightbulb`, `ui/invite`, `ui/progress` im Builder, `ui/pause`, `ui/tablet`, `ui/mobile`); sie ähneln den Font-Symbolen, sind aber nicht identisch. `moon`, `sun`, `compass` und `calendar-days` liegen in der umrandeten Variante vor. Angaben in `thirdpartylibs.xml` und je Ordner in `LICENSE-FontAwesome.txt`.
+- `linklist::brand_svg()` nimmt `website` und `email` aus, die Fußzeile zeigt dort weiter das Font-Symbol.
+- **Nachweis für diese Linie:** nur ein Abgleich beider Zuordnungen mit den Dateien (nichts fehlt, nichts überzählig). PHPUnit lief auf Moodle 5.0 nicht; die Läufe auf 5.3 stehen auf `wip/lyra-icon-svg`.
 
 ## Nicht getestet
 
