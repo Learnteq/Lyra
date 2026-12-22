@@ -1,0 +1,58 @@
+name: Security
+
+# Security checks, called by ci.yml. Both tools are installed by the job itself, so no third party action is needed.
+#   quick  pull requests: secrets in the checked out files, static analysis of the changed lines only
+#   full   "Run workflow" with the full matrix or the label test:full: secrets in the whole history, static analysis of everything
+on:
+  workflow_call:
+    inputs:
+      tier:
+        required: true
+        type: string
+
+# Least privilege: the checks only read the repository.
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  SEMGREP_VERSION: 1.190.0
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ inputs.tier == 'full' && 0 || 1 }}
+          persist-credentials: false
+      - name: Gitleaks
+        env:
+          TIER: ${{ inputs.tier }}
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          mode=dir
+          if [ "$TIER" = full ]; then mode=git; fi
+          ./gitleaks "$mode" --redact --no-banner --exit-code 1 --config .gitleaks.toml .
+
+  sast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Semgrep
+        env:
+          TIER: ${{ inputs.tier }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          pipx install "semgrep==${SEMGREP_VERSION}" >/dev/null
+          set -- --config p/default --error --metrics=off --quiet
+          # The checkout of a pull request is the merge commit: HEAD^1 is the target branch.
+          if [ "$TIER" != full ] && [ "$EVENT" = pull_request ]; then
+            set -- "$@" --baseline-commit "$(git rev-parse HEAD^1)"
+          fi
+          semgrep scan "$@"

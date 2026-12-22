@@ -37,9 +37,13 @@ jobs:
       - name: Check versions and release type
         run: scripts/check-versions.sh
       - id: m
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |
           full=false
           case "${{ github.event_name }}" in schedule) full=true;; esac
+          # A pull request with the label test:full runs the full matrix.
+          case ",$LABELS," in *,test:full,*) full=true;; esac
           [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ] && full=true
           plugins='["theme/lyra","local/lyra","blocks/lyra","tiny/lyra"]'
           if [ $full = true ]; then
@@ -207,3 +211,29 @@ jobs:
         with:
           persist-credentials: false
       - run: scripts/cleanroom-audit.sh
+
+  security:
+    # Secrets and static analysis; thorough together with the full matrix.
+    needs: plan
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+    with:
+      tier: ${{ needs.plan.outputs.full == 'true' && 'full' || 'quick' }}
+
+  gate:
+    # The one check to require for merging: fails when a job of this run failed or was cancelled.
+    # The early warning job "main" is allowed to fail and is not part of it.
+    if: ${{ always() }}
+    needs: [plan, test, cleanroom, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"' >> "$GITHUB_STEP_SUMMARY"
+          if echo "$RESULTS" | jq -e 'to_entries | any(.value.result == "failure" or .value.result == "cancelled")' >/dev/null; then
+            echo "::error::At least one job failed."
+            exit 1
+          fi

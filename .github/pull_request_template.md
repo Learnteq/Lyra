@@ -3,6 +3,8 @@
 ## How it was tested
 
 - [ ] PHPUnit and Behat green locally or in CI
+- [ ] Bug fix: a test that fails without the fix
+- [ ] Touches login, rights, stored data or `db/`: label `test:full` set
 - [ ] phpcs, eslint and stylelint clean
 - [ ] Strings added in EN and DE
 - [ ] New features can be enabled, configured and disabled

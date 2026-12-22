@@ -52,6 +52,13 @@ GitHub Actions minutes are paid for this private repository, so CI is kept lean:
 | Merge into `MOODLE_500_STABLE`, push of a branch | none, the pull request already tested that state |
 | Release tag | none; publishing the release runs one short build job (ZIPs, checksums, version check) |
 | "Run workflow" | full matrix of the chosen branch; run it once before each release |
+| Pull request with the label `test:full` | full matrix, for changes to login, rights, stored data or `db/` |
+
+Every run also checks for secrets (Gitleaks) and runs a static analysis (Semgrep): on a pull request the
+checked out files and the changed lines, with the full matrix the whole history and all files. A finding is
+fixed; a false alarm gets `nosemgrep: <rule>` with a short reason on the same line. The job `gate` fails when
+any job of the run failed, so it is the one check to require for merging. `.pre-commit-config.yaml` runs the
+secret scan before every commit (`pip install pre-commit && pre-commit install`).
 
 Work is tested locally first. Pull requests are opened in batches, when a release is planned.
 Repository settings and release steps: `docs/GITHUB-SETTINGS.de.md`.
