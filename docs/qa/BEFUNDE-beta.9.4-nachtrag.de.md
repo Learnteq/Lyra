@@ -32,6 +32,8 @@ Die PRs 74 und 75 sind bereits in `main` und `MOODLE_500_STABLE` gemergt und ent
 
 Weil die CI nicht startet, lief PHPUnit auf einer lokalen Testsite (Windows, Moodle 5.3.2+, PHP 8.4.28, PostgreSQL 17) für den Stand `b8ed745` von `feature/lyra-width`, mit `--fail-on-warning`: `theme_lyra` 58 Tests und 745 Prüfungen, `local_lyra` 46 und 777, `block_lyra` 1 und 3, `tiny_lyra` 1 und 4, alle bestanden. Darin enthalten sind die PHPUnit-Tests zu B1 und B3 und `scss_test` (B4). Der Lauf ist kein Ersatz für die CI: kein Behat, keine Code-Prüfungen, nur eine PHP- und Moodle-Version, und der Zweig `feature/lyra-width-500` lief lokal nicht.
 
+Nachtrag: Der Moodle-Code-Checker (PHP_CodeSniffer 4.0.4 mit moodle-cs 3.10.0, Standard `moodle`, lokal vorhanden) lief über die PHP-Dateien aller vier Plugins auf `feature/lyra-width` (Stand `44eb48f`) und `feature/lyra-width-500` (Stand `556041f`): keine Fehler, keine Warnungen. Gegenprobe: eine absichtlich fehlerhafte Datei meldet 12 Fehler. Das entspricht dem Schritt `phpcs` der CI, aber nicht sicher derselben Version des Regelwerks; `phpdoc`, `phpmd`, `mustache` und `grunt` liefen weiterhin nicht.
+
 ## Prüfung im Browser der lokalen Testsite (22.12.2026)
 
 Auf derselben lokalen Site (Moodle 5.3.2+, Stand `b8ed745` plus die Reparatur zu B11, angemeldet als Admin der Testsite), von Hand per Skript im Browser gemessen, kein Behat:
