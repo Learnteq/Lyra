@@ -46,6 +46,23 @@ Auf derselben lokalen Site (Moodle 5.3.2+, Stand `b8ed745` plus die Reparatur zu
 - Der Browser der Prüfung meldet "dunkel" als Systemeinstellung, Lyra folgte ihr in der Einstellung "automatisch"; die Seiten der Prüfung oben liefen deshalb im Dunkelmodus.
 - Nicht geprüft: der Schalter für den Dunkelmodus selbst, Lehrenden-Ansicht auf dem Handy, Moodle 5.0. Die Kontrastrechnung ersetzt den axe-Lauf aus `tests/qa` nicht.
 
+## QA-Skripte gegen die lokale Testsite (22.12.2026)
+
+Skripte aus `tests/qa` gegen die lokale Site (Moodle 5.3.2+, Stand `54ea71e` der Skripte, Plugins auf der Site: `b8ed745` plus die Reparatur zu B11). Playwright 1.63.0 mit Chromium aus einer vorhandenen lokalen Installation, kein Download. **Abweichung:** axe-core lokal 4.14.1 statt der festgeschriebenen 4.10.3.
+
+| Skript | Ergebnis |
+|---|---|
+| `axe.js` (10 Seiten, hell und dunkel) | 14 Meldungen, alle von einer Regel: `label-content-name-mismatch`. Betroffen sind 7 Elemente aus unverändertem Moodle-Kern-Markup (Schaltfläche des Nutzermenüs, drei Auswahlfelder der Kursübersicht, Abschnitt im Kursindex). Keine andere Regel schlägt an. Mit der festgeschriebenen Version 4.10.3 nicht gegengeprüft |
+| `axe.js --mobile` | 12 Meldungen, dieselbe Regel, dieselbe Art Elemente |
+| `keyboard.js` | bestanden nach Korrektur des Tests (siehe unten); 10 Seiten, Skip-Link überall zuerst, 7 Widget-Prüfungen |
+| `security.js` | 49 Prüfungen, 0 Befunde (Gast, Lernende, Lehrende abgewiesen, Web-Dienst verweigert, Eingaben maskiert, Gegenprobe als Admin). Der erste Lauf direkt nach dem Neustart des Servers meldete 2 Gegenproben ohne Antwort (Status 0), die Wiederholung bestand |
+| `e2e.js` | 4 Läufe. Lauf 1: 2 Fehler durch die Testumgebung (Moodles REST-Router antwortete mit 500, weil PHP unter Windows ohne OpenSSL-Konfiguration keinen Schlüssel erzeugt; auf der Testsite behoben). Lauf 2 und 3: je 1 Schritt fehlgeschlagen, jedes Mal ein anderer (Datei-Upload, Variante im Builder), beide in den anderen Läufen bestanden. Lauf 4: 33 von 33 bestanden. Der lokale Server bedient nur eine Anfrage zugleich; die Ausfälle werte ich als Zeitverhalten der Umgebung, bewiesen ist das nicht |
+| `load.js`, `budget.js` | nicht gelaufen: Antwortzeiten eines Ein-Prozess-Servers sagen nichts aus |
+
+**Fehlalarm im Test korrigiert:** `keyboard.js` meldete "Befehlspalette öffnet mit Strg+K" als Fehler. Die Palette öffnet (im Browser gemessen nach 453 ms, sie lädt zuerst die eigenen Kurse und ihre Vorlage), der Test wartete fest 300 ms. Er wartet jetzt bis zu 5 Sekunden auf den Fokus im Dialog. Gegenprobe: mit einer falschen Taste (Strg+J) schlägt die Prüfung weiter fehl.
+
+**Hinweis für die nächste Aktualisierung von axe-core:** Die Regel `label-content-name-mismatch` schlägt in 4.14.1 auf Moodle-Kern-Markup an. Vor dem Anheben der Version prüfen, sonst wird der axe-Lauf rot, ohne dass Lyra sich geändert hat.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
