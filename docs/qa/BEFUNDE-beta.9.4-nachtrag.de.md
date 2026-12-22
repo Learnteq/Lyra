@@ -65,6 +65,14 @@ Skripte aus `tests/qa` gegen die lokale Site (Moodle 5.3.2+, Stand `54ea71e` der
 
 **Hinweis für die nächste Aktualisierung von axe-core:** Die Regel `label-content-name-mismatch` schlägt in 4.14.1 auf Moodle-Kern-Markup an. Vor dem Anheben der Version prüfen, sonst wird der axe-Lauf rot, ohne dass Lyra sich geändert hat.
 
+## Offener Befund B12: SVG-Ersatzdateien der Symbole fehlen (niedrig, älter als dieser Zweig)
+
+Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map` schlägt für `theme_lyra` und `local_lyra` fehl: Zu 44 Einträgen der beiden Symbol-Zuordnungen (15 im Theme, 29 im Builder) gibt es keine SVG-Datei unter `pix/`. Sichtbar wäre das nur auf Sites, die statt Font Awesome das Standard-Symbolsystem verwenden. Die Einträge stammen vom 05.11.2026; die CI prüft nur die Tests der Plugins selbst, der Kerntest lief dort also wohl nie. Aufgefallen ist er, weil `phpunit --filter theme_lyra` auch die Kerntests mit dem Namen des Plugins auswählt (70 statt 58 Tests); die eigenen Suiten bestehen unverändert (58, 46, 1, 1 Tests).
+
+- **Offen, nicht repariert.** Die Tests dazu liegen rot auf dem Zweig `wip/lyra-icon-svg`, nicht auf den Zweigen der Pull Requests.
+- **Quellen:** Für einen Teil gibt es lokal Font-Awesome-Free-Dateien (Moodle selbst, ein anderes Learnteq-Projekt). Für 10 Symbole nicht: `compress`, `chalkboard-user`, `laptop`, `lightbulb`, `heart`, `envelope-open-text`, `chart-pie`, `pause`, `tablet-screen-button`, `mobile-screen-button`. Dafür wäre ein Download (Font Awesome Free 6.7.2) nötig.
+- **Bei der Reparatur beachten:** `linklist::brand_svg()` liest `pix/social/<Netzwerk>.svg`. Kommen `website.svg` und `email.svg` hinzu, ändert sich die Fußzeile; die Funktion muss die beiden dann ausnehmen. Neue Dateien brauchen dieselbe Lizenzangabe wie `pix/social`.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
