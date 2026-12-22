@@ -46,7 +46,7 @@ Auf derselben lokalen Site (Moodle 5.3.2+, Stand `b8ed745` plus die Reparatur zu
 - **Ansicht als Lernende** (Testkonto der QA-Daten, Dunkelmodus): kein seitlicher Überlauf, kein Text unter der Kontrastschwelle und keine Fehlermeldung auf 12 Seiten bei 375 px (Dashboard, Meine Kurse, Kurs, Aufgabe, Test, Forum, Notenübersicht, SCORM, Kursinfoseite, Events, Profil, Startseite) und auf 6 Seiten bei Tablet-Breite 768 px. SCORM-Player bei 768 x 1024: Leiste endet mit dem Player, kein Scrollen.
 - **Ansicht als Lehrende** (Testkonto der QA-Daten, heller Modus über die Systemeinstellung des Browsers, 1366 px): kein Text unter der Kontrastschwelle und keine Fehlermeldung auf 12 Seiten (Dashboard, Kurs, Abgaben der Aufgabe, Test, Testfragen bearbeiten, Forum, Bewertertabelle, Teilnehmerliste, Kurseinstellungen, SCORM-Bericht, Katalog, Startseite). Seitlicher Überlauf nur in der Bewertertabelle (538 px): Moodle gibt dort jeder Spalte 200 px und lässt die ganze Seite seitlich scrollen (`min-width: max-content` am Seiteninhalt). Das ist Moodles eigenes Verhalten und kein Lyra-Befund; nichts geändert.
 - Der Browser der Prüfung meldet "dunkel" als Systemeinstellung, Lyra folgte ihr in der Einstellung "automatisch"; die Seiten der Prüfung oben liefen deshalb im Dunkelmodus.
-- Nicht geprüft: der Schalter für den Dunkelmodus selbst, Lehrenden-Ansicht auf dem Handy, Moodle 5.0. Die Kontrastrechnung ersetzt den axe-Lauf aus `tests/qa` nicht.
+- Nicht geprüft: Moodle 5.0 (Schalter für den Farbmodus und Lehrende auf dem Handy folgten später, siehe unten). Die Kontrastrechnung ersetzt den axe-Lauf aus `tests/qa` nicht.
 
 ## QA-Skripte gegen die lokale Testsite (22.12.2026)
 
@@ -80,13 +80,21 @@ Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map`
 - `linklist::brand_svg()` nimmt `website` und `email` aus, die Fußzeile zeigt dort weiter das Font-Symbol.
 - **Nachweis (Moodle 5.3 lokal):** `icon_map_test` schlug vorher für beide Plugins fehl und besteht jetzt; die Theme-Suite mit 59, die Builder-Suite mit 47 Tests und Moodles Kerntest über alle Plugins (415 Tests) bestehen. Die Symbole wurden auf einer Übersichtsseite angesehen. Nicht geprüft: eine Site mit Standard-Symbolsystem, Moodle 5.0, CI.
 
+## Update von beta.9.3 auf beta.9.4 (22. Dezember 2026, Moodle 5.3 lokal)
+
+Frische Datenbank mit den Plugins vom Tag `v1.0.0-beta.9.3`, Testinhalte aus dem damaligen `tests/qa/fixtures.php` (zwei Builder-Seiten, ein Kurs; die übrigen Lyra-Tabellen blieben leer), dann Update auf den Zweig dieses Pull Requests.
+
+- Update ohne Fehlermeldung, Datenbankschema laut `check_database_schema.php` in Ordnung. Seit beta.9.3 gibt es keine Datenbankschritte; Inhalte und Einstellungen sind unverändert, nur die Versionsnummern sind neu.
+- Danach als Gast geladen: Startseite, Katalog, Kursinfo, Formularseite. Als Admin: Dashboard, Kurs, Seitenverwaltung, Editor, Live-Customizer, Theme-Einstellungen. Keine Fehler- oder Debugmeldungen (Debugstufe Entwickler).
+- Nicht geprüft: die Linie für Moodle 5.0 (dort läuft die Live-Seite); Abschnitt M10 im Release-Plan gilt dafür nicht als wiederholt.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
 - **Live-Seite:** Die Seiten hinter der Anmeldung (SCORM-Start, Player, Kurs, Dashboard) wurden nur in der CI geprüft, nicht live. Die Live-Seite lief bei der Messung (18.12.2026) mit einem älteren Stand ohne die Breite und den Player.
 - **Echte Geräte:** Die Handy-Prüfungen laufen in einem Rahmen mit 375 px Breite, nicht auf einem Telefon. Ob die festen Drawer-Schalter auf einem echten Handy etwas verdecken, ist nicht gemessen (die CI-Fenster sind nie schmaler als 500 px).
 - **Eigenes Lernmodul:** Der Player wurde nur mit dem Beispielpaket von Moodle getestet. Ein Modul mit fester Höhe scrollt auf kleinen Fenstern im Rahmen.
-- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen. Sie brauchen eine Testsite mit Testkonten, die in dieser Umgebung nicht vorhanden ist.
+- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen. Die Läufe auf der lokalen Testsite (siehe oben) galten einem früheren Stand; `load.js` lief nie.
 - **Screenreader und Safari:** nicht geprüft.
 - **Platzhalter im Suchfeld der Startseite:** auf dem Handy (375 px) fehlen 3 px; der Text ist Inhalt des Builders. Nicht behoben (geringfügig).
 - **Nebenwirkungen ohne eigenen Test:** Die Bilder der Kursliste sind rund 10 % niedriger (16:9 statt 16:10); die Brotkrumen belegen auf Handys zwei bis drei Zeilen.
