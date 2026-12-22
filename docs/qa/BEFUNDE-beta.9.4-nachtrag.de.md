@@ -20,6 +20,7 @@ Jeder Befund wurde mit einem Test belegt, der ohne die Reparatur fehlschlägt un
 | B8 | "Kennwort vergessen" auf dem Handy 21 px zu breit | mittel | Spalte `minmax(0, 1fr)`, Formularfelder `min-inline-size: 0` | Behat `theme_lyra_phone.feature` | Lauf 50158514177 | Lauf 50158522670 |
 | B9 | Suchtreffer im Dunkelmodus mit Kontrast 3,74:1 (WCAG AA verlangt 4,5:1) | mittel | Akzentfarbe im Dunkelmodus (Kontrast 10,1:1) | Behat `theme_lyra_phone.feature` | Lauf 50158514177 | Lauf 50158522670 |
 | B10 | Brotkrumen auf dem Handy auf wenige Buchstaben gekürzt ("Ku...") | niedrig | Umbruch der Einträge, danach auch Umbruch des Textes eines überlangen Eintrags | Behat `theme_lyra_phone.feature`. Die erste Fassung der Prüfung maß den Listeneintrag statt des Links darin und bestand auch ohne Reparatur; die Fassung mit Messung am Link ist gültig | Lauf 50216393093 (Fassung mit Messung am Link) | **Nicht belegt.** Nur der Umbruch der Einträge ist reproduzierbar geprüft: Lauf 50216404823 schlug danach nur noch bei einem einzelnen überlangen Eintrag fehl. Die Regel dafür (Commits `3475148`, `e084d2e`) ist live im Browser bei 320, 375 und 1440 px bestätigt, aber in der CI nicht gelaufen (siehe unten) |
+| B11 | SCORM-Player: Moodles Navigationsleiste des Moduls (zurück, weiter) lag unter dem Player und unter dem Fensterrand (bei 1366 x 768 von 760 bis 791 px, die Seite scrollte um 23 px; auf dem Handy 420 x 844 bis 901 px). Gefunden am 22.12.2026 auf der lokalen Testsite. Der bisherige Test übersah es: Auf Behat-Sites steht der Hilfe-Fußbereich in der Seite, sein Abzug verdeckte den Überstand | niedrig | Der Modulrahmen teilt sich die Spalte mit der Leiste (`_scorm.scss`); auf schmalen Bildschirmen wird die Zeile der Inhalts-Schaltfläche abgezogen | Behat `theme_lyra_width.feature`: der Schritt misst jetzt auch die Leiste (`navbelow`) | **Nicht in der CI belegt.** Im Browser der lokalen Testsite gemessen (Moodle 5.3): Leiste 31 px unter dem Player | **Nicht in der CI belegt.** Im Browser der lokalen Testsite: Leiste endet mit dem Player, kein Scrollen bei 1366 x 768 und 1775 x 900; Handy 420 x 844 mit geschlossener und offener Inhaltsliste. `scss_test` lokal bestanden |
 
 Sicherheitsdurchsicht (keine Befunde): Eine Durchsicht der geänderten Nicht-Test-Dateien (`hook_listener.php`, `core_renderer.php`, beide `settings.php`, Sprachdateien, Stylesheets) ergab keine Befunde. Das einzige neue Skript ist ein fester Text ohne Eingaben von außen; Ausgaben der Einstellungsseiten nutzen Sprachtexte und `moodle_url`. Die Rechte der Admin-Seiten blieben unverändert (Standard `moodle/site:config`).
 
@@ -30,6 +31,16 @@ Die PRs 74 und 75 sind bereits in `main` und `MOODLE_500_STABLE` gemergt und ent
 ## Lokaler Ersatzlauf (22.12.2026)
 
 Weil die CI nicht startet, lief PHPUnit auf einer lokalen Testsite (Windows, Moodle 5.3.2+, PHP 8.4.28, PostgreSQL 17) für den Stand `b8ed745` von `feature/lyra-width`, mit `--fail-on-warning`: `theme_lyra` 58 Tests und 745 Prüfungen, `local_lyra` 46 und 777, `block_lyra` 1 und 3, `tiny_lyra` 1 und 4, alle bestanden. Darin enthalten sind die PHPUnit-Tests zu B1 und B3 und `scss_test` (B4). Der Lauf ist kein Ersatz für die CI: kein Behat, keine Code-Prüfungen, nur eine PHP- und Moodle-Version, und der Zweig `feature/lyra-width-500` lief lokal nicht.
+
+## Prüfung im Browser der lokalen Testsite (22.12.2026)
+
+Auf derselben lokalen Site (Moodle 5.3.2+, Stand `b8ed745` plus die Reparatur zu B11, angemeldet als Admin der Testsite), von Hand per Skript im Browser gemessen, kein Behat:
+
+- **B10:** Kategorien und Messung wie im Behat-Szenario "Breadcrumbs are whole on a phone", Fenster 375 px. Mit der Reparatur ist kein Eintrag abgeschnitten; mit probeweise abgeschalteter Regel wird "Onboarding, Lernpfade und Einarbeitung neuer Kolleginnen" abgeschnitten.
+- **B1:** Die SCORM-Startseite lädt ohne Fehler und trägt `limitedwidth`.
+- **B3:** Die Suche der Website-Administration zeigt die drei Einträge "Lyra: ..." mit ihren Zielen.
+- **Handybreite 375 px:** kein seitlicher Überlauf auf 22 Seiten (Startseite mit Builder-Abschnitten, Dashboard, Meine Kurse, Kurs, Katalog, Kursinfoseite, Aufgabe, Test, Forum, Notenübersicht, Teilnehmerliste, Events, Mitteilungen, Kalender, Kurssuche, Einstellungen, Profil, Kursbereiche, Seitenverwaltung, Customizer, Schriftenbibliothek, Editor).
+- Nicht geprüft: Ansichten als Lernende und Lehrende, Dunkelmodus, Tablet-Breite, Moodle 5.0.
 
 ## Nicht getestet
 

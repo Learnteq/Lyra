@@ -24,6 +24,8 @@ Inhalt: `CHANGES.md` unter „1.0.0-beta.9.4“ (letzte zwölf Punkte). Befunde 
 - Letzte grüne CI-Läufe: `3e110c3` auf 5.3 (50160596787) und `d84a090` auf 5.0 (50160605318), 17. Dezember 2026.
 - Danach kam nur noch die Regel für einen einzelnen überlangen Brotkrumen-Eintrag (`e084d2e` auf 5.3, `3475148` auf 5.0) und Dokumentation. Diese Regel ist live im Browser geprüft, aber nicht in der CI (Befund B10).
 
+Neu am 22. Dezember 2026: Befund B11 (Navigationsleiste des SCORM-Moduls unter dem Fensterrand), auf der lokalen Testsite gefunden, repariert und im Browser nachgemessen; der Behat-Schritt dazu ist erweitert, aber in der CI nicht gelaufen. Auf Moodle 5.0 ist die Reparatur ungetestet.
+
 ## CI blockiert seit 18. Dezember 2026
 
 GitHub beendet seit 18. Dezember 2026, 14:22 UTC, jeden Lauf von `ci.yml` sofort mit `startup_failure`, zuletzt geprüft am 21. Dezember 2026 (Lauf 50928527614).
@@ -72,6 +74,8 @@ cd /c/Projekti/Learnteq/_lyra-testsite/m53 && PHPRC='C:\Projekti\Learnteq\_lyra-
 ```
 
 Nach jedem neuen Einspielen der Plugins die Einrichtung (`init.php`) wiederholen. Behat ist dort nicht eingerichtet (kein Selenium, kein zweiter PHP-Server), eine Site mit Moodle 5.0 fehlt.
+
+Die Site ist auch als normale Moodle-Site installiert (Theme Lyra, QA-Testdaten aus `tests/qa/fixtures.php`, dazu ein SCORM-Paket und Kategorien mit langen Namen). Webserver: `php -c C:/Projekti/Learnteq/_lyra-testsite/php.ini -S localhost:8063 -t C:/Projekti/Learnteq/_lyra-testsite/m53/public`. Die Kennwörter der Testkonten stehen nur in `qa-passwords.env` im Ordner der Testsite. Auf einer neuen Moodle-5.3-Site sind "Anmeldung erzwingen" an sowie Startseite (`enablemyhome`) und "Meine Kurse" (`enablemycourses`) aus; für die Prüfung der Gastseiten und der Builder-Startseite wurden sie auf der Testsite umgestellt. Ohne den Bytecode-Cache (`opcache` in der `php.ini` der Testsite) laufen Admin-Seiten in das Zeitlimit.
 
 **Cloud:**
 
