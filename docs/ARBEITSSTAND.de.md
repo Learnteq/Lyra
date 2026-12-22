@@ -12,6 +12,7 @@ Stand: 22. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI blockiert).
 | `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #75. Enthält dieselben Befunde |
 | `feature/lyra-width` | 5.2 und 5.3 | PR #76: Reparaturen B1 bis B10, Seitenbreite, SCORM-Player, Admin-Menü, Handy und Dunkelmodus |
 | `feature/lyra-width-500` | 5.0 | PR #77: dasselbe für Moodle 5.0 |
+| `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
 Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` und `v1.0.0-beta.9.4+moodle50` sind **nicht** angelegt.
 
@@ -31,7 +32,7 @@ GitHub beendet seit 18. Dezember 2026, 14:22 UTC, jeden Lauf von `ci.yml` sofort
 - Ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19. Dezember 2026 genauso ab. Die Ursache liegt also bei der Organisation.
 - Beobachtung, kein Beleg: Die Abrechnung der Organisation weist für Dezember rund 53.000 Actions-Minuten und erstmals Nettokosten aus. Ein erreichtes Budget würde das Verhalten erklären. Die Budget-Einstellungen kann nur ein Admin der Organisation sehen.
 
-Auf diesem Rechner (Windows) gibt es weder Moodle noch Datenbank oder Docker. PHPUnit, Behat und die QA-Skripte laufen nur in der Cloud-Umgebung „Lyra“ (siehe Testumgebung) oder in der CI. Lokal laufen nur `php -l`, `scripts/cleanroom-audit.sh` und `scripts/check-versions.sh`; alle drei sind am 22. Dezember 2026 bestanden.
+Ersatz, solange die CI steht: eine lokale Testsite auf dem Windows-Rechner (siehe Testumgebung). Dort lief am 22. Dezember 2026 PHPUnit für alle vier Komponenten auf dem Stand `b8ed745` von `feature/lyra-width` (Moodle 5.3.2+, PHP 8.4, PostgreSQL 17): `theme_lyra` 58 Tests, `local_lyra` 46, `block_lyra` 1, `tiny_lyra` 1, alle bestanden, mit `--fail-on-warning`. Das ersetzt die CI nicht: Behat, die Code-Prüfungen (phpcs, phpdoc, mustache, grunt) und die QA-Skripte liefen lokal nicht, der Zweig für Moodle 5.0 wurde lokal gar nicht getestet, und die CI nutzt PHP 8.3. `php -l`, `scripts/cleanroom-audit.sh` und `scripts/check-versions.sh` sind am selben Tag bestanden.
 
 ## Nächste Schritte der Entwicklung
 
@@ -49,6 +50,30 @@ Auf diesem Rechner (Windows) gibt es weder Moodle noch Datenbank oder Docker. PH
 - S1 KI-Anbieter testen, S2 Logo, Farben und Beispielzahlen, S4 alte Zweige löschen, S7 Moodle-Kern der Live-Site aktualisieren, M11 Freigabe für 1.0.0 (siehe `RELEASE-PLAN-1.0.de.md`).
 
 ## Testumgebung
+
+**Lokal (Windows-Rechner):** `C:\Projekti\Learnteq\_lyra-testsite`, außerhalb des Repositorys. Moodle 5.3 unter `m53`, PostgreSQL 17 ohne Installation unter `pg` (Port 5434, Daten in `pgdata`), eigene `php.ini` mit der Erweiterung `pgsql`. Die Plugins werden als Kopie eines Commits eingespielt, nicht verlinkt, damit genau dieser Stand getestet wird:
+
+```bash
+git archive feature/lyra-width:theme/lyra | tar -x -C /c/Projekti/Learnteq/_lyra-testsite/m53/public/theme/lyra
+```
+
+Ebenso `local/lyra` nach `public/local/lyra`, `blocks/lyra` nach `public/blocks/lyra` und `tiny/lyra` nach `public/lib/editor/tiny/plugins/lyra`. Datenbank starten, PHPUnit einrichten und eine Komponente testen (Git Bash; `PHPRC` gibt die `php.ini` auch an die Unterprozesse von Moodle weiter):
+
+```bash
+/c/Projekti/Learnteq/_lyra-testsite/pg/bin/pg_ctl.exe -D /c/Projekti/Learnteq/_lyra-testsite/pgdata -o "-p 5434" start
+```
+
+```bash
+cd /c/Projekti/Learnteq/_lyra-testsite/m53 && PHPRC='C:\Projekti\Learnteq\_lyra-testsite' php public/admin/tool/phpunit/cli/init.php
+```
+
+```bash
+cd /c/Projekti/Learnteq/_lyra-testsite/m53 && PHPRC='C:\Projekti\Learnteq\_lyra-testsite' php vendor/bin/phpunit --testsuite theme_lyra_testsuite --fail-on-warning
+```
+
+Nach jedem neuen Einspielen der Plugins die Einrichtung (`init.php`) wiederholen. Behat ist dort nicht eingerichtet (kein Selenium, kein zweiter PHP-Server), eine Site mit Moodle 5.0 fehlt.
+
+**Cloud:**
 
 Die Cloud-Umgebung „Lyra“ hat ein Setup-Skript: PostgreSQL 17 in Docker (Port 5433), Moodle 5.3 unter `ref/moodle503` (Port 8053, Code aus `lyra`) und Moodle 5.0 unter `ref/moodle500` (Port 8050, Code aus `lyra-500`), dazu die QA-Testdaten aus `tests/qa/fixtures.php`. Nach einem Neustart der Sitzung das Skript erneut ausführen und die beiden PHP-Server starten:
 
