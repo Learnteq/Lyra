@@ -112,6 +112,12 @@ class behat_theme_lyra extends behat_base {
                 content: Math.round(content.width), frame: Math.round(frame.width), frameheight: Math.round(frame.height),
                 gapright: Math.round(layout.right - content.right), layouttop: Math.round(layout.top + window.scrollY),
                 below: Math.round(layout.bottom + window.scrollY - window.innerHeight),
+                // The navigation bar of the module (previous, next) is part of the player.
+                navheight: document.querySelector("#scorm_navpanel") ? Math.round(box("#scorm_navpanel").height) : 0,
+                navbelow: document.querySelector("#scorm_navpanel")
+                    ? Math.round(box("#scorm_navpanel").bottom - layout.bottom) : 0,
+                // Narrow windows: the button of the contents list has its own line above the module.
+                contenttop: Math.round(content.top - layout.top),
                 // Behat sites print the help footer in the page (Boost does that so tests can click its links);
                 // on a real site it is a popover and takes no room.
                 scroll: document.documentElement.scrollHeight - window.innerHeight
@@ -123,8 +129,10 @@ class behat_theme_lyra extends behat_base {
         $narrow = $m['frame'] < $m['content'] - 2 || $m['gapright'] > 2;
         // The frame takes the height that is left below the page header; how much that is depends on the window.
         $left = (int) explode('x', $m['window'])[1] - $m['layouttop'];
-        $low = $m['frameheight'] < max(350, $left - 20);
-        if ($narrow || $m['below'] > 0 || $m['scroll'] > 2 || $low) {
+        // The frame shares that height with the navigation bar of the module, which must not hang out of the player,
+        // and on narrow windows with the line of the contents button.
+        $low = $m['frameheight'] + $m['navheight'] + $m['contenttop'] < max(350, $left - 20);
+        if ($narrow || $m['below'] > 0 || $m['scroll'] > 2 || $low || $m['navbelow'] > 1) {
             throw new ExpectationException('SCORM player: ' . json_encode($m), $this->getSession());
         }
     }
