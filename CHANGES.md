@@ -31,6 +31,7 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - Page width: course pages, activities and "My courses" were limited to 830 px while the header is as wide as the setting "Content width" (1240 px by default). The content follows that setting now.
 - SCORM player: the module ran below the window on laptop screens (Moodle keeps the player at least 680 px high) and left an empty strip on the right. The module frame fills its column, the player ends with the window, and the page header on this page is compact, without the site footer.
 - SCORM player: Moodle's navigation bar of the module (previous, next) lay below the player and the window, so the page scrolled to reach it. The module frame leaves room for the bar now; on phones the player also allows for the line of the contents button.
+- Icons: SVG fallbacks for every icon of the theme's and the builder's icon maps, for sites without Font Awesome icons.
 - News ticker: text of messages with a link sat 4 pixels lower than text of messages without one. Both are on one line now.
 - Course cards (front page grid, catalogue, course list, dashboard): an uploaded course picture that is not 16:9, such as a square badge, was cut off at top and bottom. It is shown whole now; generated patterns still fill the card.
 - Phones: the course catalogue (with long category names) and the "lost password" page were wider than the screen; both fit now. Breadcrumbs wrap to a new line instead of being shortened to a few letters.
