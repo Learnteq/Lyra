@@ -103,13 +103,30 @@ Frische Datenbank mit den Plugins vom Tag `v1.0.0-beta.9.3`, Testinhalte aus dem
 - Keine Fehler. Die Zahl der Abfragen wächst nicht mit der Zahl der Kurse, die Antwortzeit schon. Keine Änderung am Code.
 - Nicht geprüft: gleichzeitige Nutzer, ein Server mit Webserver und OPcache, Moodle 5.0.
 
+## Prüfungen auf dem Stand f05cb8d (22. und 23. Dezember 2026, Moodle 5.3 lokal)
+
+Gegenüber `d03f2b4` enthält dieser Stand nur Änderungen an der Dokumentation.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `php -l`, Versionen, Clean-Room-Audit, Code-Checker (`moodle`, PHP-Dateien) | ohne Meldung |
+| PHPUnit (`--fail-on-warning`) | theme 59 Tests, builder 47, block 1, tiny 1: alle bestanden |
+| `security.js` | 49 Prüfungen, 0 Befunde |
+| `keyboard.js` | bestanden |
+| `e2e.js` | 33 Prüfungen, 0 fehlgeschlagen |
+| `axe.js` (axe 4.14.1, nicht die festgelegte 4.10.3) | 12 Hinweise `label-content-name-mismatch`, alle an Moodles Benutzermenü und den Filtern der Kursübersicht |
+| `budget.js` | 13 Prüfungen, 4 über Budget: die Antwortzeiten (p95 519 bis 790 ms, Budget 400 ms) auf dem Entwicklungsserver mit einem Prozess; CSS 247 KB, Schriften und externe Anfragen im Rahmen |
+| `load.js` (erstmals) | 200 Aufrufe je Seite, 8 gleichzeitig, 4 Gastseiten: 0 Fehler. 1,2 bis 2,7 Aufrufe je Sekunde, p95 5,6 bis 11,5 s; der Server bedient nur eine Anfrage zur Zeit, die Werte sagen nichts über eine echte Site und ein Vergleich mit Boost fehlt |
+
+Beim ersten Durchgang direkt nach dem Leeren der Caches brachen `security.js`, `keyboard.js`, `axe.js` und `e2e.js` mit Zeitüberschreitung ab; die Wiederholung mit warmem Cache lief wie oben. Behat lief nicht.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
 - **Live-Seite:** Die Seiten hinter der Anmeldung (SCORM-Start, Player, Kurs, Dashboard) wurden nur in der CI geprüft, nicht live. Die Live-Seite lief bei der Messung (18.12.2026) mit einem älteren Stand ohne die Breite und den Player.
 - **Echte Geräte:** Die Handy-Prüfungen laufen in einem Rahmen mit 375 px Breite, nicht auf einem Telefon. Ob die festen Drawer-Schalter auf einem echten Handy etwas verdecken, ist nicht gemessen (die CI-Fenster sind nie schmaler als 500 px).
 - **Eigenes Lernmodul:** Der Player wurde nur mit dem Beispielpaket von Moodle getestet. Ein Modul mit fester Höhe scrollt auf kleinen Fenstern im Rahmen.
-- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen. Die Läufe auf der lokalen Testsite (siehe oben) galten einem früheren Stand; `load.js` lief nie.
+- **Performance und Sicherheit:** die Skripte aus `tests/qa` liefen nur auf dem lokalen Entwicklungsserver (siehe oben), nicht auf einem Server mit Webserver und OPcache.
 - **Screenreader und Safari:** nicht geprüft.
 - **Platzhalter im Suchfeld der Startseite:** auf dem Handy (375 px) fehlen 3 px; der Text ist Inhalt des Builders. Nicht behoben (geringfügig).
 - **Nebenwirkungen ohne eigenen Test:** Die Bilder der Kursliste sind rund 10 % niedriger (16:9 statt 16:10); die Brotkrumen belegen auf Handys zwei bis drei Zeilen.
