@@ -123,6 +123,21 @@ Die in der ersten Durchsicht ausgelassenen Teile (Gamification, Aktivität, Date
 
 **Auf dieser Linie (`fix/security-review-500`) ist nichts davon gelaufen**, nur Syntax und Code-Stil wurden geprüft. Nachtest (nur Moodle 5.3): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
 
+## Prüfungen nach Übernahme der Sicherheitsfixes (23. und 24. Dezember 2026, Moodle 5.3 lokal)
+
+Diese Läufe gelten für die 5.3-Linie. **Auf der 5.0-Linie lief kein PHPUnit und kein Browsertest.**
+
+QA-Skripte auf `fix/security-review` (`fb87808`, gleicher Fix-Code, ohne die SCORM-Korrektur B13):
+
+| Skript | Ergebnis |
+|---|---|
+| security.js | 49 Prüfungen, 0 Befunde (der erste Lauf brach bei kaltem Cache an einer Zeitüberschreitung ab) |
+| e2e.js | 33 Prüfungen, 0 fehlgeschlagen |
+| axe.js | 12 Meldungen label-content-name-mismatch an Kern-Elementen, wie zuvor |
+| keyboard.js | alle Bedienprüfungen bestanden; eine Meldung "Fokus außerhalb des sichtbaren Bereichs" auf der Startseite ist ein Messfehler: das Skript misst nach 350 ms, das weiche Scrollen ist nach 1 s fertig und der Link sichtbar |
+
+Nicht gelaufen: Behat, load.js, budget.js.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
