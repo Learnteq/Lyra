@@ -49,6 +49,9 @@ $back->set_anchor($section['style']['anchor'] ?: $uid);
 if (($page->requirelogin || $section['settings']['requirelogin'] || !empty($CFG->forcelogin))) {
     require_login(null, false);
 }
+if (forms::login_missing($section)) {
+    redirect(get_login_url());
+}
 
 $SESSION->lyra_form = $SESSION->lyra_form ?? [];
 $input = optional_param_array('f', [], PARAM_RAW);

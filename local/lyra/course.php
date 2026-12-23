@@ -73,25 +73,7 @@ foreach ($element->get_course_contacts() as $contact) {
     ];
 }
 
-// Outline: section names and the number of visible activities (no content).
-$outline = [];
-$modinfo = get_fast_modinfo($course, -1);
-foreach ($modinfo->get_section_info_all() as $section) {
-    if (!$section->visible || $section->is_delegated()) {
-        continue;
-    }
-    $count = 0;
-    foreach ($modinfo->sections[$section->section] ?? [] as $cmid) {
-        $cm = $modinfo->get_cm($cmid);
-        if ($cm->visible && !$cm->deletioninprogress && $cm->modname !== 'subsection') {
-            $count++;
-        }
-    }
-    if ($count === 0) {
-        continue;
-    }
-    $outline[] = ['name' => get_section_name($course, $section), 'count' => $count];
-}
+$outline = \local_lyra\local\courseinfo::outline($course);
 
 $facts = [];
 if ($course->startdate) {

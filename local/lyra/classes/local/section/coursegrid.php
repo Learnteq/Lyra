@@ -43,12 +43,15 @@ class coursegrid extends base {
     }
 
     /**
-     * Course visibility depends on the capability to see hidden courses.
+     * Which hidden courses somebody sees depends on their roles in single courses and categories, so every
+     * logged in user has an own entry. Visitors and guests share one.
      *
      * @return array
      */
     public function get_cache_key_parts(): array {
-        return [has_capability('moodle/course:viewhiddencourses', \context_system::instance()) ? 'h' : 'v'];
+        global $USER;
+        $userid = isloggedin() && !isguestuser() ? (int) $USER->id : 0;
+        return [$userid, has_capability('moodle/course:viewhiddencourses', \context_system::instance()) ? 'h' : 'v'];
     }
 
     /**
