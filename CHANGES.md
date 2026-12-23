@@ -10,6 +10,7 @@ Access rules found by a security review. Interface change: the settings of a pub
 - Forms: hidden pages and sections outside their visibility rules take no submissions; the guest account does not count as logged in.
 - Page settings: changing those of a published page (visibility, login requirement, address) needs `local/lyra:publish`.
 - Course info page: sections and activities that restrictions hide entirely are left out of the outline.
+- Catalogue and course pages: course fields that are visible to teachers only or to nobody are not shown, also when they are selected.
 - Events: in courses with separate groups, people without access to all groups invite and see only members of their own groups.
 
 ## 1.0.0-beta.9.4 (2026-12-20)

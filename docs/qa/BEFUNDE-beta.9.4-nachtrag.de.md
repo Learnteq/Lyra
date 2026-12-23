@@ -134,10 +134,11 @@ Durchsicht der Einstiegspunkte von `local_lyra`, `theme_lyra` und `block_lyra` a
 | S6 | niedrig | Mit dem Recht zum Gestalten ließen sich Sichtbarkeit und Anmeldepflicht veröffentlichter Seiten ändern | braucht `local/lyra:publish` |
 | S7 | niedrig | Die öffentliche Kursinfo nannte Abschnitte und Aktivitäten, die Voraussetzungen ganz ausblenden | werden ausgelassen |
 | S8 | niedrig | Events: ohne Zugriff auf alle Gruppen waren alle Teilnehmenden wählbar und sichtbar | nur die eigenen Gruppen |
+| S9 | niedrig | Katalog und Kursinfo zeigten ausgewählte Kursfelder auch dann öffentlich, wenn sie nur für Lehrende oder niemanden sichtbar sind | nur für alle sichtbare Felder |
 
 Nachtest (Moodle 5.3 lokal): Builder-Suite 56 Tests bestanden, Code-Checker ohne Meldung; Kursinfo- und Eventseite im Browser ohne Fehler. Ein bestehender Test (`renderer_test`) ändert Seiteneinstellungen jetzt als Admin.
 
-Nicht geprüft: das Absenden eines Formulars im Browser, Moodle 5.0, die CI, Behat. Nicht durchgesehen: Gamification, Aktivitäts-Ereignisse, Datenschutz-Provider im Detail, JavaScript des Editors und der Tiny-Erweiterung. Offene Hinweise ohne Änderung: die Editor-Vorschau zeigt eigenes HTML ohne Rechteprüfung nur der Person selbst; Katalogkarten zeigen die von der Administration gewählten Kursfelder ohne Prüfung ihrer Sichtbarkeit.
+Nicht geprüft: das Absenden eines Formulars im Browser, Moodle 5.0, die CI, Behat. Nicht durchgesehen: Gamification, Aktivitäts-Ereignisse, Datenschutz-Provider im Detail, JavaScript des Editors und der Tiny-Erweiterung. Offener Hinweis ohne Änderung: die Editor-Vorschau zeigt eigenes HTML ohne Rechteprüfung nur der Person selbst.
 
 ## Nicht getestet
 
