@@ -34,4 +34,14 @@ final class scss_test extends \advanced_testcase {
         $this->assertStringContainsString('.coursebox:not(.collapsed)', $css);
         $this->assertStringContainsString('max-width:var(--lyra-container', $css, 'Pages are as wide as the header');
     }
+
+    /**
+     * On narrow screens the module of a SCORM package is only lower when the button of the contents list is
+     * shown above it. Without a contents list an empty strip stayed below the module.
+     */
+    public function test_scorm_player_without_contents_list_fills_its_height(): void {
+        $this->resetAfterTest();
+        $css = \theme_config::load('lyra')->get_css_content();
+        $this->assertMatchesRegularExpression('/#scorm_toc_toggle:not\(\.disabled\)\s*\+\s*#scorm_content/', $css);
+    }
 }

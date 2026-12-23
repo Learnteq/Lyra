@@ -30,6 +30,7 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - SCORM start page: since the change to the content width the page showed only the error "Cannot call moodle_page::add_body_class after output has been started". The class is passed to the body attributes now; the tests open the page.
 - Page width: course pages, activities and "My courses" were limited to 830 px while the header is as wide as the setting "Content width" (1240 px by default). The content follows that setting now.
 - SCORM player: the module ran below the window on laptop screens (Moodle keeps the player at least 680 px high) and left an empty strip on the right. The module frame fills its column, the player ends with the window, and the page header on this page is compact, without the site footer.
+- SCORM player on phones: without a contents list the module fills the player again instead of leaving an empty strip below.
 - SCORM player: Moodle's navigation bar of the module (previous, next) lay below the player and the window, so the page scrolled to reach it. The module frame leaves room for the bar now; on phones the player also allows for the line of the contents button.
 - Icons: SVG fallbacks for every icon of the theme's and the builder's icon maps, for sites without Font Awesome icons.
 - News ticker: text of messages with a link sat 4 pixels lower than text of messages without one. Both are on one line now.
