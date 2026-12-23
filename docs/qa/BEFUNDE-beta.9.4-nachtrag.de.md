@@ -126,23 +126,6 @@ Beim ersten Durchgang direkt nach dem Leeren der Caches brachen `security.js`, `
 - **Reparatur:** Die Höhe wird nur gekürzt, wenn der Knopf angezeigt wird.
 - **Nachweis:** `scss_test` schlug vorher fehl und besteht jetzt (Prüfung des erzeugten CSS). Bei 420x844 auf Moodle 5.3 lokal gemessen. Kein Behat-Szenario für diesen Fall, Moodle 5.0 nicht geprüft.
 
-## Zweite Durchsicht: Daten und Bewertungen (23. Dezember 2026, Zweig `fix/security-review`)
-
-Die in der ersten Durchsicht ausgelassenen Teile (Gamification, Aktivität, Datenschutz-Provider, Datenbank-Update, Theme-Renderer, JavaScript in Teilen). Keine kritischen oder hohen Befunde. Je Befund ein Test in `local/lyra/tests/personal_data_test.php`; alle acht schlugen vorher fehl.
-
-| Nr. | Schwere | Befund | Reparatur |
-|---|---|---|---|
-| S10 | mittel | Jede angemeldete Person konnte über eine Nutzereinstellung den Namen beliebiger, auch verborgener Kurse abfragen | Einstellung ist von außen nicht mehr schreibbar; gefeiert werden nur abgeschlossene Kurse |
-| S11 | mittel | Die Fortschrittsseite zeigte Kurssummen, obwohl der Kurs die Bewertungen nicht anzeigt oder die Summe verborgene Bewertungen enthält | dann keine Summe |
-| S12 | niedrig | Beim Löschen eines Kalendereintrags blieben Event und Rückmeldungen zurück und fehlten im Datenexport | Beobachter entfernt sie, Export hängt nicht am Kalendereintrag |
-| S13 | niedrig | Versendete Einladungen und zuletzt geänderte Seiten, Begrüßungen und Events fehlten im Datenexport | werden exportiert |
-| S14 | niedrig | Kalender und KI-Subsystem fehlten in den Datenschutz-Metadaten | ergänzt (Deutsch und Englisch) |
-| S15 | niedrig | Aktive Tage wurden auch bei Handlungen anderer gezählt (Lehrende, Cron, "Anmelden als") | nur eigene Handlungen |
-| S16 | niedrig | Die Fortschrittsseite listete für Teilnehmende verborgene Kurse | ausgelassen |
-| S17 | niedrig | Der SVG-Filter des Medien-Uploads ließ Skripte mit Namensraum-Präfix oder als Zeichenreferenz durch (Hochladen braucht das Gestaltungsrecht) | beides wird abgelehnt; Test in `access_rules_test.php`, vorher rot |
-
-Nachtest (Moodle 5.3 lokal): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
-
 ## Sicherheitsprüfung des Codes (23. Dezember 2026, Zweig `fix/security-review`)
 
 Durchsicht der Einstiegspunkte von `local_lyra`, `theme_lyra` und `block_lyra` am Code, ohne Angriffe auf eine Site. Keine kritischen oder hohen Befunde. Alle Befunde bestanden schon vor den offenen Pull Requests. Je Befund ein Test in `local/lyra/tests/access_rules_test.php` (neun Tests), alle neun schlugen vorher fehl; die zwei Cache-Tests wurden nach einer Korrektur am Test (Gastkonto) erneut gegen den alten Code geprüft.
