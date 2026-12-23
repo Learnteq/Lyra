@@ -59,8 +59,39 @@ final class progress {
         if ($grade->finalgrade === null || $grade->is_hidden()) {
             return null;
         }
+        $context = \context_course::instance($courseid);
+        if (!has_capability('moodle/grade:viewall', $context) && !self::total_may_be_shown($courseid, $userid)) {
+            return null;
+        }
         $range = (float) $item->grademax - (float) $item->grademin;
         return $range > 0 ? (int) round(100 * ((float) $grade->finalgrade - (float) $item->grademin) / $range) : null;
+    }
+
+    /**
+     * Whether a student may see the course total: the course shows its gradebook and nothing in it is hidden
+     * from the student, because the total would give hidden grades away.
+     *
+     * @param int $courseid Course.
+     * @param int $userid User.
+     * @return bool
+     */
+    private static function total_may_be_shown(int $courseid, int $userid): bool {
+        global $DB;
+        if (!get_course($courseid)->showgrades) {
+            return false;
+        }
+        if (has_capability('moodle/grade:viewhidden', \context_course::instance($courseid))) {
+            return true;
+        }
+        $now = time();
+        return !$DB->record_exists_sql(
+            'SELECT 1
+               FROM {grade_items} i
+          LEFT JOIN {grade_grades} g ON g.itemid = i.id AND g.userid = :userid
+              WHERE i.courseid = :courseid
+                    AND (i.hidden = 1 OR i.hidden > :now1 OR g.hidden = 1 OR g.hidden > :now2)',
+            ['userid' => $userid, 'courseid' => $courseid, 'now1' => $now, 'now2' => $now]
+        );
     }
 
     /**
@@ -83,6 +114,9 @@ final class progress {
         $out = [];
         foreach ($courses as $course) {
             $context = \context_course::instance($course->id);
+            if (!$course->visible && !has_capability('moodle/course:viewhiddencourses', $context, $userid)) {
+                continue;
+            }
             $percent = \core_completion\progress::get_course_progress_percentage($course, $userid);
             $image = \core_course\external\course_summary_exporter::get_course_image($course);
             $grade = config::get('progressgrades', 1) ? self::course_grade((int) $course->id, $userid) : null;
