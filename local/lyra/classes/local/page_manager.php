@@ -111,6 +111,10 @@ final class page_manager {
     public static function update(int $pageid, stdClass $data): void {
         global $DB, $USER;
         $page = self::get($pageid);
+        // The settings of a published page take effect at once, so they need the right to publish.
+        if ($page->publishedrevid) {
+            require_capability('local/lyra:publish', \context_system::instance());
+        }
         if (isset($data->slug)) {
             $slug = self::clean_slug($data->slug);
             if (!self::slug_available($slug, $pageid)) {
@@ -219,7 +223,9 @@ final class page_manager {
         $document = document::normalise($document, $dropped);
         $now = time();
         $draft = $DB->get_record('local_lyra_revision', ['pageid' => $pageid, 'status' => self::DRAFT]);
-        $document = self::enforce_capabilities($pageid, $document, $draft ? $draft->document : null, $dropped);
+        // Without a draft the published page is what restricted sections are compared with: they stay.
+        $previous = $draft ?: self::get_published_revision($pageid);
+        $document = self::enforce_capabilities($pageid, $document, $previous ? $previous->document : null, $dropped);
         if ($draft) {
             $draft->document = document::encode($document);
             $draft->note = \core_text::substr($note, 0, 255) ?: $draft->note;
@@ -248,7 +254,7 @@ final class page_manager {
      *
      * @param int $pageid Page.
      * @param array $document Normalised new document.
-     * @param string|null $previous Previous draft (JSON).
+     * @param string|null $previous Previous draft or published document (JSON).
      * @param array $dropped Receives dropped types.
      * @return array Document.
      */

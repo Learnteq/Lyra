@@ -48,8 +48,9 @@ class invite_form extends \moodleform {
         } else {
             $context = \context_course::instance($event->courseid);
             $options = [];
-            foreach (get_enrolled_users($context, '', 0, 'u.*', 'u.lastname, u.firstname', 0, 1000, true) as $user) {
-                $options[$user->id] = fullname($user);
+            $users = get_enrolled_users($context, '', 0, 'u.*', 'u.lastname, u.firstname', 0, 1000, true);
+            foreach (\local_lyra\engagement\events::in_my_groups((int) $event->courseid, array_keys($users)) as $userid) {
+                $options[$userid] = fullname($users[$userid]);
             }
             $mform->addElement(
                 'autocomplete',
