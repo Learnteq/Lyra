@@ -100,12 +100,11 @@ Durchsicht der Einstiegspunkte von `local_lyra`, `theme_lyra` und `block_lyra` a
 | S6 | niedrig | Mit dem Recht zum Gestalten ließen sich Sichtbarkeit und Anmeldepflicht veröffentlichter Seiten ändern | braucht `local/lyra:publish` |
 | S7 | niedrig | Die öffentliche Kursinfo nannte Abschnitte und Aktivitäten, die Voraussetzungen ganz ausblenden | werden ausgelassen |
 | S8 | niedrig | Events: ohne Zugriff auf alle Gruppen waren alle Teilnehmenden wählbar und sichtbar | nur die eigenen Gruppen |
+| S9 | niedrig | Katalog und Kursinfo zeigten ausgewählte Kursfelder auch dann öffentlich, wenn sie nur für Lehrende oder niemanden sichtbar sind | nur für alle sichtbare Felder |
 
-Nachtest (Moodle 5.3 lokal): Builder-Suite 56 Tests bestanden, Code-Checker ohne Meldung; Kursinfo- und Eventseite im Browser ohne Fehler. Ein bestehender Test (`renderer_test`) ändert Seiteneinstellungen jetzt als Admin.
+**Auf dieser Linie (`fix/security-review-500`) ist nichts davon gelaufen**, nur Syntax und Code-Stil wurden geprüft. Nachtest (nur Moodle 5.3): Builder-Suite 56 Tests bestanden, Code-Checker ohne Meldung; Kursinfo- und Eventseite im Browser ohne Fehler. Ein bestehender Test (`renderer_test`) ändert Seiteneinstellungen jetzt als Admin.
 
-**Auf dieser Linie (`fix/security-review-500`) ist nichts davon gelaufen**: Der Nachtest oben gilt für Moodle 5.3; für 5.0 wurden nur Syntax und Code-Stil geprüft.
-
-Nicht geprüft: das Absenden eines Formulars im Browser, Moodle 5.0, die CI, Behat. Nicht durchgesehen: Gamification, Aktivitäts-Ereignisse, Datenschutz-Provider im Detail, JavaScript des Editors und der Tiny-Erweiterung. Offene Hinweise ohne Änderung: die Editor-Vorschau zeigt eigenes HTML ohne Rechteprüfung nur der Person selbst; Katalogkarten zeigen die von der Administration gewählten Kursfelder ohne Prüfung ihrer Sichtbarkeit.
+Nicht geprüft: das Absenden eines Formulars im Browser, Moodle 5.0, die CI, Behat. Nicht durchgesehen: Gamification, Aktivitäts-Ereignisse, Datenschutz-Provider im Detail, JavaScript des Editors und der Tiny-Erweiterung. Offener Hinweis ohne Änderung: die Editor-Vorschau zeigt eigenes HTML ohne Rechteprüfung nur der Person selbst.
 
 ## Zweite Durchsicht: Daten und Bewertungen (23. Dezember 2026, Zweig `fix/security-review`)
 
@@ -121,7 +120,7 @@ Die in der ersten Durchsicht ausgelassenen Teile (Gamification, Aktivität, Date
 | S15 | niedrig | Aktive Tage wurden auch bei Handlungen anderer gezählt (Lehrende, Cron, "Anmelden als") | nur eigene Handlungen |
 | S16 | niedrig | Die Fortschrittsseite listete für Teilnehmende verborgene Kurse | ausgelassen |
 
-Nachtest (Moodle 5.3 lokal): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
+**Auf dieser Linie (`fix/security-review-500`) ist nichts davon gelaufen**, nur Syntax und Code-Stil wurden geprüft. Nachtest (nur Moodle 5.3): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
 
 ## Nicht getestet
 
