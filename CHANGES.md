@@ -15,6 +15,7 @@ Access rules found by a security review. Interface change: the settings of a pub
 - Celebration after a course: only for completed courses; the preference behind it can no longer be set from outside.
 - Active days only count what a person does themselves (not teachers, cron or "log in as").
 - Privacy: export includes sent invitations and changed pages, welcomes and events; calendar and AI subsystem are named. Events whose calendar entry is deleted are removed.
+- Media upload: SVG files with scripts behind a namespace prefix or written as character references are refused.
 - Events: in courses with separate groups, people without access to all groups invite and see only members of their own groups.
 
 ## 1.0.0-beta.9.4 (2026-12-20)

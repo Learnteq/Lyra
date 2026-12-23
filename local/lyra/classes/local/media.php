@@ -56,7 +56,9 @@ final class media {
         }
         if ($mime === 'image/svg+xml') {
             // SVG may contain scripts: only plain drawings are accepted.
-            if (preg_match('/<script|on[a-z]+\s*=|javascript:|<foreignObject|<iframe|<!ENTITY/i', $data)) {
+            // Elements may carry a namespace prefix, and attribute values may be written as character references.
+            $pattern = '/<([\w.-]+:)?(script|foreignObject|iframe)|on[a-z]+\s*=|javascript:|<!ENTITY/i';
+            if (preg_match($pattern, $data) || preg_match($pattern, html_entity_decode($data, ENT_QUOTES | ENT_XML1, 'UTF-8'))) {
                 throw new \moodle_exception('mediainvalid', 'local_lyra');
             }
         }
