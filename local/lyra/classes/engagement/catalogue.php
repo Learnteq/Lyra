@@ -58,7 +58,12 @@ final class catalogue {
         }
         $out = [];
         foreach (\core_course\customfield\course_handler::create()->get_fields() as $field) {
-            if (in_array($field->get('shortname'), $wanted, true)) {
+            // The catalogue is public: fields for teachers or for nobody stay out, also when they are chosen.
+            $visibility = $field->get_configdata_property('visibility') ?? \core_course\customfield\course_handler::VISIBLETOALL;
+            if (
+                in_array($field->get('shortname'), $wanted, true)
+                && $visibility == \core_course\customfield\course_handler::VISIBLETOALL
+            ) {
                 $out[$field->get('shortname')] = $field;
             }
         }
