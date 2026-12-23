@@ -86,6 +86,27 @@ Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map`
 - **Reparatur:** Die Höhe wird nur gekürzt, wenn der Knopf angezeigt wird.
 - **Nachweis:** `scss_test` schlug vorher fehl und besteht jetzt (Prüfung des erzeugten CSS). Bei 420x844 auf Moodle 5.3 lokal gemessen. Kein Behat-Szenario für diesen Fall, Moodle 5.0 nicht geprüft.
 
+## Sicherheitsprüfung des Codes (23. Dezember 2026, Zweig `fix/security-review`)
+
+Durchsicht der Einstiegspunkte von `local_lyra`, `theme_lyra` und `block_lyra` am Code, ohne Angriffe auf eine Site. Keine kritischen oder hohen Befunde. Alle Befunde bestanden schon vor den offenen Pull Requests. Je Befund ein Test in `local/lyra/tests/access_rules_test.php` (neun Tests), alle neun schlugen vorher fehl; die zwei Cache-Tests wurden nach einer Korrektur am Test (Gastkonto) erneut gegen den alten Code geprüft.
+
+| Nr. | Schwere | Befund | Reparatur |
+|---|---|---|---|
+| S1 | mittel | Medienbibliothek behielt die Endung des Uploads: ein Bild namens `x.html` wurde als Webseite ausgeliefert und konnte Skript ausführen (Recht `local/lyra:design`) | Endung folgt dem erkannten Dateityp |
+| S2 | mittel | Kursraster und Kursbereiche: was Lehrende oder Bereichsverwaltung sahen (verborgene Kurse), lieferte der Cache auch an Gäste | ein Cache-Eintrag je angemeldetem Nutzer |
+| S3 | mittel | Ein Entwurf aus der veröffentlichten Seite verlor HTML-Abschnitte, wenn die Person sie nicht bearbeiten darf; Veröffentlichen entfernte sie von der Seite | Vergleich mit der veröffentlichten Fassung |
+| S4 | niedrig | Formulare nahmen Einsendungen für verborgene Seiten und abgelaufene Abschnitte an | Sichtbarkeit wird beim Empfang geprüft |
+| S5 | niedrig | Das Gastkonto galt bei "Anmeldung erforderlich" als angemeldet | Gast wird zur Anmeldung geschickt |
+| S6 | niedrig | Mit dem Recht zum Gestalten ließen sich Sichtbarkeit und Anmeldepflicht veröffentlichter Seiten ändern | braucht `local/lyra:publish` |
+| S7 | niedrig | Die öffentliche Kursinfo nannte Abschnitte und Aktivitäten, die Voraussetzungen ganz ausblenden | werden ausgelassen |
+| S8 | niedrig | Events: ohne Zugriff auf alle Gruppen waren alle Teilnehmenden wählbar und sichtbar | nur die eigenen Gruppen |
+
+Nachtest (Moodle 5.3 lokal): Builder-Suite 56 Tests bestanden, Code-Checker ohne Meldung; Kursinfo- und Eventseite im Browser ohne Fehler. Ein bestehender Test (`renderer_test`) ändert Seiteneinstellungen jetzt als Admin.
+
+**Auf dieser Linie (`fix/security-review-500`) ist nichts davon gelaufen**: Der Nachtest oben gilt für Moodle 5.3; für 5.0 wurden nur Syntax und Code-Stil geprüft.
+
+Nicht geprüft: das Absenden eines Formulars im Browser, Moodle 5.0, die CI, Behat. Nicht durchgesehen: Gamification, Aktivitäts-Ereignisse, Datenschutz-Provider im Detail, JavaScript des Editors und der Tiny-Erweiterung. Offene Hinweise ohne Änderung: die Editor-Vorschau zeigt eigenes HTML ohne Rechteprüfung nur der Person selbst; Katalogkarten zeigen die von der Administration gewählten Kursfelder ohne Prüfung ihrer Sichtbarkeit.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).

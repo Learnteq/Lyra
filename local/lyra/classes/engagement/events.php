@@ -236,6 +236,34 @@ final class events {
     }
 
     /**
+     * Keep the people the current user may see in a course with separate groups.
+     *
+     * @param int $courseid Course, or the site course.
+     * @param int[] $userids Users.
+     * @return int[] The users of the own groups, or all without separate groups or with access to all groups.
+     */
+    public static function in_my_groups(int $courseid, array $userids): array {
+        global $CFG, $USER;
+        require_once($CFG->libdir . '/grouplib.php');
+        $userids = array_values(array_map('intval', $userids));
+        if ($courseid === (int) SITEID) {
+            return $userids;
+        }
+        $course = get_course($courseid);
+        $context = \context_course::instance($courseid);
+        if (groups_get_course_groupmode($course) != SEPARATEGROUPS || has_capability('moodle/site:accessallgroups', $context)) {
+            return $userids;
+        }
+        $mine = [(int) $USER->id => true];
+        foreach (groups_get_all_groups($courseid, $USER->id) as $group) {
+            foreach (groups_get_members($group->id, 'u.id') as $member) {
+                $mine[(int) $member->id] = true;
+            }
+        }
+        return array_values(array_filter($userids, static fn($userid) => isset($mine[$userid])));
+    }
+
+    /**
      * Invite users and send them a Moodle notification.
      *
      * @param stdClass $event Event.
