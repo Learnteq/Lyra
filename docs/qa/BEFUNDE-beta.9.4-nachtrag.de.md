@@ -119,6 +119,7 @@ Die in der ersten Durchsicht ausgelassenen Teile (Gamification, Aktivität, Date
 | S14 | niedrig | Kalender und KI-Subsystem fehlten in den Datenschutz-Metadaten | ergänzt (Deutsch und Englisch) |
 | S15 | niedrig | Aktive Tage wurden auch bei Handlungen anderer gezählt (Lehrende, Cron, "Anmelden als") | nur eigene Handlungen |
 | S16 | niedrig | Die Fortschrittsseite listete für Teilnehmende verborgene Kurse | ausgelassen |
+| S17 | niedrig | Der SVG-Filter des Medien-Uploads ließ Skripte mit Namensraum-Präfix oder als Zeichenreferenz durch (Hochladen braucht das Gestaltungsrecht) | beides wird abgelehnt; Test in `access_rules_test.php`, vorher rot |
 
 **Auf dieser Linie (`fix/security-review-500`) ist nichts davon gelaufen**, nur Syntax und Code-Stil wurden geprüft. Nachtest (nur Moodle 5.3): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
 
