@@ -28,7 +28,7 @@ Neu am 22. Dezember 2026: Befund B11 (Navigationsleiste des SCORM-Moduls unter d
 
 **B12 (22. Dezember 2026):** Die Reparatur der fehlenden SVG-Symbole ist in die Zweige beider Pull Requests übernommen. Auf Moodle 5.3 lokal mit PHPUnit geprüft, auf 5.0 nur per Dateiabgleich. Die Zweige `wip/lyra-icon-svg` und `wip/lyra-icon-svg-500` werden nicht mehr gebraucht. Außerdem lokal geprüft: Code-Checker ohne Meldung, Farbmodus-Schalter, Darstellung von rechts nach links, CSS- und JavaScript-Budget (Einzelheiten im QA-Nachtrag).
 
-**Sicherheitsprüfung (23. Dezember 2026):** Fünf Befunde mittlerer und zwölf niedriger Schwere (S1 bis S17) sind auf `fix/security-review` (5.3, Builder-Suite 65 Tests bestanden) und `fix/security-review-500` (5.0, nur Syntax und Code-Stil geprüft) repariert. Für diese Zweige gibt es noch keinen Pull Request; `fix/security-review` baut auf `feature/lyra-width` auf, also erst #76 bzw. #77 mergen. Die mittleren Befunde bestehen auch im veröffentlichten Stand und sollten ins nächste Release.
+**Sicherheitsprüfung (23. Dezember 2026):** Fünf Befunde mittlerer und zwölf niedriger Schwere (S1 bis S17) sind repariert und seit dem 23. Dezember 2026 in #76 (5.3) und #77 (5.0; dort liefen keine PHPUnit-Tests) enthalten. Die mittleren Befunde bestehen im veröffentlichten Stand und sollten ins nächste Release.
 
 **Noch offen (mittel):** Der Editor kann einen neueren Entwurf still überschreiben und verliert Eingaben, die während des Speicherns gemacht werden. Die Reparatur liegt auf `wip/editor-save`, wirkt aber erst, wenn `amd/build` mit `grunt` neu gebaut ist; dafür fehlen die Moodle-Node-Module auf dem Rechner.
 
