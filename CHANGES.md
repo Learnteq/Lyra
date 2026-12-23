@@ -11,6 +11,10 @@ Access rules found by a security review. Interface change: the settings of a pub
 - Page settings: changing those of a published page (visibility, login requirement, address) needs `local/lyra:publish`.
 - Course info page: sections and activities that restrictions hide entirely are left out of the outline.
 - Catalogue and course pages: course fields that are visible to teachers only or to nobody are not shown, also when they are selected.
+- Progress page: hidden courses are left out for students; no course total when the course does not show its gradebook or something in it is hidden from the student.
+- Celebration after a course: only for completed courses; the preference behind it can no longer be set from outside.
+- Active days only count what a person does themselves (not teachers, cron or "log in as").
+- Privacy: export includes sent invitations and changed pages, welcomes and events; calendar and AI subsystem are named. Events whose calendar entry is deleted are removed.
 - Events: in courses with separate groups, people without access to all groups invite and see only members of their own groups.
 
 ## 1.0.0-beta.9.4+moodle50 (2026-12-20)
