@@ -81,6 +81,29 @@ final class access_rules_test extends \advanced_testcase {
     }
 
     /**
+     * Scripts in SVG files are refused also with a namespace prefix or written as character references.
+     */
+    public function test_media_refuses_disguised_svg_scripts(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $svg = 'xmlns="http://www.w3.org/2000/svg"';
+        $bad = [
+            "<svg $svg xmlns:x=\"http://www.w3.org/2000/svg\"><x:script>alert(1)</x:script></svg>",
+            "<svg $svg><a href=\"java&#115;cript:alert(1)\"><rect width=\"9\" height=\"9\"/></a></svg>",
+        ];
+        foreach ($bad as $content) {
+            try {
+                media::store('drawing.svg', base64_encode($content));
+                $this->fail('Accepted: ' . $content);
+            } catch (\moodle_exception $e) {
+                $this->assertSame('mediainvalid', $e->errorcode);
+            }
+        }
+        $plain = "<svg $svg><title>A &amp; B</title><rect width=\"9\" height=\"9\"/></svg>";
+        $this->assertSame('drawing.svg', media::store('drawing.svg', base64_encode($plain))['filename']);
+    }
+
+    /**
      * What a teacher of a hidden course sees is not served to guests from the cache.
      */
     public function test_cached_course_grid_does_not_show_hidden_courses(): void {
