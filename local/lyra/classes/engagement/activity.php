@@ -37,8 +37,10 @@ final class activity {
         if (!config::enabled('gamification') && !config::enabled('progress')) {
             return;
         }
-        $userid = (int) ($event->relateduserid ?: $event->userid);
-        if ($userid <= 0 || isguestuser($userid)) {
+        // A teacher, the cron or "log in as" acting for somebody is no active day of that person.
+        $userid = (int) $event->userid;
+        $other = $event->relateduserid && (int) $event->relateduserid !== $userid;
+        if ($userid <= 0 || isguestuser($userid) || $other || \core\session\manager::is_loggedinas()) {
             return;
         }
         $day = self::day($event->timecreated);

@@ -53,6 +53,14 @@ foreach ($engagementevents as $eventname) {
     ];
 }
 $observers[] = [
+    'eventname' => '\\core\\event\\calendar_event_deleted',
+    'callback' => '\\local_lyra\\engagement\\events::calendar_deleted',
+];
+$observers[] = [
+    'eventname' => '\\core\\event\\course_reset_ended',
+    'callback' => '\\local_lyra\\engagement\\events::course_reset',
+];
+$observers[] = [
     'eventname' => '\\core\\event\\course_completed',
     'callback' => '\\local_lyra\\engagement\\gamification::course_completed',
 ];

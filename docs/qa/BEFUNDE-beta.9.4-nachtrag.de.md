@@ -140,6 +140,22 @@ Nachtest (Moodle 5.3 lokal): Builder-Suite 56 Tests bestanden, Code-Checker ohne
 
 Nicht geprüft: das Absenden eines Formulars im Browser, Moodle 5.0, die CI, Behat. Nicht durchgesehen: Gamification, Aktivitäts-Ereignisse, Datenschutz-Provider im Detail, JavaScript des Editors und der Tiny-Erweiterung. Offener Hinweis ohne Änderung: die Editor-Vorschau zeigt eigenes HTML ohne Rechteprüfung nur der Person selbst.
 
+## Zweite Durchsicht: Daten und Bewertungen (23. Dezember 2026, Zweig `fix/security-review`)
+
+Die in der ersten Durchsicht ausgelassenen Teile (Gamification, Aktivität, Datenschutz-Provider, Datenbank-Update, Theme-Renderer, JavaScript in Teilen). Keine kritischen oder hohen Befunde. Je Befund ein Test in `local/lyra/tests/personal_data_test.php`; alle acht schlugen vorher fehl.
+
+| Nr. | Schwere | Befund | Reparatur |
+|---|---|---|---|
+| S10 | mittel | Jede angemeldete Person konnte über eine Nutzereinstellung den Namen beliebiger, auch verborgener Kurse abfragen | Einstellung ist von außen nicht mehr schreibbar; gefeiert werden nur abgeschlossene Kurse |
+| S11 | mittel | Die Fortschrittsseite zeigte Kurssummen, obwohl der Kurs die Bewertungen nicht anzeigt oder die Summe verborgene Bewertungen enthält | dann keine Summe |
+| S12 | niedrig | Beim Löschen eines Kalendereintrags blieben Event und Rückmeldungen zurück und fehlten im Datenexport | Beobachter entfernt sie, Export hängt nicht am Kalendereintrag |
+| S13 | niedrig | Versendete Einladungen und zuletzt geänderte Seiten, Begrüßungen und Events fehlten im Datenexport | werden exportiert |
+| S14 | niedrig | Kalender und KI-Subsystem fehlten in den Datenschutz-Metadaten | ergänzt (Deutsch und Englisch) |
+| S15 | niedrig | Aktive Tage wurden auch bei Handlungen anderer gezählt (Lehrende, Cron, "Anmelden als") | nur eigene Handlungen |
+| S16 | niedrig | Die Fortschrittsseite listete für Teilnehmende verborgene Kurse | ausgelassen |
+
+Nachtest (Moodle 5.3 lokal): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).

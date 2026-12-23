@@ -83,6 +83,8 @@ class provider implements
         $collection->add_user_preference('local_lyra_popup_*', 'privacy:metadata:preference:popup');
         $collection->add_user_preference(\local_lyra\engagement\gamification::CELEBRATE, 'privacy:metadata:preference:celebrate');
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:message');
+        $collection->add_subsystem_link('core_calendar', [], 'privacy:metadata:calendar');
+        $collection->add_subsystem_link('core_ai', [], 'privacy:metadata:ai');
         return $collection;
     }
 
@@ -168,7 +170,8 @@ class provider implements
                 FROM {local_lyra_revision} r JOIN {local_lyra_page} p ON p.id = r.pageid
                 WHERE p.contextid = :contextid AND r.usercreated = :userid", ['contextid' => $context->id, 'userid' => $userid]);
             self::export_personal($context, (int) $userid);
-            if (!$revisions) {
+            $changed = self::changed_by($context, (int) $userid);
+            if (!$revisions && !$changed) {
                 continue;
             }
             $data = array_map(static fn($r) => [
@@ -180,9 +183,35 @@ class provider implements
             ], array_values($revisions));
             writer::with_context($context)->export_data(
                 [get_string('privacy:path', 'local_lyra')],
-                (object) ['revisions' => $data]
+                (object) (['revisions' => $data] + $changed)
             );
         }
+    }
+
+    /**
+     * Page settings, welcome messages and events that a user changed last in a context.
+     *
+     * @param \context $context Context.
+     * @param int $userid User.
+     * @return array
+     */
+    private static function changed_by(\context $context, int $userid): array {
+        global $DB;
+        $time = static fn($record) => transform::datetime($record->timemodified);
+        $out = [];
+        foreach ($DB->get_records('local_lyra_page', ['contextid' => $context->id, 'usermodified' => $userid]) as $page) {
+            $out['pages'][] = ['page' => format_string($page->title), 'timemodified' => $time($page)];
+        }
+        if ($context instanceof \context_course) {
+            $params = ['courseid' => $context->instanceid, 'usermodified' => $userid];
+            foreach ($DB->get_records('local_lyra_welcome', $params) as $welcome) {
+                $out['welcome'][] = ['title' => format_string((string) $welcome->title), 'timemodified' => $time($welcome)];
+            }
+            foreach ($DB->get_records('local_lyra_event', $params) as $event) {
+                $out['events'][] = ['id' => (int) $event->id, 'timemodified' => $time($event)];
+            }
+        }
+        return $out;
     }
 
     /**
@@ -219,20 +248,30 @@ class provider implements
             }
         }
         if ($context instanceof \context_course) {
-            $responses = $DB->get_records_sql("SELECT r.id, ev.name, ev.timestart, r.status, r.timemodified
-                  FROM {local_lyra_eventresponse} r
-                  JOIN {local_lyra_event} e ON e.id = r.eventid
-                  JOIN {event} ev ON ev.id = e.calendareventid
-                 WHERE e.courseid = :courseid AND r.userid = :userid", ['courseid' => $context->instanceid, 'userid' => $userid]);
-            if ($responses) {
+            // The calendar entry may be gone while the response is still stored.
+            $sql = "SELECT r.id, ev.name, ev.timestart, r.status, r.timemodified
+                      FROM {local_lyra_eventresponse} r
+                      JOIN {local_lyra_event} e ON e.id = r.eventid
+                 LEFT JOIN {event} ev ON ev.id = e.calendareventid
+                     WHERE e.courseid = :courseid AND ";
+            $params = ['courseid' => $context->instanceid, 'userid' => $userid];
+            $export = static fn($r) => [
+                'event' => format_string((string) $r->name),
+                'start' => $r->timestart ? transform::datetime($r->timestart) : '',
+                'timemodified' => transform::datetime($r->timemodified),
+            ];
+            $data = [];
+            foreach ($DB->get_records_sql($sql . 'r.userid = :userid', $params) as $r) {
+                $data['responses'][] = $export($r) + ['status' => $r->status];
+            }
+            // Invitations the user sent, without the invited people and their answers.
+            foreach ($DB->get_records_sql($sql . 'r.invitedby = :userid', $params) as $r) {
+                $data['invitations'][] = $export($r);
+            }
+            if ($data) {
                 writer::with_context($context)->export_data(
                     [get_string('privacy:path', 'local_lyra'), get_string('privacy:path:events', 'local_lyra')],
-                    (object) ['responses' => array_map(static fn($r) => [
-                        'event' => format_string($r->name),
-                        'start' => transform::datetime($r->timestart),
-                        'status' => $r->status,
-                        'timemodified' => transform::datetime($r->timemodified),
-                    ], array_values($responses))]
+                    (object) $data
                 );
             }
         }
