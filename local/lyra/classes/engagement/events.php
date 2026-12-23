@@ -150,6 +150,39 @@ final class events {
     }
 
     /**
+     * Event observer: the calendar entry of a Lyra event was deleted in Moodle.
+     *
+     * @param \core\event\calendar_event_deleted $event Event.
+     */
+    public static function calendar_deleted(\core\event\calendar_event_deleted $event): void {
+        global $DB;
+        foreach ($DB->get_records('local_lyra_event', ['calendareventid' => $event->objectid], '', 'id') as $record) {
+            $DB->delete_records('local_lyra_eventresponse', ['eventid' => $record->id]);
+            $DB->delete_records('local_lyra_event', ['id' => $record->id]);
+        }
+    }
+
+    /**
+     * Event observer: a course reset deletes calendar entries without an event for each of them.
+     *
+     * @param \core\event\course_reset_ended $event Event.
+     */
+    public static function course_reset(\core\event\course_reset_ended $event): void {
+        global $DB;
+        $records = $DB->get_records_sql(
+            'SELECT e.id
+               FROM {local_lyra_event} e
+          LEFT JOIN {event} c ON c.id = e.calendareventid
+              WHERE e.courseid = ? AND c.id IS NULL',
+            [$event->courseid]
+        );
+        foreach ($records as $record) {
+            $DB->delete_records('local_lyra_eventresponse', ['eventid' => $record->id]);
+            $DB->delete_records('local_lyra_event', ['id' => $record->id]);
+        }
+    }
+
+    /**
      * Events for listings: of one course and/or site events, visible to the current user.
      *
      * @param int|null $courseid Course id (null = all courses the user is enrolled in).

@@ -141,7 +141,8 @@ function local_lyra_user_preferences(): array {
             'type' => PARAM_INT,
             'null' => NULL_ALLOWED,
             'default' => null,
-            'permissioncallback' => [core_user::class, 'is_current_user'],
+            // Only the server writes it: the dialog names the course.
+            'permissioncallback' => static fn() => false,
         ],
     ];
 }
