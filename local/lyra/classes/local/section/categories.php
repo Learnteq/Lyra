@@ -34,12 +34,15 @@ class categories extends base {
     }
 
     /**
-     * Visibility of hidden categories depends on a capability.
+     * Which hidden categories somebody sees depends on their roles in single categories, so every logged
+     * in user has an own entry. Visitors and guests share one.
      *
      * @return array
      */
     public function get_cache_key_parts(): array {
-        return [has_capability('moodle/category:viewhiddencategories', \context_system::instance()) ? 'h' : 'v'];
+        global $USER;
+        $userid = isloggedin() && !isguestuser() ? (int) $USER->id : 0;
+        return [$userid, has_capability('moodle/category:viewhiddencategories', \context_system::instance()) ? 'h' : 'v'];
     }
 
     /**

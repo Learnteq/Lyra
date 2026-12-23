@@ -1,5 +1,17 @@
 # Changes
 
+## Unreleased
+
+Access rules found by a security review. Interface change: the settings of a published page need the right to publish.
+
+- Media library: an uploaded file keeps the extension of its real type. Before, a picture named "x.html" was served as a web page and could run script (needs the right to design pages).
+- Course grid and category sections: what one logged in user sees is no longer cached for others. Before, a teacher of a hidden course could fill the cache that visitors read.
+- Builder: a draft created from a published page keeps sections the editor may not change (custom HTML). Before, publishing it removed them from the live page.
+- Forms: hidden pages and sections outside their visibility rules take no submissions; the guest account does not count as logged in.
+- Page settings: changing those of a published page (visibility, login requirement, address) needs `local/lyra:publish`.
+- Course info page: sections and activities that restrictions hide entirely are left out of the outline.
+- Events: in courses with separate groups, people without access to all groups invite and see only members of their own groups.
+
 ## 1.0.0-beta.9.4 (2026-12-20)
 
 Weekly release: the assignment grading pages and the grader report on tablets and phones, the grades overview in dark mode, and new end to end checks for grades, feedback and file uploads. Passed the release check with all five test types (report in docs/qa).
