@@ -221,4 +221,21 @@ final class access_rules_test extends \advanced_testcase {
         $this->setAdminUser();
         $this->assertSame($all, events::in_my_groups((int) $course->id, $all));
     }
+
+    /**
+     * The public catalogue never shows course fields that are meant for teachers or nobody.
+     */
+    public function test_catalogue_only_uses_fields_visible_to_everybody(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_custom_field_category(['component' => 'core_course', 'area' => 'course', 'itemid' => 0]);
+        foreach (['open' => 2, 'teachers' => 1, 'nobody' => 0] as $name => $visibility) {
+            $generator->create_custom_field(['categoryid' => $category->get('id'), 'type' => 'text', 'shortname' => $name,
+                'name' => $name, 'configdata' => ['visibility' => $visibility]]);
+        }
+        set_config('cataloguefields', 'open,teachers,nobody', 'local_lyra');
+
+        $this->assertSame(['open'], array_keys(\local_lyra\engagement\catalogue::fields()));
+    }
 }
