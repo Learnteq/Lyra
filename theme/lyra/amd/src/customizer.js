@@ -47,7 +47,7 @@ export const init = async(selector) => {
     const form = root.querySelector('[data-region="form"]');
     const iframe = root.querySelector('[data-region="preview"]');
     const status = root.querySelector('[data-region="status"]');
-    const initial = new FormData(form);
+    let initial = null;
     let preview = null;
     let scheme = 'light';
     let timer = null;
@@ -60,6 +60,8 @@ export const init = async(selector) => {
         });
         return out;
     };
+
+    initial = values();
 
     const apply = () => {
         const doc = iframe.contentDocument;
@@ -165,7 +167,7 @@ export const init = async(selector) => {
             });
             apply();
         } else if (action && action.dataset.action === 'reset') {
-            initial.forEach((value, key) => {
+            Object.entries(initial).forEach(([key, value]) => {
                 const input = form.querySelector('[name="' + key + '"]');
                 input.value = value;
             });
@@ -175,8 +177,12 @@ export const init = async(selector) => {
         } else if (action && action.dataset.action === 'save') {
             const pending = new Pending('theme_lyra/customizer:save');
             status.textContent = saving;
-            Ajax.call([{methodname: 'theme_lyra_customizer_save', args: {values: JSON.stringify(values())}}])[0]
+            // Only what was changed here, so settings somebody else changed meanwhile stay.
+            const sent = values();
+            const edits = Object.fromEntries(Object.entries(sent).filter(([key, value]) => initial[key] !== value));
+            Ajax.call([{methodname: 'theme_lyra_customizer_save', args: {values: JSON.stringify(edits)}}])[0]
                 .then((result) => {
+                    initial = sent;
                     dirty = false;
                     status.textContent = result.changed ? changedstr.replace('{$a}', result.changed) : saved;
                     pending.resolve();

@@ -157,6 +157,17 @@ Die in der ersten Durchsicht ausgelassenen Teile (Gamification, Aktivität, Date
 
 Nachtest (Moodle 5.3 lokal): Builder-Suite 65 Tests bestanden, Code-Checker ohne Meldung. Nicht im Browser geprüft. Nicht durchgesehen: Teile des Editor- und Customizer-JavaScripts, weitere AMD-Module und die Tiny-Erweiterung, `perks.php`.
 
+## Editor und Customizer: offen, Reparatur auf `wip/editor-save`
+
+| Nr. | Schwere | Befund | Stand |
+|---|---|---|---|
+| J1 | mittel | Ein Speichern im Editor überschreibt still einen inzwischen gespeicherten Entwurf (andere Person oder zweiter Tab) | Serverprüfung mit Test (ohne Prüfung rot, mit Prüfung grün); Editor sendet die Version, **`amd/build` nicht neu gebaut** |
+| J2 | mittel | Was während des Speicherns getippt wird, geht verloren und gilt als gespeichert | Quelltext repariert, nicht gebaut, nicht getestet |
+| J3 | niedrig | Der Customizer setzt beim Speichern Einstellungen zurück, die inzwischen jemand anders geändert hat | Quelltext repariert, nicht gebaut, nicht getestet |
+| J4 | niedrig | "Zurücksetzen" nach dem Speichern zeigt den alten Stand | Quelltext repariert, nicht gebaut, nicht getestet |
+
+Zum Abschluss fehlen: `grunt amd` in einer Moodle-Installation mit Node-Modulen und ein Test im Browser. Bis dahin wirkt keine der vier Reparaturen.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
