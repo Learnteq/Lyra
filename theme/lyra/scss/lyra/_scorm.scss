@@ -47,8 +47,9 @@ body#page-mod-scorm-player #scormpage {
 }
 
 // Narrow screens: the button of the contents list is on its own line above the module, which is that much lower.
+// A package without contents list has no button, its module keeps the full height.
 @media (max-width: 767.98px) {
-    body#page-mod-scorm-player #scormpage #scorm_content {
+    body#page-mod-scorm-player #scormpage #scorm_toc_toggle:not(.disabled) + #scorm_content {
         block-size: calc(100% - 2.25rem);
     }
 }
