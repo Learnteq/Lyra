@@ -86,7 +86,7 @@ Moodles Kerntest `core\output\plugin_checks_test::test_get_fontawesome_icon_map`
 - **Live-Seite:** Die Seiten hinter der Anmeldung (SCORM-Start, Player, Kurs, Dashboard) wurden nur in der CI geprüft, nicht live. Die Live-Seite lief bei der Messung (18.12.2026) mit einem älteren Stand ohne die Breite und den Player.
 - **Echte Geräte:** Die Handy-Prüfungen laufen in einem Rahmen mit 375 px Breite, nicht auf einem Telefon. Ob die festen Drawer-Schalter auf einem echten Handy etwas verdecken, ist nicht gemessen (die CI-Fenster sind nie schmaler als 500 px).
 - **Eigenes Lernmodul:** Der Player wurde nur mit dem Beispielpaket von Moodle getestet. Ein Modul mit fester Höhe scrollt auf kleinen Fenstern im Rahmen.
-- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen und nie gegen Moodle 5.0 aus diesem Zweig; `load.js` lief nie.
+- **Performance- und Sicherheitsskripte** (`tests/qa`: `budget.js`, `load.js`, `security.js`, `e2e.js`, `axe.js`, `keyboard.js`): nicht für den auszuliefernden Commit gelaufen und nie gegen Moodle 5.0 aus diesem Zweig; `load.js` lief nur auf der 5.3-Linie.
 - **Screenreader und Safari:** nicht geprüft.
 - **Platzhalter im Suchfeld der Startseite:** auf dem Handy (375 px) fehlen 3 px; der Text ist Inhalt des Builders. Nicht behoben (geringfügig).
 - **Nebenwirkungen ohne eigenen Test:** Die Bilder der Kursliste sind rund 10 % niedriger (16:9 statt 16:10); die Brotkrumen belegen auf Handys zwei bis drei Zeilen.
