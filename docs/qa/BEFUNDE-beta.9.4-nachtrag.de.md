@@ -194,6 +194,21 @@ Nachweis: `tests/qa/editor-save.js` (neu, Teil von `release-check.sh`) schlug vo
 
 Build: `amd/build` neu mit Moodles `grunt amd` und eslint ohne Warnung. Zur Kontrolle ergab der unveränderte Quelltext aller elf Module bitgenau die Dateien im Repository. Die Skripte sind auf beiden Moodle-Linien gleich; auf 5.0 lief der Test nicht.
 
+## Abschlusslauf (24. Dezember 2026, Stand `62737b7`, Moodle 5.3 lokal)
+
+| Prüfung | Ergebnis |
+|---|---|
+| PHPUnit | Builder 67, Theme 60, Block 1, Tiny 1 Tests, alle bestanden |
+| Code-Checker, eslint | ohne Meldung |
+| security.js | 49 Prüfungen, 0 Befunde |
+| keyboard.js | bestanden |
+| editor-save.js | 7 von 7, drei Läufe |
+| e2e.js | 33 von 33, zwei Läufe. Davor vier Abbrüche oder Fehlläufe: Standby des Rechners, Zeitüberschreitungen und zwei Wettläufe im Skript (Datei-Upload, Vorschau). Das Skript wartet jetzt auf den Zustand |
+| budget.js | CSS 247 von 272 KB, Schriften und externe Anfragen im Rahmen; **4 von 13 über Budget**: Antwortzeit der vier Seiten (p95 0,8 bis 8,7 s statt 0,4 s, Entwicklungsserver mit einem Prozess) |
+| load.js | vier Seiten, 0 Fehler, 0,8 bis 1,7 Aufrufe/s, p95 5,1 bis 15,3 s; kein Maßstab für die Produktion |
+
+Dieser Lauf ersetzt die oben als nicht abgeschlossen vermerkten Last- und Budgettests. Nicht gelaufen: Behat, axe auf diesem Stand und alles auf der 5.0-Linie außer Syntax und Code-Stil.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
