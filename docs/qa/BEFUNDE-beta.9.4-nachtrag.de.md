@@ -202,12 +202,13 @@ Build: `amd/build` neu mit Moodles `grunt amd` und eslint ohne Warnung. Zur Kont
 | Code-Checker, eslint | ohne Meldung |
 | security.js | 49 Prüfungen, 0 Befunde |
 | keyboard.js | bestanden |
+| axe.js | 10 Seiten in Hell und Dunkel: 12 Meldungen `label-content-name-mismatch`, dieselben wie zuvor aus dem Moodle-Kern, keine neue |
 | editor-save.js | 7 von 7, drei Läufe |
 | e2e.js | 33 von 33, zwei Läufe. Davor vier Abbrüche oder Fehlläufe: Standby des Rechners, Zeitüberschreitungen und zwei Wettläufe im Skript (Datei-Upload, Vorschau). Das Skript wartet jetzt auf den Zustand |
 | budget.js | CSS 247 von 272 KB, Schriften und externe Anfragen im Rahmen; **4 von 13 über Budget**: Antwortzeit der vier Seiten (p95 0,8 bis 8,7 s statt 0,4 s, Entwicklungsserver mit einem Prozess) |
 | load.js | vier Seiten, 0 Fehler, 0,8 bis 1,7 Aufrufe/s, p95 5,1 bis 15,3 s; kein Maßstab für die Produktion |
 
-Dieser Lauf ersetzt die oben als nicht abgeschlossen vermerkten Last- und Budgettests. Nicht gelaufen: Behat, axe auf diesem Stand und alles auf der 5.0-Linie außer Syntax und Code-Stil.
+Dieser Lauf ersetzt die oben als nicht abgeschlossen vermerkten Last- und Budgettests. Nicht gelaufen: Behat und alles auf der 5.0-Linie außer Syntax und Code-Stil.
 
 ## Nicht getestet
 
