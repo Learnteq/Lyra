@@ -199,7 +199,7 @@ Build: `amd/build` neu mit Moodles `grunt amd` und eslint ohne Warnung. Zur Kont
 | Prüfung | Ergebnis |
 |---|---|
 | PHPUnit | Builder 67, Theme 60, Block 1, Tiny 1 Tests, alle bestanden |
-| Code-Checker, eslint | ohne Meldung |
+| Code-Checker, eslint | lokal ohne Meldung, in der CI aber ein Befund (siehe unten) |
 | security.js | 49 Prüfungen, 0 Befunde |
 | keyboard.js | bestanden |
 | axe.js | 10 Seiten in Hell und Dunkel: 12 Meldungen `label-content-name-mismatch`, dieselben wie zuvor aus dem Moodle-Kern, keine neue |
@@ -210,9 +210,23 @@ Build: `amd/build` neu mit Moodles `grunt amd` und eslint ohne Warnung. Zur Kont
 
 Dieser Lauf ersetzt die oben als nicht abgeschlossen vermerkten Last- und Budgettests. Nicht gelaufen: Behat und alles auf der 5.0-Linie außer Syntax und Code-Stil.
 
+## CI-Läufe (24. Dezember 2026)
+
+Erste Läufe seit dem 18. Dezember 2026, Stand `8e9bd5f` (5.3, Lauf 51642228197) und `14395aa` (5.0, Lauf 51642234026), kleine Matrix:
+
+| Prüfung | Moodle 5.3 | Moodle 5.0 |
+|---|---|---|
+| PHPUnit | Builder 67, Theme 60, Block 1, Tiny 1, alle bestanden | ebenso |
+| Behat | Builder 19, Theme 24, alle bestanden | Builder 19 bestanden, Theme 23 bestanden und 1 übersprungen |
+| Code-Checker | **1 Meldung in `local/lyra`** | dieselbe |
+
+**J6 (niedrig):** Der Text `editor_conflict` stand in beiden Sprachdateien an der falschen Stelle der Reihenfolge. Repariert. Der lokale Checker hatte das übersehen, weil er über das Repository lief: Die Regel für die Reihenfolge greift nur, wenn das Plugin in einem Moodle liegt. In der Testsite meldet er den Fehler vorher und danach nicht mehr. Auch frühere Angaben "ohne Meldung" gelten deshalb ohne diese Regel.
+
+Damit sind Behat und die Tests auf Moodle 5.0 nachgeholt, die oben als nicht gelaufen stehen. Die Browser-Tests (`tests/qa`) liefen auf 5.0 weiterhin nicht.
+
 ## Nicht getestet
 
-- **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
+- **CI auf den letzten Commits (überholt, siehe CI-Läufe vom 24. Dezember 2026):** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
 - **Live-Seite:** Die Seiten hinter der Anmeldung (SCORM-Start, Player, Kurs, Dashboard) wurden nur in der CI geprüft, nicht live. Die Live-Seite lief bei der Messung (18.12.2026) mit einem älteren Stand ohne die Breite und den Player.
 - **Echte Geräte:** Die Handy-Prüfungen laufen in einem Rahmen mit 375 px Breite, nicht auf einem Telefon. Ob die festen Drawer-Schalter auf einem echten Handy etwas verdecken, ist nicht gemessen (die CI-Fenster sind nie schmaler als 500 px).
 - **Eigenes Lernmodul:** Der Player wurde nur mit dem Beispielpaket von Moodle getestet. Ein Modul mit fester Höhe scrollt auf kleinen Fenstern im Rahmen.
