@@ -8,9 +8,8 @@ Stand: 24. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI läuft wieder)
 
 | Zweig | Moodle | Inhalt |
 |---|---|---|
-| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #76. Enthält die Befunde J1 bis J5 (Speichern in Editor und Customizer, zwei davon mittel) |
-| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #77. Enthält dieselben Befunde |
-| `fix/editor-save` | 5.2 und 5.3 | PR #78: Reparatur von J1 bis J5 mit neuem Browser-Test, nach `main` |
+| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #78 (Reparatur von J1 bis J6). Gesamtlauf grün |
+| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #77. Enthält die Befunde J1 bis J5, solange PR #79 offen ist |
 | `fix/editor-save-500` | 5.0 | PR #79: dasselbe für Moodle 5.0, nach `MOODLE_500_STABLE` |
 | `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
@@ -44,8 +43,8 @@ Ersatz, solange die CI steht: eine lokale Testsite auf dem Windows-Rechner (sieh
 
 ## Nächste Schritte der Entwicklung
 
-1. Voller Lauf (`gh workflow run ci.yml --ref <Zweig> -f full=true`) auf `fix/editor-save` und `fix/editor-save-500`; Ergebnisse stehen in PR #78 und #79.
-2. `fix/editor-save` und `fix/editor-save-500` mergen. Erst damit verschwinden die mittleren Befunde J1 und J2 von den Hauptzweigen; bis dahin kein Release.
+1. PR #79 mergen (Freigabe von Learnteq nötig, weil im Gesamtlauf der Job `main` übersprungen wird; auf der 5.0-Linie ist er in `ci.yml` fest abgeschaltet).
+2. Bis PR #79 gemergt ist, bleiben J1 und J2 (mittel) auf der 5.0-Linie offen: kein Release von beta.9.4+moodle50.
 3. Vor dem Release die Pflichtprüfung mit allen fünf Testarten auf genau dem Commit wiederholen (`scripts/release-check.sh` in der Cloud-Umgebung). Die Pflichtprüfung vom 8. Dezember 2026 gilt für den Stand von PR #69 und #70, nicht für die Änderungen danach.
 4. Das Datum von beta.9.4 in `CHANGES.md` (20. Dezember 2026) und die Wochenregel in `VERSIONING.de.md` prüfen, bevor die Releases angelegt werden: Der Termin ist verstrichen, ohne dass veröffentlicht wurde.
 5. Neue Änderungen danach auf neuen Wochenzweigen für die nächste Beta sammeln.

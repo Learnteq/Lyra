@@ -224,6 +224,13 @@ Erste Läufe seit dem 18. Dezember 2026, Stand `8e9bd5f` (5.3, Lauf 51642228197)
 
 Damit sind Behat und die Tests auf Moodle 5.0 nachgeholt, die oben als nicht gelaufen stehen. Die Browser-Tests (`tests/qa`) liefen auf 5.0 weiterhin nicht.
 
+**Gesamtlauf (volle Matrix) nach der Reparatur von J6:**
+
+| Linie | Stand | Lauf | Ergebnis |
+|---|---|---|---|
+| 5.2/5.3 | `5eaa68d` (PR #78, gemergt) | 51645232211 | 39 von 39 Jobs grün |
+| 5.0 | `a8cfe42` (PR #79) | 51645237030 | 38 Jobs grün, der Job `main` übersprungen (auf dieser Linie fest abgeschaltet) |
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits (überholt, siehe CI-Läufe vom 24. Dezember 2026):** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).
