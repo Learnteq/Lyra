@@ -6,6 +6,7 @@
   "scripts": {
     "axe": "node axe.js",
     "keyboard": "node keyboard.js",
+    "editor-save": "node editor-save.js",
     "load": "node load.js",
     "e2e": "node e2e.js",
     "security": "node security.js",

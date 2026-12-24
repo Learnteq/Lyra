@@ -2,25 +2,25 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 22. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI blockiert).
+Stand: 24. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI läuft wieder).
 
 ## Zweige
 
 | Zweig | Moodle | Inhalt |
 |---|---|---|
-| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #74. Enthält den Befund B2 (Mindesthöhe des SCORM-Players) und B1 (Fehler auf der SCORM-Startseite) |
-| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #75. Enthält dieselben Befunde |
-| `feature/lyra-width` | 5.2 und 5.3 | PR #76: Reparaturen B1 bis B10, Seitenbreite, SCORM-Player, Admin-Menü, Handy und Dunkelmodus |
-| `feature/lyra-width-500` | 5.0 | PR #77: dasselbe für Moodle 5.0 |
+| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #76. Enthält die Befunde J1 bis J5 (Speichern in Editor und Customizer, zwei davon mittel) |
+| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #77. Enthält dieselben Befunde |
+| `fix/editor-save` | 5.2 und 5.3 | PR #78: Reparatur von J1 bis J5 mit neuem Browser-Test, nach `main` |
+| `fix/editor-save-500` | 5.0 | PR #79: dasselbe für Moodle 5.0, nach `MOODLE_500_STABLE` |
 | `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
 Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` und `v1.0.0-beta.9.4+moodle50` sind **nicht** angelegt.
 
-## Offene PRs #76 und #77
+## PRs #76 und #77 (am 24. Dezember 2026 gemergt)
 
 Inhalt: `CHANGES.md` unter „1.0.0-beta.9.4“ (letzte zwölf Punkte). Befunde mit Schweregrad, Reparatur, Test und der Liste des Nichtgetesteten: `docs/qa/BEFUNDE-beta.9.4-nachtrag.de.md`.
 
-- Beide PRs sind ohne Konflikt mergebar.
+- Gemergt ohne grünen CI-Lauf auf dem letzten Stand, weil die CI blockiert ist.
 - Letzte grüne CI-Läufe: `3e110c3` auf 5.3 (50160596787) und `d84a090` auf 5.0 (50160605318), 17. Dezember 2026.
 - Danach kam nur noch die Regel für einen einzelnen überlangen Brotkrumen-Eintrag (`e084d2e` auf 5.3, `3475148` auf 5.0) und Dokumentation. Diese Regel ist live im Browser geprüft, aber nicht in der CI (Befund B10).
 
@@ -30,9 +30,9 @@ Neu am 22. Dezember 2026: Befund B11 (Navigationsleiste des SCORM-Moduls unter d
 
 **Sicherheitsprüfung (23. Dezember 2026):** Fünf Befunde mittlerer und zwölf niedriger Schwere (S1 bis S17) sind repariert und seit dem 23. Dezember 2026 in #76 (5.3) und #77 (5.0; dort liefen keine PHPUnit-Tests) enthalten. Die mittleren Befunde bestehen im veröffentlichten Stand und sollten ins nächste Release.
 
-**Noch offen (mittel):** Der Editor kann einen neueren Entwurf still überschreiben und verliert Eingaben, die während des Speicherns gemacht werden. Die Reparatur liegt auf `wip/editor-save`, wirkt aber erst, wenn `amd/build` mit `grunt` neu gebaut ist; dafür fehlen die Moodle-Node-Module auf dem Rechner.
+## CI blockiert vom 18. bis 24. Dezember 2026
 
-## CI blockiert seit 18. Dezember 2026
+Seit dem 24. Dezember 2026, 18:17 UTC, starten die Läufe wieder (erste Läufe: 51642228197 auf 5.3, 51642234026 auf 5.0). Der Rest dieses Abschnitts beschreibt die Zeit davor.
 
 GitHub beendet seit 18. Dezember 2026, 14:22 UTC, jeden Lauf von `ci.yml` sofort mit `startup_failure`, zuletzt geprüft am 21. Dezember 2026 (Lauf 50928527614).
 
@@ -44,8 +44,8 @@ Ersatz, solange die CI steht: eine lokale Testsite auf dem Windows-Rechner (sieh
 
 ## Nächste Schritte der Entwicklung
 
-1. Sobald die CI wieder startet: je einen Lauf auf `feature/lyra-width` und `feature/lyra-width-500`. Sind sie grün, ist B10 belegt; den QA-Nachtrag entsprechend ergänzen.
-2. PR #76 und #77 mergen (nur auf Anweisung von Learnteq). Erst damit verschwinden B1 und B2 von den Hauptzweigen.
+1. Voller Lauf (`gh workflow run ci.yml --ref <Zweig> -f full=true`) auf `fix/editor-save` und `fix/editor-save-500`; Ergebnisse stehen in PR #78 und #79.
+2. `fix/editor-save` und `fix/editor-save-500` mergen. Erst damit verschwinden die mittleren Befunde J1 und J2 von den Hauptzweigen; bis dahin kein Release.
 3. Vor dem Release die Pflichtprüfung mit allen fünf Testarten auf genau dem Commit wiederholen (`scripts/release-check.sh` in der Cloud-Umgebung). Die Pflichtprüfung vom 8. Dezember 2026 gilt für den Stand von PR #69 und #70, nicht für die Änderungen danach.
 4. Das Datum von beta.9.4 in `CHANGES.md` (20. Dezember 2026) und die Wochenregel in `VERSIONING.de.md` prüfen, bevor die Releases angelegt werden: Der Termin ist verstrichen, ohne dass veröffentlicht wurde.
 5. Neue Änderungen danach auf neuen Wochenzweigen für die nächste Beta sammeln.
@@ -53,16 +53,18 @@ Ersatz, solange die CI steht: eine lokale Testsite auf dem Windows-Rechner (sieh
 ## Offen bei Learnteq
 
 - GitHub Actions: Budget und Abrechnung der Organisation prüfen (siehe oben). Ohne CI ist kein Merge und kein Release belegbar.
-- Freigabe zum Mergen von PR #76 und #77 und zum Anlegen der Releases für beta.9.4.
+- Freigabe zum Anlegen der Releases für beta.9.4.
 - Release beta.9.3: Die ZIP-Dateien fehlen weiter (beide Release-Läufe vom 2. Dezember 2026 sind fehlgeschlagen). Die Läufe neu starten oder die ZIP-Dateien von Hand anhängen, sobald die CI wieder läuft.
 - S1 KI-Anbieter testen, S2 Logo, Farben und Beispielzahlen, S4 alte Zweige löschen, S7 Moodle-Kern der Live-Site aktualisieren, M11 Freigabe für 1.0.0 (siehe `RELEASE-PLAN-1.0.de.md`).
 
 ## Testumgebung
 
+**JavaScript bauen (lokal):** Die Node-Pakete von Moodle liegen in `_lyra-testsite\nodebuild` und sind als `m53\node_modules` verknüpft (ohne `shifter`, das nur YUI braucht). In `m53`: `node node_modules/grunt/bin/grunt amd --root=public/local/lyra`, danach `amd/build` ins Repository kopieren. Die Quelldateien brauchen LF-Zeilenenden, sonst bricht eslint ab. Lange Läufe nur, wenn der Rechner nicht in den Standby geht.
+
 **Lokal (Windows-Rechner):** `C:\Projekti\Learnteq\_lyra-testsite`, außerhalb des Repositorys. Moodle 5.3 unter `m53`, PostgreSQL 17 ohne Installation unter `pg` (Port 5434, Daten in `pgdata`), eigene `php.ini` mit der Erweiterung `pgsql`. Die Plugins werden als Kopie eines Commits eingespielt, nicht verlinkt, damit genau dieser Stand getestet wird:
 
 ```bash
-git archive feature/lyra-width:theme/lyra | tar -x -C /c/Projekti/Learnteq/_lyra-testsite/m53/public/theme/lyra
+git -c core.autocrlf=false -c core.eol=lf archive fix/editor-save:theme/lyra | tar -x -C /c/Projekti/Learnteq/_lyra-testsite/m53/public/theme/lyra
 ```
 
 Ebenso `local/lyra` nach `public/local/lyra`, `blocks/lyra` nach `public/blocks/lyra` und `tiny/lyra` nach `public/lib/editor/tiny/plugins/lyra`. Datenbank starten, PHPUnit einrichten und eine Komponente testen (Git Bash; `PHPRC` gibt die `php.ini` auch an die Unterprozesse von Moodle weiter):

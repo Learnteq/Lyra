@@ -42,6 +42,7 @@ class save_draft extends external_api {
             'document' => new external_value(PARAM_RAW, 'Page document (JSON)'),
             'publish' => new external_value(PARAM_BOOL, 'Publish after saving', VALUE_DEFAULT, false),
             'note' => new external_value(PARAM_TEXT, 'Revision note', VALUE_DEFAULT, ''),
+            'version' => new external_value(PARAM_ALPHANUM, 'Version of the draft that was edited', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -52,13 +53,20 @@ class save_draft extends external_api {
      * @param string $document JSON.
      * @param bool $publish Publish.
      * @param string $note Note.
+     * @param string $version Version of the draft that was edited ('' = do not check).
      * @return array
      */
-    public static function execute(int $pageid, string $document, bool $publish = false, string $note = ''): array {
+    public static function execute(
+        int $pageid,
+        string $document,
+        bool $publish = false,
+        string $note = '',
+        string $version = ''
+    ): array {
         [
-            'pageid' => $pageid, 'document' => $document, 'publish' => $publish, 'note' => $note,
+            'pageid' => $pageid, 'document' => $document, 'publish' => $publish, 'note' => $note, 'version' => $version,
         ] = self::validate_parameters(self::execute_parameters(), [
-            'pageid' => $pageid, 'document' => $document, 'publish' => $publish, 'note' => $note,
+            'pageid' => $pageid, 'document' => $document, 'publish' => $publish, 'note' => $note, 'version' => $version,
         ]);
         $page = page_manager::get($pageid);
         $context = \context::instance_by_id($page->contextid);
@@ -69,6 +77,9 @@ class save_draft extends external_api {
         }
         if (json_decode($document, true) === null) {
             throw new \invalid_parameter_exception('Invalid JSON');
+        }
+        if ($version !== '' && $version !== page_manager::draft_version($pageid)) {
+            throw new \moodle_exception('editor_conflict', 'local_lyra');
         }
         $dropped = page_manager::save_draft($pageid, $document, $note);
         $revisionid = 0;
@@ -81,6 +92,7 @@ class save_draft extends external_api {
             'revisionid' => $revisionid,
             'dropped' => array_values(array_unique($dropped)),
             'document' => page_manager::get_draft($pageid)->document,
+            'version' => page_manager::draft_version($pageid),
         ];
     }
 
@@ -96,6 +108,7 @@ class save_draft extends external_api {
             'revisionid' => new external_value(PARAM_INT, 'Published revision id (0 when not published)'),
             'dropped' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Unknown section type')),
             'document' => new external_value(PARAM_RAW, 'Normalised draft document (JSON)'),
+            'version' => new external_value(PARAM_ALPHANUM, 'Version of the saved draft'),
         ]);
     }
 }

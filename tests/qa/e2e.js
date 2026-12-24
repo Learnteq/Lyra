@@ -109,7 +109,11 @@ const {browserType, config, dismissPopups, login} = require('./lib');
             await add.first().click();
             const repo = learner.locator('.file-picker .fp-repo .fp-repo-name', {hasText: /hochladen|upload/i});
             if (await until(learner, '.file-picker .fp-repo-area', 15000) && await repo.count()) {
+                // The picker opens with this form and loads it again on the click: a file put into the old one is lost.
+                const reloaded = learner.waitForResponse((r) => r.url().includes('repository_ajax.php'), {timeout: 15000});
                 await repo.first().click();
+                await reloaded.catch(() => null);
+                await learner.waitForTimeout(500);
                 step = 'Hochladen';
                 if (await until(learner, '.file-picker .fp-upload-form input[type=file]', 15000)) {
                     await learner.setInputFiles('.file-picker .fp-upload-form input[type=file]',
@@ -321,12 +325,19 @@ const {browserType, config, dismissPopups, login} = require('./lib');
         const variant = admin.locator('select[data-path="variant"]');
         const original = await variant.inputValue();
         const other = (await variant.locator('option').evaluateAll((o) => o.map((x) => x.value))).find((v) => v !== original);
+        const before = await frame.locator(`.lyra-variant--${other}`).count();
+        const follows = async(name, count) => {
+            for (let i = 0; i < 50 && await frame.locator(`.lyra-variant--${name}`).count() !== count; i++) {
+                await admin.waitForTimeout(200);
+            }
+        };
         await variant.selectOption(other);
-        await admin.waitForTimeout(1800);
+        await follows(other, before + 1);
         const changed = await frame.locator(`.lyra-variant--${other}`).count();
         await variant.selectOption(original);
-        await admin.waitForTimeout(1800);
-        check(changed > 0 && await frame.locator(`.lyra-variant--${original}`).count() > 0,
+        await follows(other, before);
+        check(changed === before + 1 && await frame.locator(`.lyra-variant--${other}`).count() === before
+            && await frame.locator(`.lyra-variant--${original}`).count() > 0,
             'Builder: Variante ändern aktualisiert die Vorschau', `${original} -> ${other} -> ${original}`);
 
         // Save the draft.
