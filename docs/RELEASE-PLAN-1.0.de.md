@@ -50,7 +50,7 @@ Alle vier Befunde sind behoben (Stand in der Tabelle).
 
 - BITV-Test durch eine Prüfstelle (Angebot einholen; Grundlage: QA-Bericht und Ergebnisse aus M5 und M6).
 - Veröffentlichung im Moodle-Plugin-Verzeichnis (moodle.org/plugins): eigene Prüfung durch Moodle HQ, Englisch als Hauptsprache der Beschreibung.
-- Katalog mit mehr als 10.000 Kursen messen (bisher bis 3000 geprüft).
+- Katalog mit mehr als 10.000 Kursen messen: bis 10.000 am 22. Dezember 2026 auf einer lokalen Testsite gemessen (QA-Nachtrag zu beta.9.4 auf `main`, nur Moodle 5.3). Offen: mehr als 10.000 und gleichzeitige Nutzer auf einem Server.
 - Moodle 5.4: sobald verfügbar, in die CI-Matrix aufnehmen.
 
 ## 4. Ablauf zum Release

@@ -84,6 +84,9 @@ final class core_renderer_test extends \advanced_testcase {
         $renderer = $this->renderer('incourse');
         $PAGE->set_pagetype('mod-scorm-view');
         $this->assertStringContainsString('limitedwidth', $renderer->body_attributes());
+        // The layout asks for the attributes while the header is printed; the page's own list of body classes is
+        // closed then, so it must not be touched.
+        $this->assertStringNotContainsString('limitedwidth', $PAGE->bodyclasses);
         $this->assertSame(1, substr_count($renderer->body_attributes(), 'limitedwidth'), 'The class is added once');
 
         foreach (['mod-scorm-player', 'mod-scorm-report'] as $pagetype) {

@@ -105,6 +105,7 @@ if ($canmanage) {
             // Course events can only be seen by participants: other people are skipped.
             $coursecontext = context_course::instance($courseid);
             $userids = array_filter($userids, static fn($userid) => is_enrolled($coursecontext, $userid, '', true));
+            $userids = events::in_my_groups($courseid, $userids);
         }
         $count = events::invite($event, $userids);
         redirect($url, get_string('invite_sent', 'local_lyra', $count), null, \core\output\notification::NOTIFY_SUCCESS);
@@ -133,7 +134,11 @@ if ($canmanage) {
             0,
             500
         );
+        $shown = events::in_my_groups($courseid, array_column($records, 'userid'));
         foreach ($records as $record) {
+            if (!in_array((int) $record->userid, $shown, true)) {
+                continue;
+            }
             $user = core_user::get_user($record->userid);
             if ($user && !$user->deleted) {
                 $people[] = ['name' => fullname($user), 'picture' => $OUTPUT->user_picture($user, ['size' => 32,

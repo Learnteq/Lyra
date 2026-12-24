@@ -25,8 +25,9 @@
             max-inline-size: none;
             block-size: auto;
             max-block-size: none;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            // Shown whole: a square course badge lost its top and bottom.
+            object-fit: contain;
             border-radius: var(--lyra-radius-s);
         }
     }

@@ -33,7 +33,7 @@ if ($hassiteconfig || has_capability('local/lyra:design', context_system::instan
         'local/lyra:design'
     ));
 
-    $settings = new admin_settingpage('local_lyra_settings', get_string('settings', 'local_lyra'));
+    $settings = new admin_settingpage('local_lyra_settings', get_string('settings_frontpage', 'local_lyra'));
     if ($ADMIN->fulltree) {
         $choices = [0 => get_string('frontpage_none', 'local_lyra')];
         foreach (\local_lyra\local\page_manager::get_all() as $page) {

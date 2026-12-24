@@ -1,5 +1,23 @@
 # Changes
 
+## Unreleased
+
+Access rules found by a security review. Interface change: the settings of a published page need the right to publish.
+
+- Media library: an uploaded file keeps the extension of its real type. Before, a picture named "x.html" was served as a web page and could run script (needs the right to design pages).
+- Course grid and category sections: what one logged in user sees is no longer cached for others. Before, a teacher of a hidden course could fill the cache that visitors read.
+- Builder: a draft created from a published page keeps sections the editor may not change (custom HTML). Before, publishing it removed them from the live page.
+- Forms: hidden pages and sections outside their visibility rules take no submissions; the guest account does not count as logged in.
+- Page settings: changing those of a published page (visibility, login requirement, address) needs `local/lyra:publish`.
+- Course info page: sections and activities that restrictions hide entirely are left out of the outline.
+- Catalogue and course pages: course fields that are visible to teachers only or to nobody are not shown, also when they are selected.
+- Progress page: hidden courses are left out for students; no course total when the course does not show its gradebook or something in it is hidden from the student.
+- Celebration after a course: only for completed courses; the preference behind it can no longer be set from outside.
+- Active days only count what a person does themselves (not teachers, cron or "log in as").
+- Privacy: export includes sent invitations and changed pages, welcomes and events; calendar and AI subsystem are named. Events whose calendar entry is deleted are removed.
+- Media upload: SVG files with scripts behind a namespace prefix or written as character references are refused.
+- Events: in courses with separate groups, people without access to all groups invite and see only members of their own groups.
+
 ## 1.0.0-beta.9.4+moodle50 (2026-12-20)
 
 Weekly release: the assignment grading pages and the grader report on tablets and phones, the grades overview in dark mode, and new end to end checks for grades, feedback and file uploads. Passed the release check with all five test types (report in docs/qa).
@@ -24,9 +42,19 @@ Weekly release: the assignment grading pages and the grader report on tablets an
 - Course header: long course titles ("Pflichtschulung Gleichbehandlung und respektvolles Miteinander") broke over five hyphenated lines in a narrow column next to the picture. The title is one type step smaller (the size of other page titles) and the text column gets 5:2 of the row instead of 3:2.
 - Sign in page: the "Log in" button spans the form instead of a small button below two wide fields.
 - Course lists (category pages, front page, search): every course is a card with a larger picture beside title and text; before, a 100 px picture hung below the title and the courses ran into each other. In the category tree the top categories are boxes and their courses rows of a list.
-- SCORM player: the module frame uses at least the window below the header, so modules are no longer cut off behind a second scrollbar.
 - Page titles from 768 px: words are no longer hyphenated ("Selbstorga-nisation").
 - News ticker: with few messages on a wide screen the two copies of the list were shorter than the bar, so the end of each loop showed an empty stretch and a jump. Each copy is at least as wide as the window now; the static lists (reduced motion, keyboard browsing) are unchanged.
+- Site administration: the Appearance tab had no link to the theme settings, only to the live customizer and the font library (Moodle lists a theme's page only when it exists without its settings being loaded). The three entries are listed together and named "Lyra: ...", with all theme settings first; the builder entry "Settings" is named "Front page" after what it holds. The "Catalogue" and "Builder" tabs link to the pages they mention (the builder tab named a wrong path).
+- SCORM start page: since the change to the content width the page showed only the error "Cannot call moodle_page::add_body_class after output has been started". The class is passed to the body attributes now; the tests open the page.
+- Page width: course pages, activities and "My courses" were limited to 830 px while the header is as wide as the setting "Content width" (1240 px by default). The content follows that setting now.
+- SCORM player: the module ran below the window on laptop screens (Moodle keeps the player at least 680 px high) and left an empty strip on the right. The module frame fills its column, the player ends with the window, and the page header on this page is compact, without the site footer.
+- SCORM player on phones: without a contents list the module fills the player again instead of leaving an empty strip below.
+- SCORM player: Moodle's navigation bar of the module (previous, next) lay below the player and the window, so the page scrolled to reach it. The module frame leaves room for the bar now; on phones the player also allows for the line of the contents button.
+- Icons: SVG fallbacks for every icon of the theme's and the builder's icon maps, for sites without Font Awesome icons.
+- News ticker: text of messages with a link sat 4 pixels lower than text of messages without one. Both are on one line now.
+- Course cards (front page grid, catalogue, course list, dashboard): an uploaded course picture that is not 16:9, such as a square badge, was cut off at top and bottom. It is shown whole now; generated patterns still fill the card.
+- Phones: the course catalogue (with long category names) and the "lost password" page were wider than the screen; both fit now. Breadcrumbs wrap to a new line instead of being shortened to a few letters.
+- Dark mode: highlighted search hits were hard to read (contrast 3.7:1); they use the accent colour now.
 
 ## 1.0.0-beta.9.3+moodle50 (2026-12-13)
 

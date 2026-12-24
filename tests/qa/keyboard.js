@@ -118,7 +118,9 @@ const widgets = async(page, cfg) => {
     await goto(page, cfg.base + cfg.widgets.palette);
     await dismissPopups(page);
     await page.keyboard.press('Control+k');
-    await page.waitForTimeout(300);
+    // The palette loads the own courses and its template first: on a slow server that takes longer than a fixed pause.
+    await page.waitForFunction(() => !!document.activeElement.closest('dialog, [role="dialog"], .modal'),
+        null, {timeout: 5000}).catch(() => null);
     check('Befehlspalette öffnet mit Strg+K', await focusInDialog());
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);

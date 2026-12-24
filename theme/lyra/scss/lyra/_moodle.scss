@@ -85,6 +85,19 @@ body.lyra,
     --bs-breadcrumb-divider-color: var(--lyra-ink-muted);
     --bs-breadcrumb-item-active-color: var(--lyra-ink-muted);
     font-size: var(--lyra-step-n1);
+    // On narrow screens the entries move to a new line instead of being shortened to a few letters.
+    flex-wrap: wrap;
+}
+
+// The text of an entry wraps too: Moodle clipped it to one line with an ellipsis, also when it is longer than the screen.
+.lyra .breadcrumb:not(:empty) .breadcrumb-item :is(a, span) {
+    white-space: normal;
+    text-overflow: clip;
+}
+
+// Search hits in dark mode: the fixed teal of Moodle was hard to read on the dark surface.
+[data-bs-theme="dark"] .lyra .highlight {
+    color: var(--lyra-accent-strong, var(--bs-primary-text-emphasis));
 }
 
 // Secondary navigation (course, category, admin tabs).
@@ -130,6 +143,13 @@ body.lyra,
         aspect-ratio: 16 / 9;
         block-size: auto;
         object-fit: cover;
+    }
+
+    // An uploaded course picture is shown whole; the generated patterns keep filling the card.
+    .card-img-top[style*="overviewfiles"],
+    .dashboard-card-img[style*="overviewfiles"] {
+        background-repeat: no-repeat;
+        background-size: contain;
     }
 }
 
@@ -665,10 +685,4 @@ body.lyra.path-mod-assign [data-region="grading-actions-form"] {
     .card-header {
         background-color: var(--lyra-surface-2);
     }
-}
-
-// SCORM player: the module frame was lower than the window, so modules were cut off behind a second
-// scrollbar. Frame and its wrappers use at least the window below the header.
-body#page-mod-scorm-player :is(#scorm_layout, #scorm_content, #scorm_object) {
-    min-block-size: calc(100vh - #{$navbar-height} - 2rem);
 }

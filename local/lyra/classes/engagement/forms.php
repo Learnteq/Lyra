@@ -50,15 +50,28 @@ final class forms {
      */
     public static function find(int $pageid, string $uid): ?array {
         $published = \local_lyra\api::get_published($pageid);
-        if (!$published) {
+        if (!$published || !$published['page']->visible) {
             return null;
         }
         foreach ($published['document']['sections'] as $section) {
-            if ($section['uid'] === $uid && $section['type'] === 'form' && empty($section['hidden'])) {
+            if (
+                $section['uid'] === $uid && $section['type'] === 'form' && empty($section['hidden'])
+                && \local_lyra\local\visibility::is_visible($section['visibility'])
+            ) {
                 return $section;
             }
         }
         return null;
+    }
+
+    /**
+     * Whether the form requires a login that the current user lacks. The guest account is no login.
+     *
+     * @param array $section Form section.
+     * @return bool
+     */
+    public static function login_missing(array $section): bool {
+        return !empty($section['settings']['requirelogin']) && (!isloggedin() || isguestuser());
     }
 
     /**

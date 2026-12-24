@@ -2,54 +2,90 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 8. Dezember 2026, abends (beta.9.4 vorbereitet).
+Stand: 22. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI blockiert).
 
 ## Zweige
 
 | Zweig | Moodle | Inhalt |
 |---|---|---|
-| `main` | 5.2 und 5.3 | 1.0.0-beta.9.3 (Version 2026121300), zuletzt PR #67 |
-| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.3+moodle50, zuletzt PR #68 |
-| `week/beta-9.4` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), Pflichtprüfung bestanden, PR angelegt |
-| `week/beta-9.4-500` | 5.0 | 1.0.0-beta.9.4+moodle50, Pflichtprüfung bestanden, PR angelegt |
+| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #74. Enthält den Befund B2 (Mindesthöhe des SCORM-Players) und B1 (Fehler auf der SCORM-Startseite) |
+| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #75. Enthält dieselben Befunde |
+| `feature/lyra-width` | 5.2 und 5.3 | PR #76: Reparaturen B1 bis B10, Seitenbreite, SCORM-Player, Admin-Menü, Handy und Dunkelmodus |
+| `feature/lyra-width-500` | 5.0 | PR #77: dasselbe für Moodle 5.0 |
+| `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
-Regel: Änderungen sammeln sich auf den beiden Wochenzweigen. Ein PR pro Moodle-Linie erst vor dem Wochen-Release, damit die GitHub Actions nicht für jede Kleinigkeit laufen.
+Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` und `v1.0.0-beta.9.4+moodle50` sind **nicht** angelegt.
 
-## Geplant als 1.0.0-beta.9.4 (20. Dezember 2026)
+## Offene PRs #76 und #77
 
-Alles steht in `CHANGES.md` unter „1.0.0-beta.9.4“.
+Inhalt: `CHANGES.md` unter „1.0.0-beta.9.4“ (letzte zwölf Punkte). Befunde mit Schweregrad, Reparatur, Test und der Liste des Nichtgetesteten: `docs/qa/BEFUNDE-beta.9.4-nachtrag.de.md`.
 
-Schon auf `main` und `MOODLE_500_STABLE` gemergt (PR #61 bis #68):
+- Beide PRs sind ohne Konflikt mergebar.
+- Letzte grüne CI-Läufe: `3e110c3` auf 5.3 (50160596787) und `d84a090` auf 5.0 (50160605318), 17. Dezember 2026.
+- Danach kam nur noch die Regel für einen einzelnen überlangen Brotkrumen-Eintrag (`e084d2e` auf 5.3, `3475148` auf 5.0) und Dokumentation. Diese Regel ist live im Browser geprüft, aber nicht in der CI (Befund B10).
 
-- Builder-Editor auf dem Handy: Werkzeugleiste in zwei Zeilen.
-- Bewertungsansicht auf dem Tablet: Nutzerauswahl bleibt schmal, Leiste unten wächst nach oben.
-- QA: E2E für Abgabe, Test und Forum; Testdaten für frische Sites.
+Neu am 22. Dezember 2026: Befund B11 (Navigationsleiste des SCORM-Moduls unter dem Fensterrand), auf der lokalen Testsite gefunden, repariert und im Browser nachgemessen; der Behat-Schritt dazu ist erweitert, aber in der CI nicht gelaufen. Auf Moodle 5.0 ist die Reparatur ungetestet.
 
-Auf den Wochenzweigen, mit diesem PR:
+**B12 (22. Dezember 2026):** Die Reparatur der fehlenden SVG-Symbole ist in die Zweige beider Pull Requests übernommen. Auf Moodle 5.3 lokal mit PHPUnit geprüft, auf 5.0 nur per Dateiabgleich. Die Zweige `wip/lyra-icon-svg` und `wip/lyra-icon-svg-500` werden nicht mehr gebraucht. Außerdem lokal geprüft: Code-Checker ohne Meldung, Farbmodus-Schalter, Darstellung von rechts nach links, CSS- und JavaScript-Budget (Einzelheiten im QA-Nachtrag).
 
-- Abgabenübersicht: Tabelle scrollt in der Inhaltskarte, Filterleiste bricht um, klebende Kopfzeile verdeckt die erste Abgabe nicht mehr.
-- Bewertungsansicht auf dem Handy: Pfeile und Nutzersuche in einer Zeile, 44 px Tippfläche.
-- Bewerterübersicht: Inhaltskarte wächst mit der Tabelle.
-- Tabellen auf dem Handy: Screenreader-Texte verbreitern die Seite nicht mehr.
-- Notenübersicht im Dunkelmodus lesbar, Aktivitätssymbole sichtbar.
-- QA: E2E für Note, Feedback, Notenübersicht und Datei-Upload (33 Prüfungen je Version), Dunkelmodus wird im axe-Lauf wirklich geprüft, Touren werden geschlossen.
+**Sicherheitsprüfung (23. Dezember 2026):** Fünf Befunde mittlerer und zwölf niedriger Schwere (S1 bis S17) sind repariert und seit dem 23. Dezember 2026 in #76 (5.3) und #77 (5.0; dort liefen keine PHPUnit-Tests) enthalten. Die mittleren Befunde bestehen im veröffentlichten Stand und sollten ins nächste Release.
 
-Geprüft am 8. Dezember 2026 auf frischen Testsites (Moodle 5.3 und 5.0): E2E 33 von 33, axe hell und dunkel auf 20 Seiten ohne Lyra-Befund, Tastatur auf 20 Seiten ohne Befund, Clean-Room-Audit bestanden. Details: `docs/QA-REPORT.de.md`, Abschnitt „Zwischenprüfung im Wochenzweig für 1.0.0-beta.9.4“.
+**Noch offen (mittel):** Der Editor kann einen neueren Entwurf still überschreiben und verliert Eingaben, die während des Speicherns gemacht werden. Die Reparatur liegt auf `wip/editor-save`, wirkt aber erst, wenn `amd/build` mit `grunt` neu gebaut ist; dafür fehlen die Moodle-Node-Module auf dem Rechner.
+
+## CI blockiert seit 18. Dezember 2026
+
+GitHub beendet seit 18. Dezember 2026, 14:22 UTC, jeden Lauf von `ci.yml` sofort mit `startup_failure`, zuletzt geprüft am 21. Dezember 2026 (Lauf 50928527614).
+
+- An der Workflow-Datei liegt es nach allem, was prüfbar ist, nicht: Sie ist seit 24. November 2026 unverändert, am 17. Dezember liefen die Läufe grün, die festgelegten Actions sind erreichbar.
+- Ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19. Dezember 2026 genauso ab. Die Ursache liegt also bei der Organisation.
+- Beobachtung, kein Beleg: Die Abrechnung der Organisation weist für Dezember rund 53.000 Actions-Minuten und erstmals Nettokosten aus. Ein erreichtes Budget würde das Verhalten erklären. Die Budget-Einstellungen kann nur ein Admin der Organisation sehen.
+
+Ersatz, solange die CI steht: eine lokale Testsite auf dem Windows-Rechner (siehe Testumgebung). Dort lief am 22. Dezember 2026 PHPUnit für alle vier Komponenten auf dem Stand `b8ed745` von `feature/lyra-width` (Moodle 5.3.2+, PHP 8.4, PostgreSQL 17): `theme_lyra` 58 Tests, `local_lyra` 46, `block_lyra` 1, `tiny_lyra` 1, alle bestanden, mit `--fail-on-warning`. Das ersetzt die CI nicht: Behat, die Code-Prüfungen (phpcs, phpdoc, mustache, grunt) und die QA-Skripte liefen lokal nicht, der Zweig für Moodle 5.0 wurde lokal gar nicht getestet, und die CI nutzt PHP 8.3. `php -l`, `scripts/cleanroom-audit.sh` und `scripts/check-versions.sh` sind am selben Tag bestanden.
 
 ## Nächste Schritte der Entwicklung
 
-1. PRs für beta.9.4 mergen, sobald die CI grün ist.
-2. Am 20. Dezember 2026 (nicht früher, Wochenregel): Release `v1.0.0-beta.9.4` auf `main` und `v1.0.0-beta.9.4+moodle50` auf `MOODLE_500_STABLE` anlegen; der Workflow baut die ZIP-Dateien.
-3. Neue Änderungen danach auf neuen Wochenzweigen für beta.9.5 (27. Dezember 2026) sammeln.
-
-Pflichtprüfung beta.9.4 am 8. Dezember 2026: alle 15 Prüfungen je Moodle-Linie bestanden (`docs/qa/QA-1.0.0-beta.9.4-vorab.de.md`, `docs/qa/QA-1.0.0-beta.9.4+moodle50-vorab.de.md`), volle CI-Matrix Läufe 48118811359 und 48118817400, Update von beta.9.3 auf beta.9.4 auf beiden Testsites ohne Fehler.
+1. Sobald die CI wieder startet: je einen Lauf auf `feature/lyra-width` und `feature/lyra-width-500`. Sind sie grün, ist B10 belegt; den QA-Nachtrag entsprechend ergänzen.
+2. PR #76 und #77 mergen (nur auf Anweisung von Learnteq). Erst damit verschwinden B1 und B2 von den Hauptzweigen.
+3. Vor dem Release die Pflichtprüfung mit allen fünf Testarten auf genau dem Commit wiederholen (`scripts/release-check.sh` in der Cloud-Umgebung). Die Pflichtprüfung vom 8. Dezember 2026 gilt für den Stand von PR #69 und #70, nicht für die Änderungen danach.
+4. Das Datum von beta.9.4 in `CHANGES.md` (20. Dezember 2026) und die Wochenregel in `VERSIONING.de.md` prüfen, bevor die Releases angelegt werden: Der Termin ist verstrichen, ohne dass veröffentlicht wurde.
+5. Neue Änderungen danach auf neuen Wochenzweigen für die nächste Beta sammeln.
 
 ## Offen bei Learnteq
 
-- Release beta.9.3: Die ZIP-Dateien fehlen, weil die Wochenprüfung den Build erst ab dem 13. Dezember 2026 erlaubt. Ab dann die beiden Release-Läufe neu starten oder die ZIP-Dateien von Hand anhängen.
+- GitHub Actions: Budget und Abrechnung der Organisation prüfen (siehe oben). Ohne CI ist kein Merge und kein Release belegbar.
+- Freigabe zum Mergen von PR #76 und #77 und zum Anlegen der Releases für beta.9.4.
+- Release beta.9.3: Die ZIP-Dateien fehlen weiter (beide Release-Läufe vom 2. Dezember 2026 sind fehlgeschlagen). Die Läufe neu starten oder die ZIP-Dateien von Hand anhängen, sobald die CI wieder läuft.
 - S1 KI-Anbieter testen, S2 Logo, Farben und Beispielzahlen, S4 alte Zweige löschen, S7 Moodle-Kern der Live-Site aktualisieren, M11 Freigabe für 1.0.0 (siehe `RELEASE-PLAN-1.0.de.md`).
 
 ## Testumgebung
+
+**Lokal (Windows-Rechner):** `C:\Projekti\Learnteq\_lyra-testsite`, außerhalb des Repositorys. Moodle 5.3 unter `m53`, PostgreSQL 17 ohne Installation unter `pg` (Port 5434, Daten in `pgdata`), eigene `php.ini` mit der Erweiterung `pgsql`. Die Plugins werden als Kopie eines Commits eingespielt, nicht verlinkt, damit genau dieser Stand getestet wird:
+
+```bash
+git archive feature/lyra-width:theme/lyra | tar -x -C /c/Projekti/Learnteq/_lyra-testsite/m53/public/theme/lyra
+```
+
+Ebenso `local/lyra` nach `public/local/lyra`, `blocks/lyra` nach `public/blocks/lyra` und `tiny/lyra` nach `public/lib/editor/tiny/plugins/lyra`. Datenbank starten, PHPUnit einrichten und eine Komponente testen (Git Bash; `PHPRC` gibt die `php.ini` auch an die Unterprozesse von Moodle weiter):
+
+```bash
+/c/Projekti/Learnteq/_lyra-testsite/pg/bin/pg_ctl.exe -D /c/Projekti/Learnteq/_lyra-testsite/pgdata -o "-p 5434" start
+```
+
+```bash
+cd /c/Projekti/Learnteq/_lyra-testsite/m53 && PHPRC='C:\Projekti\Learnteq\_lyra-testsite' php public/admin/tool/phpunit/cli/init.php
+```
+
+```bash
+cd /c/Projekti/Learnteq/_lyra-testsite/m53 && PHPRC='C:\Projekti\Learnteq\_lyra-testsite' php vendor/bin/phpunit --testsuite theme_lyra_testsuite --fail-on-warning
+```
+
+Nach jedem neuen Einspielen der Plugins die Einrichtung (`init.php`) wiederholen. Behat ist dort nicht eingerichtet (kein Selenium, kein zweiter PHP-Server), eine Site mit Moodle 5.0 fehlt.
+
+Die Site ist auch als normale Moodle-Site installiert (Theme Lyra, QA-Testdaten aus `tests/qa/fixtures.php`, dazu ein SCORM-Paket und Kategorien mit langen Namen). Webserver: `php -c C:/Projekti/Learnteq/_lyra-testsite/php.ini -S localhost:8063 -t C:/Projekti/Learnteq/_lyra-testsite/m53/public`. Die Kennwörter der Testkonten stehen nur in `qa-passwords.env` im Ordner der Testsite. Auf einer neuen Moodle-5.3-Site sind "Anmeldung erzwingen" an sowie Startseite (`enablemyhome`) und "Meine Kurse" (`enablemycourses`) aus; für die Prüfung der Gastseiten und der Builder-Startseite wurden sie auf der Testsite umgestellt. Ohne den Bytecode-Cache (`opcache` in der `php.ini` der Testsite) laufen Admin-Seiten in das Zeitlimit.
+
+Die QA-Skripte aus `tests/qa` laufen gegen diese Site mit `LYRA_QA_CONFIG=C:/Projekti/Learnteq/_lyra-testsite/qa-config.json`, den Kennwörtern aus `qa-passwords.env` und `NODE_PATH` auf eine vorhandene lokale Installation von Playwright 1.63.0 (dort liegt axe-core 4.14.1, nicht die festgeschriebene 4.10.3). Moodles REST-Router (`/r.php`) braucht unter Windows einen Schlüssel, den PHP ohne `OPENSSL_CONF` nicht erzeugt: einmal mit gesetzter Variable (Datei `extras/ssl/openssl.cnf` der PHP-Installation) erzeugen und als `oauth2_private_key` speichern, sonst antworten die Benutzereinstellungen und die Bewertungsansicht mit Fehler 500. Nach einem Neustart des Servers oder dem Leeren der Caches die Site erst einmal aufrufen, die ersten Antworten dauern bis zu 40 Sekunden.
+
+**Cloud:**
 
 Die Cloud-Umgebung „Lyra“ hat ein Setup-Skript: PostgreSQL 17 in Docker (Port 5433), Moodle 5.3 unter `ref/moodle503` (Port 8053, Code aus `lyra`) und Moodle 5.0 unter `ref/moodle500` (Port 8050, Code aus `lyra-500`), dazu die QA-Testdaten aus `tests/qa/fixtures.php`. Nach einem Neustart der Sitzung das Skript erneut ausführen und die beiden PHP-Server starten:
 

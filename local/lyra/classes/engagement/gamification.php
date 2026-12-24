@@ -190,7 +190,12 @@ final class gamification {
         }
         unset_user_preference(self::CELEBRATE);
         $course = $DB->get_record('course', ['id' => $courseid], 'id, fullname');
-        if (!$course) {
+        $completed = $DB->record_exists_select(
+            'course_completions',
+            'userid = ? AND course = ? AND timecompleted IS NOT NULL',
+            [$USER->id, $courseid]
+        );
+        if (!$course || !$completed) {
             return null;
         }
         $stats = self::stats((int) $USER->id);
