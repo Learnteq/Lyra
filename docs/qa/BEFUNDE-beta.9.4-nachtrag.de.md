@@ -229,7 +229,7 @@ Damit sind Behat und die Tests auf Moodle 5.0 nachgeholt, die oben als nicht gel
 | Linie | Stand | Lauf | Ergebnis |
 |---|---|---|---|
 | 5.2/5.3 | `5eaa68d` (PR #78, gemergt) | 51645232211 | 39 von 39 Jobs grün |
-| 5.0 | `a8cfe42` (PR #79) | 51645237030 | 38 Jobs grün, der Job `main` übersprungen (auf dieser Linie fest abgeschaltet) |
+| 5.0 | `a8cfe42` (PR #79, gemergt) | 51645237030 | 38 Jobs grün, der Job `main` übersprungen (auf dieser Linie fest abgeschaltet) |
 
 ## Nicht getestet
 
