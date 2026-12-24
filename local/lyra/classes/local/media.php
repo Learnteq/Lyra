@@ -28,8 +28,9 @@ final class media {
     /** @var int Maximum file size in bytes. */
     public const MAXBYTES = 3 * 1024 * 1024;
 
-    /** @var string[] Accepted image types. */
-    public const MIMETYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
+    /** @var string[] Accepted image types and the extension their files get. */
+    public const MIMETYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif',
+        'image/svg+xml' => 'svg'];
 
     /**
      * Store an image.
@@ -50,23 +51,26 @@ final class media {
         if ($mime === 'image/svg' || ($issvgfile && in_array($mime, ['text/xml', 'text/plain', 'application/xml'], true))) {
             $mime = 'image/svg+xml';
         }
-        if (!in_array($mime, self::MIMETYPES, true)) {
+        if (!isset(self::MIMETYPES[$mime])) {
             throw new \moodle_exception('mediainvalid', 'local_lyra');
         }
         if ($mime === 'image/svg+xml') {
             // SVG may contain scripts: only plain drawings are accepted.
-            if (preg_match('/<script|on[a-z]+\s*=|javascript:|<foreignObject|<iframe|<!ENTITY/i', $data)) {
+            // Elements may carry a namespace prefix, and attribute values may be written as character references.
+            $pattern = '/<([\w.-]+:)?(script|foreignObject|iframe)|on[a-z]+\s*=|javascript:|<!ENTITY/i';
+            if (preg_match($pattern, $data) || preg_match($pattern, html_entity_decode($data, ENT_QUOTES | ENT_XML1, 'UTF-8'))) {
                 throw new \moodle_exception('mediainvalid', 'local_lyra');
             }
         }
         $fs = get_file_storage();
         $context = \context_system::instance();
         $base = pathinfo($filename, PATHINFO_FILENAME);
-        $ext = pathinfo($filename, PATHINFO_EXTENSION) ?: explode('/', str_replace('+xml', '', $mime))[1];
-        $name = $base . '.' . strtolower($ext);
+        // Never the extension of the upload: Moodle serves a file by its name, so "page.html" would be a web page.
+        $ext = self::MIMETYPES[$mime];
+        $name = $base . '.' . $ext;
         $i = 1;
         while ($fs->file_exists($context->id, 'local_lyra', 'media', 0, '/', $name)) {
-            $name = $base . '-' . (++$i) . '.' . strtolower($ext);
+            $name = $base . '-' . (++$i) . '.' . $ext;
         }
         $file = $fs->create_file_from_string(['contextid' => $context->id, 'component' => 'local_lyra', 'filearea' => 'media',
             'itemid' => 0, 'filepath' => '/', 'filename' => $name], $data);

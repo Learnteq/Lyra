@@ -115,6 +115,7 @@ final class renderer_test extends \advanced_testcase {
         $this->assertStringContainsString('Renamed silently', \local_lyra\api::render_page($id));
 
         // Pages that require login render nothing for visitors.
+        $this->setAdminUser();
         page_manager::update($id, (object) ['requirelogin' => 1]);
         $this->setUser(0);
         $this->assertSame('', \local_lyra\api::render_page($id));

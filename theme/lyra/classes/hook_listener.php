@@ -60,6 +60,15 @@ final class hook_listener {
         $theme = $PAGE->theme;
         $html = '';
 
+        if ($PAGE->pagetype === 'mod-scorm-player') {
+            // Tells the style sheet where the player starts, so that it can end with the window (see _scorm.scss).
+            $html .= '<script>document.addEventListener("DOMContentLoaded",function(){var fit=function(){'
+                . 'var l=document.getElementById("scorm_layout");if(l){document.documentElement.style.setProperty('
+                . '"--lyra-scorm-top",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px");}};fit();'
+                . 'window.addEventListener("resize",fit);if(window.ResizeObserver){new ResizeObserver(fit)'
+                . '.observe(document.body);}});</script>' . "\n";
+        }
+
         // Preload the text font: it is used above the fold on every page.
         $tokensmap = tokens::resolve($config);
         $bodyfont = $tokensmap['bodyfont'] ?? 'text';

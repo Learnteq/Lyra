@@ -1,0 +1,109 @@
+// SCORM player.
+
+// The module frame fills its column. Moodle gives the columns fixed percentages (20 % contents, 75 % module)
+// and the frame 98 %, which left an empty strip on the right. Narrow screens keep Moodle's stacked layout.
+@media (min-width: 768px) {
+    body#page-mod-scorm-player #scormpage {
+        #scorm_layout {
+            display: flex;
+        }
+
+        #scorm_toc,
+        #scorm_toc_toggle {
+            flex: none;
+        }
+
+        #scorm_content {
+            flex: 1;
+            min-inline-size: 0;
+        }
+    }
+}
+
+// The module frame shares its column with Moodle's navigation bar of the module (previous, next): the frame takes
+// the height that the bar leaves. With a frame of full height the bar lay below the player and the window.
+body#page-mod-scorm-player #scormpage {
+    #scorm_content {
+        // Inline, as in Moodle: on narrow screens the module stays beside an opened contents list.
+        display: inline-flex;
+        flex-direction: column;
+
+        // Contents list closed: Moodle gives the module the whole line.
+        &.yui3-u-1 {
+            display: flex;
+        }
+    }
+
+    #scorm_object {
+        display: block;
+        flex: 1 1 auto;
+        inline-size: 100%;
+        min-block-size: 0;
+    }
+
+    #scorm_navpanel {
+        flex: none;
+    }
+}
+
+// Narrow screens: the button of the contents list is on its own line above the module, which is that much lower.
+// A package without contents list has no button, its module keeps the full height.
+@media (max-width: 767.98px) {
+    body#page-mod-scorm-player #scormpage #scorm_toc_toggle:not(.disabled) + #scorm_content {
+        block-size: calc(100% - 2.25rem);
+    }
+}
+
+// The player page is a place to work through a module: less room above the player and no site footer, so that
+// the module starts high and the page has no second scrollbar.
+body#page-mod-scorm-player {
+    // No room below the player either: with it the page scrolled a little although the player fitted.
+    #page.drawers .main-inner {
+        margin-block: .5rem 0;
+        padding-block: .5rem 0;
+    }
+
+    #page-content {
+        padding-block-end: 0 !important; // stylelint-disable-line declaration-no-important
+    }
+
+    #page-header {
+        margin: 0;
+        padding-block: 0;
+
+        // The breadcrumbs name course and activity; the large title stays for screen readers only.
+        .page-context-header {
+            position: absolute;
+            overflow: hidden;
+            inline-size: 1px;
+            block-size: 1px;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+    }
+
+    .secondary-navigation {
+        margin-block: 0;
+
+        .nav-link {
+            padding-block: .25rem;
+        }
+    }
+
+    .lyra-sitefooter {
+        display: none;
+    }
+
+    // The player ends with the window. Moodle keeps it at least 680 px high, so on a laptop screen the module
+    // ran below the window and was cut off. --lyra-scorm-top is where the player starts (see hook_listener).
+    #scormpage #scorm_layout {
+        block-size: calc(100vh - var(--lyra-scorm-top, 14rem) - .5rem) !important; // stylelint-disable-line declaration-no-important
+        min-block-size: 22rem;
+        margin-block-end: 0;
+
+        // Phone browsers: 100vh includes the space behind their toolbars, which would cover the end of the player.
+        @supports (block-size: 100dvh) {
+            block-size: calc(100dvh - var(--lyra-scorm-top, 14rem) - .5rem) !important; // stylelint-disable-line declaration-no-important
+        }
+    }
+}

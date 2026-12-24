@@ -496,6 +496,11 @@
     object-fit: cover;
 }
 
+/* An uploaded course picture is shown whole (a square badge lost its top and bottom); generated patterns keep filling. */
+.lyra-coursecard__media img[src*="overviewfiles"] {
+    object-fit: contain;
+}
+
 .lyra-coursecard__body {
     display: flex;
     flex-direction: column;
@@ -1589,6 +1594,8 @@ html[data-lyra-frontreplace] #region-main [role="main"] > :not(#maincontent):not
 
 .lyra-ticker__list {
     display: flex;
+    /* A linked message is taller than a plain one (its padding): centred, both have their text on one line. */
+    align-items: center;
     gap: 3rem;
     margin: 0;
     padding: 0 3rem 0 0;
@@ -3123,6 +3130,8 @@ body.lyra-editorpage #region-main {
 /* Catalogue and course information page. */
 .lyra-catalogue__filters {
     display: grid;
+    /* The column follows the screen, not the longest category name of the select box. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin-block-end: 1.25rem;
 }
@@ -3159,6 +3168,7 @@ body.lyra-editorpage #region-main {
 
 .lyra-catalogue__selects > div {
     flex: 1 1 12rem;
+    min-inline-size: 0;
 }
 
 .lyra-catalogue__selects label {
@@ -3209,6 +3219,11 @@ body.lyra-editorpage #region-main {
     background-color: var(--lyra-surface-2, var(--bs-tertiary-bg));
     background-size: cover;
     background-position: center;
+}
+
+.lyra-catcard__media[style*="overviewfiles"] {
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
 .lyra-catcard__body {
