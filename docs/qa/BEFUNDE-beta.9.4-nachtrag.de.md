@@ -176,7 +176,9 @@ QA-Skripte auf `fix/security-review` (`fb87808`, gleicher Fix-Code, ohne die SCO
 | axe.js | 12 Meldungen label-content-name-mismatch an Kern-Elementen, wie zuvor |
 | keyboard.js | alle Bedienprüfungen bestanden; eine Meldung "Fokus außerhalb des sichtbaren Bereichs" auf der Startseite ist ein Messfehler: das Skript misst nach 350 ms, das weiche Scrollen ist nach 1 s fertig und der Link sichtbar |
 
-Nicht gelaufen: Behat, load.js, budget.js.
+Nicht gelaufen: Behat.
+
+Last und Budget (24. Dezember, 5.3-Linie, Entwicklungsserver mit einem Prozess): **nicht abgeschlossen.** budget.js brach zweimal an einer Zeitüberschreitung beim Laden der Startseite ab. load.js wurde nach 15 Minuten beendet; bis dahin ohne Fehler: Startseite 0,7 Aufrufe/s (p95 13,4 s), Kursstart-Seite 0,1 Aufrufe/s (p95 17,5 s), zwei Seiten ohne Messung. Der Rechner war während der Messung auffällig langsam (einzelne Aufrufe 2 bis 7 s, am Vortag unter 1 s); die Werte sind nicht mit früheren Läufen vergleichbar und müssen auf einem ruhigen Rechner wiederholt werden.
 
 ## Nicht getestet
 
