@@ -30,8 +30,6 @@ Neu am 22. Dezember 2026: Befund B11 (Navigationsleiste des SCORM-Moduls unter d
 
 **Sicherheitsprüfung (23. Dezember 2026):** Fünf Befunde mittlerer und zwölf niedriger Schwere (S1 bis S17) sind repariert und seit dem 23. Dezember 2026 in #76 (5.3) und #77 (5.0; dort liefen keine PHPUnit-Tests) enthalten. Die mittleren Befunde bestehen im veröffentlichten Stand und sollten ins nächste Release.
 
-**Noch offen (mittel):** Der Editor kann einen neueren Entwurf still überschreiben und verliert Eingaben, die während des Speicherns gemacht werden. Die Reparatur liegt auf `wip/editor-save`, wirkt aber erst, wenn `amd/build` mit `grunt` neu gebaut ist; dafür fehlen die Moodle-Node-Module auf dem Rechner.
-
 ## CI blockiert seit 18. Dezember 2026
 
 GitHub beendet seit 18. Dezember 2026, 14:22 UTC, jeden Lauf von `ci.yml` sofort mit `startup_failure`, zuletzt geprüft am 21. Dezember 2026 (Lauf 50928527614).

@@ -183,6 +183,7 @@ $string['editor_delete'] = 'Delete';
 $string['editor_deleteconfirm'] = 'Delete this section? You can undo this with Ctrl+Z until you leave the editor.';
 $string['editor_desktop'] = 'Desktop';
 $string['editor_device'] = 'Preview size';
+$string['editor_conflict'] = 'Somebody else saved this page in the meantime. Reload the editor before saving, otherwise their changes would be lost.';
 $string['editor_dropped'] = 'Some sections were not saved because you lack the permission or the type is unknown:';
 $string['editor_duplicate'] = 'Duplicate';
 $string['editor_empty'] = 'This page has no sections yet. Add the first one from the library.';

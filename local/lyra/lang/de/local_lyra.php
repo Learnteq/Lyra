@@ -183,6 +183,7 @@ $string['editor_delete'] = 'Löschen';
 $string['editor_deleteconfirm'] = 'Diese Section löschen? Bis zum Verlassen des Editors lässt sich das mit Strg+Z rückgängig machen.';
 $string['editor_desktop'] = 'Desktop';
 $string['editor_device'] = 'Vorschaugröße';
+$string['editor_conflict'] = 'Die Seite wurde inzwischen an anderer Stelle gespeichert. Bitte den Editor neu laden, sonst gingen diese Änderungen verloren.';
 $string['editor_dropped'] = 'Einige Sections wurden nicht gespeichert, weil die Berechtigung fehlt oder der Typ unbekannt ist:';
 $string['editor_duplicate'] = 'Duplizieren';
 $string['editor_empty'] = 'Diese Seite hat noch keine Sections. Fügen Sie die erste aus der Bibliothek hinzu.';

@@ -5,6 +5,7 @@ Die Skripte prüfen eine laufende Moodle-Site mit Lyra im echten Browser (Playwr
 | Skript | Prüft | Fehlercode 1 bei |
 |---|---|---|
 | `axe.js` | Barrierefreiheit nach WCAG 2.0 bis 2.2 (A und AA) mit axe-core, hell und dunkel, mit `--mobile` in Handybreite | jedem Verstoß |
+| `editor-save.js` | Speichern im Builder und Customizer: Eingaben während des Speicherns, doppeltes Speichern, zwei Tabs, Zurücksetzen (ändert den Entwurf der Testseite, stellt die Farben wieder her) | jedem Befund |
 | `keyboard.js` | Tab-Reihenfolge, sichtbarer und nicht verdeckter Fokus, Fokusfallen, Skip-Link, Befehlspalette, Tabs, FAQ, Ticker, Editor-Bibliothek | jedem Befund |
 | `load.js` | Aufrufe pro Sekunde und Antwortzeiten öffentlicher Seiten | fehlerhaften Antworten |
 | `e2e.js` | Kernabläufe im Browser: Lernende (Dashboard, Kurs, Katalog, Kursinfo, Nachrichten, Startseite) und Builder (Seite aus Vorlage, Muster einfügen, Variante ändern, speichern, Vorschau); JavaScript-Fehler | jedem fehlgeschlagenen Schritt |
@@ -45,6 +46,7 @@ php fixtures.php --moodle=/pfad/zu/moodle --course=2
 node axe.js
 node axe.js --mobile
 node keyboard.js
+node editor-save.js
 node load.js
 node e2e.js
 node security.js

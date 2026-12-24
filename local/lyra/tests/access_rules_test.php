@@ -104,6 +104,28 @@ final class access_rules_test extends \advanced_testcase {
     }
 
     /**
+     * A save based on an outdated draft does not overwrite what was saved in between.
+     */
+    public function test_save_does_not_overwrite_a_newer_draft(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $id = $this->page('richtext', ['content' => '<p>Start</p>']);
+        $loaded = page_manager::draft_version($id);
+        $document = static fn(string $text) => json_encode(['schemaversion' => 1,
+            'sections' => [['type' => 'richtext', 'settings' => ['content' => "<p>$text</p>"]]]]);
+
+        \local_lyra\external\save_draft::execute($id, $document('First'), false, '', $loaded);
+        try {
+            \local_lyra\external\save_draft::execute($id, $document('Second'), false, '', $loaded);
+            $this->fail('Overwritten');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('editor_conflict', $e->errorcode);
+        }
+        $this->assertStringContainsString('First', page_manager::get_draft($id)->document);
+    }
+
+
+    /**
      * What a teacher of a hidden course sees is not served to guests from the cache.
      */
     public function test_cached_course_grid_does_not_show_hidden_courses(): void {
