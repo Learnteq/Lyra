@@ -54,6 +54,7 @@ $data = [
         'published' => !empty($page->publishedrevid),
     ],
     'document' => $document,
+    'version' => page_manager::draft_version($id),
     'types' => editor_data::types($context),
     'patterns' => editor_data::patterns(),
     'style' => editor_data::style_options(),

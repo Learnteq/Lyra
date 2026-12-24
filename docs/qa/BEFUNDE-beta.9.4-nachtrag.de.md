@@ -180,6 +180,20 @@ Nicht gelaufen: Behat.
 
 Last und Budget (24. Dezember, 5.3-Linie, Entwicklungsserver mit einem Prozess): **nicht abgeschlossen.** budget.js brach zweimal an einer Zeitüberschreitung beim Laden der Startseite ab. load.js wurde nach 15 Minuten beendet; bis dahin ohne Fehler: Startseite 0,7 Aufrufe/s (p95 13,4 s), Kursstart-Seite 0,1 Aufrufe/s (p95 17,5 s), zwei Seiten ohne Messung. Der Rechner war während der Messung auffällig langsam (einzelne Aufrufe 2 bis 7 s, am Vortag unter 1 s); die Werte sind nicht mit früheren Läufen vergleichbar und müssen auf einem ruhigen Rechner wiederholt werden.
 
+## Speichern in Editor und Customizer (24. Dezember 2026)
+
+| Nr. | Schwere | Befund | Reparatur |
+|---|---|---|---|
+| J1 | mittel | Ein Speichern im Editor überschrieb still einen inzwischen gespeicherten Entwurf (andere Person oder zweiter Tab) | der Server prüft die Version des Entwurfs und meldet den Konflikt; mehrere Speichervorgänge laufen nacheinander |
+| J2 | mittel | Eingaben während des Speicherns gingen verloren und galten als gespeichert, sobald das Feld verlassen war | sie bleiben und gelten als ungespeichert |
+| J3 | niedrig | Der Customizer setzte beim Speichern Einstellungen zurück, die inzwischen jemand anders geändert hatte | nur hier Geändertes wird gesendet |
+| J4 | niedrig | "Zurücksetzen" nach dem Speichern zeigte den alten Stand | gespeicherter Stand |
+| J5 | niedrig | Änderungen im Customizer während des Speicherns galten als gespeichert | sie bleiben ungespeichert |
+
+Nachweis: `tests/qa/editor-save.js` (neu, Teil von `release-check.sh`) schlug vor der Reparatur bei allen fünf Befunden fehl, danach drei Läufe mit je 7 von 7 (Moodle 5.3 lokal). Die Serverprüfung hat zusätzlich einen PHPUnit-Test.
+
+Build: `amd/build` neu mit Moodles `grunt amd` und eslint ohne Warnung. Zur Kontrolle ergab der unveränderte Quelltext aller elf Module bitgenau die Dateien im Repository. Die Skripte sind auf beiden Moodle-Linien gleich; auf 5.0 lief der Test nicht.
+
 ## Nicht getestet
 
 - **CI auf den letzten Commits:** Seit 18.12.2026 14:22 UTC beendet GitHub jeden Lauf von `ci.yml` sofort mit `startup_failure` (zuletzt geprüft am 21.12.2026 23:47 UTC, Lauf 50928527614). Die Workflow-Datei ist seit 24.11.2026 unverändert und die festgelegten Actions sind erreichbar; ein anderes Repository der Organisation (`self-service-portal`) bricht seit 19.12.2026 genauso ab. Die Ursache liegt damit außerhalb dieses Repositorys und ist nicht geklärt. Nicht in der CI geprüft sind die Commits mit der Regel für einen einzelnen überlangen Eintrag: `3475148` auf 5.0 und `e084d2e` auf 5.3. Die Commits davor, `e447307` auf 5.0 (Lauf 50216404823) und `24d398e` auf 5.3 (Lauf 50216398704), liefen am 18.12.2026 und schlugen jeweils nur im Szenario "Breadcrumbs are whole on a phone" fehl; das ist der rote Stand vor dieser Regel. Für 5.3 liegt der letzte grüne Lauf bei `3e110c3` (50160596787).

@@ -210,6 +210,16 @@ final class page_manager {
     }
 
     /**
+     * Version of the draft, to notice that somebody else saved in between.
+     *
+     * @param int $pageid Page id.
+     * @return string
+     */
+    public static function draft_version(int $pageid): string {
+        return sha1(self::get_draft($pageid)->document);
+    }
+
+    /**
      * Save the draft document.
      *
      * @param int $pageid Page id.
