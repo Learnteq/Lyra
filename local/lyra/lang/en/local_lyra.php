@@ -179,6 +179,7 @@ $string['editor_back'] = 'Back to the pages';
 $string['editor_blank'] = 'Empty section';
 $string['editor_chooseimage'] = 'Choose';
 $string['editor_cohorts'] = 'Only for members of these cohorts';
+$string['editor_conflict'] = 'Somebody else saved this page in the meantime. Reload the editor before saving, otherwise their changes would be lost.';
 $string['editor_delete'] = 'Delete';
 $string['editor_deleteconfirm'] = 'Delete this section? You can undo this with Ctrl+Z until you leave the editor.';
 $string['editor_desktop'] = 'Desktop';

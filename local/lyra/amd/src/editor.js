@@ -1397,22 +1397,40 @@ class Editor {
     // Saving.
 
     /**
-     * Save the draft and optionally publish it.
+     * Save the draft and optionally publish it. One after the other: each save needs the version the last one returned.
      *
      * @param {Boolean} publish Publish.
      * @return {Promise}
      */
     save(publish) {
+        this.saving = Promise.resolve(this.saving).then(() => this.send(publish));
+        return this.saving;
+    }
+
+    /**
+     * Send the draft to the server.
+     *
+     * @param {Boolean} publish Publish.
+     * @return {Promise}
+     */
+    send(publish) {
         const pending = new Pending('local_lyra/editor:save');
         this.status.textContent = this.str.editor_saving;
+        const sent = JSON.stringify(this.sections);
         const document = JSON.stringify({schemaversion: 1, sections: this.sections});
-        return Ajax.call([{methodname: 'local_lyra_save_draft', args: {pageid: this.data.page.id, document, publish}}])[0]
+        const args = {pageid: this.data.page.id, document, publish, version: this.data.version};
+        return Ajax.call([{methodname: 'local_lyra_save_draft', args}])[0]
             .then((result) => {
-                const saved = JSON.parse(result.document).sections;
-                const changed = JSON.stringify(saved) !== JSON.stringify(this.sections);
+                this.data.version = result.version;
+                // Typed while the request was running: keep it and stay unsaved.
+                const edited = JSON.stringify(this.sections) !== sent;
+                const saved = edited ? this.sections : JSON.parse(result.document).sections;
+                const changed = !edited && JSON.stringify(saved) !== sent;
                 this.sections = saved;
-                this.setDirty(false);
-                this.status.textContent = publish ? this.str.editor_published : this.str.editor_saved;
+                this.setDirty(edited);
+                if (!edited) {
+                    this.status.textContent = publish ? this.str.editor_published : this.str.editor_saved;
+                }
                 if (result.dropped.length) {
                     Notification.addNotification({message: this.str.editor_dropped + ' ' + result.dropped.join(', '),
                         type: 'warning'});

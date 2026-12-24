@@ -179,6 +179,7 @@ $string['editor_back'] = 'Zurück zu den Seiten';
 $string['editor_blank'] = 'Leere Section';
 $string['editor_chooseimage'] = 'Auswählen';
 $string['editor_cohorts'] = 'Nur für Mitglieder dieser globalen Gruppen';
+$string['editor_conflict'] = 'Die Seite wurde inzwischen an anderer Stelle gespeichert. Bitte den Editor neu laden, sonst gingen diese Änderungen verloren.';
 $string['editor_delete'] = 'Löschen';
 $string['editor_deleteconfirm'] = 'Diese Section löschen? Bis zum Verlassen des Editors lässt sich das mit Strg+Z rückgängig machen.';
 $string['editor_desktop'] = 'Desktop';
