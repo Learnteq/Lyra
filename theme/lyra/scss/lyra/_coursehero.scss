@@ -57,6 +57,11 @@
     box-shadow: var(--lyra-shadow-2);
 }
 
+// An uploaded course picture is shown whole, as on the course cards: a square badge lost its top and bottom.
+.lyra-coursehero__media img[src*="overviewfiles"] {
+    object-fit: contain;
+}
+
 .lyra-coursehero__meta {
     display: flex;
     flex-wrap: wrap;
