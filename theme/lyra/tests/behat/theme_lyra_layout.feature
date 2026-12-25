@@ -56,3 +56,9 @@ Feature: Lyra pages on phones and large screens
     Given the activity "quiz1" is restricted for Lyra
     When I am on the "SO1" "Course" page logged in as "learner"
     Then the Lyra availability note is readable in dark mode
+
+  Scenario: The progress text on a course card is readable in dark mode
+    Given the course "SO1" tracks completion for Lyra
+    And I log in as "learner"
+    When I visit "/my/courses.php"
+    Then the Lyra course progress text is readable in dark mode

@@ -22,6 +22,7 @@ Access rules found by a security review. Interface change: the settings of a pub
 - Course header: an uploaded course picture that is not 16:10, such as a square badge, was cut off at top and bottom. It is shown whole now, as on the course cards.
 - Site header: the notification and message toggles were only as high as their icon (16 px). They are 32 px high and wide now, like the other icon buttons; the unread counter sits at the icon.
 - Dark mode: the availability note of a restricted activity ("Not available unless") kept its light grey bar under light text and could not be read. It uses the Lyra surface now.
+- Dark mode: the progress text on the course cards of My courses ("0% complete") kept a fixed dark grey (contrast 3.6:1). It uses the muted ink colour now.
 - Page builder: the two demo images (hero and call to action) are photos instead of drawn graphics. Both are CC0 and listed in `thirdpartylibs.xml`.
 
 ## 1.0.0-beta.9.4 (2026-12-20)
