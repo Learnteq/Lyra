@@ -361,6 +361,23 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * Turn the open page into a quiz report with one highlighted word, as far as the style sheet is concerned.
+     *
+     * The report itself cannot be opened here: on Moodle 5.3 it uses a deprecated core class, which stops the run.
+     *
+     * @Given /^the Lyra page shows a quiz report highlight$/
+     */
+    public function the_lyra_page_shows_a_quiz_report_highlight(): void {
+        $this->execute_script('(function() {
+            document.body.id = "page-mod-quiz-report";
+            var word = document.createElement("span");
+            word.className = "highlight";
+            word.textContent = "Highest grade";
+            document.querySelector("#region-main").appendChild(word);
+        })()');
+    }
+
+    /**
      * Contrast of the text in the first element that matches, against the nearest opaque background behind it.
      *
      * A blend mode on the way up changes the painted colours, so it counts as unreadable (0).
