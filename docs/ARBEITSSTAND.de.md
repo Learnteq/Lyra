@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 24. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI läuft wieder).
+Stand: 25. Dezember 2026 (beta.9.4 auf beiden Linien als Vorabversion veröffentlicht).
 
 ## Zweige
 
@@ -14,7 +14,9 @@ Stand: 24. Dezember 2026 (beta.9.4 noch nicht veröffentlicht, CI läuft wieder)
 | `fix/editor-save-500` | 5.0 | PR #79: dasselbe für Moodle 5.0, nach `MOODLE_500_STABLE` |
 | `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
-Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` und `v1.0.0-beta.9.4+moodle50` sind **nicht** angelegt.
+Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` (Commit `60b8ce9`) und `v1.0.0-beta.9.4+moodle50` (Commit `4eb6c1b`) sind seit dem 25. Dezember 2026 als Vorabversionen veröffentlicht, mit ZIP-Dateien und Prüfsummen. Die Pflichtprüfung mit allen fünf Testarten wurde auf diesen Commits nicht wiederholt; das steht in den Release-Notizen.
+
+Am 25. Dezember 2026 wurden 31 Zweige gelöscht, die vollständig in `main` oder `MOODLE_500_STABLE` enthalten waren. Geblieben sind, jeweils mit Commits außerhalb der beiden Linien: `ci/test-pipeline`, `fix/security-review`, `fix/ux-hero-title-ticker`, `week/beta-9.4`, `wip/lyra-icon-svg` (alle auch mit `-500`) und `wip/editor-save`.
 
 ## PRs #76 und #77 (am 24. Dezember 2026 gemergt)
 
