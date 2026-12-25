@@ -2,20 +2,27 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 25. Dezember 2026 (beta.9.4 auf beiden Linien als Vorabversion veröffentlicht; danach Demo-Fotos und Feinschliff, noch ohne Release).
+Stand: 25. Dezember 2026 (beta.9.5 auf beiden Linien vorbereitet und gemergt, nicht veröffentlicht; beta.9.4 ist die letzte Vorabversion).
 
 ## Zweige
 
 | Zweig | Moodle | Inhalt |
 |---|---|---|
-| `main` | 5.2 und 5.3 | 1.0.0-beta.9.4 (Version 2026122000), zuletzt PR #78 (Reparatur von J1 bis J6). Gesamtlauf grün |
-| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.4+moodle50, zuletzt PR #79 (Reparatur von J1 bis J6). Gesamtlauf grün bis auf den Job `main`, der auf dieser Linie abgeschaltet ist |
-| `fix/editor-save-500` | 5.0 | PR #79: dasselbe für Moodle 5.0, nach `MOODLE_500_STABLE` |
+| `main` | 5.2 und 5.3 | 1.0.0-beta.9.5 (Version 2026122700), zuletzt PR #91 (Release-Commit `b8d2d1c`). CI der Pull Requests grün, kein Gesamtlauf |
+| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.5+moodle50, zuletzt PR #92 (Release-Commit `8797405`). CI der Pull Requests grün, kein Gesamtlauf |
 | `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
 Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` (Commit `60b8ce9`) und `v1.0.0-beta.9.4+moodle50` (Commit `4eb6c1b`) sind seit dem 25. Dezember 2026 als Vorabversionen veröffentlicht, mit ZIP-Dateien und Prüfsummen. Die Pflichtprüfung mit allen fünf Testarten wurde auf diesen Commits nicht wiederholt; das steht in den Release-Notizen.
 
 Am 25. Dezember 2026 wurden 31 Zweige gelöscht, die vollständig in `main` oder `MOODLE_500_STABLE` enthalten waren. Geblieben sind, jeweils mit Commits außerhalb der beiden Linien: `ci/test-pipeline`, `fix/security-review`, `fix/ux-hero-title-ticker`, `week/beta-9.4`, `wip/lyra-icon-svg` (alle auch mit `-500`) und `wip/editor-save`.
+
+## Beta 9.5 vorbereitet (25. Dezember 2026)
+
+- `CHANGES.md` beginnt mit „1.0.0-beta.9.5 (2026-12-27)“; alle vier `version.php` stehen auf 2026122700. Gemergt mit PR #91 (5.3) und #92 (5.0).
+- Kein Tag und kein Release. Wegen der Wochenregel darf der Tag frühestens am 27. Dezember 2026 veröffentlicht werden; `scripts/check-versions.sh v1.0.0-beta.9.5` meldet vorher einen Fehler.
+- Pakete liegen lokal in `dist/1.0.0-beta.9.5` und `dist/1.0.0-beta.9.5+moodle50` (nicht im Repository), gebaut aus `b8d2d1c` und `8797405`, mit Prüfsummen. Beim Veröffentlichen baut der Workflow `release.yml` sie neu.
+- Die ersten fünfzehn Punkte des Abschnitts (Sicherheitsprüfung) steckten schon in den Paketen von beta.9.4; das steht jetzt im Abschnitt.
+- Vor der Veröffentlichung offen: Gesamtlauf der CI (`gh workflow run ci.yml --ref <Zweig> -f full=true`) auf beiden Linien und die Pflichtprüfung mit allen fünf Testarten (`scripts/release-check.sh`) auf genau diesen Commits. Dafür fehlt eine Testsite.
 
 ## Feinschliff nach beta.9.4 (25. Dezember 2026)
 
