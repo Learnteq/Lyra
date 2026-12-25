@@ -27,6 +27,8 @@ Weekly release: access rules found by a security review, readable dark mode on c
 - Dark mode: the question list of a quiz (teachers) kept light grey rows and white boxes under light text. It uses the Lyra surfaces now.
 - Quiz report: the highlighted words ("highest grade") had the accent colour on light blue (3.8:1, in dark mode 1.4:1). They use the subtle primary surface with the normal text colour now.
 - Dark mode: boxes that authors gave a fixed light background in a course or page text (inline style without a text colour) kept the light text of dark mode and were unreadable. They get dark text now; gradients, see-through backgrounds and boxes inside an area with its own text colour are left alone.
+- Availability note of a restricted activity: "Show more" and links to other activities had the link colour on the grey bar (4.0:1 in light and dark mode). They take the text colour and an underline now.
+- Dark mode: restricted entries of the course index kept a fixed grey on the dark drawer (3.0:1). They use the muted ink colour now.
 - New optional effects (Appearance, Lyra, Buttons and effects): the button hover effects "Shine" (a soft band of light crosses the button) and "Aura" (a thin line and a soft glow in the two brand colours), and the card effect "Aura". Nothing changes until they are selected; they use the motion durations, so they stand still for people who prefer reduced motion.
 - Page builder: the two demo images (hero and call to action) are photos instead of drawn graphics. Both are CC0 and listed in `thirdpartylibs.xml`.
 

@@ -287,6 +287,13 @@ $lyra-author-box: 'html[data-bs-theme="dark"] .lyra .no-overflow [style*="backgr
     }
 }
 
+// Availability note of a restricted activity: on its grey bar the link colour stays under 4.5:1 ("Show more",
+// links to other activities). Links there take the text colour and an underline instead.
+.lyra .activity-availability :is(a:not(.btn), .btn-link) {
+    color: inherit;
+    text-decoration-line: underline;
+}
+
 // Moodle 5.0 to 5.2 compile some Boost colours as fixed values instead of CSS variables,
 // so they stay light-mode colours when dark mode is active. Moodle 5.3 uses variables;
 // these rules match what it does there.
@@ -317,6 +324,17 @@ html[data-bs-theme="dark"] .lyra {
     .activity-availability {
         background-color: var(--lyra-surface-2);
         color: var(--lyra-ink);
+    }
+
+    // Restricted (dimmed) entries of the course index: a fixed grey in core, too dark on the dark drawer.
+    // The current page and the hovered or focused entry keep their own colours.
+    .courseindex .courseindex-item.dimmed:not(.pageitem):not(:hover):not(:focus) {
+        color: var(--lyra-ink-muted);
+
+        .courseindex-link,
+        .courseindex-chevron {
+            color: var(--lyra-ink-muted);
+        }
     }
 
     // Progress text on the course cards of My courses: a fixed grey in core, too dark on the dark card.
