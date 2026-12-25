@@ -157,3 +157,11 @@ html.lyra-header-hidden .lyra-header[data-sticky="smart"] {
     align-items: center;
     min-block-size: 2.75rem;
 }
+
+// Touch target (WCAG 2.5.8): the notification and message toggles are only as high as their icon in core (16 px).
+.lyra-header__tools .popover-region-toggle {
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2rem;
+    min-inline-size: 2rem;
+}

@@ -225,6 +225,27 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * The notification and message toggles in the header are large enough to hit (WCAG 2.5.8: 24 by 24 pixels).
+     *
+     * @Then /^the Lyra header toggles are large enough to hit$/
+     */
+    public function the_lyra_header_toggles_are_large_enough_to_hit(): void {
+        $small = $this->evaluate_script('(function() {
+            var out = [];
+            Array.prototype.forEach.call(document.querySelectorAll(".navbar .popover-region-toggle"), function(toggle) {
+                var r = toggle.getBoundingClientRect();
+                if (r.width > 0 && (r.width < 24 || r.height < 24)) {
+                    out.push(Math.round(r.width) + "x" + Math.round(r.height));
+                }
+            });
+            return document.querySelector(".navbar .popover-region-toggle") ? out.join("; ") : "no toggle";
+        })()');
+        if ($small !== '') {
+            throw new ExpectationException('Header toggles: ' . $small, $this->getSession());
+        }
+    }
+
+    /**
      * Load a page in a frame as wide as a phone: the browser window of the test site does not get narrower than 500 pixels.
      *
      * @When /^I open "(?P<url>(?:[^"]|\\")*)" as a Lyra phone page$/
