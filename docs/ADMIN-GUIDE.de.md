@@ -129,9 +129,9 @@ Partnerlogos: Der Dateiname wird Alternativtext, also z. B. `Hochschule-Musterst
   pro Element (Karte, Feld, Überschrift, Header- und Footer-Hintergrund). Jede Farbe wird geprüft
   und bei Bedarf automatisch auf WCAG AA angepasst; die Einstellungsseite zeigt den angepassten Wert.
 * **Buttons & Effekte**: Button-Stil (vollflächig, Markenverlauf, Kontur, soft), Hover-Effekt
-  (abdunkeln, anheben, leuchten, Farbwischer, keiner), Größe, Schriftstärke, Großbuchstaben und
+  (abdunkeln, anheben, leuchten, Farbwischer, Lichtreflex, Farbschein, keiner), Größe, Schriftstärke, Großbuchstaben und
   eigene Buttonfarben. Link-Effekte (Unterstreichen, Hervorhebungsfläche, wachsende Linie, Textmarker),
-  Karten-Effekte und die Marken-Akzentlinie.
+  Karten-Effekte (anheben, leuchten, farbiger Rahmen, Farbschein) und die Marken-Akzentlinie.
 * **Login**: Kartenstil, -position und -breite, Markenbereich (Verlauf, Markenfarbe, dunkel),
   Breite, Bildabdunklung, Hintergrund, Logo und Footer.
 * **Fehlgeschlagene Anmeldeversuche**: Die Anmeldeseite zeigt die Fehlversuche der laufenden

@@ -46,12 +46,12 @@ final class tokens {
     /** @var array<string, string[]> Style options resolved from preset and settings (first value = neutral default). */
     public const STYLE_OPTIONS = [
         'buttonstyle' => ['solid', 'gradient', 'outline', 'soft'],
-        'buttonhover' => ['darken', 'lift', 'glow', 'shift', 'none'],
+        'buttonhover' => ['darken', 'lift', 'glow', 'shift', 'none', 'shine', 'aura'],
         'buttonsize' => ['regular', 'compact', 'large'],
         'buttontransform' => ['none', 'uppercase'],
         'buttonweight' => ['600', '500', '700'],
         'linkeffect' => ['underline', 'rect', 'grow', 'highlight'],
-        'cardhover' => ['none', 'lift', 'glow', 'border'],
+        'cardhover' => ['none', 'lift', 'glow', 'border', 'aura'],
         'accentline' => ['0', '1'],
     ];
 

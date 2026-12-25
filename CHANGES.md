@@ -2,7 +2,7 @@
 
 ## 1.0.0-beta.9.5 (2026-12-27)
 
-Weekly release: access rules found by a security review, readable dark mode on course, activity and quiz pages, and photos as demo images of the page builder. Interface change: the settings of a published page need the right to publish. The first fifteen points (security review) were already part of the packages of 1.0.0-beta.9.4, whose notes did not list them.
+Weekly release: access rules found by a security review, readable dark mode on course, activity and quiz pages, and photos as demo images of the page builder. Interface changes: the settings of a published page need the right to publish, and buttons and cards have new optional hover effects. The first fifteen points (security review) were already part of the packages of 1.0.0-beta.9.4, whose notes did not list them.
 
 - Media library: an uploaded file keeps the extension of its real type. Before, a picture named "x.html" was served as a web page and could run script (needs the right to design pages).
 - Course grid and category sections: what one logged in user sees is no longer cached for others. Before, a teacher of a hidden course could fill the cache that visitors read.
@@ -27,6 +27,7 @@ Weekly release: access rules found by a security review, readable dark mode on c
 - Dark mode: the question list of a quiz (teachers) kept light grey rows and white boxes under light text. It uses the Lyra surfaces now.
 - Quiz report: the highlighted words ("highest grade") had the accent colour on light blue (3.8:1, in dark mode 1.4:1). They use the subtle primary surface with the normal text colour now.
 - Dark mode: boxes that authors gave a fixed light background in a course or page text (inline style without a text colour) kept the light text of dark mode and were unreadable. They get dark text now; gradients, see-through backgrounds and boxes inside an area with its own text colour are left alone.
+- New optional effects (Appearance, Lyra, Buttons and effects): the button hover effects "Shine" (a soft band of light crosses the button) and "Aura" (a thin line and a soft glow in the two brand colours), and the card effect "Aura". Nothing changes until they are selected; they use the motion durations, so they stand still for people who prefer reduced motion.
 - Page builder: the two demo images (hero and call to action) are photos instead of drawn graphics. Both are CC0 and listed in `thirdpartylibs.xml`.
 
 ## 1.0.0-beta.9.4 (2026-12-20)
