@@ -1,8 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.0.0-beta.9.5+moodle50 (2026-12-27)
 
-Access rules found by a security review. Interface change: the settings of a published page need the right to publish.
+Weekly release: access rules found by a security review, readable dark mode on course, activity and quiz pages, and photos as demo images of the page builder. Interface change: the settings of a published page need the right to publish. The first fifteen points (security review) were already part of the packages of 1.0.0-beta.9.4+moodle50, whose notes did not list them.
 
 - Media library: an uploaded file keeps the extension of its real type. Before, a picture named "x.html" was served as a web page and could run script (needs the right to design pages).
 - Course grid and category sections: what one logged in user sees is no longer cached for others. Before, a teacher of a hidden course could fill the cache that visitors read.
