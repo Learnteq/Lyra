@@ -196,7 +196,8 @@ if ($ADMIN->fulltree) {
     ], ''));
     $page->add($select('buttonhover', $presetdefault + [
         'darken' => $str('buttonhover_darken'), 'lift' => $str('buttonhover_lift'), 'glow' => $str('buttonhover_glow'),
-        'shift' => $str('buttonhover_shift'), 'none' => $str('buttonhover_none'),
+        'shift' => $str('buttonhover_shift'), 'shine' => $str('buttonhover_shine'), 'aura' => $str('buttonhover_aura'),
+        'none' => $str('buttonhover_none'),
     ], ''));
     $page->add($select('buttonsize', $presetdefault + [
         'compact' => $str('buttonsize_compact'), 'regular' => $str('buttonsize_regular'), 'large' => $str('buttonsize_large'),
@@ -214,7 +215,7 @@ if ($ADMIN->fulltree) {
     ], ''));
     $page->add($select('cardhover', $presetdefault + [
         'none' => $str('cardhover_none'), 'lift' => $str('cardhover_lift'), 'glow' => $str('cardhover_glow'),
-        'border' => $str('cardhover_border'),
+        'border' => $str('cardhover_border'), 'aura' => $str('cardhover_aura'),
     ], ''));
     $page->add($select('accentline', $presetdefault + ['1' => $str('yes_'), '0' => $str('no_')], ''));
     $settings->add($page);

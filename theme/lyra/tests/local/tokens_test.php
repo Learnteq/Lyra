@@ -170,6 +170,11 @@ final class tokens_test extends \advanced_testcase {
             'radiuschip' => '6', 'radiusbutton' => 'pill']);
         $this->assertSame('outline', $tokens['buttonstyle']);
         $this->assertSame('rect', $tokens['linkeffect']);
+        // The effects added later are valid values and reach the attributes.
+        $attributes = tokens::style_attributes(tokens::resolve((object) ['buttonhover' => 'shine', 'cardhover' => 'aura']));
+        $this->assertSame('shine', $attributes['data-lyra-btnhover']);
+        $this->assertSame('aura', $attributes['data-lyra-cardfx']);
+        $this->assertSame('aura', tokens::resolve((object) ['buttonhover' => 'aura'])['buttonhover']);
         $metrics = tokens::element_metrics($tokens);
         $this->assertSame('6px', $metrics['lyra-radius-chip']);
         $this->assertSame('999px', $metrics['lyra-radius-button']);
