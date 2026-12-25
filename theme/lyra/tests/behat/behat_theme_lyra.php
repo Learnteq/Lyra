@@ -260,6 +260,23 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * Give an activity two restrictions, so that its availability note is long enough for the "Show more" button.
+     *
+     * @Given /^the activity "(?P<idnumber>(?:[^"]|\\")*)" has two restrictions for Lyra$/
+     * @param string $idnumber ID number of the activity.
+     */
+    public function the_activity_has_two_restrictions_for_lyra(string $idnumber): void {
+        global $DB;
+        $cm = $DB->get_record('course_modules', ['idnumber' => $idnumber], 'id, course', MUST_EXIST);
+        $availability = ['op' => '&', 'showc' => [true, true], 'c' => [
+            ['type' => 'date', 'd' => '>=', 't' => 4102444800],
+            ['type' => 'date', 'd' => '<', 't' => 4133980800],
+        ]];
+        $DB->set_field('course_modules', 'availability', json_encode($availability), ['id' => $cm->id]);
+        rebuild_course_cache($cm->course, true);
+    }
+
+    /**
      * The availability note of a restricted activity has readable text in dark mode (WCAG AA, 4.5:1).
      *
      * @Then /^the Lyra availability note is readable in dark mode$/
@@ -441,7 +458,13 @@ class behat_theme_lyra extends behat_base {
      * @param string $css CSS selector.
      */
     public function the_lyra_text_is_readable_in_dark_mode(string $css): void {
-        $this->execute_script('document.documentElement.setAttribute("data-bs-theme", "dark")');
+        // Buttons fade their colour: without transitions the colours are final when they are measured.
+        $this->execute_script('(function() {
+            var style = document.createElement("style");
+            style.textContent = "*, *::before, *::after { transition: none !important; }";
+            document.head.appendChild(style);
+            document.documentElement.setAttribute("data-bs-theme", "dark");
+        })()');
         $this->the_lyra_text_is_readable($css);
     }
 
