@@ -26,6 +26,7 @@ Weekly release: access rules found by a security review, readable dark mode on c
 - Dark mode: the completion conditions on an activity page ("To do: Receive a grade") were black on a dark header, and light boxes with dark text (`bg-light text-dark`) kept their dark text on the dark surface. Both are readable now.
 - Dark mode: the question list of a quiz (teachers) kept light grey rows and white boxes under light text. It uses the Lyra surfaces now.
 - Quiz report: the highlighted words ("highest grade") had the accent colour on light blue (3.8:1, in dark mode 1.4:1). They use the subtle primary surface with the normal text colour now.
+- Dark mode: boxes that authors gave a fixed light background in a course or page text (inline style without a text colour) kept the light text of dark mode and were unreadable. They keep the light mode text colour now; gradients, see-through backgrounds and boxes inside an area with its own text colour are left alone.
 - Page builder: the two demo images (hero and call to action) are photos instead of drawn graphics. Both are CC0 and listed in `thirdpartylibs.xml`.
 
 ## 1.0.0-beta.9.4+moodle50 (2026-12-20)
