@@ -225,6 +225,127 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * The notification and message toggles in the header are large enough to hit (WCAG 2.5.8: 24 by 24 pixels).
+     *
+     * @Then /^the Lyra header toggles are large enough to hit$/
+     */
+    public function the_lyra_header_toggles_are_large_enough_to_hit(): void {
+        $small = $this->evaluate_script('(function() {
+            var out = [];
+            Array.prototype.forEach.call(document.querySelectorAll(".navbar .popover-region-toggle"), function(toggle) {
+                var r = toggle.getBoundingClientRect();
+                if (r.width > 0 && (r.width < 24 || r.height < 24)) {
+                    out.push(Math.round(r.width) + "x" + Math.round(r.height));
+                }
+            });
+            return document.querySelector(".navbar .popover-region-toggle") ? out.join("; ") : "no toggle";
+        })()');
+        if ($small !== '') {
+            throw new ExpectationException('Header toggles: ' . $small, $this->getSession());
+        }
+    }
+
+    /**
+     * Restrict an activity to a date far in the future, so that the course page shows its availability note.
+     *
+     * @Given /^the activity "(?P<idnumber>(?:[^"]|\\")*)" is restricted for Lyra$/
+     * @param string $idnumber ID number of the activity.
+     */
+    public function the_activity_is_restricted_for_lyra(string $idnumber): void {
+        global $DB;
+        $cm = $DB->get_record('course_modules', ['idnumber' => $idnumber], 'id, course', MUST_EXIST);
+        $availability = ['op' => '&', 'showc' => [true], 'c' => [['type' => 'date', 'd' => '>=', 't' => 4102444800]]];
+        $DB->set_field('course_modules', 'availability', json_encode($availability), ['id' => $cm->id]);
+        rebuild_course_cache($cm->course, true);
+    }
+
+    /**
+     * The availability note of a restricted activity has readable text in dark mode (WCAG AA, 4.5:1).
+     *
+     * @Then /^the Lyra availability note is readable in dark mode$/
+     */
+    public function the_lyra_availability_note_is_readable_in_dark_mode(): void {
+        $this->execute_script('document.documentElement.setAttribute("data-bs-theme", "dark")');
+        $ratio = (float) $this->evaluate_script('(function() {
+            var context = document.createElement("canvas").getContext("2d");
+            var light = function(colour) {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = colour;
+                context.fillRect(0, 0, 1, 1);
+                var channels = Array.prototype.slice.call(context.getImageData(0, 0, 1, 1).data, 0, 3).map(function(value) {
+                    value = value / 255;
+                    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            };
+            var note = document.querySelector(".activity-availability");
+            if (!note) {
+                return 0;
+            }
+            var text = light(getComputedStyle(note).color);
+            var bar = light(getComputedStyle(note).backgroundColor);
+            return (Math.max(text, bar) + 0.05) / (Math.min(text, bar) + 0.05);
+        })()');
+        if ($ratio < 4.5) {
+            throw new ExpectationException('Availability note contrast: ' . round($ratio, 2), $this->getSession());
+        }
+    }
+
+    /**
+     * Switch completion tracking on for a course and its activities, so that the course cards show progress.
+     *
+     * @Given /^the course "(?P<shortname>(?:[^"]|\\")*)" tracks completion for Lyra$/
+     * @param string $shortname Course short name.
+     */
+    public function the_course_tracks_completion_for_lyra(string $shortname): void {
+        global $DB;
+        $courseid = $DB->get_field('course', 'id', ['shortname' => $shortname], MUST_EXIST);
+        $DB->set_field('course', 'enablecompletion', 1, ['id' => $courseid]);
+        $DB->set_field('course_modules', 'completion', 1, ['course' => $courseid]);
+        rebuild_course_cache($courseid, true);
+    }
+
+    /**
+     * The progress text on a course card has readable text in dark mode (WCAG AA, 4.5:1).
+     *
+     * @Then /^the Lyra course progress text is readable in dark mode$/
+     */
+    public function the_lyra_course_progress_text_is_readable_in_dark_mode(): void {
+        // My courses loads its cards after the page.
+        $this->spin(function () {
+            return $this->evaluate_script('!!document.querySelector(".block-cards .progress-text")');
+        }, [], false, new ExpectationException('No progress text', $this->getSession()));
+        $this->execute_script('document.documentElement.setAttribute("data-bs-theme", "dark")');
+        $ratio = (float) $this->evaluate_script('(function() {
+            var context = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
+            var pixel = function(colour) {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = colour;
+                context.fillRect(0, 0, 1, 1);
+                return context.getImageData(0, 0, 1, 1).data;
+            };
+            var light = function(colour) {
+                var channels = Array.prototype.slice.call(pixel(colour), 0, 3).map(function(value) {
+                    value = value / 255;
+                    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            };
+            var note = document.querySelector(".block-cards .progress-text");
+            var box = note;
+            while (box.parentElement && pixel(getComputedStyle(box).backgroundColor)[3] < 250) {
+                box = box.parentElement;
+            }
+            var text = light(getComputedStyle(note).color);
+            var card = light(getComputedStyle(box).backgroundColor);
+            return (Math.max(text, card) + 0.05) / (Math.min(text, card) + 0.05);
+        })()');
+        if ($ratio < 4.5) {
+            throw new ExpectationException('Progress text contrast: ' . round($ratio, 2), $this->getSession());
+        }
+    }
+
+    /**
      * Load a page in a frame as wide as a phone: the browser window of the test site does not get narrower than 500 pixels.
      *
      * @When /^I open "(?P<url>(?:[^"]|\\")*)" as a Lyra phone page$/
