@@ -256,6 +256,12 @@ body.lyra,
     color: var(--lyra-ink);
 }
 
+// An element of a text with a fixed background that is neither a gradient nor see-through, and elements with a text colour
+// of their own (used by the dark mode rule for author boxes below).
+$lyra-author-box: '[style*="background"]:not([style*="gradient"], [style*="rgba("], [style*="hsla("])'
+    + ':not([style*="transparent"], [style*="var("])';
+$lyra-author-colour: '[style^="color:"], [style*=";color:"], [style*="; color:"]';
+
 // Moodle 5.0 to 5.2 compile some Boost colours as fixed values instead of CSS variables,
 // so they stay light-mode colours when dark mode is active. Moodle 5.3 uses variables;
 // these rules match what it does there.
@@ -296,6 +302,23 @@ html[data-bs-theme="dark"] .lyra {
     // A light box with dark text (bg-light text-dark) gets the dark surface above, so its text has to turn light too.
     .bg-light.text-dark {
         color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    // Boxes that authors gave a fixed opaque background in a text (inline style) were written for light mode: they keep
+    // the light mode text colour. Not when the author set a text colour on the box or around it, and not for gradients
+    // and see-through backgrounds, which sit on a coloured area with its own text colour.
+    .no-overflow #{$lyra-author-box}:not(#{$lyra-author-colour}):not(:is(#{$lyra-author-colour}) *),
+    .no-overflow #{$lyra-author-box}:is([style*="color:inherit"], [style*="color: inherit"]):not(:is(#{$lyra-author-colour}) *) {
+        color-scheme: light;
+        color: canvastext !important; // stylelint-disable-line declaration-no-important
+
+        :where(h1, h2, h3, h4, h5, h6):not([style*="color"]) {
+            color: inherit;
+        }
+
+        a:not([style*="color"]) {
+            color: linktext;
+        }
     }
 
     // Completion conditions of an activity ("To do: Receive a grade"): core multiplies the badge with the page behind
