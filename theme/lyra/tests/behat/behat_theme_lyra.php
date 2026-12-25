@@ -246,6 +246,52 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * Restrict an activity to a date far in the future, so that the course page shows its availability note.
+     *
+     * @Given /^the activity "(?P<idnumber>(?:[^"]|\\")*)" is restricted for Lyra$/
+     * @param string $idnumber ID number of the activity.
+     */
+    public function the_activity_is_restricted_for_lyra(string $idnumber): void {
+        global $DB;
+        $cm = $DB->get_record('course_modules', ['idnumber' => $idnumber], 'id, course', MUST_EXIST);
+        $availability = ['op' => '&', 'showc' => [true], 'c' => [['type' => 'date', 'd' => '>=', 't' => 4102444800]]];
+        $DB->set_field('course_modules', 'availability', json_encode($availability), ['id' => $cm->id]);
+        rebuild_course_cache($cm->course, true);
+    }
+
+    /**
+     * The availability note of a restricted activity has readable text in dark mode (WCAG AA, 4.5:1).
+     *
+     * @Then /^the Lyra availability note is readable in dark mode$/
+     */
+    public function the_lyra_availability_note_is_readable_in_dark_mode(): void {
+        $this->execute_script('document.documentElement.setAttribute("data-bs-theme", "dark")');
+        $ratio = (float) $this->evaluate_script('(function() {
+            var context = document.createElement("canvas").getContext("2d");
+            var light = function(colour) {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = colour;
+                context.fillRect(0, 0, 1, 1);
+                var channels = Array.prototype.slice.call(context.getImageData(0, 0, 1, 1).data, 0, 3).map(function(value) {
+                    value = value / 255;
+                    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            };
+            var note = document.querySelector(".activity-availability");
+            if (!note) {
+                return 0;
+            }
+            var text = light(getComputedStyle(note).color);
+            var bar = light(getComputedStyle(note).backgroundColor);
+            return (Math.max(text, bar) + 0.05) / (Math.min(text, bar) + 0.05);
+        })()');
+        if ($ratio < 4.5) {
+            throw new ExpectationException('Availability note contrast: ' . round($ratio, 2), $this->getSession());
+        }
+    }
+
+    /**
      * Load a page in a frame as wide as a phone: the browser window of the test site does not get narrower than 500 pixels.
      *
      * @When /^I open "(?P<url>(?:[^"]|\\")*)" as a Lyra phone page$/

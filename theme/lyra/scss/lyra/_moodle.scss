@@ -274,6 +274,12 @@ html[data-bs-theme="dark"] .lyra {
         color: var(--lyra-ink);
     }
 
+    // Availability note of a restricted activity: a light grey bar under the light text of dark mode.
+    .activity-availability {
+        background-color: var(--lyra-surface-2);
+        color: var(--lyra-ink);
+    }
+
     // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
     .text-dark:not([class*="bg-"]) {
         color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important

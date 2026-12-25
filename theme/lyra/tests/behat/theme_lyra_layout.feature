@@ -51,3 +51,8 @@ Feature: Lyra pages on phones and large screens
   Scenario: The notification and message toggles in the header are large enough to hit
     When I am on the "SO1" "Course" page logged in as "learner"
     Then the Lyra header toggles are large enough to hit
+
+  Scenario: The availability note of a restricted activity is readable in dark mode
+    Given the activity "quiz1" is restricted for Lyra
+    When I am on the "SO1" "Course" page logged in as "learner"
+    Then the Lyra availability note is readable in dark mode
