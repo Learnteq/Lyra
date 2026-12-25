@@ -23,6 +23,9 @@ Access rules found by a security review. Interface change: the settings of a pub
 - Site header: the notification and message toggles were only as high as their icon (16 px). They are 32 px high and wide now, like the other icon buttons; the unread counter sits at the icon.
 - Dark mode: the availability note of a restricted activity ("Not available unless") kept its light grey bar under light text and could not be read. It uses the Lyra surface now.
 - Dark mode: the progress text on the course cards of My courses ("0% complete") kept a fixed dark grey (contrast 3.6:1). It uses the muted ink colour now.
+- Dark mode: the completion conditions on an activity page ("To do: Receive a grade") were black on a dark header, and light boxes with dark text (`bg-light text-dark`) kept their dark text on the dark surface. Both are readable now.
+- Dark mode: the question list of a quiz (teachers) kept light grey rows and white boxes under light text. It uses the Lyra surfaces now.
+- Quiz report: the highlighted words ("highest grade") had the accent colour on light blue (3.8:1, in dark mode 1.4:1). They use the subtle primary surface with the normal text colour now.
 - Page builder: the two demo images (hero and call to action) are photos instead of drawn graphics. Both are CC0 and listed in `thirdpartylibs.xml`.
 
 ## 1.0.0-beta.9.4+moodle50 (2026-12-20)
