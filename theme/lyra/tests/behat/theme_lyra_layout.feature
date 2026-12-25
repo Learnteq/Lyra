@@ -97,3 +97,15 @@ Feature: Lyra pages on phones and large screens
     And the Lyra text in ".lyraboxhead" is readable in dark mode
     And the Lyra text in ".lyracard" is readable in dark mode
     And the Lyra text in ".lyrachip" is readable in dark mode
+
+  Scenario: The show more button of an availability note is readable
+    Given the activity "quiz1" has two restrictions for Lyra
+    When I am on the "SO1" "Course" page logged in as "admin"
+    Then the Lyra text in ".activity-availability .btn-link .collapsed-content" is readable
+    And the Lyra text in ".activity-availability .btn-link .collapsed-content" is readable in dark mode
+
+  Scenario: A restricted activity in the course index is readable in dark mode
+    Given the activity "quiz1" is restricted for Lyra
+    When I am on the "SO1" "Course" page logged in as "learner"
+    Then ".courseindex .courseindex-item.dimmed .courseindex-link" "css_element" should exist
+    And the Lyra text in ".courseindex .courseindex-item.dimmed .courseindex-link" is readable in dark mode
