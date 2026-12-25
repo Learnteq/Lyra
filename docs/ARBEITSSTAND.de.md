@@ -8,8 +8,8 @@ Stand: 25. Dezember 2026 (beta.9.5 auf beiden Linien vorbereitet und gemergt, ni
 
 | Zweig | Moodle | Inhalt |
 |---|---|---|
-| `main` | 5.2 und 5.3 | 1.0.0-beta.9.5 (Version 2026122700), zuletzt PR #91 (Release-Commit `b8d2d1c`). CI der Pull Requests grün, kein Gesamtlauf |
-| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.5+moodle50, zuletzt PR #92 (Release-Commit `8797405`). CI der Pull Requests grün, kein Gesamtlauf |
+| `main` | 5.2 und 5.3 | 1.0.0-beta.9.5 (Version 2026122700), zuletzt PR #91 (Release-Commit `b8d2d1c`). Gesamtlauf grün auf `e1a8a04` (Lauf 51823764948, 39 Jobs; seit dem Release-Commit nur Dokumentation) |
+| `MOODLE_500_STABLE` | 5.0 | 1.0.0-beta.9.5+moodle50, zuletzt PR #92 (Release-Commit `8797405`). Gesamtlauf grün auf `024422f` (Lauf 51823769276, 38 Jobs, Job `main` übersprungen; seit dem Release-Commit nur Dokumentation) |
 | `ci/test-pipeline` und `ci/test-pipeline-500` | beide | Ergänzung der CI: Secret-Scan (Gitleaks), statische Analyse (Semgrep), Job `gate`, Label `test:full`. Gepusht, noch kein PR. In der CI nie gelaufen; der erste Lauf kann Befunde von Semgrep oder Gitleaks am bestehenden Code zeigen |
 
 Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` (Commit `60b8ce9`) und `v1.0.0-beta.9.4+moodle50` (Commit `4eb6c1b`) sind seit dem 25. Dezember 2026 als Vorabversionen veröffentlicht, mit ZIP-Dateien und Prüfsummen. Die Pflichtprüfung mit allen fünf Testarten wurde auf diesen Commits nicht wiederholt; das steht in den Release-Notizen.
@@ -22,7 +22,8 @@ Am 25. Dezember 2026 wurden 31 Zweige gelöscht, die vollständig in `main` oder
 - Kein Tag und kein Release. Wegen der Wochenregel darf der Tag frühestens am 27. Dezember 2026 veröffentlicht werden; `scripts/check-versions.sh v1.0.0-beta.9.5` meldet vorher einen Fehler.
 - Pakete liegen lokal in `dist/1.0.0-beta.9.5` und `dist/1.0.0-beta.9.5+moodle50` (nicht im Repository), gebaut aus `b8d2d1c` und `8797405`, mit Prüfsummen. Beim Veröffentlichen baut der Workflow `release.yml` sie neu.
 - Die ersten fünfzehn Punkte des Abschnitts (Sicherheitsprüfung) steckten schon in den Paketen von beta.9.4; das steht jetzt im Abschnitt.
-- Vor der Veröffentlichung offen: Gesamtlauf der CI (`gh workflow run ci.yml --ref <Zweig> -f full=true`) auf beiden Linien und die Pflichtprüfung mit allen fünf Testarten (`scripts/release-check.sh`) auf genau diesen Commits. Dafür fehlt eine Testsite.
+- Der Gesamtlauf der CI mit voller Matrix ist am 25. Dezember 2026 auf beiden Linien grün gelaufen (Läufe 51823764948 und 51823769276).
+- Vor der Veröffentlichung offen: die Pflichtprüfung mit allen fünf Testarten (`scripts/release-check.sh`). Dafür fehlt eine Testsite. Lokal liegt ein Archiv von Moodle 5.2 unter `%USERPROFILE%\tools\dl\moodle-502`, es enthält aber keine Composer-Pakete; Composer und das Node-Paket `axe-core` sind nicht installiert. Der Aufbau ist auf Wunsch von Learnteq zurückgestellt.
 
 ## Feinschliff nach beta.9.4 (25. Dezember 2026)
 
