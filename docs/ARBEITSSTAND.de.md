@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 25. Dezember 2026 (beta.9.4 auf beiden Linien als Vorabversion veröffentlicht).
+Stand: 25. Dezember 2026 (beta.9.4 auf beiden Linien als Vorabversion veröffentlicht; danach Demo-Fotos und Feinschliff, noch ohne Release).
 
 ## Zweige
 
@@ -17,6 +17,33 @@ Stand: 25. Dezember 2026 (beta.9.4 auf beiden Linien als Vorabversion veröffent
 Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` (Commit `60b8ce9`) und `v1.0.0-beta.9.4+moodle50` (Commit `4eb6c1b`) sind seit dem 25. Dezember 2026 als Vorabversionen veröffentlicht, mit ZIP-Dateien und Prüfsummen. Die Pflichtprüfung mit allen fünf Testarten wurde auf diesen Commits nicht wiederholt; das steht in den Release-Notizen.
 
 Am 25. Dezember 2026 wurden 31 Zweige gelöscht, die vollständig in `main` oder `MOODLE_500_STABLE` enthalten waren. Geblieben sind, jeweils mit Commits außerhalb der beiden Linien: `ci/test-pipeline`, `fix/security-review`, `fix/ux-hero-title-ticker`, `week/beta-9.4`, `wip/lyra-icon-svg` (alle auch mit `-500`) und `wip/editor-save`.
+
+## Feinschliff nach beta.9.4 (25. Dezember 2026)
+
+Grundlage war eine Durchsicht der Live-Site `learnteq.de/lms` im Browser, hell und dunkel, als Gast und als Administrator. Alle Punkte stehen in `CHANGES.md` unter „Unreleased“ und sind in keinem Release enthalten.
+
+| PR | Linie | Inhalt |
+|---|---|---|
+| #81 und #82 | 5.3 und 5.0 | Die zwei Demo-Bilder des Seitenbaukastens (`pix/demo/hero.jpg`, `cta.jpg`) sind Fotos unter CC0 statt gezeichneter Grafiken; Herkunft in `local/lyra/thirdpartylibs.xml` |
+| #83 und #84 | 5.3 und 5.0 | Kurskopf zeigt ein hochgeladenes Kursbild ganz; Glocke und Mitteilungen im Kopf sind 32 px groß (vorher 15 px hoch); im dunklen Modus sind der Verfügbarkeitshinweis einer gesperrten Aktivität und der Fortschrittstext der Kurskarten lesbar. Vier neue Behat-Szenarien in `theme_lyra_layout.feature` |
+
+Geprüft: CI der Pull Requests (Code-Checker, PHPUnit, Behat) auf Moodle 5.3 und 5.0. Die Korrekturen wurden vorher auf der Live-Site nur als eingeblendetes CSS ausprobiert; die Live-Site selbst läuft weiter mit dem alten Stand, bis ein neues Paket eingespielt wird.
+
+Nicht geprüft: `scripts/release-check.sh` mit allen fünf Testarten, die Skripte aus `tests/qa`, Tastaturbedienung, Anmeldeseite im dunklen Modus, Test, Aufgabe und SCORM mit echten Inhalten, Seitenbaukasten und Customizer im dunklen Modus.
+
+Auf der Live-Site geändert (Seite „Startseite“ im Seitenbaukasten, frühere Fassungen unter „Revisionen“): Fotos im Hero und im Abschlussbereich; der Knopf „Kontakt aufnehmen“ führt zu `/kontakt/` der Website statt zu einer Platzhalter-Adresse; „Jetzt starten“ führt zur Anmeldung, weil die Selbstregistrierung abgeschaltet ist und der alte Link den Fehler 404 lieferte.
+
+Offene Punkte am Inhalt der Live-Site, nicht am Theme:
+
+- Der Kurs „Lyra Testkurs: Moodle Grundlagen“ ist öffentlich gelistet.
+- Die Kursbilder mischen Abzeichen, Fotos und Verläufe.
+- Kursbeschreibungen mit fest eingetragenem hellem Hintergrund (zum Beispiel der Kasten „So sammelst du Punkte“ im Kurs „Start bei Learnteq“) sind im dunklen Modus nicht lesbar, weil die Textfarbe fehlt.
+
+Nicht geändert, weil Moodle-Kern: Überschriftenebene auf der Kursbereichsseite, Schaltfläche „Mehr anzeigen“ mit 23 px Höhe.
+
+Unstimmigkeit in `CHANGES.md`: Der Abschnitt „Unreleased“ führt auch die Reparaturen der Sicherheitsprüfung (S1 bis S17) auf, die in den veröffentlichten Paketen von beta.9.4 schon enthalten sind. Die Release-Notizen von beta.9.4 nennen sie deshalb nicht. Beim nächsten Release klären, unter welcher Version sie stehen sollen.
+
+Die lokale Testsite `C:\Projekti\Learnteq\_lyra-testsite` (siehe Testumgebung) gibt es auf dem Rechner nicht mehr; lokal laufen derzeit nur `php -l` und die Skripte des Repositorys.
 
 ## PRs #76 und #77 (am 24. Dezember 2026 gemergt)
 
