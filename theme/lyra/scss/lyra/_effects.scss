@@ -72,6 +72,42 @@ html[data-lyra-btnhover="shift"]:not([data-lyra-btn="gradient"]) .lyra .btn-prim
     }
 }
 
+// Shine: a soft band of light crosses the primary button once. It is a second background layer above
+// the button colour, so it needs no pseudo-element and leaves icons and the focus ring alone.
+$lyra-shine: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .24) 50%, transparent 58%);
+
+html[data-lyra-btnhover="shine"] .lyra .btn-primary {
+    background-image: $lyra-shine;
+    background-repeat: no-repeat;
+    background-size: 250% 100%;
+    background-position: 140% 0;
+
+    &:hover,
+    &:focus-visible {
+        background-position: -40% 0;
+    }
+}
+
+// With the gradient button the band lies above the brand gradient, which keeps its own movement.
+html[data-lyra-btnhover="shine"][data-lyra-btn="gradient"] .lyra .btn-primary {
+    background-image: $lyra-shine, var(--lyra-gradient-strong);
+    background-size: 250% 100%, 160% 100%;
+    background-position: 140% 0, 0% 50%;
+
+    &:hover,
+    &:focus-visible {
+        background-position: -40% 0, 100% 50%;
+    }
+}
+
+// Aura: a thin line and a soft glow in the two brand colours, accent on one side and button colour on the other.
+html[data-lyra-btnhover="aura"] .lyra .btn-primary:hover {
+    box-shadow:
+        0 0 0 1px rgba(var(--lyra-accent-rgb), .45),
+        -8px 0 20px -10px rgba(var(--lyra-accent-rgb), .7),
+        8px 0 20px -10px rgba(var(--lyra-btn-bg-rgb), .7);
+}
+
 html[data-lyra-btnhover="none"] .lyra .btn-primary {
     --bs-btn-hover-bg: var(--bs-btn-bg);
     --bs-btn-hover-border-color: var(--bs-btn-border-color);
@@ -154,6 +190,14 @@ html[data-lyra-cardfx="glow"] .lyra :is(#{$lyra-fx-cards}):is(:hover, :focus-wit
 
 html[data-lyra-cardfx="border"] .lyra :is(#{$lyra-fx-cards}):is(:hover, :focus-within) {
     border-color: var(--lyra-primary);
+}
+
+html[data-lyra-cardfx="aura"] .lyra :is(#{$lyra-fx-cards}):is(:hover, :focus-within) {
+    box-shadow:
+        0 0 0 1px rgba(var(--lyra-accent-rgb), .5),
+        -14px 0 32px -18px rgba(var(--lyra-accent-rgb), .65),
+        14px 0 32px -18px rgba(var(--lyra-primary-rgb), .65),
+        var(--lyra-shadow-2);
 }
 
 // Brand accent line in the colours of the logo gradient.
