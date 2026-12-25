@@ -346,6 +346,106 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * Complete an activity automatically by a grade, so that its page shows the condition as a badge.
+     *
+     * @Given /^the activity "(?P<idnumber>(?:[^"]|\\")*)" is completed by a grade for Lyra$/
+     * @param string $idnumber ID number of the activity.
+     */
+    public function the_activity_is_completed_by_a_grade_for_lyra(string $idnumber): void {
+        global $DB;
+        $cm = $DB->get_record('course_modules', ['idnumber' => $idnumber], 'id, course', MUST_EXIST);
+        $DB->set_field('course', 'enablecompletion', 1, ['id' => $cm->course]);
+        $DB->set_field('course_modules', 'completion', 2, ['id' => $cm->id]);
+        $DB->set_field('course_modules', 'completiongradeitemnumber', 0, ['id' => $cm->id]);
+        rebuild_course_cache($cm->course, true);
+    }
+
+    /**
+     * Turn the open page into a quiz report with one highlighted word, as far as the style sheet is concerned.
+     *
+     * The report itself cannot be opened here: on Moodle 5.3 it uses a deprecated core class, which stops the run.
+     *
+     * @Given /^the Lyra page shows a quiz report highlight$/
+     */
+    public function the_lyra_page_shows_a_quiz_report_highlight(): void {
+        $this->execute_script('(function() {
+            document.body.id = "page-mod-quiz-report";
+            var word = document.createElement("span");
+            word.className = "highlight";
+            word.textContent = "Highest grade";
+            document.querySelector("#region-main").appendChild(word);
+        })()');
+    }
+
+    /**
+     * Contrast of the text in the first element that matches, against the nearest opaque background behind it.
+     *
+     * A blend mode on the way up changes the painted colours, so it counts as unreadable (0).
+     *
+     * @param string $css CSS selector.
+     * @return float Contrast ratio, 0 if nothing matches.
+     */
+    protected function lyra_text_contrast(string $css): float {
+        return (float) $this->evaluate_script('(function() {
+            var context = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
+            var pixel = function(colour) {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = colour;
+                context.fillRect(0, 0, 1, 1);
+                return context.getImageData(0, 0, 1, 1).data;
+            };
+            var light = function(colour) {
+                var channels = Array.prototype.slice.call(pixel(colour), 0, 3).map(function(value) {
+                    value = value / 255;
+                    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            };
+            var note = document.querySelector(' . json_encode($css) . ');
+            if (!note) {
+                return 0;
+            }
+            var box = note;
+            while (box.parentElement && pixel(getComputedStyle(box).backgroundColor)[3] < 250) {
+                if (getComputedStyle(box).mixBlendMode !== "normal") {
+                    return 0;
+                }
+                box = box.parentElement;
+            }
+            if (getComputedStyle(box).mixBlendMode !== "normal") {
+                return 0;
+            }
+            var text = light(getComputedStyle(note).color);
+            var back = light(getComputedStyle(box).backgroundColor);
+            return (Math.max(text, back) + 0.05) / (Math.min(text, back) + 0.05);
+        })()');
+    }
+
+    /**
+     * The text of an element is readable (WCAG AA, 4.5:1).
+     *
+     * @Then /^the Lyra text in "(?P<css>(?:[^"]|\\")*)" is readable$/
+     * @param string $css CSS selector.
+     */
+    public function the_lyra_text_is_readable(string $css): void {
+        $ratio = $this->lyra_text_contrast($css);
+        if ($ratio < 4.5) {
+            throw new ExpectationException('Contrast of ' . $css . ': ' . round($ratio, 2), $this->getSession());
+        }
+    }
+
+    /**
+     * The text of an element is readable in dark mode (WCAG AA, 4.5:1).
+     *
+     * @Then /^the Lyra text in "(?P<css>(?:[^"]|\\")*)" is readable in dark mode$/
+     * @param string $css CSS selector.
+     */
+    public function the_lyra_text_is_readable_in_dark_mode(string $css): void {
+        $this->execute_script('document.documentElement.setAttribute("data-bs-theme", "dark")');
+        $this->the_lyra_text_is_readable($css);
+    }
+
+    /**
      * Load a page in a frame as wide as a phone: the browser window of the test site does not get narrower than 500 pixels.
      *
      * @When /^I open "(?P<url>(?:[^"]|\\")*)" as a Lyra phone page$/
