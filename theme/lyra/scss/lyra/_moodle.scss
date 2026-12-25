@@ -247,7 +247,7 @@ $lyra-author-clear: '[style*="gradient"]';
 
 $lyra-author-box: 'html[data-bs-theme="dark"] .lyra .no-overflow [style*="background"]:not(#{$lyra-author-clear})'
     + ':is(:not(#{$lyra-author-colour}), [style*="color:inherit"], [style*="color: inherit"])'
-    + ':not(:is(#{$lyra-author-colour}) *)';
+    + ':not([style^="color:"] *):not([style*=";color:"] *):not([style*="; color:"] *)';
 
 #{$lyra-author-box} {
     color-scheme: light;
