@@ -62,3 +62,27 @@ Feature: Lyra pages on phones and large screens
     And I log in as "learner"
     When I visit "/my/courses.php"
     Then the Lyra course progress text is readable in dark mode
+
+  Scenario: The completion condition of an activity is readable in dark mode
+    Given the activity "quiz1" is completed by a grade for Lyra
+    When I am on the "Abschlusstest: Selbstorganisation im Alltag" "quiz activity" page logged in as "learner"
+    Then the Lyra text in ".automatic-completion-conditions .badge" is readable in dark mode
+
+  Scenario: The question list of a quiz is readable in dark mode
+    Given the following "question categories" exist:
+      | contextlevel    | reference | name           |
+      | Activity module | quiz1     | Lyra questions |
+    And the following "questions" exist:
+      | questioncategory | qtype     | name       | questiontext              |
+      | Lyra questions   | truefalse | Frage eins | Ist eine Liste hilfreich? |
+    And quiz "Abschlusstest: Selbstorganisation im Alltag" contains the following questions:
+      | question   | page |
+      | Frage eins | 1    |
+    When I am on the "Abschlusstest: Selbstorganisation im Alltag" "mod_quiz > Edit" page logged in as "admin"
+    Then the Lyra text in ".slot .questionname" is readable in dark mode
+    And the Lyra text in ".slot .instancemaxmarkcontainer" is readable in dark mode
+
+  Scenario: The highlighted words of the quiz report are readable
+    When I am on the "Abschlusstest: Selbstorganisation im Alltag" "mod_quiz > Grades report" page logged in as "admin"
+    Then the Lyra text in "#page-mod-quiz-report .highlight" is readable
+    And the Lyra text in "#page-mod-quiz-report .highlight" is readable in dark mode

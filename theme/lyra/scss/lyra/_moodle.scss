@@ -248,6 +248,14 @@ body.lyra,
     vertical-align: bottom;
 }
 
+// Quiz report: core paints the highlighted words light blue, under the accent colour of .highlight
+// (3.8:1 in light mode, 1.4:1 in dark mode).
+.lyra#page-mod-quiz-report .highlight {
+    background-color: var(--lyra-primary-subtle);
+    border-color: var(--lyra-line);
+    color: var(--lyra-ink);
+}
+
 // Moodle 5.0 to 5.2 compile some Boost colours as fixed values instead of CSS variables,
 // so they stay light-mode colours when dark mode is active. Moodle 5.3 uses variables;
 // these rules match what it does there.
@@ -283,6 +291,43 @@ html[data-bs-theme="dark"] .lyra {
     // Progress text on the course cards of My courses: a fixed grey in core, too dark on the dark card.
     .block-cards .progress-text {
         color: var(--lyra-ink-muted);
+    }
+
+    // A light box with dark text (bg-light text-dark) gets the dark surface above, so its text has to turn light too.
+    .bg-light.text-dark {
+        color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important
+    }
+
+    // Completion conditions of an activity ("To do: Receive a grade"): core multiplies the badge with the page behind
+    // it, which turns light text on the dark header black.
+    &.path-mod .automatic-completion-conditions .badge {
+        mix-blend-mode: normal;
+
+        &.bg-light {
+            background-color: var(--lyra-surface-3) !important; // stylelint-disable-line declaration-no-important
+        }
+    }
+
+    // Question list of a quiz (teachers): light grey rows and white boxes under the light text of dark mode.
+    &#page-mod-quiz-edit ul.slots li.section li.activity {
+        &:not(.page):not(.qtype_missingtype) {
+            background: var(--lyra-surface-2);
+        }
+
+        .actions {
+            background: transparent;
+        }
+
+        .instancemaxmarkcontainer:not(.infoitem),
+        .inplaceeditable {
+            background: var(--lyra-surface-3);
+            color: var(--lyra-ink);
+        }
+
+        .questionname,
+        .questiontext {
+            color: var(--lyra-ink-muted);
+        }
     }
 
     // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
