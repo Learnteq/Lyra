@@ -233,7 +233,7 @@ body.lyra,
 }
 
 // Boxes that authors gave a fixed opaque background in a text (inline style) were written for light mode: in dark mode they
-// keep the light mode text colour. Not when the author set a text colour on the box or around it, and not for gradients
+// get dark text. Not when the author set a text colour on the box or around it, and not for gradients
 // and see-through backgrounds, which sit on a coloured area with its own text colour.
 $lyra-author-colour: '[style^="color:"], [style*=";color:"], [style*="; color:"]';
 $lyra-author-clear: '[style*="gradient"]';
@@ -250,15 +250,16 @@ $lyra-author-box: 'html[data-bs-theme="dark"] .lyra .no-overflow [style*="backgr
     + ':not([style^="color:"] *):not([style*=";color:"] *):not([style*="; color:"] *)';
 
 #{$lyra-author-box} {
-    color-scheme: light;
-    color: canvastext !important; // stylelint-disable-line declaration-no-important
+    // The canvas of dark mode is the darkest colour there is: as text it reads well on a light box.
+    color: var(--lyra-canvas) !important; // stylelint-disable-line declaration-no-important
 
     :where(h1, h2, h3, h4, h5, h6):not([style*="color"]) {
         color: inherit;
     }
 
     a:not([style*="color"]) {
-        color: linktext;
+        color: inherit;
+        text-decoration: underline;
     }
 }
 
