@@ -24,4 +24,28 @@
             <copyright>Fonticons, Inc.</copyright>
         </copyrights>
     </library>
+    <library>
+        <location>pix/demo/hero.jpg</location>
+        <name>Demo photo "Team Meeting"</name>
+        <description>Demo photo for the page builder, cropped and scaled down. Source: https://stocksnap.io/photo/team-meeting-VQXYE2ZEHC</description>
+        <version>2026-12-25</version>
+        <license>CC0</license>
+        <licenseversion>1.0</licenseversion>
+        <repository>https://stocksnap.io/photo/team-meeting-VQXYE2ZEHC</repository>
+        <copyrights>
+            <copyright>Startup Stock Photos</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>pix/demo/cta.jpg</location>
+        <name>Demo photo "Writing Papers"</name>
+        <description>Demo photo for the page builder, cropped and scaled down. Source: https://stocksnap.io/photo/writing-papers-Y01VDYAX63</description>
+        <version>2026-12-25</version>
+        <license>CC0</license>
+        <licenseversion>1.0</licenseversion>
+        <repository>https://stocksnap.io/photo/writing-papers-Y01VDYAX63</repository>
+        <copyrights>
+            <copyright>Helloquence</copyright>
+        </copyrights>
+    </library>
 </libraries>
