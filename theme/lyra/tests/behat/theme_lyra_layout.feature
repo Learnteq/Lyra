@@ -91,7 +91,7 @@ Feature: Lyra pages on phones and large screens
   Scenario: Boxes with a fixed light background in a text are readable in dark mode
     Given the following "activities" exist:
       | activity | name        | course | idnumber | content |
-      | page     | Notfallkarte | SO1    | page1    | <div class="lyrabox" style="background:#fff;padding:8px"><h4 class="lyraboxhead">Einstufen</h4>Kritisch</div><a class="lyracard" href="#" style="color:inherit;background:#fff">Karte</a><div style="background:linear-gradient(135deg,#0e1a2b,#14365e);color:#fff"><span class="lyrachip" style="background:#ffffff1a">Marke</span></div> |
+      | page     | Notfallkarte | SO1    | page1    | <div class="lyrabox" style="background:#fff;padding:8px"><h4 class="lyraboxhead">Einstufen</h4>Kritisch</div><a class="lyracard" href="#" style="color:inherit;background:#fff;box-shadow:0 6px 18px rgba(14,26,43,.06)">Karte</a><div style="background:linear-gradient(135deg,#0e1a2b,#14365e);color:#fff"><span class="lyrachip" style="background:#ffffff1a">Marke</span></div> |
     When I am on the "Notfallkarte" "page activity" page logged in as "learner"
     Then the Lyra text in ".lyrabox" is readable in dark mode
     And the Lyra text in ".lyraboxhead" is readable in dark mode
