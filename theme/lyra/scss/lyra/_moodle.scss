@@ -267,6 +267,11 @@ html[data-bs-theme="dark"] .lyra {
         color: var(--lyra-ink);
     }
 
+    // Progress text on the course cards of My courses: a fixed grey in core, too dark on the dark card.
+    .block-cards .progress-text {
+        color: var(--lyra-ink-muted);
+    }
+
     // Only plain text: light badges with dark text (bg-secondary text-dark) stay as they are.
     .text-dark:not([class*="bg-"]) {
         color: var(--lyra-ink) !important; // stylelint-disable-line declaration-no-important
