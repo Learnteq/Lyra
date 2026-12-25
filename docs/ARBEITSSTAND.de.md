@@ -25,10 +25,13 @@ Grundlage war eine Durchsicht der Live-Site `learnteq.de/lms` im Browser, hell u
 |---|---|---|
 | #81 und #82 | 5.3 und 5.0 | Die zwei Demo-Bilder des Seitenbaukastens (`pix/demo/hero.jpg`, `cta.jpg`) sind Fotos unter CC0 statt gezeichneter Grafiken; Herkunft in `local/lyra/thirdpartylibs.xml` |
 | #83 und #84 | 5.3 und 5.0 | Kurskopf zeigt ein hochgeladenes Kursbild ganz; Glocke und Mitteilungen im Kopf sind 32 px groß (vorher 15 px hoch); im dunklen Modus sind der Verfügbarkeitshinweis einer gesperrten Aktivität und der Fortschrittstext der Kurskarten lesbar. Vier neue Behat-Szenarien in `theme_lyra_layout.feature` |
+| #87 und #88 | 5.3 und 5.0 | Dunkler Modus: Abschlussbedingungen auf der Aktivitätsseite (auf Moodle 5.0 schwarz auf dunklem Kopf), helle Kästen mit dunkler Schrift (`bg-light text-dark`), Fragenliste eines Tests. Testbericht: hervorgehobene Wörter in beiden Modi lesbar. Drei neue Behat-Szenarien und ein allgemeiner Schritt für den Textkontrast |
 
 Geprüft: CI der Pull Requests (Code-Checker, PHPUnit, Behat) auf Moodle 5.3 und 5.0. Die Korrekturen wurden vorher auf der Live-Site nur als eingeblendetes CSS ausprobiert; die Live-Site selbst läuft weiter mit dem alten Stand, bis ein neues Paket eingespielt wird.
 
-Nicht geprüft: `scripts/release-check.sh` mit allen fünf Testarten, die Skripte aus `tests/qa`, Tastaturbedienung, Anmeldeseite im dunklen Modus, Test, Aufgabe und SCORM mit echten Inhalten, Seitenbaukasten und Customizer im dunklen Modus.
+Im Browser auf der Live-Site durchgesehen, hell und dunkel, ohne weiteren Befund am Theme: Anmeldeseite, „Kennwort vergessen“ und Startseite als Gast, Test (Ansicht, Fragenliste, Bericht), Lernpaket (SCORM, Startseite des Pakets), Seitenbaukasten, Customizer, Tastaturbedienung im Kurs (Sprunglink, Reihenfolge, sichtbarer Fokus, Menü „Lernen“ mit Eingabetaste und Escape).
+
+Nicht geprüft: `scripts/release-check.sh` mit allen fünf Testarten und die Skripte aus `tests/qa` (dafür fehlt eine Testsite, siehe unten), ein Testversuch und ein laufendes Lernpaket als Teilnehmer/in, Aufgabe (auf der Live-Site gibt es keine), Screenreader. Der Szenario-Schritt für den Testbericht öffnet auf beiden Linien nicht den Bericht selbst, sondern bildet ihn auf der Testseite nach: Der Bericht von Moodle 5.3 enthält eine veraltete Kern-Klasse (`.sr-only`), die einen Behat-Lauf mit `--scss-deprecations` abbricht.
 
 Auf der Live-Site geändert (Seite „Startseite“ im Seitenbaukasten, frühere Fassungen unter „Revisionen“): Fotos im Hero und im Abschlussbereich; der Knopf „Kontakt aufnehmen“ führt zu `/kontakt/` der Website statt zu einer Platzhalter-Adresse; „Jetzt starten“ führt zur Anmeldung, weil die Selbstregistrierung abgeschaltet ist und der alte Link den Fehler 404 lieferte.
 
@@ -36,7 +39,7 @@ Offene Punkte am Inhalt der Live-Site, nicht am Theme:
 
 - Der Kurs „Lyra Testkurs: Moodle Grundlagen“ ist öffentlich gelistet.
 - Die Kursbilder mischen Abzeichen, Fotos und Verläufe.
-- Kursbeschreibungen mit fest eingetragenem hellem Hintergrund (zum Beispiel der Kasten „So sammelst du Punkte“ im Kurs „Start bei Learnteq“) sind im dunklen Modus nicht lesbar, weil die Textfarbe fehlt.
+- Kursbeschreibungen mit fest eingetragenem hellem Hintergrund (zum Beispiel der Kasten „So sammelst du Punkte“ im Kurs „Start bei Learnteq“) sind im dunklen Modus nicht lesbar, weil die Textfarbe fehlt. Das betrifft alle zwölf Kurse der Akademie; zu beheben im Kurstext (Textfarbe ergänzen) oder durch Bausteine aus `tiny_lyra` statt fester Farben.
 
 Nicht geändert, weil Moodle-Kern: Überschriftenebene auf der Kursbereichsseite, Schaltfläche „Mehr anzeigen“ mit 23 px Höhe.
 
