@@ -23,6 +23,7 @@ Am 25. Dezember 2026 wurden 31 Zweige gelöscht, die vollständig in `main` oder
 - Pakete liegen lokal in `dist/1.0.0-beta.9.5` und `dist/1.0.0-beta.9.5+moodle50` (nicht im Repository), gebaut aus `b8d2d1c` und `8797405`, mit Prüfsummen. Beim Veröffentlichen baut der Workflow `release.yml` sie neu.
 - Die ersten fünfzehn Punkte des Abschnitts (Sicherheitsprüfung) steckten schon in den Paketen von beta.9.4; das steht jetzt im Abschnitt.
 - Der Gesamtlauf der CI mit voller Matrix ist am 25. Dezember 2026 auf beiden Linien grün gelaufen (Läufe 51823764948 und 51823769276).
+- Nachtrag vom 25. Dezember 2026 (PR #97 für 5.3, #98 für 5.0): Kästen mit festem hellem Hintergrund im Kurs- oder Seitentext sind im dunklen Modus lesbar. Auf learnteq.de/lms betraf das 77 Kästen in 13 Kursen; geprüft mit dem Selektor auf den Live-Seiten und mit einem Behat-Szenario. Die Gesamtläufe oben sind älter als dieser Nachtrag; ein neuer Gesamtlauf wurde auf den Spitzen beider Linien gestartet. Die Pakete in `dist` sind danach neu gebaut (aus `d251441` und `14a8b75`).
 - Vor der Veröffentlichung offen: die Pflichtprüfung mit allen fünf Testarten (`scripts/release-check.sh`). Dafür fehlt eine Testsite. Lokal liegt ein Archiv von Moodle 5.2 unter `%USERPROFILE%\tools\dl\moodle-502`, es enthält aber keine Composer-Pakete; Composer und das Node-Paket `axe-core` sind nicht installiert. Der Aufbau ist auf Wunsch von Learnteq zurückgestellt.
 
 ## Feinschliff nach beta.9.4 (25. Dezember 2026)
