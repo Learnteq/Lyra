@@ -33,6 +33,15 @@ html[data-lyra-layout="boxed"] {
         min-inline-size: max-content;
     }
 
+    // Pages that Moodle leaves at the width of the window (administration, reports): the framed card takes the
+    // content width there as well, so it is flush with header and footer like on every other page.
+    @media (min-width: 768px) {
+        body:not(.limitedwidth) #page.drawers .main-inner {
+            max-inline-size: $course-content-maxwidth;
+            margin-inline: auto;
+        }
+    }
+
     // Phones: keep the framed card off the screen edges and its content off the card edge.
     @media (max-width: 767.98px) {
         #page.drawers .main-inner {
