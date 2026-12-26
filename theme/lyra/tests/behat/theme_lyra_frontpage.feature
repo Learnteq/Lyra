@@ -27,3 +27,10 @@ Feature: Lyra front page with Builder sections
       | mode    |
       | replace |
       | above   |
+
+  Scenario: The front page tabs of an administrator start at the header edge
+    Given the Lyra page "home" is the front page in "replace" mode
+    And the Lyra browser window is 1775 by 900 pixels
+    And I log in as "admin"
+    When I visit "/?redirect=0"
+    Then the Lyra secondary navigation starts at the header edge

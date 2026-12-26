@@ -75,6 +75,23 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * The tabs of the secondary navigation start where the header starts, not at the window edge.
+     *
+     * @Then /^the Lyra secondary navigation starts at the header edge$/
+     */
+    public function the_lyra_secondary_navigation_starts_at_the_header_edge(): void {
+        $m = $this->evaluate_script('(function() {
+            var nav = document.querySelector(".secondary-navigation").getBoundingClientRect();
+            var header = document.querySelector(".lyra-header__inner").getBoundingClientRect();
+            return {window: window.innerWidth, nav: Math.round(nav.left), navwidth: Math.round(nav.width),
+                header: Math.round(header.left), headerwidth: Math.round(header.width)};
+        })()');
+        if (abs($m['nav'] - $m['header']) > 2 || abs($m['navwidth'] - $m['headerwidth']) > 2) {
+            throw new ExpectationException('Secondary navigation: ' . json_encode($m), $this->getSession());
+        }
+    }
+
+    /**
      * The module frame of the SCORM player uses its column and the layout, and the player ends inside the window.
      *
      * @Then /^the Lyra SCORM player fills its space$/
