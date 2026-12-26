@@ -19,6 +19,12 @@ Feature: Lyra uses the width of the window
     When I am on the "C1" "Course" page logged in as "admin"
     Then the Lyra page content is as wide as the header
 
+  Scenario: An administration page is as wide as the header
+    Given the Lyra browser window is 1775 by 900 pixels
+    When I log in as "admin"
+    And I visit "/admin/search.php"
+    Then the Lyra page content is as wide as the header
+
   Scenario: The SCORM player fills its space
     Given the Lyra browser window is 1775 by 900 pixels
     And I am on the "Package 1" "scorm activity" page logged in as "admin"
