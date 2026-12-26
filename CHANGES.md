@@ -31,6 +31,7 @@ Weekly release: access rules found by a security review, readable dark mode on c
 - Dark mode: restricted entries of the course index kept a fixed grey on the dark drawer (3.0:1). They use the muted ink colour now.
 - New optional effects (Appearance, Lyra, Buttons and effects): the button hover effects "Shine" (a soft band of light crosses the button) and "Aura" (a thin line and a soft glow in the two brand colours), and the card effect "Aura". Nothing changes until they are selected; they use the motion durations, so they stand still for people who prefer reduced motion.
 - Page builder: the two demo images (hero and call to action) are photos instead of drawn graphics. Both are CC0 and listed in `thirdpartylibs.xml`.
+- Boxed layout: administration pages and reports were as wide as the window, wider than header, footer and the other pages. Their framed content takes the content width now.
 
 ## 1.0.0-beta.9.4+moodle50 (2026-12-20)
 
