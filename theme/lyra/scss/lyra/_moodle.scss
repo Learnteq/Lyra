@@ -121,6 +121,32 @@ body.lyra,
     }
 }
 
+// Builder pages (front page): there is no framed card around the content, so the tabs ran from window edge to
+// window edge with a rule below. They follow the content width like the sections, and the current tab keeps
+// its highlight without the rule.
+html[data-lyra-builderpage] .lyra #page.drawers .secondary-navigation {
+    box-sizing: border-box;
+    max-inline-size: var(--lyra-container);
+    margin-inline: auto;
+    padding-block: .75rem 0;
+    padding-inline: #{"clamp(1rem, .5rem + 2vw, 2rem)"};
+
+    .navigation {
+        padding-inline: 0;
+        border-block-end: 0;
+        background-color: transparent;
+    }
+
+    .nav-tabs {
+        border: 0;
+        background-color: transparent;
+    }
+
+    .nav-tabs .nav-link {
+        border-color: transparent;
+    }
+}
+
 // Course and dashboard cards (Bootstrap card markup used by core and many plugins).
 .lyra .dashboard-card,
 .lyra .coursebox,
