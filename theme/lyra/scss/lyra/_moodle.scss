@@ -78,7 +78,19 @@ body.lyra,
             flex: 1 1 12rem;
             min-inline-size: 0;
         }
+
+        // The row of heading and page buttons wraps too: beside the two buttons of "My courses" the heading
+        // had 63 pixels left and broke after every syllable.
+        .d-flex:has(> .header-actions-container) {
+            flex-wrap: wrap;
+            row-gap: .5rem;
+        }
     }
+}
+
+// Course overview: the row of filters wraps. Moodle 5.0.0 kept it on one line, which made "My courses" wider than a phone.
+.lyra .block-myoverview [data-region="filter"] > .d-flex {
+    flex-wrap: wrap;
 }
 
 .lyra .breadcrumb {

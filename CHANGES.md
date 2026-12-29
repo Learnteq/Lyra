@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- My courses on a phone: the page is no longer wider than the screen on Moodle 5.0.0 (the row of filters wraps), and the heading keeps whole words above the buttons "Manage courses" and "Create course" instead of breaking after every syllable.
+
 ## 1.0.0-beta.9.5+moodle50 (2026-12-27)
 
 Weekly release: access rules found by a security review, readable dark mode on course, activity and quiz pages, and photos as demo images of the page builder. Interface changes: the settings of a published page need the right to publish, and buttons and cards have new optional hover effects. The first fifteen points (security review) were already part of the packages of 1.0.0-beta.9.4+moodle50, whose notes did not list them.
