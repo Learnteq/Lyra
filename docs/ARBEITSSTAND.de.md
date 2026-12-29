@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, wo die Entwicklung steht. Sie wird am Ende jeder Arbeitssitzung aktualisiert und mit gepusht, damit die nächste Sitzung ohne Suchen weitermachen kann.
 
-Stand: 25. Dezember 2026 (beta.9.5 auf beiden Linien vorbereitet und gemergt, nicht veröffentlicht; beta.9.4 ist die letzte Vorabversion).
+Stand: 29. Dezember 2026 (beta.9.5 ist auf beiden Linien als Vorabversion veröffentlicht; die Handy-Korrektur für „Meine Kurse“ ist gemergt, aber nicht Teil von beta.9.5).
 
 ## Zweige
 
@@ -15,6 +15,17 @@ Stand: 25. Dezember 2026 (beta.9.5 auf beiden Linien vorbereitet und gemergt, ni
 Die Wochenzweige `week/beta-9.4` und `week/beta-9.4-500` sind gemergt (PR #69 und #70). Die Releases `v1.0.0-beta.9.4` (Commit `60b8ce9`) und `v1.0.0-beta.9.4+moodle50` (Commit `4eb6c1b`) sind seit dem 25. Dezember 2026 als Vorabversionen veröffentlicht, mit ZIP-Dateien und Prüfsummen. Die Pflichtprüfung mit allen fünf Testarten wurde auf diesen Commits nicht wiederholt; das steht in den Release-Notizen.
 
 Am 25. Dezember 2026 wurden 31 Zweige gelöscht, die vollständig in `main` oder `MOODLE_500_STABLE` enthalten waren. Geblieben sind, jeweils mit Commits außerhalb der beiden Linien: `ci/test-pipeline`, `fix/security-review`, `fix/ux-hero-title-ticker`, `week/beta-9.4`, `wip/lyra-icon-svg` (alle auch mit `-500`) und `wip/editor-save`.
+
+## Beta 9.5 veröffentlicht (29. Dezember 2026)
+
+- Auf Anweisung veröffentlicht, beide als Vorabversion: `v1.0.0-beta.9.5` auf Commit `3bf7416` (Moodle 5.2 und 5.3) und `v1.0.0-beta.9.5+moodle50` auf Commit `8595305` (Moodle 5.0 und 5.1). Markiert sind die geprüften Stände, nicht die Spitzen der Zweige; gegenüber den Paketständen `607ce75` und `a992908` kam nur Dokumentation dazu.
+- Der Workflow `release.yml` hat je vier ZIP-Dateien und `SHA256SUMS.txt` angehängt (Läufe 52571234438 und 52571243203). Ihr Inhalt ist Datei für Datei gleich den geprüften Paketen in `dist/1.0.0-beta.9.5` und `dist/1.0.0-beta.9.5+moodle50`; die Prüfsummen der ZIP-Dateien selbst weichen ab, weil GitHub neu packt. Vor dem Veröffentlichen bestanden: `scripts/check-versions.sh` mit dem Tag und das Clean-Room-Audit auf beiden Commits.
+- Nicht enthalten: „Meine Kurse“ auf dem Handy. Befund vom Live-Durchgang am 28. Dezember 2026 auf learnteq.de/lms (Moodle 5.0.0), niedrige Schwere: Bei 375 px war die Seite 139 px zu breit, weil die Filterzeile der Kursübersicht in Moodle 5.0.0 nicht umbricht (im Kern seit 5.0.12 behoben, deshalb zeigte die lokale Testsite es nicht), und die Überschrift brach neben den beiden Buttons nach Silben um (63 px). Repariert im Theme mit PR #123 (main, Merge `500264f`) und #124 (Moodle 5.0, Merge `a70effc`), mit Behat-Szenario; auf `main` ohne Reparatur rot (Lauf 52533423182), mit ihr grün (Lauf 52534977098), auf 5.0 mit ihr grün (Lauf 52536487732; den Zustand davor belegt dort nur die Messung auf der Live-Site). Steht in `CHANGES.md` unter „Unreleased“ und kommt mit dem nächsten Release.
+- Die Pflichtprüfung mit allen fünf Testarten ist auf den Ständen mit dieser Korrektur (`500264f`, `a70effc`) nicht gelaufen.
+- Live-Site: Dort läuft das korrigierte Theme aus `a70effc` unter derselben Versionsnummer 2026122700 (Paket lokal in `dist/1.0.0-beta.9.5-nachbesserung`, nicht im Repository). Das veröffentlichte Theme-Paket von beta.9.5 dort nicht einspielen, sonst ist „Meine Kurse“ auf dem Handy wieder zu breit. Nach dem Einspielen nachgemessen: Überlauf 0 px, Überschrift 179 px in einer Zeile, Suchfeld 314 px; Desktop unverändert.
+- Live-Durchgang als Administrator, dunkel und hell (28. und 29. Dezember 2026): bei 1440 px sind Dashboard, „Meine Kurse“, Administration und Lyra-Einstellungen gleich breit (1311 px), bei 375 px kein seitliches Überlaufen außer dem Befund oben, keine Konsolenfehler, keine kaputten Bilder; das Startseitenmenü ist im dunklen Modus lesbar (7,7:1, aktiver Punkt 16,0:1). Im hellen Modus erfüllt aller Text auf einfarbigem Grund 4,5:1; Text über Bildern und Verläufen wurde nur angesehen. Nicht geprüft: Ansicht als Teilnehmer, echte Geräte, Screenreader.
+- Inhalt der Live-Site, auf Anweisung geändert: Im Kurs „Start bei Learnteq: Deine ersten 30 Tage“ (Woche 4, Lernpfad A, B und C) hatte die Zeile „Dein Lernpfad“ 3,5:1 (`#1f9d63` auf Weiß); sie hat jetzt `#187d4e` (5,1:1). Das ist Kursinhalt, kein Teil der Plugins.
+- Beobachtet, nicht geändert: Auf der Live-Site lief Cron seit über 16 Stunden nicht, und Moodle meldet Updates (5.0.12).
 
 ## Beta 9.5 vorbereitet (25. Dezember 2026)
 
@@ -63,7 +74,7 @@ Die lokale Testsite `C:\Projekti\Learnteq\_lyra-testsite` wurde am 26. Dezember 
 
 ## Pflichtprüfung Beta 9.5 (26. und 28. Dezember 2026)
 
-Stand: **auf beiden Linien bestanden** (Moodle 5.3 um 21:11 Uhr, Moodle 5.0 um 22:12 Uhr am 28. Dezember 2026). Veröffentlicht und getaggt wird trotzdem erst auf ausdrückliche Anweisung. Bericht dieser Linie: `docs/qa/QA-1.0.0-beta.9.5.de.md` (Moodle 5.3, Stand b86bf03, alle Prüfungen bestanden), erzeugt am 28. Dezember 2026 um 21:11 Uhr. Der Bericht der Linie 5.0 liegt auf `MOODLE_500_STABLE` (`QA-1.0.0-beta.9.5+moodle50.de.md`).
+Stand: **auf beiden Linien bestanden** (Moodle 5.3 um 21:11 Uhr, Moodle 5.0 um 22:12 Uhr am 28. Dezember 2026). Veröffentlicht am 29. Dezember 2026, siehe „Beta 9.5 veröffentlicht“ oben. Bericht dieser Linie: `docs/qa/QA-1.0.0-beta.9.5.de.md` (Moodle 5.3, Stand b86bf03, alle Prüfungen bestanden), erzeugt am 28. Dezember 2026 um 21:11 Uhr. Der Bericht der Linie 5.0 liegt auf `MOODLE_500_STABLE` (`QA-1.0.0-beta.9.5+moodle50.de.md`).
 
 - Bestanden auf beiden Linien: PHPUnit aller vier Komponenten, Behat ohne JavaScript (15 Szenarien), die volle CI-Matrix (Lauf 51982143376 auf `main`, 51982146869 auf `MOODLE_500_STABLE`), Barrierefreiheit hell und dunkel (0 Verstöße), Lasttest (4 Seiten ohne Fehlerantwort), Sicherheit (49 Prüfungen, 0 Befunde), Clean-Room-Audit, `npm audit`.
 - Moodle 5.0, Gesamtlauf vom 28. Dezember: zusätzlich bestanden Barrierefreiheit in Handybreite, Tastaturbedienung und Speichern in Builder und Customizer. Fehlgeschlagen: Kernabläufe (Zeitüberschreitung beim Laden einer Seite; in der Einzelwiederholung am selben Tag 33 von 33 bestanden) und das Antwortzeit-Budget (4 Seiten über 400 ms im 95. Perzentil).
