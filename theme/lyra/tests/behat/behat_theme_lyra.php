@@ -537,6 +537,33 @@ class behat_theme_lyra extends behat_base {
     }
 
     /**
+     * Give the course overview on the phone page the filter row of Moodle 5.0.0, which had no wrapping of its own.
+     *
+     * @Given /^the Lyra phone page has the course filter row of Moodle 5\.0\.0$/
+     */
+    public function the_lyra_phone_page_has_the_course_filter_row_of_moodle_500(): void {
+        $this->execute_script('(function() {
+            var doc = document.getElementById("lyra-phone").contentDocument;
+            doc.querySelector(".block-myoverview [data-region=filter] > .d-flex").className = "d-flex g-0";
+        })()');
+    }
+
+    /**
+     * The heading of the phone page has room for a word beside or above the buttons of the page header.
+     *
+     * @Then /^the Lyra phone page heading has room for a word$/
+     */
+    public function the_lyra_phone_page_heading_has_room_for_a_word(): void {
+        $width = (int) $this->evaluate_script('(function() {
+            var doc = document.getElementById("lyra-phone").contentDocument;
+            return Math.round(doc.querySelector("#page-header .page-header-headings").getBoundingClientRect().width);
+        })()');
+        if ($width < 120) {
+            throw new ExpectationException('Phone page heading is ' . $width . ' pixels wide', $this->getSession());
+        }
+    }
+
+    /**
      * No entry of the breadcrumbs on the phone page is shortened (Moodle clips the link inside the entry).
      *
      * @Then /^the Lyra phone breadcrumbs are not cut off$/
