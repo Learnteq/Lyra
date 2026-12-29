@@ -28,7 +28,10 @@ Feature: Lyra pages fit on a phone and hits stay readable
     Then the Lyra phone page does not scroll sideways
 
   Scenario: My courses is not wider than a phone
-    Given I log in as "admin"
+    Given the following "course enrolments" exist:
+      | user  | course | role    |
+      | admin | SO1    | student |
+    And I log in as "admin"
     When I open "/my/courses.php" as a Lyra phone page
     And the Lyra phone page has the course filter row of Moodle 5.0.0
     Then the Lyra phone page does not scroll sideways
